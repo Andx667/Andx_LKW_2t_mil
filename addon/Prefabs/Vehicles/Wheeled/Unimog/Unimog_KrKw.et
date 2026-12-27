@@ -1,0 +1,324 @@
+Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
+ ID "F8DCA61D969F9619"
+ components {
+  SCR_BaseCompartmentManagerComponent "{20FB66C5DCB8DF72}" {
+   DoorInfoList {
+    CompartmentDoorInfo "{EFDF023ACCA3E12A}" {
+     AnimDoorIndex 2
+     ContextName "door_rear"
+     OpenDoorAction SCR_OpenVehicleDoorUserAction "{55190C891251059F}" {
+      ParentContextList {
+       "door_rear" "door_rear_int"
+      }
+      UIInfo SCR_ActionUIInfo "{B0F86DA64773EBFA}" : "{6404F19156C91DC4}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/ActionUIInfo_Open.conf" {
+      }
+      "Sort Priority" 5
+     }
+     CloseDoorAction SCR_CloseVehicleDoorUserAction "{4E694492253D4E87}" {
+      ParentContextList {
+       "door_rear" "door_rear_int"
+      }
+      UIInfo SCR_ActionUIInfo "{8FDDF693539E27AC}" : "{9D90716578926759}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/ActionUIInfo_Close.conf" {
+      }
+      "Sort Priority" 5
+     }
+     EntryPositionInfo PointInfo "{15D7F4520C17BC81}" {
+       PivotID "v_root"
+       Offset 0 0 -3.7
+       Angles 0 0 0
+      }
+     ExitPositionInfo PointInfo "{032A8000BBDB8E9C}" {
+       PivotID "v_root"
+       Offset 0 0 -3.7
+       Angles 0 0 0
+      }
+     ExitTeleportPositionInfo PointInfo "{09F8EC527D7C3628}" {
+       PivotID "v_root"
+       Offset 0 0 -3.7
+       Angles 0 180 0
+      }
+     FakeDoor 1
+    }
+   }
+   CompartmentSlots {
+    SCR_PatientCompartmentSlot Patient_l_low : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
+     CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
+      ParentContextList {
+       "door_rear"
+      }
+     }
+     GetOutAction SCR_GetOutAction "{509D56665A8C6923}" {
+      ParentContextList {
+       "door_rear_int"
+      }
+     }
+     AdditionalActions {
+      SCR_RemoveCasualtyUserAction "{5D528255CC646B68}" {
+       ParentContextList {
+        "over_Patient_l_low"
+       }
+      }
+      SCR_RemoveCasualtyUserAction "{61089D5E00C44348}" {
+       ParentContextList {
+        "door_rear"
+       }
+      }
+     }
+     PassengerPositionInfo EntitySlotInfo "{699366C6D607AD06}" {
+      PivotID "v_root"
+      Offset -0.7 1.532 -1.6
+      Angles 0 180 0
+     }
+     SkipCharacterDoorAnimationsFromSeat 1
+     SeatType 3
+     CharactersCanFallOutOnFlip 0
+     DoorInfoList {
+      2
+     }
+     UIInfo UIInfo "{50870A10CE897250}" {
+      Name "#AR-VehiclePosition_Patient"
+     }
+     BaseCoverage 0.3
+     m_iCompartmentSection 1
+     m_DefaultOccupantData SCR_DefaultOccupantData "{BEF041212B321D8A}" {
+      m_bEnabled 0
+     }
+    }
+    SCR_PatientCompartmentSlot Patient_r_low : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
+     CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
+      ParentContextList {
+       "door_rear"
+      }
+     }
+     GetOutAction SCR_GetOutAction "{509D56665A8C6923}" {
+      ParentContextList {
+       "door_rear_int"
+      }
+     }
+     AdditionalActions {
+      SCR_RemoveCasualtyUserAction "{5D528255CC646B68}" {
+       ParentContextList {
+        "over_Patient_r_low"
+       }
+      }
+      SCR_RemoveCasualtyUserAction "{61089D5E00C44348}" {
+       ParentContextList {
+        "door_rear"
+       }
+      }
+     }
+     PassengerPositionInfo EntitySlotInfo "{699366C6D607AD06}" {
+      PivotID "v_root"
+      Offset 0.7 1.532 -1.6
+      Angles 0 180 0
+     }
+     SkipCharacterDoorAnimationsFromSeat 1
+     SeatType 2
+     CharactersCanFallOutOnFlip 0
+     DoorInfoList {
+      2
+     }
+     UIInfo UIInfo "{50870A10CE897250}" {
+      Name "#AR-VehiclePosition_Patient"
+     }
+     BaseCoverage 0.3
+     m_iCompartmentSection 1
+     m_DefaultOccupantData SCR_DefaultOccupantData "{E7008D248B433583}" {
+      m_bEnabled 0
+     }
+    }
+    SCR_PatientCompartmentSlot Patient_l_high : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
+     CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
+      ParentContextList {
+       "door_rear"
+      }
+     }
+     GetOutAction SCR_GetOutAction "{509D56665A8C6923}" {
+      ParentContextList {
+       "door_rear_int"
+      }
+     }
+     AdditionalActions {
+      SCR_RemoveCasualtyUserAction "{5D528255CC646B68}" {
+       ParentContextList {
+        "over_Patient_l_high"
+       }
+      }
+      SCR_RemoveCasualtyUserAction "{61089D5E00C44348}" {
+       ParentContextList {
+        "door_rear"
+       }
+      }
+     }
+     PassengerPositionInfo EntitySlotInfo "{699366C6D607AD06}" {
+      PivotID "v_root"
+      Offset -0.7 2.092 -1.6
+      Angles 0 180 0
+     }
+     SkipCharacterDoorAnimationsFromSeat 1
+     SeatType 3
+     CharactersCanFallOutOnFlip 0
+     DoorInfoList {
+      2
+     }
+     UIInfo UIInfo "{50870A10CE897250}" {
+      Name "#AR-VehiclePosition_Patient"
+     }
+     BaseCoverage 0.3
+     m_iCompartmentSection 1
+     m_DefaultOccupantData SCR_DefaultOccupantData "{BFAEED9B06D05E14}" {
+      m_bEnabled 0
+     }
+    }
+    SCR_PatientCompartmentSlot Patient_r_high : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
+     CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
+      ParentContextList {
+       "door_rear"
+      }
+     }
+     GetOutAction SCR_GetOutAction "{509D56665A8C6923}" {
+      ParentContextList {
+       "door_rear_int"
+      }
+     }
+     AdditionalActions {
+      SCR_RemoveCasualtyUserAction "{5D528255CC646B68}" {
+       ParentContextList {
+        "over_Patient_r_high"
+       }
+      }
+      SCR_RemoveCasualtyUserAction "{61089D5E00C44348}" {
+       ParentContextList {
+        "door_rear"
+       }
+      }
+     }
+     PassengerPositionInfo EntitySlotInfo "{699366C6D607AD06}" {
+      PivotID "v_root"
+      Offset 0.7 2.092 -1.6
+      Angles 0 180 0
+     }
+     SkipCharacterDoorAnimationsFromSeat 1
+     SeatType 2
+     CharactersCanFallOutOnFlip 0
+     DoorInfoList {
+      2
+     }
+     UIInfo UIInfo "{50870A10CE897250}" {
+      Name "#AR-VehiclePosition_Patient"
+     }
+     BaseCoverage 0.3
+     m_iCompartmentSection 1
+     m_DefaultOccupantData SCR_DefaultOccupantData "{CB9DDE318ED52571}" {
+      m_bEnabled 0
+     }
+    }
+    SCR_DoctorCompartmentSlot Doctor : "{947BA1327F79D513}Prefabs/Vehicles/Wheeled/M998/Configs/MedicCompartment_M997.conf" {
+     SwitchSeatAction SCR_SwitchSeatAction "{509D56665850650D}" {
+      ParentContextList {
+       "doctor"
+      }
+     }
+     PassengerPositionInfo EntitySlotInfo "{699366C6D607AD06}" {
+      PivotID "v_root"
+      Offset 0 1.59 0.00
+      Angles 0 180 0
+     }
+     SkipCharacterDoorAnimationsFromSeat 1
+     SeatType 4
+     DoorInfoList {
+      2
+     }
+     UIInfo UIInfo "{50870A10CE897250}" {
+      Name "#AR-VehiclePosition_Doctor"
+     }
+     BaseCoverage 0.3
+     m_iCompartmentSection 1
+    }
+   }
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Unimog 435 KrKw"
+    m_aAuthoredLabels + {
+     TRAIT_MEDICAL
+    }
+   }
+  }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    RegisteringComponentSlotInfo Body {
+     Prefab "{D5B80A98D15FA82C}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_body_krkw.et"
+    }
+   }
+  }
+  ActionsManagerComponent "{C97BE5489221AE18}" {
+   ActionContexts {
+    UserActionContext "{6501D5FA5FA4286F}" {
+     ContextName "door_rear"
+     Position PointInfo "{03D84AE80AD21702}" {
+      PivotID "v_root"
+      Offset 0 1.45 -2.9
+      Angles 0 180 0
+     }
+     Radius 0.7
+     Omnidirectional 0
+    }
+    UserActionContext "{F5775498045B97FF}" {
+     ContextName "door_rear_int"
+     Position PointInfo "{01AEC46DBEB8FE3D}" {
+      PivotID "v_root"
+      Offset 0 1.45 -2.9
+     }
+     Radius 0.7
+     Omnidirectional 1
+    }
+    UserActionContext "{A7834178F01B5C72}" {
+     ContextName "doctor"
+     Position PointInfo "{2593D2C08C3F514D}" {
+      PivotID "v_root"
+      Offset 0 1.87 -0.15
+     }
+     Radius 0.3
+     Omnidirectional 1
+    }
+    UserActionContext "{A11D9AD85C2E9B2F}" {
+     ContextName "over_Patient_l_low"
+     Position PointInfo "{8EB43F30BC22EC40}" {
+      PivotID "v_root"
+      Offset -0.42 1.83 -1.6
+     }
+     Radius 0.3
+     Omnidirectional 1
+    }
+    UserActionContext "{407DD29BC99631D0}" {
+     ContextName "over_Patient_r_low"
+     Position PointInfo "{015CF2606C2B8C7D}" {
+      PivotID "v_root"
+      Offset 0.42 1.83 -1.6
+     }
+     Radius 0.3
+     Omnidirectional 1
+    }
+    UserActionContext "{B69D9F0120698DE5}" {
+     ContextName "over_Patient_l_high"
+     Position PointInfo "{3A3739E6EDF1447D}" {
+      PivotID "v_root"
+      Offset -0.42 2.39 -1.6
+     }
+     Radius 0.3
+     Omnidirectional 1
+    }
+    UserActionContext "{CCAFC5851E42F3D1}" {
+     ContextName "over_Patient_r_high"
+     Position PointInfo "{90594BC3C6E3A359}" {
+      PivotID "v_root"
+      Offset 0.42 2.39 -1.6
+     }
+     Radius 0.3
+     Omnidirectional 1
+    }
+   }
+  }
+ }
+}

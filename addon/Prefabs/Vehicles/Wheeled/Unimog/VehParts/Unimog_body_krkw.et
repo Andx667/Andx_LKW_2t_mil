@@ -1,0 +1,42 @@
+GenericEntity : "{278E487E19D82680}Prefabs/Vehicles/Core/Vehicle_Cargo_Base.et" {
+ ID "D5B80A98D15FA82C"
+ components {
+  MeshObject "{4B42E716914465B9}" {
+   Object "{B1739DDE4FF8D845}Assets/Vehicles/Wheeled/Unimog/Unimog_Body_KrKw.xob"
+  }
+  SCR_BaseCompartmentManagerComponent "{2CD4A765A7D52986}" {
+   Enabled 0
+  }
+  SCR_UniversalInventoryStorageComponent "{5E58C207959A9200}" {
+   Enabled 0
+  }
+  SCR_HealSupportStationComponent "{ACBEC6030713F7FF}" : "{76E859B22B372797}Prefabs/Components/SupportStations/Heal/HealSupportStation_Vehicle.ct" {
+   m_fRange 5
+   m_vOffset 0 1 -2.9
+  }
+  SCR_LoadCasualtySupportStationComponent "{0B641786511E1B48}" {
+   m_bIsVehicle 1
+   m_bSendNotificationOnUse 0
+   m_bAllowGetFactionFromParent 1
+   m_eSupportStationPriority MEDIUM
+   m_fRange 5
+   m_vOffset 0 1 -2.9
+   m_eFactionUsageCheck 3
+   m_sOverrideUserActionName "#AR-UserAction_LoadCasualtyInAmbulance"
+  }
+  SCR_DamageManagerComponent "{3EBB276D48AFFF41}" {
+   "Additional hit zones" {
+    SCR_DestructibleHitzone Cargo {
+     m_pDestructionHandler SCR_DestructionBaseHandler "{5C77025948537C40}" {
+      m_sWreckModel "{080097D91D750E3D}Assets/Vehicles/Wheeled/Unimog/Unimog_Body_KrKw_Wreck.xob"
+      m_bAllowHideWreck 0
+      m_bDeleteAfterParentDestroyed 0
+     }
+    }
+   }
+  }
+  Andx_UnimogPartComponent "{08E5698ECAFA0B4D}" {
+   m_sWreckModel "{080097D91D750E3D}Assets/Vehicles/Wheeled/Unimog/Unimog_Body_KrKw_Wreck.xob"
+  }
+ }
+}

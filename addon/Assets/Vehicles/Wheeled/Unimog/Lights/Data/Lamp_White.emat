@@ -1,0 +1,7 @@
+MatPBRBasic {
+ Color 1 0.95 0.86 1
+ Emissive 1 0.95 0.86 0
+ EmissiveLV 2.5
+ EmissiveAbsoluteLV 0
+ RoughnessScale 0.2
+}

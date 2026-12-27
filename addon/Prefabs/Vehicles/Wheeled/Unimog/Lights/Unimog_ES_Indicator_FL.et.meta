@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{08D8FD61EAF82B7A}Prefabs/Vehicles/Wheeled/Unimog/Lights/Unimog_ES_Indicator_FL.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

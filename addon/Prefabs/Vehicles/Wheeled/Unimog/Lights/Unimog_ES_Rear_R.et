@@ -1,0 +1,8 @@
+GameEntity : "{A50B7F75B249F351}Prefabs/Vehicles/Core/Lights/VehicleEmissiveSurface_Base.et" {
+ ID "CA7EE6CCA5357F4B"
+ components {
+  MeshObject "{54DEF48745980A1F}" {
+   Object "{687FFD1E71F00BE6}Assets/Vehicles/Wheeled/Unimog/Lights/Unimog_Light_Rear_R.xob"
+  }
+ }
+}

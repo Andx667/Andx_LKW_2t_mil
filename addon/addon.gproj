@@ -1,0 +1,23 @@
+GameProject {
+ ID "Andx_Unimog"
+ GUID "79EE646829B0E1A5"
+ TITLE "Andx' Unimog"
+ Dependencies {
+  "58D0FB3206B6F859" "59673B087BFF710C"
+ }
+ Configurations {
+  GameProjectConfig PC {
+  }
+  GameProjectConfig HEADLESS {
+  }
+  GameProjectConfig XBOX_ONE {
+  }
+  GameProjectConfig XBOX_SERIES {
+  }
+  GameProjectConfig PS4 {
+  }
+  GameProjectConfig PS5 : PC {
+   PlatformHardware PS5
+  }
+ }
+}

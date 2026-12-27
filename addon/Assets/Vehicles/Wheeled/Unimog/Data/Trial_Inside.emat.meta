@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{5B2AA6DAE9C28D3B}Assets/Vehicles/Wheeled/Unimog/Data/Trial_Inside.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

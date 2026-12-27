@@ -1,0 +1,208 @@
+# Andx' Unimog: plan
+
+Lkw 2 t tmil gl, Unimog 435 (U1300L). First release: the ambulance (KrKw). Everything is laid out so that the rest of the family follows on the same truck.
+
+State 2026-12-27: trial and truck (step 2) are done, the cab inside is next. See "Truck: how it fits together" and "Results of the trial". Points marked **test** are read from files or photos and not tried yet.
+
+## Decisions
+
+| Topic | Decision |
+| --- | --- |
+| Emblem | Red Crystal is the default and the only one on public pictures. The red cross is an option in the Workbench and in the Game Master |
+| ACE | development version (ACE Dev) |
+| Paint | Flecktarn only |
+| Winch | not on ambulance and BAT, only on the flatbed. No source names or shows one on them: none on the fronts in the overview of about 80 photos of the KrKw, and the data list winch weights apart from KrKw and BAT. This rests on missing evidence, not on a statement |
+| Name | `Andx_Unimog`, title "Andx' Unimog" (suggested, not objected) |
+
+**Open:** does the BWmod team plan a Unimog? Not asked yet. The model was started without waiting (Andx, 2026-12-27).
+
+## Truck: how it fits together
+
+1. `python model/measure.py`: solves the cameras of five photos together with the marked points, scale is the wheelbase. `at(photo, pixel, axis, value)` gives the place of any pixel on a plane. Left and right agree within 1 to 3 cm, the box comes out 3.22 m long (data 3.24)
+2. `blender -b --factory-startup -P model/build_unimog.py [-- fast]`: truck, wheels and `body_krkw.py`, writes `unimog.blend` and with `pictures.py` the views through the same cameras (`renders/match_*.png`)
+3. `blender -b --factory-startup model/unimog.blend -P model/export_unimog.py`: detail levels, skeleton, colliders, lamps, wrecks, `export/manifest.json`
+4. `python tools/build_addon.py`, `python tools/workbench.py import`
+
+The property `part` of an object (truck, wheel, krkw) decides which model it goes to; blue lights and horns belong to the ambulance.
+
+| Measured in the game | Unimog | Data |
+| --- | --- | --- |
+| Turning circle | 14.1 m | 13.8 m |
+| Speed held in top gear, 6.5 t, flat | between 71 and 81 km/h | 82 km/h |
+
+**Estimates:** gears (7, evenly spaced, top gear direct), axle ratio 6.5, springs and dampers, torque 363 Nm, rolling drag, height of the seats, middle of the spare wheel, everything behind the wheels that no photo shows from the side. Engine sound is that of the game's M923A1, also an inline six diesel; nobody has listened to it yet.
+
+**Known flaws:** no dark opening behind the slats of the left vent; radiator guard and the crew's hands (no steering wheel yet) are provisional.
+
+**Lessons**
+- The game deletes a body in a slot together with its truck unless its handler has `m_bDeleteAfterParentDestroyed 0`.
+- Lenses on the truck need unlit materials of their own, only the shells before them use the glowing ones.
+- Low beam hangs on the light type `Presence`, not on `Head`.
+- A soldier whose way to the door is blocked is put into the seat without the door opening. Test doors on open ground.
+
+## Results of the trial
+
+Boxes in real size, local server with one client, driven by a script in place of a player. Without ACE and with the complete ACE Dev 1.5.44/45. The game's M997 ran as a control for taking out.
+
+| Question | Result |
+| --- | --- |
+| Modules or one piece? | **Modules.** The body sits in the slot `Body`, its colliders join the truck, nothing jumps, the truck drives (25 km/h over a meadow). Seats belong to the vehicle prefab, healing and loading to the body |
+| Four stretchers or two? | **Four.** All four are filled one after the other, the lower ones first |
+| Medic seat | Reaches all four patients: chest 1.2 to 1.4 m, furthest leg 2.2 m, the game allows 2.5 m. Bandaging worked |
+| Taking out | Works from the medic seat and from outside |
+| ACE Dev: bandage, vitals | Work from the medic seat |
+| ACE Dev: taking out, carrying | The patient lands on the shoulder. A carried one can be loaded into any free seat, also the driver's |
+| ACE Dev: CPR and airway | Not offered in the vehicle, as read in the scripts |
+| Add-on or not? | **Add-on**, only for CPR, airway care and the healing limit. Everything else needs no code |
+
+Not tried: whether edges of the real interior block the view of the lower patients, chest seal, medicines, the healing station together with ACE, several players.
+
+**Lessons**
+- A vehicle has one set of crew animations. We use the M997's (`M997_player.asi`): patients seat type 2 and 3, medic 4, driver and co-driver as in the HMMWV. The steering wheel therefore follows the HMMWV's pose, not the Ural's.
+- Patients lie with their heads to the medic: turned by 180 degrees, so seat types 2 and 3 change sides.
+- The rear door needs `FakeDoor 1`. Otherwise the game waits for an animated door and never lets a patient out, without an error message.
+- A wheel without a hit zone is invisible.
+- ACE has extra code for test builds: server and client both need `-scrDefine ENABLE_DIAG`, otherwise the client is refused (checksum).
+- Actions started by a script need the door set before they are checked.
+
+## The family
+
+| Step | Version | Use in the game | Photos on Ulrichs page | New work |
+| --- | --- | --- | --- | --- |
+| **1.0** | **KrKw**, ambulance | evacuation and treatment | 489 | truck, cab, medical box |
+| **1.1** | **BAT**, emergency doctor | 2 lying or 3 seated, more equipment | 241 | generator on the front bumper, air conditioning on the roof, other interior |
+| **1.2** | **Flatbed with canvas** | 8 to 9 soldiers or supplies, winch | 997 | bed, bows, canvas, benches |
+| **1.3** | **FM I cabin** | small command post or radio truck | 307 | cabin with interior, sits on the flatbed |
+| later | Maintenance team (GSI) | small repair truck | 303 | tool fit-out on the flatbed |
+| ideas | Cable layer FKB 10, fixed radio box, fire engine FLF 1000, armoured cab | little or none | 219, 73, 59 | |
+
+Photo counts by script, may include duplicates. The BAT was converted from the KrKw, so both share the box.
+
+## Main decision: truck and body are separate
+
+On the KAT1 cab, frame and bed are one model. Every new version therefore needs its own body, bake and wreck. The Unimog is built in modules, as the game does it with the M997, whose ambulance box is a prefab of its own in a slot:
+
+- `Unimog_Base`: frame, cab, axles, lamps, mirrors, plates, winch mount. One model, one baked sheet, one wreck.
+- `Unimog_Body_KrKw`, `_BAT`, `_Flatbed`, `_FM1`: body with interior, own sheet, own wreck, in the slot `Body`.
+- A new version is then a body plus one prefab. A fault in the cab is fixed once for all.
+
+Rules:
+- Colliders of the body join the truck (`MergePhysics`). A second unit inside the body must not bring Vehicle colliders of its own, on the KAT1 that made the truck jump.
+- Seats and doors of the body are defined on the vehicle, the manager in the box is switched off, as on the M997.
+- Attached parts have a destruction handler of their own: give it the same wreck model and `m_bDeleteAfterParentDestroyed 0`.
+
+## Data
+
+| | KrKw | BAT | Flatbed |
+| --- | --- | --- | --- |
+| Length | 5.74 m | 6.25 m | 5.56 m, 5.87 m with winch |
+| Width | 2.30 m | 2.30 m | 2.30 m |
+| Height | 2.98 m | 3.11 m | 2.83 m |
+| Weight empty | 6.13 t | 6.26 t | 5.25 t, 5.53 t with winch |
+
+- All: wheelbase 3.25 m, tyres 12.5 R 20, ground clearance 0.44 m, fording 1.20 m, turning circle 13.8 m, permitted weight 7.5 t, payload 2.0 t, axle loads 4.0 t each, tank 160 l
+- Engine OM 352: 96 kW at 2800 rpm; later OM 366 A: 100 kW at 2400 rpm. 8 gears, 82 km/h. Rear wheel drive with front axle that can be engaged
+- Winch: Werner F 64, 56 kN, up to 45 m
+- Bed 3.15 x 2.20 m
+- Medical box by Binz: outside 3.24 x 2.24 m, inside 3.115 x 2.115 m, **1.55 m high** (from a sales offer, check on photos)
+- Load of the KrKw: 4 lying, or 2 lying and 3 seated, or 6 seated. BAT: 2 lying or 3 seated
+- Seats in the KrKw: 2 in the cab, 1 medic in the box, two benches for 3; two sliding windows to the cab, two rear doors (from a forum, check on photos)
+
+Main source: [Ulrichs Referenzbilder, Lkw 2t tmil gl](https://www.ulrichwrede.de/rundgang-um-fahrzeuge/lkw-2t-tmil-gl-unimog-435-u1300l/). Others: [sales offer with box sizes](https://www.landwirt.com/en/used-farm-machinery,4090787,Unimog-U1300L-OM366-Sani-Reisemobil-Expeditionsmobil-in.html), [Bundeswehr](https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/landsysteme-bundeswehr/lkw-2t-gl-unimog).
+
+## The ambulance in the game
+
+At 1.55 m nobody stands upright in the box. The medic sits, patients are loaded from outside.
+
+| Function | Way | Source |
+| --- | --- | --- |
+| 4 stretchers, two above each other per side | `SCR_PatientCompartmentSlot`, lying poses of the M997 | own, four work |
+| Load casualty | `SCR_LoadCasualtySupportStationComponent` at the rear, takes the first free stretcher | game |
+| Take casualty out | `SCR_RemoveCasualtyUserAction` at each stretcher and at the door | game |
+| Medic seat that can treat | `SCR_DoctorCompartmentSlot`, reaches all four | game |
+| Treatment outside, 5 m around the rear | `SCR_HealSupportStationComponent` | game |
+| Medical supplies | `Ambulance_VirtualArsenalSlot`, small supply store | game |
+| 2 + 3 and 6 seated | benches fold down, action at the rear, server decides | own |
+| Rear doors, side lockers, step | as on the KAT1 | own |
+| Interior light, white and blackout | as in the command post | own |
+
+- **Changing the seating:** the game loads a casualty into the first free patient seat and does not ask whether it is folded away. The KAT1 also showed that `SetCompartmentAccessible` keeps nobody out, only a lock component does. So the loading component must be taught which places exist (**test**). Fallback: three fixed versions.
+- Folding only while the affected places are empty. State is replicated, right for late joiners and stored in saved games.
+- No MG3 on ambulance and BAT. It belongs to the flatbed.
+
+## ACE Medical
+
+Read in the ACE scripts installed on this computer on 2026-12-27, nothing tried yet.
+
+| ACE function | In a vehicle | What we do |
+| --- | --- | --- |
+| Bandage, tourniquet, morphine, epinephrine, chest seal | based on the game's healing action, which allows the medic seat | bandage works, the others are a **test** |
+| Check vitals | allowed | works |
+| CPR, tilt head, clear airway, reposition | switched off as soon as medic or patient sits in a vehicle | small add-on, see below |
+| Take a patient out | ACE Carrying puts the patient straight on the shoulder | keep the game's action, works |
+| Healing limit for medical kits | applies only to kits you carry, not to vehicles | our station would heal fully and bypass ACE: limit it |
+
+- **The Unimog itself does not depend on ACE.** Without ACE it works like the game's ambulances.
+- **Add-on `Andx_Unimog_ACE`**, needs ACE Medical: allows CPR and airway care from the medic seat on patients on the stretchers, only in our ambulance. Same idea as the mod [ACE Actions in any med vehicle](https://reforger.armaplatform.com/workshop/6972E8D9671A9C18), written by ourselves. ACE plays CPR on the ground beside the patient, so the medic needs a pose in the seat or a progress bar without movement.
+- **Healing station:** a setting for how far it heals, for Game Master and mission. Suggestion: full without ACE, and with the add-on only stabilise, like a carried kit.
+- The add-on depends on ACE Dev. The release version has other IDs and would need an add-on of its own.
+- We keep the game's seat classes and loading component without replacing them. Other litter mods (such as Phaseline - Medical, tested by its author with the M997) build on them.
+- Check the ACE licence before writing code against its classes. Copy nothing.
+
+## Emblem
+
+- **Red Crystal** by default: hollow red square frame standing on its point, on white. Also on every public picture, in guide and Workshop.
+- **Red cross** as an option: attribute of the vehicle in the Workbench and setting in the Game Master's window. Server decides, replicated and stored in saved games, like plates and signs on the KAT1.
+- A third choice "none" costs nothing extra and suits covered vehicles.
+- Places on the real one: both sides and the rear of the box, front, engine bonnet (photos).
+- Both signs are protected by the Geneva Conventions and the ICRC treats use without permission as misuse. The crystal is no way around that. The game itself uses the plain red cross.
+
+## Taken over from Fennek and KAT1
+
+**Ready code**, with the new prefix and without names of a certain vehicle, so that a shared base mod stays possible later: signals, doors, parts on wrecks, winch and hook, carried items, mirrors, plates and signs, convoy flag, blackout light, warning lamps, supplies, removable canvas, cabin with door and light, depot slot, saved games, helpers in `tools/enf.py`, `workbench.py`.
+
+**Lessons that change the order of work**
+
+| Lesson | Consequence here |
+| --- | --- |
+| Four faults only showed on a server | server with one client from the trial on, not at the end |
+| Replicated signals fail while a player drives | own signals component from the start, server decides |
+| `EOnFrame` does not run on clients | movement by `CallLater` from the start |
+| Surfaces were retrofitted on the Fennek | second UV set and sheets planned before the details |
+| Pictures from Blender had to be replaced | only pictures from the game, previews 4:3 |
+| Hands did not fit the wheel | choose the crew pose first, then place seat and wheel after it |
+| Vests reach through backrests | seat points further forward |
+| `UCX_` shapes that are too thin vanish, windows need colliders of their own | same collider rules from the first export |
+| Every door needs a number the animation graph knows | choose the graph before the doors: M997 for the box |
+| Budget and price under a wrong ID count as props | game's ID `{5EDC86E4AF8908B6}` |
+| Conflict checks parking slots and trips over parts without physics | depot slot guard included |
+| Working folder and passwords nearly got published | only `addon/` is the project, server files outside |
+| GitHub and Workshop were out of step | GitHub release first, then the same commit on the Workshop |
+
+**Conflict:** a depot has 20 places for all mods, and the KAT1 already uses 15 at the light one. The Unimog gets three at most: KrKw, BAT, flatbed. Count the entries of the Bundeswehr Mod first.
+
+## Steps
+
+Each step ends with a test and pictures, then Andx decides.
+
+1. Done: trial.
+2. Done: truck.
+3. **Cab inside**, steering wheel after the hands, instruments, mirrors. Wheel after the hands of the HMMWV's pose.
+4. **Medical box:** outside, rear doors, step, lockers; inside stretchers, benches, medic seat, cupboards, lamps. This is where players look longest, so it gets a sheet of its own.
+5. **Surfaces:** Flecktarn after photos, emblem (crystal and cross), plates and signs.
+6. **Functions:** folding the seating, light, supplies, healing station with its setting, plate tape, convoy flag, wreck, saved games, Game Master, Conflict.
+7. **ACE add-on**, tests with ACE Medical, Carrying, Circulation and Breathing.
+8. **Server test**, then an evening with several players: one drives, one treats, others get wounded.
+9. **Guide, Workshop texts, 1.0.0:** GitHub release, then Workshop.
+10. **BAT**, then flatbed, then cabin, each as a release of its own.
+
+## Risks
+
+| Risk | What then |
+| --- | --- |
+| BWmod builds a Unimog too | agree on who does what |
+| The real interior blocks the view of the lower patients | move the medic seat or the action points |
+| An ACE update breaks the add-on | only the add-on fails, the ambulance keeps working |
+| Emblem is objected to | exchange one texture |
+
+There is already a transport Unimog on the Workshop ([Zwotonner Unimog 890](https://reforger.armaplatform.com/workshop/6B18A2E96A5E0C74), adapted from another mod, needs RHS). No ambulance was found.
