@@ -52,16 +52,61 @@ Not tried: whether edges of the real interior block the view of the lower patien
 
 ## The family
 
-| Step | Version | Use in the game | Photos on Ulrichs page | New work |
-| --- | --- | --- | --- | --- |
-| **1.0** | **KrKw**, ambulance | evacuation and treatment | 489 | truck, cab, medical box |
-| **1.1** | **BAT**, emergency doctor | 2 lying or 3 seated, more equipment | 241 | generator on the front bumper, air conditioning on the roof, other interior |
-| **1.2** | **Flatbed with canvas** | 8 to 9 soldiers or supplies, winch | 997 | bed, bows, canvas, benches |
-| **1.3** | **FM I cabin** | small command post or radio truck | 307 | cabin with interior, sits on the flatbed |
-| later | Maintenance team (GSI) | small repair truck | 303 | tool fit-out on the flatbed |
-| ideas | Cable layer FKB 10, fixed radio box, fire engine FLF 1000, armoured cab | little or none | 219, 73, 59 | |
+Order, winch, BAT and command post decided by Andx on 2026-12-27, the rest is suggested. Read on 2026-12-27 on the nine version pages of Ulrichs Referenzbilder and from about 150 sample photos; nothing measured, nothing tried. Points marked **test** or **trial** are open.
 
-Photo counts by script, may include duplicates. The BAT was converted from the KrKw, so both share the box.
+**What the photos show:** maintenance, engineer and cable trucks are the same flatbed with canvas and other equipment. The generator (SEA) under its grey cover on the front bumper is on BAT, cabin and maintenance trucks. So the flatbed and the generator are built once and used by all.
+
+| Release | Version | What only it can do | New work | From the KAT1 |
+| --- | --- | --- | --- | --- |
+| **1.1** | **Flatbed** | carries a squad or supplies, MG3, winch | bed, bows, canvas, benches, ring on the roof, front winch | canvas, supplies, winch, gun, flag: scripts ready, models new |
+| **1.2** | **BAT**, emergency doctor | two medics on two patients, more supplies | generator, air conditioner, other half of the room | |
+| **1.3** | **Command post**, FM I cabin | small respawn point | cabin and room | script of the command post, equipment of the room |
+| **1.4** | **Engineers** and **maintenance** | builds fortifications; repairs | equipment for the bed, beacons | script of the repair truck |
+
+Why the flatbed comes before the BAT: two later releases stand on it, it is by far the most common Unimog (about 18,000 flatbeds), and the BAT adds the least new gameplay beside the KrKw.
+
+### 1.1 Flatbed
+
+- **In the game:** `Unimog 435` (troops) and `Unimog 435 (supplies)`, each with and without MG3: four entries. The canvas is put up and taken down in the game and in the Game Master's settings, so it needs no entries of its own. Fewer entries than on the KAT1, where open and canvas stand side by side
+- **Seats:** the data list allows 2 to 11 people in all. Suggested: driver, co-driver (gunner in the MG3 versions) and 8 on two benches, 10 together. The older benches were folding wood, the newer ones padded seats with backrests: newer. Count and place: measure on the photos
+- **Supplies:** 400. The KAT1 has 1000 at 5 t, the Unimog carries 2 t
+- **MG3:** ring over the hatch at the rear of the cab roof (photos), 500 rounds in two boxes (data)
+- **Winch:** Werner F 64, 56 kN, 45 m, at the front only. Part of its own on the bumper, truck 0.31 m longer. On every flatbed (Andx), can be left out in the Workbench. Photos show it on some only
+- **Bed:** 3.15 x 2.20 m, ribbed side boards that fold down (bone each, as on the KAT1), tailgate, board extensions, seven bows, canvas olive or Flecktarn, two windows in its front wall
+- **Also here:** convoy flag, coupling at the rear (looks only: the trailer belongs to the KAT1 mod, and this mod must work without it)
+- **Order:** bed with collider and seats, server test, canvas, gun, winch, surfaces, guide
+
+### 1.2 BAT
+
+- The box is that of the KrKw. New are the generator (1.9 kW) in front of the grille, the number plate below it, the air conditioner at the rear edge of the roof with a guard rail, and the right half of the room: cupboard wall with drawers, monitor, ventilator, oxygen
+- **Seats:** driver, co-driver, medic, doctor; left side 2 lying or 3 seated. `Andx_UnimogSeatingComponent` works with one side (**test**: it counts places by their order)
+- **More than the KrKw:** a second treating seat beside the patients, 200 instead of 100 supplies. The healing area stays at 5 m and the generator is only for show: a larger area was turned down (Andx)
+- **Limits:** two patients less. So it is a treatment place, the KrKw the transporter
+
+### 1.3 Command post
+
+- FM I cabin, clearly shorter than the FM2 of the KAT1 (4.25 m): it stands on the 3.15 m bed. Shell, frames, castings, chains, ladder and door are the same style, so `shelter.py` can be taken as a base, all sizes measured again. The tailgate is stowed between cabin and cab, four legs under the bed while it is set up
+- **Seats:** one operator, maybe two. Set up as on the KAT1: ladder, door, antennas, then respawn. Generator model from the BAT
+- Both trucks have a command post (Andx). **Difference to the KAT1's:** faster, shorter, fits under trees; no store. Price like the game's command trucks (420, sergeant)
+- Needs a cabin room on a sheet of its own. Not more than the KAT1's radio panels, or it takes longer than the flatbed
+
+### 1.4 Engineers and maintenance
+
+- Both are the flatbed with canvas and a fixed set of equipment, no benches. **Maintenance (WTG):** two orange beacons, generator, rear wall with two doors, shelves with tools; repairs vehicles like the KAT1's repair truck, smaller store. **Engineers (Pioniergerätesatz 2):** winch, chain saws, generator, pump, lights
+- **Engineers could build**, as the game's M923A1 and Ural 4320 engineer trucks do. Neither KAT1 nor Fennek does that. **Trial first:** the building mode only offers buildings with the label of the vehicle's faction (`SCR_CampaignBuildingPlacingEditorComponent`), and no buildings were found in the Bundeswehr Mod. Without a clean way around it (for example a list of its own with neutral sandbags, wire, tents) this version is only a flatbed with crates and is dropped
+
+### Not planned
+
+| Version | Why not |
+| --- | --- |
+| Armoured cab (MSS, MSA) | new windscreen, doors, crow's nest: half a new cab. Later at most, as an MG3 version |
+| Cable layers (FKB 10, FFKB 5, fibre) | nothing to do in the game |
+| Fixed radio box | looks like the KrKw's box, does the same as the cabin |
+| Fire engine FLF 1000 | the game has no fires to put out as a task |
+
+### Places in Conflict
+
+A light depot has 20 for all mods, the KAT1 uses 15. At most four are left with the KrKw, one stays free: flatbed (canvas), command post, and engineers or BAT. Count the entries of the Bundeswehr Mod first.
 
 ## Main decision: truck and body are separate
 
@@ -163,7 +208,7 @@ Read in the ACE scripts installed on this computer on 2026-12-27, nothing tried 
 | Working folder and passwords nearly got published | only `addon/` is the project, server files outside |
 | GitHub and Workshop were out of step | GitHub release first, then the same commit on the Workshop |
 
-**Conflict:** a depot has 20 places for all mods, and the KAT1 already uses 15 at the light one. The Unimog gets three at most: KrKw, BAT, flatbed. Count the entries of the Bundeswehr Mod first.
+**Conflict:** a depot has 20 places for all mods, and the KAT1 already uses 15 at the light one. See Places in Conflict.
 
 ## Steps
 
@@ -173,7 +218,7 @@ Each step ends with a test and pictures, then Andx decides.
 7. **ACE add-on:** put off, comes later (Andx). The ambulance works without it.
 8. **Server test**, then an evening with several players: one drives, one treats, others get wounded.
 9. **1.0.0:** guide and Workshop texts are written. Left: GitHub repository with Pages (the texts already link to `Andx667/Andx_Unimog`), GitHub release, Workshop, then its link in README, guide (`index.md`, `getting-started.md`).
-10. **BAT**, then flatbed, then cabin, each as a release of its own.
+10. **The other versions**, each as a release of its own, see The family.
 
 ## Risks
 
