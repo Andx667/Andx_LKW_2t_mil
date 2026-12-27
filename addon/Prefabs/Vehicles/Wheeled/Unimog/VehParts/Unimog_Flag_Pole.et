@@ -1,0 +1,10 @@
+GenericEntity {
+ ID "FD8AB5DBC6FDED25"
+ components {
+  MeshObject "{752468F67F9F55D1}" {
+   Object "{FF68AD1F90E9FAC7}Assets/Vehicles/Wheeled/Unimog/Unimog_Flag_Pole.xob"
+  }
+  Hierarchy "{003E9A350B2D8BEB}" {
+  }
+ }
+}

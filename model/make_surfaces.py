@@ -1,4 +1,4 @@
-"""Surfaces of the Unimog. After the KAT1's script; needs numpy and Pillow. Usage: python model/make_surfaces.py [Paint] [Paint_Bed] [Truck] [Cab] [KrKw] [Room] [Bed] [Seats] [Wreck]     (nothing named: all, one after the other; three at a time can run side by side)
+"""Surfaces of the Unimog. After the KAT1's script; needs numpy and Pillow. Usage: python model/make_surfaces.py [Paint] [Paint_Bed] [Truck] [Cab] [KrKw] [Room] [Bed] [Seats] [Gun] [Wreck]     (nothing named: all, one after the other; three at a time can run side by side)
 Paint: Unimog_Paint_Flecktarn_BCR, the traced camouflage for the first UV set (layout in camo_pattern.py), and Unimog_Paint_NMO, its fine grain. Wreck: burnt metal.
 Truck, Cab, KrKw, Room: from the baked maps of bake_surface.py, second UV set: _BCR colour + roughness of the plain-colour parts, _NMO normals, metal, shading, _Metal_NMO only the metal, _MCR tint of painted parts (grey = no change),
 _MASK red = bare metal, blue = rubber, _VFX where dust and mud may lie."""
@@ -6,7 +6,7 @@ import os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); sys.dont_write_bytecode = True; import camo_pattern as CP
-Image.MAX_IMAGE_PIXELS = None; OUT = os.path.join(H, '..', 'addon', 'Assets', 'Vehicles', 'Wheeled', 'Unimog', 'Data'); N, T, F = 4096, 2048, 'float32'; TODO = sys.argv[1:] or ['Paint', 'Paint_Bed', 'Truck', 'Cab', 'KrKw', 'Room', 'Bed', 'Seats', 'Wreck']
+Image.MAX_IMAGE_PIXELS = None; OUT = os.path.join(H, '..', 'addon', 'Assets', 'Vehicles', 'Wheeled', 'Unimog', 'Data'); N, T, F = 4096, 2048, 'float32'; TODO = sys.argv[1:] or ['Paint', 'Paint_Bed', 'Truck', 'Cab', 'KrKw', 'Room', 'Bed', 'Seats', 'Gun', 'Wreck']
 fx = np.fft.fftfreq(T, 1 / T)[:, None]; fy = np.fft.rfftfreq(T, 1 / T)[None]; R = np.hypot(fx, fy)
 
 
@@ -49,7 +49,8 @@ def paint(S=CP, name='Paint_Flecktarn_BCR'):
 WHAT = [((.017, .017, .0175), .90, 0, 'rubber'), ((.024, .025, .024), .62, .25, 'coat'), ((.58, .58, .56), .55, 0, 'plastic'), ((.010, .030, .42), .15, 0, 'gloss'), ((.56, .57, .57), .12, .75, 'gloss'), ((.42, .012, .010), .30, 0, 'gloss'), ((.62, .14, .012), .30, 0, 'gloss'), ((.48, .48, .47), .30, 1, 'metal'), ((.42, .43, .43), .50, .7, 'alu'),
         ((.120, .100, .078), .58, 0, 'leather'), ((.018, .018, .019), .60, 0, 'pad'), ((.085, .040, .034), .75, 0, 'leather'), ((.075, .058, .046), .85, 0, 'mat'), ((.030, .031, .032), .88, 0, 'mat'), ((.010, .160, .420), .40, 0, 'plastic'), ((.75, .62, .02), .40, 0, 'plastic'), ((.150, .130, .085), .95, 0, 'cloth'), ((.30, .29, .25), .90, 0, 'cloth'), ((.17, .13, .06), .45, .8, 'metal'),
         ((.60, .555, .435), .55, 0, 'wall'), ((.68, .66, .585), .45, 0, 'enamel'), ((.150, .158, .158), .80, 0, 'mat'), ((.055, .045, .036), .50, 0, 'leather'), ((.050, .052, .036), .88, 0, 'cloth'), ((.115, .078, .045), .97, 0, 'cloth'), ((.010, .160, .500), .45, 0, 'plastic'), ((.70, .20, .02), .45, 0, 'plastic'), ((.45, .012, .010), .30, 0, 'enamel'), ((.70, .74, .74), .40, 0, 'wall'), ((.70, .70, .68), .55, 0, 'plastic'), ((.72, .73, .74), .06, 1, 'gloss'), ((.42, .32, .17), .70, 0, 'plastic'),
-        ((.075, .055, .042), .80, 0, 'wood'), ((.040, .041, .043), .78, 0, 'foam'), ((.105, .110, .070), .92, 0, 'cloth'), ((.70, .70, .68), .55, 0, 'plastic'), ((.62, .20, .02), .35, 0, 'plastic')]
+        ((.075, .055, .042), .80, 0, 'wood'), ((.040, .041, .043), .78, 0, 'foam'), ((.105, .110, .070), .92, 0, 'cloth'), ((.70, .70, .68), .55, 0, 'plastic'), ((.62, .20, .02), .35, 0, 'plastic'),
+        ((.021, .0215, .023), .50, .5, 'gun'), ((.160, .160, .155), .35, 1, 'metal'), ((.420, .260, .090), .35, 1, 'metal')]
 KIND = {'foam': ((.075, .076, .078), .70, 0, .45, .60, .6), 'alu': ((.46, .47, .47), .42, .8, .15, .03, .4), 'pad': ((.040, .040, .039), .50, 0, .35, .10, .5), 'enamel': ((.16, .155, .145), .45, .6, .35, .03, .45), 'wall': ((.50, .46, .36), .55, 0, .10, .015, .45), 'gun': ((.20, .197, .19), .33, .95, 1., .12, .6), 'coat': ((.20, .19, .18), .45, .5, .7, .16, .75), 'plastic': ((.40, .40, .39), .55, 0, .3, .1, .5), 'rubber': ((.040, .040, .040), .85, 0, .5, .45, .8), 'cloth': ((.085, .088, .06), .95, 0, .35, .55, .55), 'gloss': ((.5, .5, .5), .3, 0, 0, 0, .1), 'leather': ((.13, .125, .10), .42, 0, .35, .55, .6), 'panel': ((.19, .185, .15), .45, .3, .55, .14, .6), 'metal': ((.35, .35, .34), .35, 1, .4, .1, .6), 'mat': ((.050, .047, .040), .9, 0, .7, .3, 1.), 'wood': ((.185, .175, .150), .9, 0, .9, .5, .8)}
 PAINTED = 40
 
@@ -72,7 +73,8 @@ def surface(s):
     u = dust * np.where(K('gloss'), .15, .8) * .6; col = col * (1 - u[..., None]) + np.array([.155, .130, .095], F) * u[..., None]; rough = rough * (1 - u) + .93 * u; metal = np.where(paint, 0, np.clip(metal * (1 - u), 0, 1))
     save(s + '_BCR', srgb(col * (1 - .25 * wide[..., None])), np.clip(rough, .05, 1))
     # normals (the game reads green downwards): rounded edges from the bake, grain by kind of surface, chips are dents
-    q = np.asarray(Q, F) / 255 * 2 - 1; g = np.where(paint, .06, L(11)); h = (fine * .5 * g + grit * (.12 if near else .35) * g - worn * .55).astype(F); dy, dx = np.gradient(h); nz = np.maximum(q[..., 2], .25); nx, ny = q[..., 0] / nz - dx * .5, q[..., 1] / nz + dy * .5
+    q = np.asarray(Q, F) / 255 * 2 - 1; g = np.where(paint, .06, L(11)) * np.where(K('cloth') & (s == 'Bed'), .3, 1);      # tarpaulin of the winch: fine grain only, this sheet has few pixels per metre
+    h = (fine * .5 * g + grit * (.12 if near else .35) * g - worn * .55).astype(F); dy, dx = np.gradient(h); nz = np.maximum(q[..., 2], .25); nx, ny = q[..., 0] / nz - dx * .5, q[..., 1] / nz + dy * .5
     empty = np.asarray(B.convert('L'), F) == 0; nx[empty] = ny[empty] = 0; ln = np.sqrt(nx * nx + ny * ny + 1); save(s + '_NMO', nx / ln * .5 + .5, -ny / ln * .5 + .5, metal, np.clip(1 - .5 * dent - .5 * wide, .35, 1))
     flat = np.ones((N, N), F); save(s + '_Metal_NMO', flat * .5, flat * .5, metal, flat, size=1024)
     m = np.ones((N, N, 3), F) * .5 + (soft * .055)[..., None]                       # painted parts, around the middle grey. No noise here: the game multiplies strongly and the compression makes steps out of it, which gives pale blotches

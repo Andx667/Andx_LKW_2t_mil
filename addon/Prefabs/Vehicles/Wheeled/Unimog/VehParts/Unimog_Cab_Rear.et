@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "737A9A9D885038DF"
+ components {
+  MeshObject "{BDD2B1456367AB96}" {
+   Object "{55F0B6BD77467280}Assets/Vehicles/Wheeled/Unimog/Unimog_Cab_Rear.xob"
+  }
+  Hierarchy "{6E8403D8C96A10AB}" {
+  }
+  Andx_UnimogPartComponent "{1651F28B9C748C62}" {
+   m_sWreckModel "{890E55EADD395C3A}Assets/Vehicles/Wheeled/Unimog/Unimog_Cab_Rear_Wreck.xob"
+  }
+ }
+}

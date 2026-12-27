@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{0E8AE9FCAA2D3956}Assets/Vehicles/Wheeled/Unimog/Data/Unimog_Gun_MCR.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Unimog_Gun_MCR.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

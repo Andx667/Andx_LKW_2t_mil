@@ -132,7 +132,7 @@ cut(room, prism('t2', [(1.45, 1.0), (2.2, 1.0), (2.2, 1.87), (1.45, 1.87)], 'x',
 for s in (-1, 1): cut(room, prism('t2', [(1.06, 1.0), (1.06, FLOOR), (1.34, HUMP), (2.2, HUMP), (2.2, 1.0)], 'x', s * .705, s * 1.4), 'DIFFERENCE')
 cut(cab, room, 'DIFFERENCE')
 SCREEN = fillet([(-.875, 1.955), (.875, 1.955), (.812, 2.545), (-.812, 2.545)], [.06, .06, .08, .08]); cut(cab, prism('t', SCREEN, 'y', 1.38, 2.1), 'DIFFERENCE')
-REAR = rect((-.32, .32), (1.98, 2.40), .06); cut(cab, prism('t', REAR, 'y', CB - .1, CB + .1), 'DIFFERENCE')
+REAR = rect((-.32, .32), (1.98, 2.40), .06)      # its window is cut in cab_variants.py
 # doors: rear edge upright, lower edge along the wheel arch, front edge along the pillar [070]
 arc = [(AXLE + .02 + .835 * math.cos(a), WR + .02 + .835 * math.sin(a)) for a in (math.pi * (.755 - k * .0275) for k in range(9))]
 DOOR = [(.635, 1.145), *arc, (1.665, 1.40), (1.665, 1.90), (WS(2.50) - .085, 2.50), (.600, 2.50), (.632, 1.83)]; DOOR = fillet(DOOR, [.02] + [0] * len(arc) + [.02, .04, .07, .05, .3])
@@ -281,11 +281,14 @@ for n, x in (('R', .660), ('L', -.640)):
     tube(f'Blue_Guard_{n}2', [(x - .075, y, z + .195), (x + .075, y, z + .195)], .0065, DARK, res=1); tube(f'Blue_Guard_{n}3', [(x - .075, y + .075, z + .10), (x + .075, y + .075, z + .10)], .0065, DARK, res=1)
 part('krkw', old)
 exec(compile(open(os.path.join(HERE, 'cab_interior.py'), encoding='utf8').read(), 'cab_interior.py', 'exec'))
+exec(compile(open(os.path.join(HERE, 'cab_variants.py'), encoding='utf8').read(), 'cab_variants.py', 'exec'))
+exec(compile(open(os.path.join(HERE, 'roof_gun.py'), encoding='utf8').read(), 'roof_gun.py', 'exec'))
 exec(compile(open(os.path.join(HERE, 'body_krkw.py'), encoding='utf8').read(), 'body_krkw.py', 'exec'))
 exec(compile(open(os.path.join(HERE, 'body_flatbed.py'), encoding='utf8').read(), 'body_flatbed.py', 'exec'))
+exec(compile(open(os.path.join(HERE, 'winch.py'), encoding='utf8').read(), 'winch.py', 'exec'))
 exec(compile(open(os.path.join(HERE, 'markings.py'), encoding='utf8').read(), 'markings.py', 'exec'))
 bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); tri = {}
-P = dict(door_l=(-1.03, 1.68, 1.5), door_r=(1.03, 1.68, 1.5), driver_idle=(SX, SY, SZ), passenger_r_idle=(-SX, SY, SZ), driver_getin=(-1.75, .85, 0), passenger_getin=(1.75, .85, 0), fuel=(1.02, .045, 1.08), exhaust=(-1.03, -.60, .60), com=(0, .15, 1.0), **KP)
+P = dict(door_l=(-1.03, 1.68, 1.5), door_r=(1.03, 1.68, 1.5), driver_idle=(SX, SY, SZ), passenger_r_idle=(-SX, SY, SZ), driver_getin=(-1.75, .85, 0), passenger_getin=(1.75, .85, 0), fuel=(1.02, .045, 1.08), exhaust=(-1.03, -.60, .60), com=(0, .15, 1.0), **KP, **GUNP)
 for n, p in P.items(): o = bpy.data.objects.new('P_' + n, None); o.location = p; o.empty_display_size = .1; sc.collection.objects.link(o)
 for o in col.objects: tri[o.get('part', 'truck')] = tri.get(o.get('part', 'truck'), 0) + sum(len(p.vertices) - 2 for p in o.evaluated_get(dg).to_mesh().polygons)
 print('TRIS', tri); bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, 'unimog.blend'))

@@ -1,0 +1,18 @@
+GenericEntity {
+ ID "EC94E2D8CF50BEB3"
+ components {
+  MeshObject "{FE74D2FFDDC55236}" {
+   Object "{A132CAA3FAB390C5}Assets/Vehicles/Wheeled/Unimog/Unimog_Flatbed_Winch.xob"
+  }
+  Hierarchy "{57722968E34341B9}" {
+  }
+  RigidBody "{7EE24867DFE1D969}" {
+   SimState Collision
+   ModelGeometry 1
+   Kinematic 1
+  }
+  Andx_UnimogPartComponent "{447888FBE4B28606}" {
+   m_sWreckModel "{F616ED9F8A003D47}Assets/Vehicles/Wheeled/Unimog/Unimog_Flatbed_Winch_Wreck.xob"
+  }
+ }
+}

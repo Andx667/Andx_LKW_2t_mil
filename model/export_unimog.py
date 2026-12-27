@@ -1,6 +1,6 @@
 """Export for the game: truck with skeleton, wheel, medical box, lamps, wrecks; detail levels, colliders, points. Writes export/manifest.json for tools/build_addon.py.
 Run after build_unimog.py: blender -b --factory-startup unimog.blend -P export_unimog.py
-A part goes to the model named by its property 'part', to the bone given by its name (bone()). Surfaces: six sheets, each with painted parts (camouflage or plain green in the first UV set) and plain-colour parts, whose colour is baked into the sheet: Truck (truck and wheel), Cab (its inside), KrKw (medical box, doors, steps), Room (inside of the box), Bed (flatbed with boards, gate, bows), Seats (those on the flatbed).
+A part goes to the model named by its property 'part', to the bone given by its name (bone()). Surfaces: seven sheets, each with painted parts (camouflage or plain green in the first UV set) and plain-colour parts, whose colour is baked into the sheet: Truck (truck and wheel), Cab (its inside), KrKw (medical box, doors, steps), Room (inside of the box), Bed (flatbed with boards, gate, bows), Seats (those on the flatbed), Gun (MG3 and its ring).
 With -- flatbed only the models of the flatbed are written, into export/flatbed_export.blend, and the rest of the manifest stays: enough as long as the truck has not changed.
 bake_surface.py comes next, it reads export/unimog_export.blend."""
 import bpy, bmesh, json, math, os, re, sys
@@ -15,17 +15,22 @@ DG = bpy.context.evaluated_depsgraph_get()
 material = lambda n: bpy.data.materials.get(n) or bpy.data.materials.new(n)
 MESH = {o.name: bpy.data.meshes.new_from_object(o.evaluated_get(DG)) for o in SRC if o.type in ('MESH', 'CURVE')}      # with bevels
 for n, me in MESH.items(): me.transform(O[n].matrix_world)
+for me in MESH.values():
+    for i, m in enumerate(me.materials):
+        if m.name == 'Gun_Copper': me.materials[i] = material('Gun_Brass')      # swatches must stay below PAINT
 def bb(n): return [(min(v.co[i] for v in MESH[n].vertices), max(v.co[i] for v in MESH[n].vertices)) for i in range(3)]
 
 
 # colours of the parts that are not painted; the order must match WHAT in make_surfaces.py
-SWATCH = ('Rubber', 'Dark_Steel', 'Plate_White', 'Light_Blue', 'Lamp', 'Light_Red', 'Light_Orange', 'Chrome', 'Alu', 'Seat', 'Pad', 'Lining', 'Mat_Brown', 'Mat', 'Flap_Blue', 'Button_Yellow', 'Pack', 'Headlining', 'Brass', 'Inside', 'Frame_White', 'Floor_Grey', 'Vinyl_Brown', 'Stretcher_Cloth', 'Blanket', 'Tape_Blue', 'Lever_Orange', 'Extinguisher', 'Blind', 'Emblem_White', 'Mirror_Glass', 'Convoy_Tan', 'Bed_Floor', 'Seat_Foam', 'Strap_Olive', 'Label_White', 'Reflector_Orange'); PAINT = 40
+SWATCH = ('Rubber', 'Dark_Steel', 'Plate_White', 'Light_Blue', 'Lamp', 'Light_Red', 'Light_Orange', 'Chrome', 'Alu', 'Seat', 'Pad', 'Lining', 'Mat_Brown', 'Mat', 'Flap_Blue', 'Button_Yellow', 'Pack', 'Headlining', 'Brass', 'Inside', 'Frame_White', 'Floor_Grey', 'Vinyl_Brown', 'Stretcher_Cloth', 'Blanket', 'Tape_Blue', 'Lever_Orange', 'Extinguisher', 'Blind', 'Emblem_White', 'Mirror_Glass', 'Convoy_Tan', 'Bed_Floor', 'Seat_Foam', 'Strap_Olive', 'Label_White', 'Reflector_Orange', 'Gun_Black', 'Gun_Steel', 'Gun_Brass'); PAINT = 40
 PICTURE = re.compile(r'(Glass(_Blue)?|Dials|Emblem|Net|Number_Plate|Plate_Digit\d|Sign_\w+)$')      # materials with a picture of their own, not on the sheets
 STEEL_PAINTED = re.compile(r'(Snorkel_(?!Bolts|Clamp)|Hinges|Body_(Hinge|Knuckle|Catch|Hook|Bracket)|KDoor_(Strap|Knuckle)|KDoor_Side_Strap|Tank|Bumper_Arm|Rear_Fender_Stay|Radiator_Guard|Door_Lock|Hitch_Plate|Rear_(Plate|Socket)_|Emblem_Plate)')      # modelled as steel, painted like what they sit on (036, 070, 162)
-GREEN = re.compile(r'(Rim|Hub|Battery_|Step_|KStep_|KSide_|Body_(Step|Can)|Room_|KDoor_(Boards|Overlap|Lip)|Hitch_|Board_[LR]_(Rail|Post)|Bow_|BSeat_|Gate_Grab|Bed_(Beams|Bearers|Under|Lash|Plate|Mount|Rack|Bow))')      # painted, but never in camouflage
+GREEN = re.compile(r'(MG3_|Mount_|Frame_|Hatch_|Edge_Protector|Rim|Hub|Battery_|Step_|KStep_|KSide_|Body_(Step|Can)|Room_|KDoor_(Boards|Overlap|Lip)|Hitch_|Board_[LR]_(Rail|Post)|Bow_|BSeat_|Gate_Grab|Bed_(Beams|Bearers|Under|Lash|Plate|Mount|Rack|Bow))')      # painted, but never in camouflage
 ROOMY = ('Inside', 'Floor_Grey')      # inside of the shell of the box
 def sheet(n, m):
     q = O[n].get('part', 'truck')
+    if q in ('mg3', 'mount'): return 'Gun'
+    if q.startswith('cab_'): return 'Cab' if INSIDE.match(n) or m == 'Paint_Cab' else 'Truck'
     if q.startswith('flatbed'): return 'Seats' if q == 'flatbed_seats' else 'Bed'
     return 'Truck' if O[n].get('part', 'truck') == 'wheel' else ('Cab' if INSIDE.match(n) or m == 'Paint_Cab' or n.startswith('Grab_') else 'Truck') if O[n].get('part', 'truck') == 'truck' else 'Room' if n.startswith('Room_') or m in ROOMY else 'KrKw'
 
@@ -33,8 +38,8 @@ def sheet(n, m):
 INSIDE = re.compile(r'(In_|Room_|Door_In_|Steering_|Needle_)')      # seen only from near by: falls away earlier
 (tx0, tx1), (y0, y1), (z0, z1) = bb('Tyre_R1'); TX, AXLE, RADIUS = (round((a + b) / 2, 3) for a, b in ((tx0, tx1), (y0, y1), (z0, z1)))
 NEEDLES = ('Needle_Speed', 'Needle_Rpm', 'Needle_Tank', 'Needle_Temp')      # each turns about the axis out of the panel
-LEAVES = {'krkw_door_l': 'Unimog_KrKw_Door_L', 'krkw_door_r': 'Unimog_KrKw_Door_R', 'krkw_door_side': 'Unimog_KrKw_Door_Side', 'krkw_step_rear': 'Unimog_KrKw_Step_Rear', 'krkw_step_side': 'Unimog_KrKw_Step_Side', **{f'krkw_{k.lower()}_{s.lower()}': f'Unimog_KrKw_{k}_{s}' for k in ('Carrier', 'Lying', 'Seats') for s in 'LR'}, **{'flatbed_' + k.lower(): 'Unimog_Flatbed_' + k for k in ('Board_L', 'Board_R', 'Gate', 'Bows', 'Seats')}}      # parts of the bodies that move or can be missing: models of their own on a bone of the truck
-BONES = [('v_root', None, Matrix()), ('v_body', 'v_root', T((0, 0, 1))), ('v_door_l01', 'v_body', T(P['door_l'])), ('v_door_r01', 'v_body', T(P['door_r'])), ('v_steering_wheel', 'v_body', O['Steering_Rim'].matrix_world.copy())] + [('v_' + n.lower(), 'v_body', O[n].matrix_world.copy()) for n in NEEDLES] + [('v_' + n, 'v_body', T(P[n])) for n in LEAVES]
+LEAVES = {'cab_rear': 'Unimog_Cab_Rear', 'cab_rear_two': 'Unimog_Cab_Rear_Two', 'cab_roof': 'Unimog_Cab_Roof', 'cab_roof_mg3': 'Unimog_Cab_Roof_MG3', 'krkw_door_l': 'Unimog_KrKw_Door_L', 'krkw_door_r': 'Unimog_KrKw_Door_R', 'krkw_door_side': 'Unimog_KrKw_Door_Side', 'krkw_step_rear': 'Unimog_KrKw_Step_Rear', 'krkw_step_side': 'Unimog_KrKw_Step_Side', **{f'krkw_{k.lower()}_{s.lower()}': f'Unimog_KrKw_{k}_{s}' for k in ('Carrier', 'Lying', 'Seats') for s in 'LR'}, **{'flatbed_' + k.lower(): 'Unimog_Flatbed_' + k for k in ('Board_L', 'Board_R', 'Gate', 'Bows', 'Seats', 'Winch')}}      # parts of the bodies that move or can be missing: models of their own on a bone of the truck
+BONES = [('v_root', None, Matrix()), ('v_body', 'v_root', T((0, 0, 1))), ('v_door_l01', 'v_body', T(P['door_l'])), ('v_door_r01', 'v_body', T(P['door_r'])), ('v_steering_wheel', 'v_body', O['Steering_Rim'].matrix_world.copy())] + [('v_' + n.lower(), 'v_body', O[n].matrix_world.copy()) for n in NEEDLES] + [('v_mount', 'v_body', T(P['mount']))] + [('v_' + n, 'v_body', T(P[n])) for n in LEAVES]
 for i, y in enumerate((AXLE, -AXLE), 1):
     for s, side in ((-1, 'l'), (1, 'r')):
         n = f'{side}0{i}'; m = T((s * TX, y, RADIUS)); BONES.append(('v_suspension_' + n, 'v_body', m))
@@ -60,7 +65,7 @@ def tag():
 
 
 for n, me in MESH.items():
-    if O[n].get('part', 'truck') != 'truck' or not (INSIDE.match(n) or n in ('Cab', 'Door_L', 'Door_R') or n.startswith('Grab_')): continue
+    if O[n].get('part', 'truck') not in ('truck', 'cab_rear', 'cab_rear_two', 'cab_roof', 'cab_roof_mg3') or not (INSIDE.match(n) or n in ('Cab', 'Door_L', 'Door_R', 'Cab_Rear', 'Cab_Rear_Two', 'Cab_Roof', 'Cab_Roof_Open') or n.startswith('Grab_')): continue
     names = [m.name for m in me.materials]
     if 'Paint_Green' not in names: continue
     old, new = names.index('Paint_Green'), len(names); me.materials.append(material('Paint_Cab'))
@@ -73,9 +78,9 @@ tag()
 def coll(n): c = bpy.data.collections.new(n); sc.collection.children.link(c); return c
 
 
-def armature(name, col):
+def armature(name, col, bones=None):
     a = O.new(name + '_Armature', bpy.data.armatures.new(name + '_Skeleton')); col.objects.link(a); bpy.context.view_layer.objects.active = a; bpy.ops.object.mode_set(mode='EDIT')
-    for b, p, m in BONES:
+    for b, p, m in bones or BONES:
         e = a.data.edit_bones.new(b); e.head = (0, 0, 0); e.tail = (0, .1, 0); e.matrix = m; e.length = .1; e.parent = a.data.edit_bones.get(p) if p else None
     bpy.ops.object.mode_set(mode='OBJECT'); return a
 
@@ -91,7 +96,7 @@ def join(objs):
     bpy.context.view_layer.objects.active = objs[0]; bpy.ops.object.join(); return bpy.context.view_layer.objects.active
 
 
-def lod(name, parts, k, col, arm=None, inv=Matrix(), only=None):
+def lod(name, parts, k, col, arm=None, inv=Matrix(), only=None, of=None):
     """one mesh per detail level: small parts fall away, the rest is thinned out; every part weighted 100 % to its bone. Pictures (Mark_) and wires (_Basket) join after the thinning, which would tear them"""
     if not wanted(name): return
     tmp, marks = [], []
@@ -99,7 +104,7 @@ def lod(name, parts, k, col, arm=None, inv=Matrix(), only=None):
         size = O[n].get('size', Vector(b - a for a, b in bb(n)).length) * (.6 if k > 1 and INSIDE.match(n) else 1)
         if not MESH[n].polygons or size < (0, .12, .5, 1)[k]: continue
         me = MESH[n].copy(); me.transform(inv); o = O.new('tmp', me); col.objects.link(o); (marks if n.startswith('Mark_') or n.endswith('_Basket') else tmp).append(o)
-        if arm: o.vertex_groups.new(name=bone(n)).add(range(len(me.vertices)), 1, 'REPLACE')
+        if arm: o.vertex_groups.new(name=(of or bone)(n)).add(range(len(me.vertices)), 1, 'REPLACE')
     o = join(tmp); o.name = f'{name}_LOD{k}'; me = o.data; me.name = o.name
     b = bmesh.new(); b.from_mesh(me); bmesh.ops.dissolve_degenerate(b, dist=.0002, edges=b.edges); bmesh.ops.triangulate(b, faces=b.faces, ngon_method='EAR_CLIP'); b.to_mesh(me); b.free()
     if k: q = o.modifiers.new('d', 'DECIMATE'); q.ratio = (1, .6, .35, .2)[k]; bpy.ops.object.modifier_apply(modifier='d')
@@ -174,12 +179,12 @@ def save(col, folder='', lift=0):
     print('FBX', col.name, round(len(d) / 1e6, 2), 'MB', len(m['colliders']), 'colliders')
 
 
-by = {k: [n for n in MESH if O[n].get('part', 'truck') == k] for k in ('truck', 'wheel', 'krkw', 'flatbed', *LEAVES)}; by['wheel'] = [n for n in by['wheel'] if n.endswith('R1')]
+by = {k: [n for n in MESH if O[n].get('part', 'truck') == k] for k in ('truck', 'wheel', 'krkw', 'flatbed', 'mount', 'mg3', *LEAVES)}; by['wheel'] = [n for n in by['wheel'] if n.endswith('R1')]
 # ---- truck
 C = coll('Unimog_Truck'); A = armature('Unimog_Truck', C)
 for k in range(LEVELS): lod('Unimog_Truck', by['truck'], k, C, A)
 SHAPES = {'Cab_Upper': ((-9, 1.72), (1.40, 9)), 'Cab_Lower': ((-9, 1.02), (.9, 1.45)), 'Bonnet': ((1.55, 9), (1.36, 9)), 'Nose': ((2.36, 9), (.9, 1.45))}
-for n, (y, z) in SHAPES.items(): collider('UCX_' + n, hull(raw(['Cab']), y, z), C, 'Vehicle', arm=A)
+for n, (y, z) in SHAPES.items(): collider('UCX_' + n, hull(raw(['Cab', 'Cab_Roof']), y, z), C, 'Vehicle', arm=A)
 bump = bb('Bumper_Mid'); PARTS = {'Frame': ((-.41, .41), (-2.88, 2.40), (.86, 1.10)), 'Bumper': ((-1.17, 1.17), (2.36, 2.60), bump[2]), 'Tank': ((.50, 1.03), (-.66, .78), (.82, 1.06)), 'Boxes_L': ((-1.05, -.45), (-.28, .75), (.82, 1.05))}
 for n, r in PARTS.items(): cube('UCX_' + n, *r, C, 'Vehicle', arm=A); cube('UCX_FG_' + n, *r, C, 'FireGeo', arm=A)
 collider('UTM_FG_Cab', tri(raw(['Cab'])), C, 'FireGeo', arm=A)
@@ -210,7 +215,7 @@ for i, r in enumerate(BEDS): cube(f'UCX_Inside_{i}', *r, C, 'Vehicle')
 cube('BOXVOL_Box', (bx[0] + .03, bx[1] - .03), (by_[0] + .04, by_[1] - .03), (floor - .02, 2.80), C, 'none'); O['BOXVOL_Box'].data.materials.clear(); del O['BOXVOL_Box']['usage']; save(C)
 # ---- flatbed: floor, front wall and corner posts; boards and gate bring colliders of their own
 fx, fy, fz = bb('Bed_Frame'); bed = round(P['flatbed_floor'].z, 3); ztop = bb('Bed_Front')[2][1]; FLAT = {'Floor': (fx, fy, (fz[0], bed)), 'Front': (fx, bb('Bed_Front')[1], (bed, ztop)), **{'Post_' + s: (bb('Bed_Post_R_' + s)[0], bb('Bed_Post_R_' + s)[1], (bed, ztop)) for s in 'LR'}, 'Chest_L': (bb('Bed_Cabinet')[0], bb('Bed_Cabinet')[1], (bb('Bed_Cabinet')[2][0], fz[0]))}
-LEAF = {'Unimog_Flatbed_Board_L': [bb('Board_L')], 'Unimog_Flatbed_Board_R': [bb('Board_R')], 'Unimog_Flatbed_Gate': [bb('Gate')], 'Unimog_Flatbed_Seats': [((-.56, .56), (min(P[f'flatbed_seat_l{i}'].y for i in j) - .24, max(P[f'flatbed_seat_l{i}'].y for i in j) + .24), (bed + .02, bed + .42)) for j in ((1, 2), (3, 4))] + [((-.13, .13), (min(P[f'flatbed_seat_l{i}'].y for i in j) - .24, max(P[f'flatbed_seat_l{i}'].y for i in j) + .24), (bed + .42, bed + 1.20)) for j in ((1, 2), (3, 4))]}
+LEAF = {'Unimog_Flatbed_Winch': [(bb('Winch_Cover')[0], (2.605, bb('Winch_Cover')[1][1]), bb('Winch_Cover')[2])], 'Unimog_Flatbed_Board_L': [bb('Board_L')], 'Unimog_Flatbed_Board_R': [bb('Board_R')], 'Unimog_Flatbed_Gate': [bb('Gate')], 'Unimog_Flatbed_Seats': [((-.56, .56), (min(P[f'flatbed_seat_l{i}'].y for i in j) - .24, max(P[f'flatbed_seat_l{i}'].y for i in j) + .24), (bed + .02, bed + .42)) for j in ((1, 2), (3, 4))] + [((-.13, .13), (min(P[f'flatbed_seat_l{i}'].y for i in j) - .24, max(P[f'flatbed_seat_l{i}'].y for i in j) + .24), (bed + .42, bed + 1.20)) for j in ((1, 2), (3, 4))]}
 
 
 def flat_colliders(C, d=0, more=()):
@@ -224,8 +229,18 @@ for k, name in LEAVES.items():      # origin = hinge
     C = coll(name); inv = T(-P[k])
     for i in range(LEVELS): lod(name, by[k], i, C, inv=inv)
     for i, r in enumerate(LEAF.get(name, ())): r = [tuple(a - P[k][j] for a in q) for j, q in enumerate(r)]; cube(f'UCX_Leaf_{i}', *r, C, 'Vehicle'); cube(f'UCX_FG_Leaf_{i}', *r, C, 'FireGeo')
-    if 'Door' in name: collider('UTM_FG_Leaf', tri(raw(['K' + name[12:]], inv)), C, 'FireGeo')
+    if name.startswith('Unimog_Cab_'): collider('UTM_FG_Leaf', tri(raw([{'cab_rear': 'Cab_Rear', 'cab_rear_two': 'Cab_Rear_Two', 'cab_roof': 'Cab_Roof', 'cab_roof_mg3': 'Cab_Roof_Open'}[k]] + ['Hood_Front', 'Hood_Rear'] * (k == 'cab_roof_mg3'), inv)), C, 'FireGeo')
+    elif 'Door' in name: collider('UTM_FG_Leaf', tri(raw(['K' + name[12:]], inv)), C, 'FireGeo')
     save(C, lift=P[k].z)
+# ---- ring and gun: the ring turns on its own bone, everything that swings and pitches belongs to the gun, as on the game's HMMWV
+at = lambda n, o: T(P[n] - P[o]); inv = T(-P['mount']); C = coll('Unimog_Mount'); A = armature('Unimog_Mount', C, [('v_root', None, Matrix()), ('v_turret_01', 'v_root', Matrix()), ('gunner_idle', 'v_root', at('gunner', 'mount'))])
+def mounted(n): return {'Base': 'v_root', 'Ring': 'v_turret_01', 'Jaw': 'w_root', 'Pitch': 'w_turret_vertical'}[n.split('_')[1]] if n.startswith('Mount_') else 'w_turret_vertical'
+def spot(n, p, b): e = O.new(n, None); e.empty_display_size = .1; e.matrix_world = p; link(e, C, A, b)
+for k in range(LEVELS): lod('Unimog_Mount', by['mount'], k, C, A, inv, of=mounted)
+spot('gun_slot', at('jaw', 'mount'), 'v_turret_01'); spot('hatch_top', Matrix(), 'v_root'); collider('UCX_FG_Ring', hull(raw(['Mount_Ring_Race'], inv)), C, 'FireGeo', arm=A, b='v_turret_01'); save(C, lift=P['mount'].z)
+inv = T(-P['jaw']); C = coll('Unimog_MG3'); A = armature('Unimog_MG3', C, [('w_root', None, Matrix()), ('w_turret_vertical', 'w_root', Matrix())])
+for k in range(LEVELS): lod('Unimog_MG3', by['mg3'], k, C, A, inv, of=mounted)
+spot('mount_bore', at('gun', 'jaw'), 'w_turret_vertical'); spot('mount_muzzle', at('muzzle', 'jaw'), 'w_turret_vertical'); collider('UCX_FG_MG3', hull(raw(['MG3_Receiver', 'MG3_Stock', 'MG3_Barrel'], inv)), C, 'FireGeo', arm=A, b='w_turret_vertical'); save(C, lift=P['jaw'].z)
 # ---- lamps: a thin shell over each lens that glows, with hit box and repair point, as the game's lamp prefab needs them
 for side in 'LR':
     for n, src in (('Head', 'Headlamp_'), ('Indicator_F', 'Indicator_'), ('Indicator_R', 'Rear_Indicator_'), ('Rear', 'Rear_Tail_'), ('Brake', 'Rear_Brake_')):
@@ -241,7 +256,7 @@ for side in 'LR':
     me.update(); me.polygons[0].normal.dot(face) < 0 and me.flip_normals(); C = coll('Unimog_Mirror_' + side); C.objects.link(O.new(C.name + '_LOD0', me)); save(C, 'Mirrors'); at = mid + face * .001 - P['door_' + side.lower()]
     MAN[C.name].update(centre=[round(v, 4) for v in at], face=[round(v, 4) for v in face], size=[round(2 * w, 4), round(2 * h, 4)])
 # ---- burnt-out wrecks: no glass, tyres, small parts; on the rims, a little lopsided, driver's door open
-GONE = re.compile(r'^Mark_|Tyre|Tread|Spare|Glass|Seal|Windscreen|Wiper|Door_Mirror|Mud_Flap|Lamp|Indicator|Repeater|Reflector|Rear_(Tail|Brake)|Headlamp|Plate|Bolts|Nuts|Horn|Blue_(Light|Guard)|Body_Blue|Valve|Star|Badge|^In_(?!Console|Tunnel|Seat_(Base|Feet)|Bench_(Frame|Leg)|Column)|^Needle|^Door_In_|^Steering_(?!Rim)|^Room_(?!Post_[LR]-|Rails|Tube_[LR]|Cabinet$|Locker_L$|Base|Seat_Plate|Grab)|_Film|_Rubber|Emblem|Socket|Seal|Body_Can|Hatch|Clips|KDoor_(Label|Side_(Label|Basket))')
+GONE = re.compile(r'^Mark_|Tyre|Tread|Spare|Glass|Seal|Windscreen|Wiper|Door_Mirror|Mud_Flap|Lamp|Indicator|Repeater|Reflector|Rear_(Tail|Brake)|Headlamp|Plate|Bolts|Nuts|Horn|Blue_(Light|Guard)|Body_Blue|Valve|Star|Badge|^In_(?!Console|Tunnel|Seat_(Base|Feet)|Bench_(Frame|Leg)|Column)|^Needle|^Door_In_|^Steering_(?!Rim)|^Room_(?!Post_[LR]-|Rails|Tube_[LR]|Cabinet$|Locker_L$|Base|Seat_Plate|Grab)|_Film|_Rubber|Emblem|Socket|Seal|Body_Can|(?<!^)Hatch|^Hatch_(Rubber|Lid_Pad)|Chain|Spring|Round|Link|Tip|Clips|KDoor_(Label|Side_(Label|Basket))')
 rim = (bb('Rim_R1')[2][1] - bb('Rim_R1')[2][0]) / 2; d = rim - RADIUS; DN = T((0, 0, d)) @ Matrix.Rotation(math.radians(1.2), 4, 'Y'); turn = T(P['door_l']) @ Matrix.Rotation(math.radians(-48), 4, 'Z') @ T(-P['door_l'])
 for n in MESH:
     if bone(n) == 'v_door_l01': MESH[n].transform(turn)
@@ -254,16 +269,23 @@ for n, (y, z) in SHAPES.items(): collider('UCX_' + n, hull(raw(['Cab'], DN), y, 
 for n, (x, y, z) in PARTS.items(): cube('UCX_' + n, x, y, (z[0] + d, z[1] + d), C, 'Vehicle'); cube('UCX_FG_' + n, x, y, (z[0] + d, z[1] + d), C, 'FireGeo')
 for i, y in enumerate((AXLE, -AXLE), 1): cube(f'UCX_Axle_{i}', (-TX - .13, TX + .13), (y - rim * .8, y + rim * .8), (0, 2 * rim), C, 'Vehicle')
 collider('UTM_FG_Cab', tri(raw(['Cab'], DN)), C, 'FireGeo'); save(C)
+for k in ('cab_rear', 'cab_rear_two', 'cab_roof', 'cab_roof_mg3', 'mount'):      # what hangs on the cab
+    WRECKED[k] = ('mount', 'mg3') if k == 'mount' else (k,); name = LEAVES.get(k, 'Unimog_Mount') + '_Wreck'; C = coll(name); inv = T(-P[k]) @ DN
+    for i in range(LEVELS): lod(name, burnt(k), i, C, inv=inv, only='Wreck_Burnt')
+    big = max(burnt(k), key=lambda n: Vector(b - a for a, b in bb(n)).length); cube('UCX_FG_Leaf', *[tuple(a - P[k][j] + (d if j == 2 else 0) for a in q) for j, q in enumerate(bb(big))], C, 'FireGeo'); save(C, lift=P[k].z)
 C = coll('Unimog_Body_KrKw_Wreck')
 for k in range(LEVELS): lod('Unimog_Body_KrKw_Wreck', burnt('krkw'), k, C, inv=DN, only='Wreck_Burnt')
 box_colliders(C, d); save(C)
 C = coll('Unimog_Body_Flatbed_Wreck')
 for k in range(LEVELS): lod('Unimog_Body_Flatbed_Wreck', burnt('flatbed'), k, C, inv=DN, only='Wreck_Burnt')
-flat_colliders(C, d, [(n[17:], LEAF[n][0]) for n in LEAF if 'Seats' not in n]); save(C)
+flat_colliders(C, d, [(n[17:], LEAF[n][0]) for n in LEAF if 'Seats' not in n and 'Winch' not in n]); save(C)
 C = coll('Unimog_Flatbed_Seats_Wreck')      # the frames; the pads are gone
 for k in range(LEVELS): lod('Unimog_Flatbed_Seats_Wreck', [n for n in burnt('flatbed_seats') if n.startswith('BSeat_Frame')], k, C, inv=T(-P['flatbed_seats']) @ DN, only='Wreck_Burnt')
 for i, r in enumerate(LEAF['Unimog_Flatbed_Seats']): r = [tuple(a - P['flatbed_seats'][j] + (d if j == 2 else 0) for a in q) for j, q in enumerate(r)]; cube(f'UCX_FG_Leaf_{i}', *r, C, 'FireGeo')
 save(C)
+C = coll('Unimog_Flatbed_Winch_Wreck')      # the tarpaulin has burnt
+for k in range(LEVELS): lod('Unimog_Flatbed_Winch_Wreck', [n for n in MESH if n.startswith('Winch_G') and 'Bolts' not in n], k, C, inv=T(-P['flatbed_winch']) @ DN, only='Wreck_Burnt')
+cube('UCX_FG_Leaf_0', *[tuple(a - P['flatbed_winch'][j] for a in q) for j, q in enumerate(LEAF['Unimog_Flatbed_Winch'][0])], C, 'FireGeo'); save(C, lift=P['flatbed_winch'].z)
 MAN['size'] = {'radius': RADIUS, 'track': TX, 'axle': AXLE, 'floor': floor, 'low': round(floor + .36, 3), 'high': round(floor + .92, 3), 'rear': round(by_[0], 3), 'bed': bed, 'bed_seat': round(P['flatbed_seat_l1'].z, 3), 'bed_seats': {k[-2:]: [round(v, 3) for v in P[k]] for k in P if k.startswith('flatbed_seat_')}, 'nose': round(bump[1][1], 3)}
-MAN['lift'] = {'Unimog_Wheel': RADIUS, **{name: round(P[k].z, 4) for k, name in LEAVES.items()}}; MAN['places'] = {'Unimog_Wheel': [TX, AXLE, RADIUS], **{name: [round(v, 4) for v in P[k]] for k, name in LEAVES.items()}}
+MAN['lift'] = {'Unimog_Wheel': RADIUS, 'Unimog_Mount': round(P['mount'].z, 4), 'Unimog_MG3': round(P['jaw'].z, 4), **{name: round(P[k].z, 4) for k, name in LEAVES.items()}}; MAN['places'] = {'Unimog_Wheel': [TX, AXLE, RADIUS], 'Unimog_Mount': [round(v, 4) for v in P['mount']], **{name: [round(v, 4) for v in P[k]] for k, name in LEAVES.items()}}
 json.dump(MAN, open(MANIFEST, 'w'), indent=1); bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, 'export', 'flatbed_export.blend' if FLATBED else 'unimog_export.blend'), compress=False)

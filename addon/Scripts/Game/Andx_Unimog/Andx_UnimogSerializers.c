@@ -147,3 +147,34 @@ class Andx_UnimogSeatingComponentSerializer : ScriptedComponentSerializer
 		return true;
 	}
 }
+
+//! Saved games: convoy flag
+class Andx_UnimogFlagComponentSerializer : ScriptedComponentSerializer
+{
+	//------------------------------------------------------------------------------------------------
+	override static typename GetTargetType()
+	{
+		return Andx_UnimogFlagComponent;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override protected ESerializeResult Serialize(notnull IEntity owner, notnull GenericComponent component, notnull SaveContext context)
+	{
+		int flag = Andx_UnimogFlagComponent.Cast(component).GetFlag();
+		context.WriteValue("version", 1);
+		context.WriteValue("flag", flag);
+		return ESerializeResult.OK;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override protected bool Deserialize(notnull IEntity owner, notnull GenericComponent component, notnull LoadContext context)
+	{
+		int version;
+		context.ReadValue("version", version);
+		int flag;
+		if (context.ReadValue("flag", flag))
+			Andx_UnimogFlagComponent.Cast(component).SetFlag(flag);
+
+		return true;
+	}
+}

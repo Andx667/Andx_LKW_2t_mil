@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{5C45E1A8E529719D}Assets/Vehicles/Wheeled/Unimog/Data/Flag_Pole.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

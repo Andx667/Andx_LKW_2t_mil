@@ -2,7 +2,7 @@
 
 Lkw 2 t tmil gl, Unimog 435 (U1300L). First release: the ambulance (KrKw). Everything is laid out so that the rest of the family follows on the same truck.
 
-State 2026-12-27: the ambulance is built and documented, the server test and the release are left. How the scripts fit together and the lessons are in `../CLAUDE.md`. Points marked **test** are read from files or photos and not tried yet.
+State 2026-12-28: the ambulance is built and documented, the flatbed with canvas, MG3, winch and convoy flag is built. An evening with several players and the releases are left. How the scripts fit together and the lessons are in `../CLAUDE.md`. Points marked **test** are read from files or photos and not tried yet.
 
 ## Decisions
 
@@ -12,6 +12,10 @@ State 2026-12-27: the ambulance is built and documented, the server test and the
 | ACE | development version (ACE Dev) |
 | Paint | Flecktarn only |
 | Winch | not on ambulance and BAT, only on the flatbed. No source names or shows one on them: none on the fronts in the overview of about 80 photos of the KrKw, and the data list winch weights apart from KrKw and BAT. This rests on missing evidence, not on a statement |
+| First release | 1.0.0 has the ambulance and the flatbed together, maybe more versions (Andx, 2026-12-28) |
+| Siren | none |
+| Engineers | get built even if building in the game does not work for them. The trial of the building mode comes early |
+| GitHub repository | private until Andx says otherwise. Guide and Workshop texts link to it: such links lead nowhere for others as long as it is private |
 | Name | `Andx_Unimog`, title "Andx' Unimog" (suggested, not objected) |
 
 **Open:** does the BWmod team plan a Unimog? Not asked yet. The model was started without waiting (Andx, 2026-12-27).
@@ -70,13 +74,14 @@ Why the flatbed comes before the BAT: two later releases stand on it, it is by f
 - **In the game:** `Unimog 435` (troops) and `Unimog 435 (supplies)`, each with and without MG3: four entries. The canvas is put up and taken down in the game and in the Game Master's settings, so it needs no entries of its own. Fewer entries than on the KAT1, where open and canvas stand side by side
 - **Seats:** driver, co-driver (gunner in the MG3 versions) and 8 on the bed, 10 together. Not benches: padded seats with belts, back to back along the middle, looking outwards, on two frames of square tube (photos 389 to 423). The label on the front wall allows 8 people
 - **Supplies:** 400, two of the game's stacks side by side. The KAT1 has 1000 at 5 t, the Unimog carries 2 t
-- **MG3:** ring over the hatch at the rear of the cab roof (photos), 500 rounds in two boxes (data)
-- **Winch:** Werner F 64, 56 kN, 45 m, at the front only. Part of its own on the bumper, truck 0.31 m longer. On every flatbed (Andx), can be left out in the Workbench. Photos show it on some only
+- **MG3:** ring over the hatch at the rear of the cab roof, gun, ring and hood after photos 133 to 139 and 187 to 197. Five belts of 200 rounds as on the KAT1 (the real truck: 500 rounds in two boxes). Estimates: stand of the gunner, inside of the hood
+- **KAT1:** its MG3 gets the better gun, cradle, box and back rest from here, and the gunner's place further forward (Andx agreed), on a branch of its own
+- **Winch:** Werner F 64 under its tarpaulin, only to look at (Andx): no photo shows it uncovered. On every flatbed, can be left out in the Workbench. Photos show it on some only. Estimate: everything below the tarpaulin, seen only on the wreck
 - **Bed:** 3.15 x 2.20 m, side boards with their rails and the gate fold down (a model of its own each), two bows with five poles, canvas olive or Flecktarn, two windows in its front wall. Measured with five photos (`measure_flatbed.py`)
 - **Canvas:** put up and taken down at the rear in 10 s while the truck stands; each side and the flap roll up and down in 2 s, from outside or from the seats. Olive by default, Flecktarn in the Workbench or by the Game Master. Estimates: camouflage of the roof and of the front wall, seams, the folds
-- **Cab:** the flatbed has two large rear windows and a round hatch in the roof, the KrKw one small window and none: part of the step with the gun
+- **Cab:** the flatbed has two large rear windows and a round hatch in the roof, the KrKw one small window and none: exchangeable parts
 - **Also here:** convoy flag, coupling at the rear (looks only: the trailer belongs to the KAT1 mod, and this mod must work without it)
-- **Order:** bed, seats, supplies and canvas are done and tested on a server with one client. Next: gun with the changed cab, winch, convoy flag, preview pictures, guide
+- **Order:** bed, seats, supplies and canvas are done and tested on a server with one client. Gun, cab, winch and flag are built. Next: preview pictures, guide
 
 ### 1.2 BAT
 
@@ -95,7 +100,7 @@ Why the flatbed comes before the BAT: two later releases stand on it, it is by f
 ### 1.4 Engineers and maintenance
 
 - Both are the flatbed with canvas and a fixed set of equipment, no benches. **Maintenance (WTG):** two orange beacons, generator, rear wall with two doors, shelves with tools; repairs vehicles like the KAT1's repair truck, smaller store. **Engineers (Pioniergerätesatz 2):** winch, chain saws, generator, pump, lights
-- **Engineers could build**, as the game's M923A1 and Ural 4320 engineer trucks do. Neither KAT1 nor Fennek does that. **Trial first:** the building mode only offers buildings with the label of the vehicle's faction (`SCR_CampaignBuildingPlacingEditorComponent`), and no buildings were found in the Bundeswehr Mod. Without a clean way around it (for example a list of its own with neutral sandbags, wire, tents) this version is only a flatbed with crates and is dropped
+- **Engineers could build**, as the game's M923A1 and Ural 4320 engineer trucks do. Neither KAT1 nor Fennek does that. **Trial first:** the building mode only offers buildings with the label of the vehicle's faction (`SCR_CampaignBuildingPlacingEditorComponent`), and no buildings were found in the Bundeswehr Mod. Possible way around it: a list of its own with neutral sandbags, wire, tents. If nothing works, the version is still built (Andx), with its equipment to look at and building left for later
 
 ### Not planned
 
@@ -216,7 +221,7 @@ Read in the ACE scripts installed on this computer on 2026-12-27, nothing tried 
 
 Each step ends with a test and pictures, then Andx decides.
 
-1. to 6. Done: trial, truck, cab inside, medical box, surfaces, functions. Suggested: leave out lockers that open (the storage opens at the rear), convoy flag together with the flatbed. Open: siren.
+1. to 6. Done: trial, truck, cab inside, medical box, surfaces, functions. Suggested: leave out lockers that open (the storage opens at the rear), convoy flag together with the flatbed.
 7. **ACE add-on:** put off, comes later (Andx). The ambulance works without it.
 8. **An evening with several players:** one drives, one treats, others get wounded. Before that the healing station once with ACE.
 9. **1.0.0:** guide and Workshop texts are written. Left: GitHub repository with Pages (the texts already link to `Andx667/Andx_Unimog`), GitHub release, Workshop, then its link in README, guide (`index.md`, `getting-started.md`).

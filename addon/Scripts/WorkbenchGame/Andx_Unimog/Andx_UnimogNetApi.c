@@ -1131,7 +1131,7 @@ class Andx_UnimogTool : NetApiHandler
 		if (words.Count() > 0 && words[0] == "reload")
 		{
 			array<IEntity> belts = {};
-			SCR_UniversalInventoryStorageComponent store = SCR_UniversalInventoryStorageComponent.Cast(turret.GetOwner().FindComponent(SCR_UniversalInventoryStorageComponent));
+			SCR_UniversalInventoryStorageComponent store = SCR_UniversalInventoryStorageComponent.Cast(s_Vehicle.FindComponent(SCR_UniversalInventoryStorageComponent));
 			if (!store || store.GetAll(belts) == 0)
 				return "no belts";
 			return belts.Count().ToString() + " belts, reload " + turret.DoReloadWeaponWith(belts[0]);

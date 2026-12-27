@@ -1,0 +1,62 @@
+MetaFileClass {
+ Name "{55F0B6BD77467280}Assets/Vehicles/Wheeled/Unimog/Unimog_Cab_Rear.xob"
+ Configurations {
+  FBXResourceClass PC {
+   SourceFile "Unimog_Cab_Rear.fbx"
+   MergeMeshes 0
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{6DF880D1DBB579A0}" {
+     SourceMaterial "Glass"
+     AssignedMaterial "{16B556BDCDD8A460}Assets/Vehicles/Wheeled/Unimog/Data/Glass.emat"
+    }
+    MaterialAssignClass "{98D244DA511FE5E2}" {
+     SourceMaterial "Paint_Cab"
+     AssignedMaterial "{12026C95EB49E9D6}Assets/Vehicles/Wheeled/Unimog/Data/Paint_Cab.emat"
+    }
+    MaterialAssignClass "{677BF6772013721E}" {
+     SourceMaterial "Paint_Truck"
+     AssignedMaterial "{342F5A3ABB7F3D17}Assets/Vehicles/Wheeled/Unimog/Data/Paint_Truck.emat"
+    }
+    MaterialAssignClass "{445B9948ED7545E0}" {
+     SourceMaterial "Parts_Cab"
+     AssignedMaterial "{3E21926E1ED271B2}Assets/Vehicles/Wheeled/Unimog/Data/Parts_Cab.emat"
+    }
+    MaterialAssignClass "{35DF01E620910B6E}" {
+     SourceMaterial "Parts_Truck"
+     AssignedMaterial "{06810E9AC103C343}Assets/Vehicles/Wheeled/Unimog/Data/Parts_Truck.emat"
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_FG_Leaf {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{48C6861FED302A36}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{2F9CC6E15B795FD2}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{02343FE6D0F10CE8}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{7D247F6FB24C7373}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{52DCE14A352538BB}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

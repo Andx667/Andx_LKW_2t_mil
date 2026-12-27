@@ -20,9 +20,10 @@ def swing(on):
         if o.get('part') in TURN: a, x = TURN[o['part']]; c = Matrix.Translation(bpy.data.objects['P_' + o['part']].location); o.matrix_world = c @ Matrix.Rotation(math.radians(a if on else 0), 4, x) @ c.inverted() @ REST[o.name]
 
 
-def show(body, without=()):
-    """only one of the bodies; without = parts left out"""
-    for o in bpy.data.objects: p = o.get('part', 'truck'); o.hide_render = (p.startswith('krkw') or p.startswith('flatbed') or o.name.startswith('Mark_')) and not p.startswith(body) or p in without
+def show(body, without=(), gun=False):
+    """only one of the bodies, with its rear wall and roof of the cab; without = parts left out"""
+    cab = ('cab_roof_mg3', 'mg3', 'mount') if gun else ('cab_roof',); cab += ('cab_rear' if body == 'krkw' else 'cab_rear_two',)
+    for o in bpy.data.objects: p = o.get('part', 'truck'); o.hide_render = p.startswith(('cab_', 'mg3', 'mount')) and p not in cab or (p.startswith('krkw') or p.startswith('flatbed') or o.name.startswith('Mark_')) and not p.startswith(body) or p in without
 def fold(on):
     """side boards and gate of the flatbed down"""
     for o in bpy.data.objects:
@@ -58,18 +59,20 @@ CLOTH = {'cv_right': (True, DOWN + FL), 'cv_left': (True, DOWN + FL), 'cv_rear':
 def shoot(n): sc.render.filepath = os.path.join(OUT, n + '.png'); bpy.ops.render.render(write_still=True)
 
 
-CAMERAS = {**json.load(open(os.path.join(HERE, 'refs', 'cameras.json'))), **{'bed_' + v: c for v, c in json.load(open(os.path.join(HERE, 'refs', 'cameras_flatbed.json'))).items()}}
+CAMERAS = {**json.load(open(os.path.join(HERE, 'refs', 'cameras.json'))), **{'bed_' + v: c for v, c in json.load(open(os.path.join(HERE, 'refs', 'cameras_flatbed.json'))).items()}, **{'roof_' + v: c for v, c in json.load(open(os.path.join(HERE, 'refs', 'cameras_roof.json'))).items()}}
 for v, c in CAMERAS.items():
     if ONLY and v not in ONLY: continue
-    show('flatbed' if v.startswith('bed_') else 'krkw', ('flatbed_seats',) if v.startswith('bed_') else ())
+    show('flatbed' if v[:4] in ('bed_', 'roof') else 'krkw', ('flatbed_seats',) if v.startswith('bed_') else ('flatbed_bows',) if v == 'roof_541' else (), v.startswith('roof') and v != 'roof_541')
     sc.render.resolution_x, sc.render.resolution_y = 1000, 665; cam.data.lens = 36 * c['focal']; cam.matrix_world = Matrix.Translation(c['pos']) @ Matrix(c['rot']).transposed().to_4x4(); shoot('match_' + v)
 sc.render.resolution_x, sc.render.resolution_y = 1000, 665
 for n, p, t, lens in (('rear', (3.2, -6.8, 1.9), (0, -1.6, 1.4), 40), ('under', (-1.5, 3.8, .25), (0, .6, .8), 24), ('close_front', (1.9, 4.6, 1.75), (.35, 2.2, 1.4), 38), ('close_right', (3.0, .9, 1.3), (.9, .5, 1.05), 32), ('close_left', (-3.0, .6, 1.4), (-.9, .5, 1.15), 32), ('top', (-3.2, 4.6, 4.2), (0, 1.0, 1.9), 40), ('cab_dash', (-.62, .80, 2.27), (-.36, 1.65, 1.78), 20), ('cab_left', (-2.3, .62, 1.95), (-.4, 1.15, 1.60), 30), ('cab_right', (2.1, .95, 2.0), (.2, .95, 1.55), 26), ('cab_back', (-.1, 1.62, 2.25), (.1, .45, 1.70), 17), ('box_rear', (.35, -5.4, 2.0), (0, -1.0, 1.9), 34), ('box_in', (0, -2.75, 2.25), (0, .2, 1.72), 17), ('box_medic', (0, .05, 2.25), (0, -2.8, 1.75), 17), ('box_side', (2.4, -.9, 2.05), (0, .05, 1.75), 26), ('box_left', (-4.2, -3.6, 2.2), (-.9, -1.2, 1.85), 34), ('box_right', (4.0, -3.2, 2.6), (.6, -1.0, 1.7), 34), ('box_front', (-.75, -1.25, 2.15), (.25, .3, 1.75), 19),
+        ('fb_winch', (1.9, 5.0, 1.75), (.0, 2.6, 1.05), 45), ('fb_winch_l', (-2.6, 3.7, 1.5), (-.1, 2.6, 1.0), 40), ('fb_nose', (.15, 6.6, 1.55), (0, 2.6, 1.25), 60), ('mg_jacket_r', (1.25, 2.15, 3.32), (.42, 1.78, 3.12), 60), ('mg_jacket_l', (-.45, 2.15, 3.32), (.42, 1.78, 3.12), 60), ('mg_right', (3.6, 3.4, 2.7), (.2, .9, 2.55), 42), ('mg_left', (-3.4, 3.2, 3.0), (.1, .9, 2.55), 42), ('mg_gun', (-1.1, 2.1, 3.35), (.40, 1.15, 2.98), 45), ('mg_ring', (-.75, .2, 3.75), (.40, .95, 2.85), 32), ('mg_box', (.9, 2.6, 3.3), (.35, 1.2, 3.0), 60), ('mg_rear', (1.8, -2.6, 3.4), (.1, .5, 2.55), 45), ('mg_wall', (.5, -1.6, 2.75), (0, .4, 2.4), 28), ('mg_in', (-.62, 1.45, 2.05), (.40, .75, 2.10), 17), ('mg_aim', (.42, .42, 3.214), (.42, 3.0, 3.214), 40), ('mg_side', (5.2, .3, 2.1), (.3, .3, 2.1), 34), ('mg_truck', (-4.6, 5.4, 2.3), (0, .2, 1.6), 34),
         ('cv_right', (5.6, -1.9, 1.75), (0, -.4, 1.45), 30), ('cv_left', (-5.6, -1.4, 1.75), (0, -.2, 1.45), 30), ('cv_rear', (1.6, -6.4, 1.9), (0, -1.6, 1.6), 38), ('cv_olive', (-3.4, -5.6, 2.3), (0, -1.0, 1.6), 34), ('cv_up', (4.2, -4.2, 2.5), (0, -1.0, 1.6), 30), ('cv_corner', (2.2, -4.2, 2.1), (.8, -2.7, 1.95), 38), ('cv_rope', (2.3, -1.2, 1.8), (1.1, -1.0, 1.65), 38), ('cv_in', (.3, -2.70, 2.15), (-.15, -.6, 1.95), 17), ('cv_roll', (2.1, -3.6, 2.2), (1.0, -2.5, 2.3), 45), ('cv_front', (2.4, 2.6, 2.9), (.3, .3, 2.1), 34), ('cv_top', (-3.2, -4.6, 4.8), (0, -1.2, 2.0), 34), ('cv_flap', (1.7, -5.0, 2.3), (0, -2.8, 1.95), 44), ('cv_flap_in', (2.4, -2.2, 2.2), (.4, -2.8, 1.95), 30), ('cv_out', (-1.0, -.9, 2.1), (1.4, -1.2, 1.9), 20),
         ('fb_rear', (2.6, -5.6, 2.5), (0, -1.6, 1.6), 38), ('fb_left', (-4.6, -3.2, 2.2), (-.6, -1.1, 1.5), 32), ('fb_right', (4.2, 2.2, 2.3), (.6, -.9, 1.5), 30), ('fb_top', (-2.2, -4.4, 4.2), (0, -1.2, 1.5), 32), ('fb_open', (3.6, -5.2, 2.6), (0, -1.2, 1.4), 30), ('fb_board', (2.5, -.2, 1.75), (1.1, -1.0, 1.55), 38), ('fb_corner', (1.9, -3.9, 1.9), (.75, -2.8, 1.62), 38), ('fb_in', (.55, -2.70, 2.20), (-.10, -.6, 1.75), 18), ('fb_floor', (.2, -2.9, 2.7), (-.1, -.7, 1.25), 22), ('fb_seat', (1.02, -2.62, 1.95), (.1, -1.7, 1.75), 26), ('fb_under', (-2.6, -4.2, .65), (0, -1.8, 1.0), 26)):
     if ONLY and n not in ONLY: continue
-    if n[:3] in ('fb_', 'cv_'): canvas(*((CLOTH[n][1] + ('',), CLOTH[n][0]) if n in CLOTH else (('Flap', None) if n in ('fb_open', 'fb_floor') else (), False)))
-    show('flatbed' if n[:3] in ('fb_', 'cv_') else 'krkw', ('flatbed_seats', 'flatbed_bows') if n in ('fb_open', 'fb_floor') else () if n[:3] in ('fb_', 'cv_') else ('canvas',)); fold(n == 'fb_open'); swing(n in ('box_rear', 'box_right', 'box_left', 'box_side'))
+    flat = n[:3] in ('fb_', 'cv_', 'mg_')
+    if flat: canvas(*((CLOTH[n][1] + ('',), CLOTH[n][0]) if n in CLOTH else (('Flap', None) if n in ('fb_open', 'fb_floor', 'mg_wall') else ('',) + DOWN + FL if n[:3] == 'mg_' else (), False)))
+    show('flatbed' if flat else 'krkw', ('flatbed_seats', 'flatbed_bows') if n in ('fb_open', 'fb_floor', 'mg_wall') else () if flat else ('canvas',), n[:3] == 'mg_'); fold(n == 'fb_open'); swing(n in ('box_rear', 'box_right', 'box_left', 'box_side'))
     for o in bpy.data.objects:
-        if n in ('cab_left', 'cab_right') and o.name.startswith('Door_') and o.name.endswith('_L' if n == 'cab_left' else '_R'): o.hide_render = True      # look through the open door
+        if n in ('cab_left', 'cab_right', 'mg_in') and o.name.startswith('Door_') and o.name.endswith('_L' if n in ('cab_left', 'mg_in') else '_R'): o.hide_render = True      # look through the open door
     cam.location = p; cam.data.lens = lens; cam.rotation_euler = (Vector(t) - Vector(p)).to_track_quat('-Z', 'Y').to_euler(); shoot(n)

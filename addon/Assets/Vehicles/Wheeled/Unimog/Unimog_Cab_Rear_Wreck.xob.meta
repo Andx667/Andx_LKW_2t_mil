@@ -1,0 +1,46 @@
+MetaFileClass {
+ Name "{890E55EADD395C3A}Assets/Vehicles/Wheeled/Unimog/Unimog_Cab_Rear_Wreck.xob"
+ Configurations {
+  FBXResourceClass PC {
+   SourceFile "Unimog_Cab_Rear_Wreck.fbx"
+   MergeMeshes 0
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{2E95994965FAF317}" {
+     SourceMaterial "Wreck_Burnt"
+     AssignedMaterial "{A515482206537431}Assets/Vehicles/Wheeled/Unimog/Data/Wreck_Burnt.emat"
+    }
+   }
+   GeometryParams {
+    GeometryParam UCX_FG_Leaf {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{8CAAEBC9B597BF63}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{DBD0CB0721D530FF}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{95E1E56CAB82B9F6}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{2DDB662931096FA6}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{75B32763ADE6CEBA}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

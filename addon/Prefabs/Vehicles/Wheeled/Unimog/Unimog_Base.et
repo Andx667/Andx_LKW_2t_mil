@@ -272,6 +272,14 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
     }
    }
   }
+  Andx_UnimogFlagComponent "{99A9F0B4474A0099}" {
+   m_sPole "{FD8AB5DBC6FDED25}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Flag_Pole.et"
+   m_sBlue "{E7D302ABD9A96C7A}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Flag_Blue.et"
+   m_sGreen "{4612B6A8E08FA80E}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Flag_Green.et"
+   m_vPole -1.225 0 2.375
+   m_vCloth -1.225 1.660 2.375
+   m_fScale 0.28
+  }
   Andx_UnimogWarningLampsComponent "{14D616F0BB068966}" {
    m_iBrightness 1
   }
@@ -434,51 +442,6 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
      }
      BaseCoverage 0.3
      m_DefaultOccupantData SCR_DefaultOccupantData "{8B6D0720A105E669}" {
-      m_sDefaultOccupantPrefab "{F75723B07DC7667B}Prefabs/Characters/Factions/BLUFOR/Bundeswehr/BWAR_Character_Crewman.et"
-     }
-    }
-    CargoCompartmentSlot Passenger_r01 : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
-     CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
-      ParentContextList {
-       "door_r01" "passenger_r_idle"
-      }
-     }
-     GetOutAction SCR_GetOutAction "{509D56665A8C6923}" {
-      ParentContextList {
-       "door_r01_int"
-      }
-     }
-     JumpOutAction SCR_JumpOutAction "{5D0B1D46E1FC958A}" {
-      ParentContextList {
-       "door_r01_int"
-      }
-     }
-     SwitchSeatAction SCR_SwitchSeatAction "{509D56665850650D}" {
-      ParentContextList {
-       "passenger_r_idle"
-      }
-     }
-     AdditionalActions {
-      SCR_RemoveCasualtyUserAction "{5D528255CC646B68}" {
-       ParentContextList {
-       "passenger_r_idle"
-      }
-      }
-      SCR_RemoveCasualtyUserAction "{61089D5E00C44348}" {
-       ParentContextList {
-       "door_r01"
-      }
-      }
-     }
-     PassengerPositionInfo EntitySlotInfo "{699366C6D607AD06}" {
-      PivotID "passenger_r_idle"
-     }
-     SeatType 1
-     DoorInfoList {
-      1
-     }
-     BaseCoverage 0.3
-     m_DefaultOccupantData SCR_DefaultOccupantData "{E2A9C3A4898BF6B0}" {
       m_sDefaultOccupantPrefab "{F75723B07DC7667B}Prefabs/Characters/Factions/BLUFOR/Bundeswehr/BWAR_Character_Crewman.et"
      }
     }
@@ -974,6 +937,15 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
      Radius 0.35
      Omnidirectional 0
     }
+    UserActionContext "{C96FF80C75E68B4E}" {
+     ContextName "flag"
+     Position PointInfo "{5A19ACC072E8D8C0}" {
+      PivotID "v_root"
+      Offset -1.225 1.3 2.375
+     }
+     Radius 0.4
+     Omnidirectional 1
+    }
    }
    additionalActions {
     Andx_UnimogPlateTapeAction "{ADBC59047661F2C7}" {
@@ -989,6 +961,27 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
      }
      Duration 5
      m_bTape 0
+    }
+    Andx_UnimogFlagAction "{8E6F00EF18EE4DC4}" {
+     ParentContextList {
+      "flag"
+     }
+     Duration 2
+     m_eFlag Blue
+    }
+    Andx_UnimogFlagAction "{93F192DF51AD28F7}" {
+     ParentContextList {
+      "flag"
+     }
+     Duration 2
+     m_eFlag Green
+    }
+    Andx_UnimogFlagAction "{61F77679897FFB02}" {
+     ParentContextList {
+      "flag"
+     }
+     Duration 2
+     m_eFlag None
     }
     Andx_UnimogBlackoutAction "{828E17612376E514}" {
      ParentContextList {

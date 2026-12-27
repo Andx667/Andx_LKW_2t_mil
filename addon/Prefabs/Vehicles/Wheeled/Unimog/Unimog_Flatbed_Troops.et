@@ -4,6 +4,10 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
   RigidBody "{51DAA09FECF52BBF}" {
    Mass 5450
   }
+  Andx_UnimogMarkingsComponent "{69E30B27FB281238}" {
+   m_eEmblem 2
+   m_eSymbol 4
+  }
   SCR_BaseCompartmentManagerComponent "{20FB66C5DCB8DF72}" {
    DoorInfoList {
     CompartmentDoorInfo "{31B63453ABD5CFEA}" {
@@ -68,6 +72,51 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
     }
    }
    CompartmentSlots {
+    CargoCompartmentSlot Passenger_r01 : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
+     CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
+      ParentContextList {
+       "door_r01" "passenger_r_idle"
+      }
+     }
+     GetOutAction SCR_GetOutAction "{509D56665A8C6923}" {
+      ParentContextList {
+       "door_r01_int"
+      }
+     }
+     JumpOutAction SCR_JumpOutAction "{5D0B1D46E1FC958A}" {
+      ParentContextList {
+       "door_r01_int"
+      }
+     }
+     SwitchSeatAction SCR_SwitchSeatAction "{509D56665850650D}" {
+      ParentContextList {
+       "passenger_r_idle"
+      }
+     }
+     AdditionalActions {
+      SCR_RemoveCasualtyUserAction "{5D528255CC646B68}" {
+       ParentContextList {
+       "passenger_r_idle"
+      }
+      }
+      SCR_RemoveCasualtyUserAction "{61089D5E00C44348}" {
+       ParentContextList {
+       "door_r01"
+      }
+      }
+     }
+     PassengerPositionInfo EntitySlotInfo "{699366C6D607AD06}" {
+      PivotID "passenger_r_idle"
+     }
+     SeatType 1
+     DoorInfoList {
+      1
+     }
+     BaseCoverage 0.3
+     m_DefaultOccupantData SCR_DefaultOccupantData "{E2A9C3A4898BF6B0}" {
+      m_sDefaultOccupantPrefab "{F75723B07DC7667B}Prefabs/Characters/Factions/BLUFOR/Bundeswehr/BWAR_Character_Crewman.et"
+     }
+    }
     CargoCompartmentSlot Seat_l1 : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
      CompartmentAction Andx_UnimogBoardGetInAction "{5086CC2FCCAA457D}" {
       ParentContextList {
@@ -514,6 +563,16 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
   }
   SlotManagerComponent "{55BCE45E438E4CFF}" {
    Slots {
+    EntitySlotInfo CabRear {
+     PivotID "v_root"
+     Offset 0 2.3 0.41
+     Prefab "{4FF3EA800D1F12CD}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Cab_Rear_Two.et"
+    }
+    EntitySlotInfo CabRoof {
+     PivotID "v_root"
+     Offset 0 2.562 1
+     Prefab "{7152B55FC7EB8CD1}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Cab_Roof.et"
+    }
     RegisteringComponentSlotInfo Body {
      Prefab "{4555120B6905F792}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_body_flatbed.et"
     }
@@ -538,9 +597,16 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
      Prefab "{A03FB5EE83C37F36}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Flatbed_Bows.et"
     }
     EntitySlotInfo Flatbed_Seats {
-     PivotID "v_flatbed_seats"
+     PivotID "v_root"
+     Offset 0 1.236 -1.24
      MergePhysics 1
      Prefab "{8B5C1CC7E5DD6F99}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Flatbed_Seats.et"
+    }
+    EntitySlotInfo Flatbed_Winch {
+     PivotID "v_root"
+     Offset 0 0.95 2.6
+     MergePhysics 1
+     Prefab "{EC94E2D8CF50BEB3}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Flatbed_Winch.et"
     }
     EntitySlotInfo Canvas {
      PivotID "v_root"

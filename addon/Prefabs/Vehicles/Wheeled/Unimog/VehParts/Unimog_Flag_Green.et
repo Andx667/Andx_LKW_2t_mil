@@ -1,0 +1,8 @@
+GenericEntity : "{0CA57DAC081DF11A}Prefabs/Props/Fabric/Flags/Flag_1_2_Green_01.et" {
+ ID "4612B6A8E08FA80E"
+ components {
+  StaticSoundComponent "{56FAB4D3F4B7889A}" {
+   Enabled 0
+  }
+ }
+}

@@ -58,8 +58,8 @@ def surface(sheet, seed, base, dirt, mud, rough, over, tint, **more):
     return out
 
 
-# every part has its own place on one of six sheets, the second UV set (model/bake_surface.py): sheet, dirt and mud, dirt and mud on plain colours, more
-for s, wet, dry, more in (("Truck", (0.05, 0.12), (0.2, 0.25), {}), ("KrKw", (0.05, 0.12), (0.2, 0.25), {}), ("Cab", (0.04, 0.02), (0.06, 0.03), CABIN), ("Room", (0.02, 0), (0.02, 0), CABIN), ("Bed", (0.05, 0.12), (0.2, 0.25), {}), ("Seats", (0.03, 0.06), (0.06, 0.06), {})):
+# every part has its own place on one of seven sheets, the second UV set (model/bake_surface.py): sheet, dirt and mud, dirt and mud on plain colours, more
+for s, wet, dry, more in (("Truck", (0.05, 0.12), (0.2, 0.25), {}), ("KrKw", (0.05, 0.12), (0.2, 0.25), {}), ("Cab", (0.04, 0.02), (0.06, 0.03), CABIN), ("Room", (0.02, 0), (0.02, 0), CABIN), ("Bed", (0.05, 0.12), (0.2, 0.25), {}), ("Seats", (0.03, 0.06), (0.06, 0.06), {}), ("Gun", (0.04, 0.04), (0.05, 0.05), {})):
     MATERIAL["Paint_" + s] = emat("Paint_" + s, "MatPBRMulti", **surface(s, "paint", ("Unimog_Paint_Flecktarn_Bed_BCR" if s == "Bed" else "Unimog_Paint_Flecktarn_BCR", "Unimog_Paint_NMO"), *wet, 1.3, (2, "steel", "0.16 0.155 0.145", 4, 1.2, 0.4, 0.5), True, **more))
     MATERIAL["Parts_" + s] = emat("Parts_" + s, "MatPBRMulti", **surface(s, "parts", (f"Unimog_{s}_BCR", f"Unimog_{s}_Metal_NMO"), *dry, 1.1, (4, "rubber", "0.045 0.045 0.045", 2 * MAN["sheets"][s], 1.2, 0, 0.25), False, **more))
 MATERIAL["Wreck_Burnt"] = emat("Wreck_Burnt", BCRMap=tex("Unimog_Wreck_BCR"), NMOMap=tex("Unimog_Paint_NMO"))
@@ -120,6 +120,8 @@ MATERIAL["Beacon_Back"] = emat("Beacon_Back", folder="Lights/Data", Color="0.05 
 MATERIAL["Beacon_Bulb"] = emat("Beacon_Bulb", folder="Lights/Data", Color="0.8 0.82 0.85 1", RoughnessScale=0.1)
 MATERIAL["Glass_Blue"] = emat("Glass_Blue", "MatPBRBasicGlass", Color="0.01 0.06 0.75 1", ZWrite=0, Sort="translucent", CastShadow=0, Cull="none", AlphaMul=0.55, BlendMode="AlphaBlend", RoughnessScale=0.1, DielectricReflectance=0.05, FresnelPower=1.7, FresnelBias=0.1)
 GLOWS = json.loads((ROOT.parent / "model/export/manifest_lights.json").read_text())
+MAN.update(json.loads((ROOT.parent / "model/export/manifest_flag.json").read_text()))
+MATERIAL["Flag_Pole"] = emat("Flag_Pole", Color="0.035 0.045 0.03 1", RoughnessScale=0.7, MetalnessScale=0)
 MAN.update({n: m for n, m in GLOWS.items() if n.startswith("Unimog_")})
 LIGHTS = {n[len("Unimog_Light_"):]: model(n, "Lights") for n in MAN if "_Light_" in n}
 XOB = {n: model(n) for n in MAN if n.startswith("Unimog_") and "_Light_" not in n and "_Mirror_" not in n and "_Glow_" not in n}
@@ -380,6 +382,48 @@ def mirror(n):
 }}'''
 
 
+# ---------------------------------------------------------------- convoy flag: pole of our own (model/flag_pole.py), cloth of the game with its wind. The sound of a flagpole is left out
+FLAG = MAN["Unimog_Flag_Pole"]; FLAG_AT = FLAG["place"]; FLAG_SIZE = 0.28      # 0.56 x 0.28 m, estimate; the cloth of the game is 2 m long
+POLE = prefab("Unimog_Flag_Pole", "VehParts", f'''GenericEntity {{
+ ID "@ID@"
+ components {{
+  MeshObject {I("polemesh")} {{
+   Object {ref(XOB["Unimog_Flag_Pole"])}
+  }}
+  Hierarchy {I("polehierarchy")} {{
+  }}
+ }}
+}}''')
+FLAG_CLOTH = {c: prefab(f"Unimog_Flag_{c}", "VehParts", f'''GenericEntity : "{{{g}}}Prefabs/Props/Fabric/Flags/Flag_1_2_{c}_01.et" {{
+ ID "@ID@"
+ components {{
+  StaticSoundComponent "{{56FAB4D3F4B7889A}}" {{
+   Enabled 0
+  }}
+ }}
+}}''') for c, g in (("Blue", "9A8AE4E1D90840AC"), ("Green", "0CA57DAC081DF11A"))}
+CONTEXTS.append(context("flag", "v_root", f"{FLAG_AT[0]} 1.3 {FLAG_AT[1]}", 0.4))
+FLAG_ACTIONS = [f'''Andx_UnimogFlagAction {I(f"actflag{i}")} {{
+ ParentContextList {{
+  "flag"
+ }}
+ Duration 2
+ m_eFlag {f}
+}}''' for i, f in enumerate(("Blue", "Green", "None"))]
+CODRIVER = f'''CargoCompartmentSlot Passenger_r01 : "{{9BD4548866DA1807}}{CORE}Configs/CargoCompartment_Base.conf" {{
+{indent(seat_actions(CARGO_IDS, "door_r01", "door_r01_int", "passenger_r_idle"), 1)}
+ PassengerPositionInfo EntitySlotInfo "{{699366C6D607AD06}}" {{
+  PivotID "passenger_r_idle"
+ }}
+ SeatType 1
+ DoorInfoList {{
+  1
+ }}
+ BaseCoverage 0.3
+ m_DefaultOccupantData SCR_DefaultOccupantData {I("occupantr01")} {{
+  m_sDefaultOccupantPrefab {CREW}
+ }}
+}}'''      # every truck but the ones with MG3, whose gunner stands in his place
 BASE = prefab("Unimog_Base", "", f'''Vehicle : "{{E03D5609EEA6E03D}}{CORE}Wheeled_Truck_Base.et" {{
  ID "@ID@"
  components {{
@@ -415,6 +459,14 @@ BASE = prefab("Unimog_Base", "", f'''Vehicle : "{{E03D5609EEA6E03D}}{CORE}Wheele
    LightAction {{
 {indent(nl.join(LIGHT_ACTIONS), 4)}
    }}
+  }}
+  Andx_UnimogFlagComponent {I("flag")} {{
+   m_sPole {ref(POLE)}
+   m_sBlue {ref(FLAG_CLOTH["Blue"])}
+   m_sGreen {ref(FLAG_CLOTH["Green"])}
+   m_vPole {FLAG_AT[0]} 0 {FLAG_AT[1]}
+   m_vCloth {FLAG_AT[0]} {FLAG["top"] - 0.14:.3f} {FLAG_AT[1]}
+   m_fScale {FLAG_SIZE}
   }}
   Andx_UnimogWarningLampsComponent {I("warninglamps")} {{
    m_iBrightness 1
@@ -460,20 +512,6 @@ BASE = prefab("Unimog_Base", "", f'''Vehicle : "{{E03D5609EEA6E03D}}{CORE}Wheele
      }}
      BaseCoverage 0.3
      m_DefaultOccupantData SCR_DefaultOccupantData {I("occupantpilot")} {{
-      m_sDefaultOccupantPrefab {CREW}
-     }}
-    }}
-    CargoCompartmentSlot Passenger_r01 : "{{9BD4548866DA1807}}{CORE}Configs/CargoCompartment_Base.conf" {{
-{indent(seat_actions(CARGO_IDS, "door_r01", "door_r01_int", "passenger_r_idle"), 5)}
-     PassengerPositionInfo EntitySlotInfo "{{699366C6D607AD06}}" {{
-      PivotID "passenger_r_idle"
-     }}
-     SeatType 1
-     DoorInfoList {{
-      1
-     }}
-     BaseCoverage 0.3
-     m_DefaultOccupantData SCR_DefaultOccupantData {I("occupantr01")} {{
       m_sDefaultOccupantPrefab {CREW}
      }}
     }}
@@ -601,7 +639,7 @@ BASE = prefab("Unimog_Base", "", f'''Vehicle : "{{E03D5609EEA6E03D}}{CORE}Wheele
 {indent(nl.join(CONTEXTS), 4)}
    }}
    additionalActions {{
-{indent(nl.join(TAPE), 4)}
+{indent(nl.join(TAPE + FLAG_ACTIONS), 4)}
     Andx_UnimogBlackoutAction {I("actblackout")} {{
      ParentContextList {{
       "light_switch"
@@ -902,6 +940,34 @@ STORE = f'''  SCR_ResourceComponent {I("supplystore")} {{
    }}
   }}
 '''
+# ---------------------------------------------------------------- roof and rear wall of the cab: parts of their own (model/cab_variants.py)
+CAB_PARTS = {n: prefab("Unimog_" + n, "VehParts", f'''GenericEntity {{
+ ID "@ID@"
+ components {{
+  MeshObject {I(n + "mesh")} {{
+   Object {ref(XOB["Unimog_" + n])}
+  }}
+  Hierarchy {I(n + "hierarchy")} {{
+  }}
+  Andx_UnimogPartComponent {I(n + "part")} {{
+   m_sWreckModel {ref(XOB["Unimog_" + n + "_Wreck"])}
+  }}
+ }}
+}}''') for n in ("Cab_Rear", "Cab_Rear_Two", "Cab_Roof", "Cab_Roof_MG3")}
+
+
+def placed(model):
+    """parts that stay on the wreck hang by their offset: the burnt truck has none of the bones, on a missing one they fall to the middle of the truck"""
+    return 'PivotID "v_root"\n Offset ' + " ".join(f"{MAN['places'][model][i]:g}" for i in (0, 2, 1))
+
+
+def cab(rear, roof):
+    return [f'''EntitySlotInfo {slot} {{
+ {placed("Unimog_" + n)}
+ Prefab {ref(CAB_PARTS[n])}
+}}''' for slot, n in (("CabRear", rear), ("CabRoof", roof))]
+
+
 KRKW = prefab("Unimog_KrKw", "", f'''Vehicle : {ref(BASE)} {{
  ID "@ID@"
  components {{
@@ -925,7 +991,7 @@ KRKW = prefab("Unimog_KrKw", "", f'''Vehicle : {ref(BASE)} {{
     }}
    }}
    CompartmentSlots {{
-{indent(nl.join(patient(*b) for b in BEDS), 4)}
+{indent(nl.join([CODRIVER, *(patient(*b) for b in BEDS)]), 4)}
     SCR_DoctorCompartmentSlot Doctor : "{{947BA1327F79D513}}Prefabs/Vehicles/Wheeled/M998/Configs/MedicCompartment_M997.conf" {{
      CompartmentAction Andx_UnimogGetInAction "{{{CARGO_IDS[0]}}}" {{
       ParentContextList {{
@@ -1000,6 +1066,7 @@ KRKW = prefab("Unimog_KrKw", "", f'''Vehicle : {ref(BASE)} {{
     RegisteringComponentSlotInfo Body {{
      Prefab {ref(BOX)}
     }}
+{indent(nl.join(cab("Cab_Rear", "Cab_Roof")), 4)}
     RegisteringComponentSlotInfo Supplies {{
      Prefab {ref(LOCKER)}
     }}
@@ -1046,6 +1113,283 @@ KRKW = prefab("Unimog_KrKw", "", f'''Vehicle : {ref(BASE)} {{
   }}
  }}
 }}''')
+# ---------------------------------------------------------------- MG3 on the ring over the hatch. The ring turns with the gunner like the one of the game's HMMWV, the gunner's pose is that of the PKM on the UAZ-469: both only referenced. Taken over from the KAT1
+GROUND = -round(MAN["places"]["Unimog_Mount"][2], 2)      # below the ring
+
+
+RIGHT = round(1.80 - MAN["places"]["Unimog_Mount"][0], 2)      # beside the co-driver's door, seen from the ring
+GUNNER_DOOR = f'''CompartmentDoorInfo {I("gunnerdoor")} {{
+ AnimDoorIndex 3
+''' + nl.join(f''' {k} PointInfo {I("gunner" + k)} {{
+  PivotID "hatch_top"
+  Offset {RIGHT} {GROUND} 0
+  Angles 0 {a} 0
+ }}''' for k, a in (("EntryPositionInfo", -90), ("ExitPositionInfo", -90), ("ExitTeleportPositionInfo", 90))) + f'''
+ FakeDoor 1
+ AccessibilitySettings CompartmentAccessibilityContext {I("gunneraccess")} {{
+ }}
+}}'''      # the UAZ-469 poses know only doors 2 and 3; this one has no leaf, the door of the cab stays shut
+
+
+BELT = '"{96DD0591AFDCC579}Prefabs/Weapons/Magazines/Magazine_M240_Coax/Box_762x51_M240_coax_200rnd_4Ball_1Tracer.et"'
+
+
+def hand(side, offset, angles):
+    """where a hand holds the gun, measured on the UAZ-469 and moved to the grip and stock of the MG3"""
+    return f'''AnimationIKTargetInfo {I("ik" + side)} {{
+ BindingName "{side}HandIKTarget"
+ PositionInfo PointInfo {I("ikpos" + side)} {{
+  PivotID "w_turret_vertical"
+  Offset {offset}
+  Angles {angles}
+ }}
+}}'''
+
+
+MG3 = prefab("Unimog_MG3", "Weapons", f'''GenericEntity : "{{D557477145C304EC}}Prefabs/Weapons/MachineGuns/M240/MG_M240_coax_base.et" {{
+ ID "@ID@"
+ components {{
+  Andx_UnimogPartComponent {I("part")} {{
+  }}
+  MeshObject "{{CFBAA4B701F95D69}}" {{
+   Object {ref(XOB["Unimog_MG3"])}
+  }}
+  ControllersManagerComponent {I("guncontrollers")} {{
+  }}
+  ProcAnimComponent {I("gunproc")} {{
+   Parameters {{
+    ProcAnimParams {I("gunaim")} {{
+     ResourceName "{{F41BA441BB78161D}}anims/proc/turret.pap"
+     BoneNames {{
+      "w_root" "w_turret_vertical"
+     }}
+     SimulationDistance 1000
+     AlwaysSimulateOwner 1
+    }}
+   }}
+  }}
+  TurretComponent {I("gunaimcomp")} {{
+   components {{
+    SightsComponent {I("gunsights")} {{
+     SightsPosition PointInfo {I("gunsightspos")} {{
+      PivotID "w_turret_vertical"
+      Offset 0 0.1405 -0.37
+     }}
+    }}
+   }}
+   SignalsSourceAccess SignalsSourceAccessClass {I("gunsignals")} {{
+    signalsSuffix "Turret"
+   }}
+   AimingSpeedControls 0.1 0.1
+   ikTargets {{
+{indent(hand("L", "-0.066 -0.004 -0.464", "18.49 -94.04 11.36"), 4)}
+{indent(hand("R", "0.028 -0.033 -0.403", "-6.11 -90.64 -91.65"), 4)}
+   }}
+   TurretSpeed 100 120
+   TurretAcceleration 343.77 343.77
+   TurretDeceleration 687.54 687.54
+  }}
+  SCR_WeaponAttachmentsStorageComponent "{{51F080D5CE45A1A2}}" {{
+   Attributes SCR_ItemAttributeCollection "{{51F080D5C64F12C5}}" {{
+    ItemDisplayName WeaponUIInfo "{{5222CB07E1D123E9}}" {{
+     Name "MG3"
+     Description "7.62 mm machine gun"
+    }}
+   }}
+  }}
+  WeaponComponent "{{CFBAA4B706BA66E8}}" {{
+   components {{
+    MuzzleComponent "{{50F64C4591CD7AA6}}" {{
+     components {{
+      CaseEjectingEffectComponent "{{5122AAD190FCA21D}}" {{
+       EffectPosition EntitySlotInfo "{{513A938439231378}}" {{
+        PivotID "mount_bore"
+        Offset 0.05 0 0
+       }}
+      }}
+      SCR_MuzzleEffectComponent "{{C9B3271BB22CDB68}}" {{
+       EffectPosition EntitySlotInfo "{{C9B3271BB85B5D32}}" {{
+        PivotID "mount_muzzle"
+       }}
+      }}
+     }}
+     MuzzleEndPositions {{
+      PointInfo "{{B80A64F4B6CFB9BF}}" {{
+       PivotID "mount_muzzle"
+      }}
+     }}
+     ProjectileSpawnPositions {{
+      PointInfo "{{50F64C476EC435CA}}" {{
+       PivotID "mount_muzzle"
+      }}
+     }}
+     FireModes {{
+      BaseFireMode "{{B80A64F4A8EF8333}}" {{
+       RoundsPerMinute 1200
+      }}
+     }}
+     MagazinePosition InventoryStorageSlot "{{B80A64F4C834E9CB}}" {{
+      PivotID ""
+      Enabled 1
+     }}
+     MagazineTemplate {BELT}
+    }}
+   }}
+   UIInfo WeaponUIInfo "{{CC3BA6A2C42F09F4}}" {{
+    Name "MG3"
+    Description "7.62 mm machine gun"
+    m_bShowWeaponName 1
+   }}
+  }}
+ }}
+}}''')
+PKM = "Assets/Weapons/MachineGuns/workspaces/pkm_"
+
+
+MOUNT = prefab("Unimog_MG3_mount", "Weapons", f'''Turret : "{{4AD877DEA242E512}}Prefabs/Weapons/Core/Turret_Base.et" {{
+ ID "@ID@"
+ components {{
+  MeshObject "{{51ACD09C4E0B7D16}}" {{
+   Object {ref(XOB["Unimog_Mount"])}
+   PixelSizeScale 1
+  }}
+  Andx_UnimogPartComponent {I("part")} {{
+   m_sWreckModel {ref(XOB["Unimog_Mount_Wreck"])}
+  }}
+  SCR_DamageManagerComponent "{{51ACD09C524A7924}}" {{
+   "Additional hit zones" {{
+    SCR_DestructibleHitzone Turret {{
+     m_pDestructionHandler SCR_DestructionBaseHandler "{{5584FE5A9F48BA15}}" {{
+      m_bDeleteAfterParentDestroyed 0
+     }}
+    }}
+   }}
+  }}
+  RigidBody "{{51ACD09C423F175F}}" {{
+   Static 0
+   Kinematic 1
+  }}
+  ProcAnimComponent "{{51ACD09DB14C45C0}}" {{
+   Parameters {{
+    ProcAnimParams {I("ringturn")} {{
+     ResourceName "{{6D4CF2EAD22A4D26}}Prefabs/Vehicles/Wheeled/M998/ProcAnims/TurretHUMVEE.pap"
+     BoneNames {{
+      "v_turret_01" "gunner_idle"
+     }}
+     SimulationDistance 1000
+     AlwaysSimulateOwner 1
+    }}
+   }}
+  }}
+  SCR_BaseCompartmentManagerComponent "{{51ACFBB07A14CFA6}}" {{
+   DoorInfoList {{
+{indent(GUNNER_DOOR, 4)}
+   }}
+   CompartmentSlots {{
+    TurretCompartmentSlot TurretCompartment {{
+     CompartmentAction SCR_GetInUserAction "{{5086CC2CFDD3A05A}}" {{
+      ParentContextList {{
+       "door_r01" "gunner"
+      }}
+      "Sort Priority" 5
+     }}
+     GetOutAction SCR_GetOutAction "{{509D56664FF79DDB}}" {{
+      ParentContextList {{
+       "gunner"
+      }}
+      "Sort Priority" 12
+     }}
+     JumpOutAction SCR_JumpOutAction "{{5D0B1D47DC1C5730}}" {{
+      ParentContextList {{
+       "gunner"
+      }}
+      "Sort Priority" 12
+     }}
+     SwitchSeatAction SCR_SwitchSeatAction "{{509D566648F37562}}" {{
+      ParentContextList {{
+       "gunner" "passenger_r_idle"
+      }}
+      "Sort Priority" 5
+     }}
+     AdditionalActions {{
+      SCR_RemoveCasualtyUserAction "{{5D56867A46DBE769}}" {{
+       ParentContextList {{
+        "gunner"
+       }}
+      }}
+      SCR_RemoveCasualtyUserAction "{{61089D59F48D7BD2}}" {{
+       ParentContextList {{
+        "door_r01"
+       }}
+      }}
+     }}
+     PassengerPositionInfo EntitySlotInfo "{{B1CB25848A3D93A8}}" {{
+      PivotID "gunner_idle"
+      Offset 0 0 -0.02
+     }}
+     ForcedFreeLook 0
+     SkipCharacterDoorAnimationsFromSeat 1
+     DoorInfoList {{
+      0
+     }}
+     UIInfo SCR_ActionUIInfo "{{50870A10DCCDED83}}" {{
+      Name "Gunner (MG3)"
+      m_sIconName "veh_gunner"
+     }}
+     BaseCoverage 0.1
+     AllowAiming 1
+     m_DefaultOccupantData SCR_DefaultOccupantData {I("occupantgunner")} {{
+      m_sDefaultOccupantPrefab {CREW}
+     }}
+    }}
+   }}
+  }}
+  SCR_BaseHUDComponent "{{51ACD09C5E194510}}" {{
+   InfoDisplays {{
+    SCR_WeaponInfoVehicle "{{5194B831C2F89FB5}}" {{
+    }}
+   }}
+  }}
+  SCR_VehicleCameraDataComponent "{{51AE850D79DDB1F5}}" {{
+   m_fHeight 1.6
+   m_fDist_Max 5.4
+   m_fDist_Min 1.5
+   m_fDist_Desired 4.5
+  }}
+  SCR_TurretControllerComponent "{{51ACD09C61C183E4}}" {{
+   HasMoveableBase 1
+   LimitsHoriz -20 20
+   LimitsVert -12 45
+   TurretReloadPosition 500 5
+   TurretUnconsciousPosition 500 40
+  }}
+  WeaponSlotComponent "{{51ACD09C6BFEEE6A}}" {{
+   AttachType InventoryStorageSlot "{{0AACE7470E421D82}}" {{
+    PivotID "gun_slot"
+    Offset 0 0 0
+   }}
+   WeaponTemplate {ref(MG3)}
+  }}
+  ActionsManagerComponent "{{51ACD09C7181BA0B}}" {{
+   ActionContexts {{
+{indent(context("gunner", "v_turret_01", "0 0.1 -0.1", 0.6), 4)}
+   }}
+   AllowCrossHierarchy 1
+  }}
+  CompartmentAnimationComponent "{{5242E42C7B4B2CEE}}" {{
+   AnimGraph "{{8EC9E92474351691}}{PKM}UAZ469.agr"
+   AnimInstance "{{63A3BCFF683C447F}}{PKM}UAZ469.asi"
+   AnimInjection AnimationAttachmentInfo "{{5242E42C74AC2BF7}}" {{
+    AnimGraph "{{8EC9E92474351691}}{PKM}UAZ469.agr"
+    AnimInstance "{{EFFB75D7141DBBEF}}{PKM}Player_UAZ469.asi"
+   }}
+   AutoCommandBind 1
+   AutoVariablesBind 1
+  }}
+ }}
+}}''')
+
+
 # ---------------------------------------------------------------- flatbed: floor, front wall and posts as the body, side boards, gate, bows and seats as parts of their own on bones of the truck
 FLAT_MASS = 5250 + 200      # 5.25 t with driver's kit and fuel (data), crew
 FLAT_SUPPLIES = 400      # two of the game's stacks
@@ -1091,10 +1435,10 @@ FLAT_PARTS = {n: prefab("Unimog_" + n, "VehParts", f'''GenericEntity {{
    Kinematic 1
   }}
 ''' if n != "Flatbed_Bows" else "") + f'''  Andx_UnimogPartComponent {I(n + "part")} {{
-''' + (f'''   m_sWreckModel {ref(XOB["Unimog_Flatbed_Seats_Wreck"])}
-''' if n == "Flatbed_Seats" else "") + '''  }
+''' + (f'''   m_sWreckModel {ref(XOB[f"Unimog_{n}_Wreck"])}
+''' if n in ("Flatbed_Seats", "Flatbed_Winch") else "") + '''  }
  }
-}''') for n in ("Flatbed_Board_L", "Flatbed_Board_R", "Flatbed_Gate", "Flatbed_Bows", "Flatbed_Seats")}      # boards and gate are part of the bed's wreck
+}''') for n in ("Flatbed_Board_L", "Flatbed_Board_R", "Flatbed_Gate", "Flatbed_Bows", "Flatbed_Seats", "Flatbed_Winch")}      # boards and gate are part of the bed's wreck
 CLOTH_PARTS = {n: prefab("Unimog_" + n, "VehParts", f'''GenericEntity {{
  ID "@ID@"
  components {{
@@ -1206,8 +1550,15 @@ def board_door(s):
 }}'''
 
 
-def flatbed(troops):
-    name, title = ("Unimog_Flatbed_Troops", "Unimog 435") if troops else ("Unimog_Flatbed_Supplies", "Unimog 435 (supplies)")
+GUN_CREW = """    m_aOccupantFillCompartmentTypes {
+     PILOT TURRET CARGO
+    }
+"""
+
+
+def flatbed(troops, gun=False):
+    """with the MG3 the gunner stands in the hatch above the seat of the co-driver, who is missing then"""
+    name = ("Unimog_Flatbed_Troops" if troops else "Unimog_Flatbed_Supplies") + "_MG3" * gun; more = ["supplies"] * (not troops) + ["MG3"] * gun; title = "Unimog 435" + (f" ({', '.join(more)})" if more else "")
     seats = f'''   DoorInfoList {{
     CompartmentDoorInfo {I("doorgate")} {{
      AnimDoorIndex 2
@@ -1218,13 +1569,34 @@ def flatbed(troops):
 {indent(nl.join(board_door(s) for s in (-1, 1)), 4)}
    }}
    CompartmentSlots {{
-{indent(nl.join(outward(*b) for b in FLAT_SEATS), 4)}
+{indent(nl.join([CODRIVER] * (not gun) + [outward(*b) for b in FLAT_SEATS]), 4)}
    }}
-''' if troops else ""
-    slots = [f'''RegisteringComponentSlotInfo Body {{
+''' if troops else "" if gun else f'''   CompartmentSlots {{
+{indent(CODRIVER, 4)}
+   }}
+'''
+    belts = f'''   MultiSlots {{
+    MultiSlotConfiguration {I("belts")} {{
+     SlotTemplate InventoryStorageSlot MG3_Belt {{
+      Prefab {BELT}
+     }}
+     NumSlots 4
+    }}
+   }}
+''' if gun else ""      # the box on the gun and four more, as on the KAT1. The real truck carries 500 rounds in two boxes
+    slots = cab("Cab_Rear_Two", "Cab_Roof_MG3" if gun else "Cab_Roof") + [f'''RegisteringComponentSlotInfo Turret {{
+ {placed("Unimog_Mount")}
+ Prefab {ref(MOUNT)}
+ DisablePhysicsInteraction 1
+ RegisterActions 1
+ RegisterDamage 1
+ RegisterControllers 1
+ RegisterWeapons 1
+ RegisterCompartments 1
+}}'''] * gun + [f'''RegisteringComponentSlotInfo Body {{
  Prefab {ref(FLATBED_BODY)}
 }}'''] + [f'''EntitySlotInfo {n} {{
- PivotID "v_{n.lower()}"
+ {placed("Unimog_" + n) if n in ("Flatbed_Winch", "Flatbed_Seats") else f'PivotID "v_{n.lower()}"'}
  MergePhysics {int(n != "Flatbed_Bows")}
  Prefab {ref(p)}
 }}''' for n, p in FLAT_PARTS.items() if troops or n != "Flatbed_Seats"] + [f'''EntitySlotInfo {n} {{
@@ -1255,17 +1627,21 @@ def flatbed(troops):
   RigidBody "{{51DAA09FECF52BBF}}" {{
    Mass {FLAT_MASS}
   }}
+  Andx_UnimogMarkingsComponent {I("markings")} {{
+   m_eEmblem 2
+   m_eSymbol {4 if troops else 5}
+  }}
 ''' + (f'''  SCR_BaseCompartmentManagerComponent "{{20FB66C5DCB8DF72}}" {{
 {seats}  }}
-''' if troops else "") + f'''  SCR_EditableVehicleComponent "{{50DEB7C26B5EB312}}" {{
+''' if seats else "") + f'''  SCR_EditableVehicleComponent "{{50DEB7C26B5EB312}}" {{
    m_UIInfo SCR_EditableVehicleUIInfo "{{5298E609432D192D}}" {{
     Name "{title}"
     m_aAuthoredLabels + {{
-     {"TRAIT_PASSENGERS_LARGE" if troops else "TRAIT_SUPPLYSTORAGE_LARGE"}
+     {"TRAIT_PASSENGERS_LARGE" if troops else "TRAIT_SUPPLYSTORAGE_LARGE"}{" TRAIT_ARMED" * gun}
     }}
-    m_EntityBudgetCost {{
+{GUN_CREW * gun}    m_EntityBudgetCost {{
      SCR_EntityBudgetValue "{{5EDC86E4AF8908B6}}" {{
-      m_Value {150 if troops else 130}
+      m_Value {(150 if troops else 130) + 100 * gun}
      }}
     }}
    }}
@@ -1279,7 +1655,7 @@ def flatbed(troops):
    UseCapacityCoefficient 0
    MaxCumulativeVolume 400000
    m_fMaxWeight {1000 if troops else 2000}
-  }}
+{belts}  }}
 {"" if troops else FLAT_STORE}{CANVAS}{("   m_sStrap " + ref(XOB["Unimog_Flatbed_Strap"]) + nl) if troops else ""}  }}
   SlotManagerComponent "{{55BCE45E438E4CFF}}" {{
    Slots {{
@@ -1298,7 +1674,7 @@ def flatbed(troops):
 }}''')
 
 
-FLATBEDS = [flatbed(True), flatbed(False)]
+FLATBEDS = [flatbed(troops, gun) for gun in (False, True) for troops in (True, False)]
 # ---------------------------------------------------------------- Game Master: it only offers what its edit mode lists, so our list is added to the game's prefab (same path and ID = change)
 VEHICLES = [KRKW, *FLATBEDS]
 
@@ -1387,6 +1763,8 @@ change("Configs/Systems/Persistence/Configuration/Vehicle/Car.conf", "CONFResour
   Andx_UnimogLampsComponentSerializer {I("savelamps")} {{
   }}
   Andx_UnimogCanvasComponentSerializer {I("savecanvas")} {{
+  }}
+  Andx_UnimogFlagComponentSerializer {I("saveflag")} {{
   }}
  }}
 }}''', "1F9D595A322F3843")
