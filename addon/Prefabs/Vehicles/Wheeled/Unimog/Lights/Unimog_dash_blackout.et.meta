@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{88DC5CC1A762163A}Prefabs/Vehicles/Wheeled/Unimog/Lights/Unimog_dash_blackout.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

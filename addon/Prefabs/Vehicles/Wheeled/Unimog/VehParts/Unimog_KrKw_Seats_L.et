@@ -1,0 +1,12 @@
+GenericEntity {
+ ID "B31CCFAA23CD8886"
+ components {
+  MeshObject "{EAB64BAF593E3E57}" {
+   Object "{70817DA7DDB5A693}Assets/Vehicles/Wheeled/Unimog/Unimog_KrKw_Seats_L.xob"
+  }
+  Hierarchy "{271453E9E9B2483C}" {
+  }
+  Andx_UnimogPartComponent "{57717206C853D395}" {
+  }
+ }
+}

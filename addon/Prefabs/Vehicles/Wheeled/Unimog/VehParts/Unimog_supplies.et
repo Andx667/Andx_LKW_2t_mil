@@ -1,0 +1,21 @@
+GenericEntity : "{2E10FD09B66A44FF}Prefabs/Props/Military/SupplyBox/SupplyPortableContainers/SupplyPortableContainer_01/SupplyPortableContainers_01_large_Vehicle.et" {
+ ID "12563DF6A8598FB9"
+ components {
+  MeshObject "{5872F0EB7FA40561}" {
+   Object ""
+  }
+  RigidBody "{5872F0EB7DFB5A9D}" {
+   Enabled 0
+  }
+  SCR_ResourceComponent "{5D247A59598D71AE}" {
+   m_aContainers {
+    SCR_ResourceContainer "{5D3CDAE74F1A6127}" {
+     m_fResourceValueCurrent 0
+     m_fResourceValueMax 100
+     m_bEnableResourceDecay 0
+     m_eOnEmptyBehavior NONE
+    }
+   }
+  }
+ }
+}

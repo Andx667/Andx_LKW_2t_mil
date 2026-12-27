@@ -276,7 +276,7 @@ for v in bpy.data.objects['Front_Plate'].data.vertices: v.co.y += lip(v.co.z) + 
 old = names()
 for n, x in (('R', .660), ('L', -.640)):
     y, z = 1.36, 2.640; box(f'Blue_Foot_{n}', (x - .075, x + .075), (y - .06, y + .06), (z - .03, z + .012), DARK, .005); lathe(f'Blue_Base_{n}', [(.062, 0), (.062, .030), (.056, .036)], (x, y, z + .01), DARK, 28, 'z')
-    lathe(f'Blue_Light_{n}', [(.054, .046), (.055, .06), (.050, .155), (.040, .168), (.005, .172)], (x, y, z), mat('Light_Blue', (.01, .03, .6), .15) if 'Light_Blue' not in bpy.data.materials else bpy.data.materials['Light_Blue'], 28, 'z')
+    lathe(f'Blue_Light_{n}', [(.054, .046), (.055, .06), (.050, .155), (.040, .168), (.005, .172)], (x, y, z), bpy.data.materials.get('Glass_Blue') or mat('Glass_Blue', (.01, .03, .6), .15), 28, 'z')
     for k, d in enumerate((-.075, .075)): tube(f'Blue_Guard_{n}{k}', bend([(x + d, y - .075, z), (x + d, y - .075, z + .195), (x + d, y + .075, z + .195), (x + d, y + .075, z)], .025), .0065, DARK, res=1)
     tube(f'Blue_Guard_{n}2', [(x - .075, y, z + .195), (x + .075, y, z + .195)], .0065, DARK, res=1); tube(f'Blue_Guard_{n}3', [(x - .075, y + .075, z + .10), (x + .075, y + .075, z + .10)], .0065, DARK, res=1)
 part('krkw', old)

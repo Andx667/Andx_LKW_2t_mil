@@ -162,6 +162,21 @@ class Andx_UnimogTool : NetApiHandler
 			return Seat(arg);
 		if (cmd == "lights")
 			return Lights(arg);
+		if (cmd == "emblem")
+			return Setting(Andx_UnimogEmblemEditorAttribute, arg);
+		if (cmd == "healing")
+			return Setting(Andx_UnimogHealingEditorAttribute, arg);
+		if (cmd == "seating") // 0 lying, 1 bench left, 2 right, 3 both
+			return Setting(Andx_UnimogSeatingEditorAttribute, arg);
+		if (cmd == "blue")
+			return Setting(Andx_UnimogBlueEditorAttribute, arg);
+		if (cmd == "room") // 0 off, 1 white, 2 blackout
+		{
+			Andx_UnimogLampsComponent.Get(s_Vehicle).SetRoom(arg.ToInt());
+			return "room " + Andx_UnimogLampsComponent.Get(s_Vehicle).GetRoom();
+		}
+		if (cmd == "tape")
+			return Setting(Andx_UnimogTapeEditorAttribute, arg);
 		if (cmd == "mark")
 			return Mark(arg);
 		if (cmd == "health")
@@ -230,6 +245,8 @@ class Andx_UnimogTool : NetApiHandler
 			return Actions(arg.ToInt());
 		if (cmd == "trace")
 			return Trace(arg);
+		if (cmd == "fps")
+			return System.GetFPS().ToString();
 		if (cmd == "cam")
 			return Camera(arg);
 		if (cmd == "shot")
@@ -296,7 +313,7 @@ class Andx_UnimogTool : NetApiHandler
 		return width.ToString() + " x " + height.ToString();
 	}
 
-	//! Colour of the canvas through the Game Master's own setting (its editor must be open): "1" camouflage, "0" olive, without arguments: state
+	//! Changes a value through the Game Master's own setting (its editor must be open), without arguments: state
 	protected string Setting(typename type, string arg)
 	{
 		SCR_AttributesManagerEditorComponentClass data = SCR_AttributesManagerEditorComponentClass.Cast(SCR_AttributesManagerEditorComponentClass.GetInstance(SCR_AttributesManagerEditorComponent, true));
@@ -310,11 +327,11 @@ class Andx_UnimogTool : NetApiHandler
 			if (!attribute || attribute.Type() != type)
 				continue;
 			if (arg != "")
-				attribute.WriteVariable(item, SCR_BaseEditorAttributeVar.CreateBool(arg == "1"), manager, 0);
+				attribute.WriteVariable(item, SCR_BaseEditorAttributeVar.CreateInt(arg.ToInt()), manager, 0);
 			SCR_BaseEditorAttributeVar state = attribute.ReadVariable(item, manager);
 			if (!state)
 				return "setting " + i + " of " + count + ", not offered here";
-			return "setting " + i + " of " + count + ", value " + state.GetBool();
+			return "setting " + i + " of " + count + ", value " + state.GetInt();
 		}
 		return "setting missing among " + data.GetAttributesCount();
 	}

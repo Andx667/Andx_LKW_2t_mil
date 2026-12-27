@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{B5E43CD53DBE2B2A}Assets/Vehicles/Wheeled/Unimog/Lights/Data/Beacon_Back.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

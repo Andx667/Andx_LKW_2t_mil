@@ -19,10 +19,6 @@ MetaFileClass {
      AssignedMaterial "{E6F939033044D78F}Assets/Vehicles/Wheeled/Unimog/Data/Parts_KrKw.emat"
     }
    }
-   MeshParams {
-    MeshParam Unimog_KrKw_Door_Side {
-    }
-   }
    GeometryParams {
     GeometryParam UTM_FG_Leaf {
      LayerPreset "FireGeo"
@@ -35,9 +31,6 @@ MetaFileClass {
    }
    Common TXOCommonClass "{1DBC160A5D032B21}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
    }
-   ApplicationVendor "Blender Foundation"
-   ApplicationName "Blender (stable FBX IO)"
-   ApplicationVersion "5.3.1"
   }
   FBXResourceClass XBOX_ONE : PC {
    Common TXOCommonClass "{0085EAFBD13F47A6}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {

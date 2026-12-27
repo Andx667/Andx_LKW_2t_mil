@@ -1,0 +1,17 @@
+GenericEntity {
+ ID "0FB14CB4E61074E2"
+ components {
+  ParametricMaterialInstanceComponent "{4D690B2BA471F9C8}" {
+   EmissiveMultiplier 0
+   UseUserParamAlpha 0
+   ApplyPropertiesWhenMeshChanged 1
+  }
+  MeshObject "{D9317719DB59E967}" {
+   Object "{D3A75EFEBBC7E255}Assets/Vehicles/Wheeled/Unimog/Lights/Unimog_Light_Warn_Blink.xob"
+  }
+  Hierarchy "{75B62575EFC70826}" {
+  }
+  Andx_UnimogPartComponent "{DE22F112A273948C}" {
+  }
+ }
+}

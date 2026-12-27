@@ -1,0 +1,17 @@
+GenericEntity {
+ ID "24DE9333DB0A7C4C"
+ components {
+  ParametricMaterialInstanceComponent "{E0A9A516EEA72634}" {
+   EmissiveMultiplier 0
+   UseUserParamAlpha 0
+   ApplyPropertiesWhenMeshChanged 1
+  }
+  MeshObject "{0DD271DF0CDA653E}" {
+   Object "{C61FDDF74FC682DC}Assets/Vehicles/Wheeled/Unimog/Lights/Unimog_Light_Warn_Battery.xob"
+  }
+  Hierarchy "{B452E71A681F2336}" {
+  }
+  Andx_UnimogPartComponent "{FD0E5C7EA6FCDE29}" {
+  }
+ }
+}

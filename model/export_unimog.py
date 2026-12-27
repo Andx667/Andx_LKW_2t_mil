@@ -18,7 +18,7 @@ def bb(n): return [(min(v.co[i] for v in MESH[n].vertices), max(v.co[i] for v in
 
 # colours of the parts that are not painted; the order must match WHAT in make_surfaces.py
 SWATCH = ('Rubber', 'Dark_Steel', 'Plate_White', 'Light_Blue', 'Lamp', 'Light_Red', 'Light_Orange', 'Chrome', 'Alu', 'Seat', 'Pad', 'Lining', 'Mat_Brown', 'Mat', 'Flap_Blue', 'Button_Yellow', 'Pack', 'Headlining', 'Brass', 'Inside', 'Frame_White', 'Floor_Grey', 'Vinyl_Brown', 'Stretcher_Cloth', 'Blanket', 'Tape_Blue', 'Lever_Orange', 'Extinguisher', 'Blind', 'Emblem_White', 'Mirror_Glass', 'Convoy_Tan'); PAINT = 40
-PICTURE = re.compile(r'(Glass|Dials|Emblem|Net|Number_Plate|Plate_Digit\d|Sign_\w+)$')      # materials with a picture of their own, not on the sheets
+PICTURE = re.compile(r'(Glass(_Blue)?|Dials|Emblem|Net|Number_Plate|Plate_Digit\d|Sign_\w+)$')      # materials with a picture of their own, not on the sheets
 STEEL_PAINTED = re.compile(r'(Snorkel_(?!Bolts|Clamp)|Hinges|Body_(Hinge|Knuckle|Catch|Hook|Bracket)|KDoor_(Strap|Knuckle)|KDoor_Side_Strap|Tank|Bumper_Arm|Rear_Fender_Stay|Radiator_Guard|Door_Lock|Hitch_Plate|Rear_(Plate|Socket)_|Emblem_Plate)')      # modelled as steel, painted like what they sit on (036, 070, 162)
 GREEN = re.compile(r'(Rim|Hub|Battery_|Step_|KStep_|KSide_|Body_(Step|Can)|Room_|KDoor_(Boards|Overlap|Lip)|Hitch_)')      # painted, but never in camouflage
 ROOMY = ('Inside', 'Floor_Grey')      # inside of the shell of the box
@@ -28,7 +28,7 @@ def sheet(n, m): return 'Truck' if O[n].get('part', 'truck') == 'wheel' else ('C
 INSIDE = re.compile(r'(In_|Room_|Door_In_|Steering_|Needle_)')      # seen only from near by: falls away earlier
 (tx0, tx1), (y0, y1), (z0, z1) = bb('Tyre_R1'); TX, AXLE, RADIUS = (round((a + b) / 2, 3) for a, b in ((tx0, tx1), (y0, y1), (z0, z1)))
 NEEDLES = ('Needle_Speed', 'Needle_Rpm', 'Needle_Tank', 'Needle_Temp')      # each turns about the axis out of the panel
-LEAVES = {'krkw_door_l': 'Unimog_KrKw_Door_L', 'krkw_door_r': 'Unimog_KrKw_Door_R', 'krkw_door_side': 'Unimog_KrKw_Door_Side', 'krkw_step_rear': 'Unimog_KrKw_Step_Rear', 'krkw_step_side': 'Unimog_KrKw_Step_Side'}      # moving parts of the medical box: models of their own on a bone of the truck
+LEAVES = {'krkw_door_l': 'Unimog_KrKw_Door_L', 'krkw_door_r': 'Unimog_KrKw_Door_R', 'krkw_door_side': 'Unimog_KrKw_Door_Side', 'krkw_step_rear': 'Unimog_KrKw_Step_Rear', 'krkw_step_side': 'Unimog_KrKw_Step_Side', **{f'krkw_{k.lower()}_{s.lower()}': f'Unimog_KrKw_{k}_{s}' for k in ('Carrier', 'Lying', 'Seats') for s in 'LR'}}      # moving parts of the medical box: models of their own on a bone of the truck
 BONES = [('v_root', None, Matrix()), ('v_body', 'v_root', T((0, 0, 1))), ('v_door_l01', 'v_body', T(P['door_l'])), ('v_door_r01', 'v_body', T(P['door_r'])), ('v_steering_wheel', 'v_body', O['Steering_Rim'].matrix_world.copy())] + [('v_' + n.lower(), 'v_body', O[n].matrix_world.copy()) for n in NEEDLES] + [('v_' + n, 'v_body', T(P[n])) for n in LEAVES]
 for i, y in enumerate((AXLE, -AXLE), 1):
     for s, side in ((-1, 'l'), (1, 'r')):
@@ -108,7 +108,7 @@ def lod(name, parts, k, col, arm=None, inv=Matrix(), only=None):
         sw[p.index].value = PAINT if painted else SWATCH.index(m) if m in SWATCH else 0; z = only or (m if PICTURE.match(m) else ('Paint_' if painted else 'Parts_') + s)
         if z not in final: final.append(z)
         new.append(final.index(z))
-        for l, c in zip(p.loop_indices, at): u[l].uv = (c[i] / 2.5, c[j] / 2.5) if only else drawn[l] if drawn and PICTURE.match(m) and m != 'Glass' else f(back @ c); w[l].uv = (c[i], c[j])
+        for l, c in zip(p.loop_indices, at): u[l].uv = (c[i] / 2.5, c[j] / 2.5) if only else drawn[l] if drawn and PICTURE.match(m) and not m.startswith('Glass') else f(back @ c); w[l].uv = (c[i], c[j])
     me.materials.clear()
     for z in final: me.materials.append(material(z))
     me.polygons.foreach_set('material_index', new); bpy.ops.object.shade_smooth_by_angle(angle=math.radians(35))

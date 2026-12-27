@@ -1,0 +1,13 @@
+MatPBRBasicGlass {
+ Color 0.01 0.06 0.75 1
+ ZWrite 0
+ Sort translucent
+ CastShadow 0
+ Cull none
+ AlphaMul 0.55
+ BlendMode AlphaBlend
+ RoughnessScale 0.1
+ DielectricReflectance 0.05
+ FresnelPower 1.7
+ FresnelBias 0.1
+}

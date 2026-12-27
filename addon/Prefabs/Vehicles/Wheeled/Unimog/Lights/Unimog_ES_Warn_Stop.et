@@ -1,0 +1,17 @@
+GenericEntity {
+ ID "15442FB607F2EA12"
+ components {
+  ParametricMaterialInstanceComponent "{2D4C27C9F8B55D22}" {
+   EmissiveMultiplier 0
+   UseUserParamAlpha 0
+   ApplyPropertiesWhenMeshChanged 1
+  }
+  MeshObject "{0A37052A4713CF32}" {
+   Object "{93E6BA17C16480C4}Assets/Vehicles/Wheeled/Unimog/Lights/Unimog_Light_Warn_Stop.xob"
+  }
+  Hierarchy "{CAA219F6B6367CBF}" {
+  }
+  Andx_UnimogPartComponent "{292EF6EAE7A2AEDA}" {
+  }
+ }
+}

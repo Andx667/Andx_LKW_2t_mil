@@ -14,6 +14,10 @@ MetaFileClass {
      SourceMaterial "Glass"
      AssignedMaterial "{16B556BDCDD8A460}Assets/Vehicles/Wheeled/Unimog/Data/Glass.emat"
     }
+    MaterialAssignClass "{10D80DFDF2424F50}" {
+     SourceMaterial "Glass_Blue"
+     AssignedMaterial "{EF13FE42B9848AF9}Assets/Vehicles/Wheeled/Unimog/Data/Glass_Blue.emat"
+    }
     MaterialAssignClass "{95CE237D9458293D}" {
      SourceMaterial "Net"
      AssignedMaterial "{173278D20F39FD51}Assets/Vehicles/Wheeled/Unimog/Data/Net.emat"
@@ -33,21 +37,6 @@ MetaFileClass {
     MaterialAssignClass "{10A4915BAD17AAE8}" {
      SourceMaterial "Parts_Room"
      AssignedMaterial "{02B060634D649749}Assets/Vehicles/Wheeled/Unimog/Data/Parts_Room.emat"
-    }
-    MaterialAssignClass "{6B373D5400094E87}" {
-     SourceMaterial "DefaultGeneratedMaterial"
-     AssignedMaterial "{64C595986A6DFDCE}system/materials/meshObjectDefault.emat"
-    }
-   }
-   VolumeParams {
-    VolumeParam BOXVOL_Box {
-     Lerp 0
-     Ev 0
-     FarEvBias 0
-    }
-   }
-   MeshParams {
-    MeshParam Unimog_Body_KrKw {
     }
    }
    GeometryParams {
@@ -190,9 +179,6 @@ MetaFileClass {
    }
    Common TXOCommonClass "{8AD702C2EE8714AE}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
    }
-   ApplicationVendor "Blender Foundation"
-   ApplicationName "Blender (stable FBX IO)"
-   ApplicationVersion "5.3.1"
   }
   FBXResourceClass XBOX_ONE : PC {
    Common TXOCommonClass "{90330B40D0DE601F}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {

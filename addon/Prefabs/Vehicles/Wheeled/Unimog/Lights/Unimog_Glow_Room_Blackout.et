@@ -1,0 +1,16 @@
+GenericEntity {
+ ID "14991CF6F8FE2147"
+ components {
+  MeshObject "{53937D67FC10C483}" {
+   Object "{32262D923212A135}Assets/Vehicles/Wheeled/Unimog/Lights/Unimog_Glow_Room.xob"
+   Materials {
+    MaterialAssignClass "{A68D31CD87FD9364}" {
+     SourceMaterial "Room_Glow"
+     AssignedMaterial "{0916190DA6B36A44}Assets/Vehicles/Wheeled/Unimog/Lights/Data/Lamp_Room_Blackout.emat"
+    }
+   }
+  }
+  Hierarchy "{8D73289ADF1EA78C}" {
+  }
+ }
+}

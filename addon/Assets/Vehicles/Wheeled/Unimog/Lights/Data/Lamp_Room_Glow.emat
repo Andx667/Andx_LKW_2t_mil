@@ -1,0 +1,9 @@
+MatPBRBasic {
+ Color 1 0.95 0.86 1
+ Emissive 1 0.95 0.86 0
+ EmissiveLV 4
+ EmissiveAbsoluteLV 0
+ RoughnessScale 0.2
+ DisableInteriorProbes 0
+ DisablePriorityProbes 0
+}

@@ -1,0 +1,17 @@
+GenericEntity {
+ ID "696C6238A03CD1AB"
+ components {
+  ParametricMaterialInstanceComponent "{057CAAACBB17267B}" {
+   EmissiveMultiplier 0
+   UseUserParamAlpha 0
+   ApplyPropertiesWhenMeshChanged 1
+  }
+  MeshObject "{856E4A224448DE2A}" {
+   Object "{F707A98E5ECC5B54}Assets/Vehicles/Wheeled/Unimog/Lights/Unimog_Light_Convoy.xob"
+  }
+  Hierarchy "{1B6C54F783C96ECF}" {
+  }
+  Andx_UnimogPartComponent "{8DA71CF24E9B92EC}" {
+  }
+ }
+}

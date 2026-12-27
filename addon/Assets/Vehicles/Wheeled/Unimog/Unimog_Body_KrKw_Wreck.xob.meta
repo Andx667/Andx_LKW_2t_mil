@@ -11,10 +11,6 @@ MetaFileClass {
      AssignedMaterial "{A515482206537431}Assets/Vehicles/Wheeled/Unimog/Data/Wreck_Burnt.emat"
     }
    }
-   MeshParams {
-    MeshParam Unimog_Body_KrKw_Wreck {
-    }
-   }
    GeometryParams {
     GeometryParam UCX_FG_Floor {
      LayerPreset "FireGeo"
@@ -115,9 +111,6 @@ MetaFileClass {
    }
    Common TXOCommonClass "{D4F5D024B828CD17}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
    }
-   ApplicationVendor "Blender Foundation"
-   ApplicationName "Blender (stable FBX IO)"
-   ApplicationVersion "5.3.1"
   }
   FBXResourceClass XBOX_ONE : PC {
    Common TXOCommonClass "{AB2F2D411247017C}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {

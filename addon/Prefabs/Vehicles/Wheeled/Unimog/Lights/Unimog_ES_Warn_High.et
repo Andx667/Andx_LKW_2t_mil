@@ -1,0 +1,17 @@
+GenericEntity {
+ ID "5C08623466980A8E"
+ components {
+  ParametricMaterialInstanceComponent "{8AE03460E463B605}" {
+   EmissiveMultiplier 0
+   UseUserParamAlpha 0
+   ApplyPropertiesWhenMeshChanged 1
+  }
+  MeshObject "{53B837000CFE5ECC}" {
+   Object "{40FB77A57C97F18C}Assets/Vehicles/Wheeled/Unimog/Lights/Unimog_Light_Warn_High.xob"
+  }
+  Hierarchy "{F864B45915D15F1A}" {
+  }
+  Andx_UnimogPartComponent "{BBCF2B2D1D0E5FBB}" {
+  }
+ }
+}

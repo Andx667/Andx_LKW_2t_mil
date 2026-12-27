@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{12563DF6A8598FB9}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_supplies.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

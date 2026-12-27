@@ -51,10 +51,6 @@ MetaFileClass {
      AssignedMaterial "{44DCCD2AD90F74DB}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Symbol_MedicalCentre.emat"
     }
    }
-   MeshParams {
-    MeshParam Unimog_KrKw_Door_L {
-    }
-   }
    GeometryParams {
     GeometryParam UTM_FG_Leaf {
      LayerPreset "FireGeo"
@@ -67,9 +63,6 @@ MetaFileClass {
    }
    Common TXOCommonClass "{5849CDCFAA9C09C3}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
    }
-   ApplicationVendor "Blender Foundation"
-   ApplicationName "Blender (stable FBX IO)"
-   ApplicationVersion "5.3.1"
   }
   FBXResourceClass XBOX_ONE : PC {
    Common TXOCommonClass "{23789486C04DF670}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {

@@ -46,7 +46,7 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
    }
    CompartmentSlots {
     SCR_PatientCompartmentSlot Patient_l_low : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
-     CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
+     CompartmentAction Andx_UnimogGetInAction "{5086CC2FCCAA457D}" {
       ParentContextList {
        "door_rear"
       }
@@ -95,7 +95,7 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
      }
     }
     SCR_PatientCompartmentSlot Patient_r_low : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
-     CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
+     CompartmentAction Andx_UnimogGetInAction "{5086CC2FCCAA457D}" {
       ParentContextList {
        "door_rear"
       }
@@ -144,7 +144,7 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
      }
     }
     SCR_PatientCompartmentSlot Patient_l_high : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
-     CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
+     CompartmentAction Andx_UnimogGetInAction "{5086CC2FCCAA457D}" {
       ParentContextList {
        "door_rear"
       }
@@ -193,7 +193,7 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
      }
     }
     SCR_PatientCompartmentSlot Patient_r_high : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
-     CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
+     CompartmentAction Andx_UnimogGetInAction "{5086CC2FCCAA457D}" {
       ParentContextList {
        "door_rear"
       }
@@ -242,7 +242,7 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
      }
     }
     SCR_DoctorCompartmentSlot Doctor : "{947BA1327F79D513}Prefabs/Vehicles/Wheeled/M998/Configs/MedicCompartment_M997.conf" {
-     CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
+     CompartmentAction Andx_UnimogGetInAction "{5086CC2FCCAA457D}" {
       ParentContextList {
        "door_rear" "door_side"
       }
@@ -279,6 +279,288 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
      BaseCoverage 0.3
      m_iCompartmentSection 1
     }
+    CargoCompartmentSlot Bench_l_0 : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
+     CompartmentAction Andx_UnimogGetInAction "{5086CC2FCCAA457D}" {
+      ParentContextList {
+       "door_rear" "door_side"
+      }
+     }
+     GetOutAction Andx_UnimogGetOutAction "{B74F5BEF86F864FF}" {
+      ParentContextList {
+       "door_rear_int" "door_side_int"
+      }
+      UIInfo SCR_ActionUIInfo "{977AC25AAD5C5D42}" : "{6B098766DC92FCA3}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/ActionUIInfo_GetOut.conf" {
+       Name "#AR-UserAction_GetOut"
+       m_sIconName "getOutCommand"
+      }
+      Duration 0
+      VisibilityRange 6
+     }
+     SwitchSeatAction Andx_UnimogSwitchSeatAction "{509D56665850650D}" {
+      ParentContextList {
+       "over_Bench_l_0"
+      }
+     }
+     AdditionalActions {
+      SCR_RemoveCasualtyUserAction "{5D528255CC646B68}" {
+       ParentContextList {
+        "over_Bench_l_0"
+       }
+      }
+      SCR_RemoveCasualtyUserAction "{61089D5E00C44348}" {
+       ParentContextList {
+        "door_rear"
+       }
+      }
+     }
+     PassengerPositionInfo EntitySlotInfo "{699366C6D607AD06}" {
+      PivotID "v_root"
+      Offset -0.64 1.607 -2.25
+      Angles 0 90 0
+     }
+     SkipCharacterDoorAnimationsFromSeat 1
+     SeatType 4
+     DoorInfoList {
+      2 3
+     }
+     BaseCoverage 0.3
+     m_iCompartmentSection 1
+    }
+    CargoCompartmentSlot Bench_l_1 : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
+     CompartmentAction Andx_UnimogGetInAction "{5086CC2FCCAA457D}" {
+      ParentContextList {
+       "door_rear" "door_side"
+      }
+     }
+     GetOutAction Andx_UnimogGetOutAction "{3B60587D25E6891B}" {
+      ParentContextList {
+       "door_rear_int" "door_side_int"
+      }
+      UIInfo SCR_ActionUIInfo "{AA27A15E0966A4EF}" : "{6B098766DC92FCA3}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/ActionUIInfo_GetOut.conf" {
+       Name "#AR-UserAction_GetOut"
+       m_sIconName "getOutCommand"
+      }
+      Duration 0
+      VisibilityRange 6
+     }
+     SwitchSeatAction Andx_UnimogSwitchSeatAction "{509D56665850650D}" {
+      ParentContextList {
+       "over_Bench_l_1"
+      }
+     }
+     AdditionalActions {
+      SCR_RemoveCasualtyUserAction "{5D528255CC646B68}" {
+       ParentContextList {
+        "over_Bench_l_1"
+       }
+      }
+      SCR_RemoveCasualtyUserAction "{61089D5E00C44348}" {
+       ParentContextList {
+        "door_rear"
+       }
+      }
+     }
+     PassengerPositionInfo EntitySlotInfo "{699366C6D607AD06}" {
+      PivotID "v_root"
+      Offset -0.64 1.607 -1.7
+      Angles 0 90 0
+     }
+     SkipCharacterDoorAnimationsFromSeat 1
+     SeatType 4
+     DoorInfoList {
+      2 3
+     }
+     BaseCoverage 0.3
+     m_iCompartmentSection 1
+    }
+    CargoCompartmentSlot Bench_l_2 : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
+     CompartmentAction Andx_UnimogGetInAction "{5086CC2FCCAA457D}" {
+      ParentContextList {
+       "door_rear" "door_side"
+      }
+     }
+     GetOutAction Andx_UnimogGetOutAction "{2A6FCF94EEC8187C}" {
+      ParentContextList {
+       "door_rear_int" "door_side_int"
+      }
+      UIInfo SCR_ActionUIInfo "{E1D62C7D182FD1AD}" : "{6B098766DC92FCA3}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/ActionUIInfo_GetOut.conf" {
+       Name "#AR-UserAction_GetOut"
+       m_sIconName "getOutCommand"
+      }
+      Duration 0
+      VisibilityRange 6
+     }
+     SwitchSeatAction Andx_UnimogSwitchSeatAction "{509D56665850650D}" {
+      ParentContextList {
+       "over_Bench_l_2"
+      }
+     }
+     AdditionalActions {
+      SCR_RemoveCasualtyUserAction "{5D528255CC646B68}" {
+       ParentContextList {
+        "over_Bench_l_2"
+       }
+      }
+      SCR_RemoveCasualtyUserAction "{61089D5E00C44348}" {
+       ParentContextList {
+        "door_rear"
+       }
+      }
+     }
+     PassengerPositionInfo EntitySlotInfo "{699366C6D607AD06}" {
+      PivotID "v_root"
+      Offset -0.64 1.607 -1.15
+      Angles 0 90 0
+     }
+     SkipCharacterDoorAnimationsFromSeat 1
+     SeatType 4
+     DoorInfoList {
+      2 3
+     }
+     BaseCoverage 0.3
+     m_iCompartmentSection 1
+    }
+    CargoCompartmentSlot Bench_r_0 : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
+     CompartmentAction Andx_UnimogGetInAction "{5086CC2FCCAA457D}" {
+      ParentContextList {
+       "door_rear" "door_side"
+      }
+     }
+     GetOutAction Andx_UnimogGetOutAction "{0114A47358B8BE4B}" {
+      ParentContextList {
+       "door_rear_int" "door_side_int"
+      }
+      UIInfo SCR_ActionUIInfo "{A19F280F173D1EA1}" : "{6B098766DC92FCA3}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/ActionUIInfo_GetOut.conf" {
+       Name "#AR-UserAction_GetOut"
+       m_sIconName "getOutCommand"
+      }
+      Duration 0
+      VisibilityRange 6
+     }
+     SwitchSeatAction Andx_UnimogSwitchSeatAction "{509D56665850650D}" {
+      ParentContextList {
+       "over_Bench_r_0"
+      }
+     }
+     AdditionalActions {
+      SCR_RemoveCasualtyUserAction "{5D528255CC646B68}" {
+       ParentContextList {
+        "over_Bench_r_0"
+       }
+      }
+      SCR_RemoveCasualtyUserAction "{61089D5E00C44348}" {
+       ParentContextList {
+        "door_rear"
+       }
+      }
+     }
+     PassengerPositionInfo EntitySlotInfo "{699366C6D607AD06}" {
+      PivotID "v_root"
+      Offset 0.64 1.607 -2.25
+      Angles 0 -90 0
+     }
+     SkipCharacterDoorAnimationsFromSeat 1
+     SeatType 4
+     DoorInfoList {
+      2 3
+     }
+     BaseCoverage 0.3
+     m_iCompartmentSection 1
+    }
+    CargoCompartmentSlot Bench_r_1 : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
+     CompartmentAction Andx_UnimogGetInAction "{5086CC2FCCAA457D}" {
+      ParentContextList {
+       "door_rear" "door_side"
+      }
+     }
+     GetOutAction Andx_UnimogGetOutAction "{DE9CCDA4F6848D4E}" {
+      ParentContextList {
+       "door_rear_int" "door_side_int"
+      }
+      UIInfo SCR_ActionUIInfo "{8532908B20F6FA08}" : "{6B098766DC92FCA3}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/ActionUIInfo_GetOut.conf" {
+       Name "#AR-UserAction_GetOut"
+       m_sIconName "getOutCommand"
+      }
+      Duration 0
+      VisibilityRange 6
+     }
+     SwitchSeatAction Andx_UnimogSwitchSeatAction "{509D56665850650D}" {
+      ParentContextList {
+       "over_Bench_r_1"
+      }
+     }
+     AdditionalActions {
+      SCR_RemoveCasualtyUserAction "{5D528255CC646B68}" {
+       ParentContextList {
+        "over_Bench_r_1"
+       }
+      }
+      SCR_RemoveCasualtyUserAction "{61089D5E00C44348}" {
+       ParentContextList {
+        "door_rear"
+       }
+      }
+     }
+     PassengerPositionInfo EntitySlotInfo "{699366C6D607AD06}" {
+      PivotID "v_root"
+      Offset 0.64 1.607 -1.7
+      Angles 0 -90 0
+     }
+     SkipCharacterDoorAnimationsFromSeat 1
+     SeatType 4
+     DoorInfoList {
+      2 3
+     }
+     BaseCoverage 0.3
+     m_iCompartmentSection 1
+    }
+    CargoCompartmentSlot Bench_r_2 : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
+     CompartmentAction Andx_UnimogGetInAction "{5086CC2FCCAA457D}" {
+      ParentContextList {
+       "door_rear" "door_side"
+      }
+     }
+     GetOutAction Andx_UnimogGetOutAction "{B4CCFF4DFD3EA242}" {
+      ParentContextList {
+       "door_rear_int" "door_side_int"
+      }
+      UIInfo SCR_ActionUIInfo "{B5D947FDF0CB3D0E}" : "{6B098766DC92FCA3}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/ActionUIInfo_GetOut.conf" {
+       Name "#AR-UserAction_GetOut"
+       m_sIconName "getOutCommand"
+      }
+      Duration 0
+      VisibilityRange 6
+     }
+     SwitchSeatAction Andx_UnimogSwitchSeatAction "{509D56665850650D}" {
+      ParentContextList {
+       "over_Bench_r_2"
+      }
+     }
+     AdditionalActions {
+      SCR_RemoveCasualtyUserAction "{5D528255CC646B68}" {
+       ParentContextList {
+        "over_Bench_r_2"
+       }
+      }
+      SCR_RemoveCasualtyUserAction "{61089D5E00C44348}" {
+       ParentContextList {
+        "door_rear"
+       }
+      }
+     }
+     PassengerPositionInfo EntitySlotInfo "{699366C6D607AD06}" {
+      PivotID "v_root"
+      Offset 0.64 1.607 -1.15
+      Angles 0 -90 0
+     }
+     SkipCharacterDoorAnimationsFromSeat 1
+     SeatType 4
+     DoorInfoList {
+      2 3
+     }
+     BaseCoverage 0.3
+     m_iCompartmentSection 1
+    }
    }
   }
   SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
@@ -287,12 +569,105 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
     m_aAuthoredLabels + {
      TRAIT_MEDICAL
     }
+    m_Image "{531ACC0DCD4A54F2}UI/Textures/EditorPreviews/Unimog/Unimog_KrKw.edds"
+    m_EntityBudgetCost {
+     SCR_EntityBudgetValue "{5EDC86E4AF8908B6}" {
+      m_Value 185
+     }
+    }
    }
+  }
+  Andx_UnimogSeatingComponent "{4E3CFA0B843B15DF}" {
+  }
+  Andx_UnimogAmbulanceComponent "{29F0515CEFA0E670}" {
+   m_aRearDoors {
+    "Unimog_KrKw_Door_L" "Unimog_KrKw_Door_R" "Unimog_KrKw_Step_Rear"
+   }
+   m_aSideDoor {
+    "Unimog_KrKw_Door_Side" "Unimog_KrKw_Step_Side"
+   }
+  }
+  SCR_UniversalInventoryStorageComponent "{5916C58171230A92}" {
+   Attributes SCR_ItemAttributeCollection "{5916C58172622508}" {
+    ItemDisplayName SCR_InventoryUIInfo "{5916C5816FDAFC22}" {
+     Name "#AR-Inventory_Trunk"
+     m_aItemHints {
+      SCR_SupplyAvailableItemHintUIInfo "{206ED8AC19E95232}" : "{B7797523D7C78623}Configs/Inventory/ItemHints/SupplyAvailable_ItemHint.conf" {
+      }
+     }
+    }
+   }
+   UseCapacityCoefficient 0
+   MaxCumulativeVolume 100000
+   m_fMaxWeight 870
+  }
+  SCR_ResourceComponent "{FB0429FD9599C5A3}" {
+   m_aContainers {
+    SCR_ResourceContainer "{5A6ACC3815650148}" {
+     m_eResourceRights FACTION
+     m_eStorageType CARGO_VEHICLE
+    }
+   }
+   m_aEncapsulators {
+    SCR_ResourceEncapsulator "{0D63E56C017483BE}" {
+     m_sDebugName "Encapsulator - Unimog"
+     m_eResourceRights ALL
+     m_ContainerQueue SCR_ResourceEncapsulatorContainerQueue "{401327EC14F85375}" : "{F214C17E1F29E70A}Configs/Resources/Supplies/ContainerQueues/Encapsulator/Queue_Encapsulator_Vehicle.conf" {
+     }
+    }
+   }
+   m_aConsumers {
+    SCR_ResourceConsumer "{CDF48CC77930E3C6}" : "{2AAF7114BB83B5E8}Configs/Resources/Supplies/Consumers/Generic/Consumer_Vehicle.conf" {
+    }
+    SCR_ResourceConsumer "{C188AB17AE6EB248}" : "{4126DC9D9F44E513}Configs/Resources/Supplies/Consumers/Consumer_VehicleLoad.conf" {
+    }
+    SCR_ResourceConsumer "{47562F4DFCE27413}" : "{3FF0B8C036F14239}Configs/Resources/Supplies/Consumers/Consumer_VehicleUnload.conf" {
+    }
+   }
+   m_aGenerators {
+    SCR_ResourceGenerator "{5630B7BFC254BD33}" : "{48782547A13061E2}Configs/Resources/Supplies/Generators/Generator_VehicleLoad.conf" {
+    }
+    SCR_ResourceGenerator "{9EE19BD907449023}" : "{F8496BD9E1CE43B3}Configs/Resources/Supplies/Generators/Generator_VehicleUnload.conf" {
+    }
+   }
+  }
+  Andx_UnimogLampsComponent "{1DF8CB52BB77870B}" {
+   m_aBeacons {
+    Andx_UnimogBeacon "{3408E34AE6C5D132}" {
+     m_vPlace -0.64 2.684 1.36
+     m_fPhase 0
+     m_fPace 108
+    }
+    Andx_UnimogBeacon "{9195CC8B28F24741}" {
+     m_vPlace 0.66 2.684 1.36
+     m_fPhase 140
+     m_fPace 113
+    }
+    Andx_UnimogBeacon "{DD8D932E623F8C32}" {
+     m_vPlace 0 2.879 -2.8
+     m_fPhase 250
+     m_fPace 104
+    }
+   }
+   m_sDome "{76DF4A5D11C53700}Prefabs/Vehicles/Wheeled/Unimog/Lights/Unimog_Glow_Dome.et"
+   m_sBeam "{86AFA05379A2518E}Prefabs/Vehicles/Wheeled/Unimog/Lights/Unimog_Glow_Beam.et"
+   m_sReflector "{680294E998622748}Prefabs/Vehicles/Wheeled/Unimog/Lights/Unimog_Glow_Reflector.et"
+   m_sRoomWhite "{1B0A0F8C5E57713F}Prefabs/Vehicles/Wheeled/Unimog/Lights/Unimog_Glow_Room.et"
+   m_sRoomBlackout "{14991CF6F8FE2147}Prefabs/Vehicles/Wheeled/Unimog/Lights/Unimog_Glow_Room_Blackout.et"
+   m_vLampFront 0 2.646 -0.15
+   m_vLampRear 0 2.646 -2.42
   }
   SlotManagerComponent "{55BCE45E438E4CFF}" {
    Slots {
     RegisteringComponentSlotInfo Body {
      Prefab "{D5B80A98D15FA82C}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_body_krkw.et"
+    }
+    RegisteringComponentSlotInfo Supplies {
+     Prefab "{12563DF6A8598FB9}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_supplies.et"
+    }
+    RegisteringComponentSlotInfo Arsenal {
+     Prefab "{65F17676960CBF58}Prefabs/Vehicles/Core/VirtualSlots/Ambulance_VirtualArsenalSlot.et"
+     DisablePhysicsInteraction 1
     }
     EntitySlotInfo KrKw_Door_L {
      PivotID "v_krkw_door_l"
@@ -313,6 +688,30 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
     EntitySlotInfo KrKw_Step_Side {
      PivotID "v_krkw_step_side"
      Prefab "{9244C562A3CEBC47}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_KrKw_Step_Side.et"
+    }
+    EntitySlotInfo KrKw_Carrier_L {
+     PivotID "v_krkw_carrier_l"
+     Prefab "{9E5FCAA596D64A08}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_KrKw_Carrier_L.et"
+    }
+    EntitySlotInfo KrKw_Carrier_R {
+     PivotID "v_krkw_carrier_r"
+     Prefab "{6CF67CEF36E92118}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_KrKw_Carrier_R.et"
+    }
+    EntitySlotInfo KrKw_Lying_L {
+     PivotID "v_krkw_lying_l"
+     Prefab "{CCBE6C949D937F99}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_KrKw_Lying_L.et"
+    }
+    EntitySlotInfo KrKw_Lying_R {
+     PivotID "v_krkw_lying_r"
+     Prefab "{EBE715242F0DEE3F}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_KrKw_Lying_R.et"
+    }
+    EntitySlotInfo KrKw_Seats_L {
+     PivotID "v_krkw_seats_l"
+     Prefab "{B31CCFAA23CD8886}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_KrKw_Seats_L.et"
+    }
+    EntitySlotInfo KrKw_Seats_R {
+     PivotID "v_krkw_seats_r"
+     Prefab "{71A2EF925EF25C0C}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_KrKw_Seats_R.et"
     }
    }
   }
@@ -354,6 +753,15 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
       Offset 1.0 1.75 -0.16
      }
      Radius 0.5
+     Omnidirectional 1
+    }
+    UserActionContext "{54D62527E437ADE7}" {
+     ContextName "room_light"
+     Position PointInfo "{30A5F97109459A89}" {
+      PivotID "v_root"
+      Offset 0.95 2.0 -2.65
+     }
+     Radius 0.3
      Omnidirectional 1
     }
     UserActionContext "{A7834178F01B5C72}" {
@@ -401,6 +809,78 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
      Radius 0.3
      Omnidirectional 1
     }
+    UserActionContext "{944F05366AAAF3BB}" {
+     ContextName "over_Bench_l_0"
+     Position PointInfo "{97D5B6050BFF45F7}" {
+      PivotID "v_root"
+      Offset -0.64 1.92 -2.25
+     }
+     Radius 0.3
+     Omnidirectional 1
+    }
+    UserActionContext "{26CC6EC5820316C2}" {
+     ContextName "over_Bench_l_1"
+     Position PointInfo "{9215081AD5715708}" {
+      PivotID "v_root"
+      Offset -0.64 1.92 -1.7
+     }
+     Radius 0.3
+     Omnidirectional 1
+    }
+    UserActionContext "{4FD14D2020BFBC1D}" {
+     ContextName "over_Bench_l_2"
+     Position PointInfo "{49DBB133266AA445}" {
+      PivotID "v_root"
+      Offset -0.64 1.92 -1.15
+     }
+     Radius 0.3
+     Omnidirectional 1
+    }
+    UserActionContext "{7BCEE8D25ADC67BA}" {
+     ContextName "over_Bench_r_0"
+     Position PointInfo "{5649F26A1049D894}" {
+      PivotID "v_root"
+      Offset 0.64 1.92 -2.25
+     }
+     Radius 0.3
+     Omnidirectional 1
+    }
+    UserActionContext "{5F0857D211D55963}" {
+     ContextName "over_Bench_r_1"
+     Position PointInfo "{5BA5C88702BDAEDA}" {
+      PivotID "v_root"
+      Offset 0.64 1.92 -1.7
+     }
+     Radius 0.3
+     Omnidirectional 1
+    }
+    UserActionContext "{6B147ADF37AD9CC6}" {
+     ContextName "over_Bench_r_2"
+     Position PointInfo "{14B901BCE88B5591}" {
+      PivotID "v_root"
+      Offset 0.64 1.92 -1.15
+     }
+     Radius 0.3
+     Omnidirectional 1
+    }
+    UserActionContext "{0F540EE08EC79D5B}" {
+     ContextName "seating_l"
+     Position PointInfo "{5DFF55BB60E0D6C3}" {
+      PivotID "v_root"
+      Offset -0.7 1.72 -2.78
+     }
+     Radius 0.35
+     Omnidirectional 1
+    }
+    UserActionContext "{67B30905D5DBC9B0}" {
+     ContextName "seating_r"
+     Position PointInfo "{E78ED4D49DDCA158}" {
+      PivotID "v_root"
+      Offset 0.7 1.72 -2.78
+     }
+     Radius 0.35
+     Omnidirectional 1
+    }
    }
    additionalActions {
     Andx_UnimogSignalAction "{1BB42313FA1AEEC0}" {
@@ -426,6 +906,51 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
      }
      m_sTextOn "Open side door"
      m_sTextOff "Close side door"
+    }
+    SCR_ResourceContainerVehicleLoadAction "{462033D39CAACEFE}" : "{A0E53319BFA4E848}Configs/Resources/Supplies/Actions/Supplies_Vehicle_Load.conf" {
+     ParentContextList {
+      "door_rear"
+     }
+     "Sort Priority" 14
+    }
+    SCR_ResourceContainerVehicleUnloadAction "{9B9C40D836AE8DC8}" : "{F10C4B3E2E87F15B}Configs/Resources/Supplies/Actions/Supplies_Vehicle_Unload.conf" {
+     ParentContextList {
+      "door_rear"
+     }
+     "Sort Priority" 15
+    }
+    SCR_OpenVehicleStorageAction "{B827F2ADE094BC9D}" : "{4758882BA3638A5D}Prefabs/Vehicles/Core/Configs/Actions/OpenVehicleStorageAction.conf" {
+     ParentContextList {
+      "door_rear"
+     }
+     "Sort Priority" 16
+    }
+    Andx_UnimogBlueLightsAction "{9113E391F3381D44}" {
+     ParentContextList {
+      "light_switch" "passenger_r_idle"
+     }
+     Duration 0.2
+    }
+    Andx_UnimogSeatingAction "{6ADC9DD0F8648CDD}" {
+     ParentContextList {
+      "seating_l"
+     }
+     Duration 2
+     m_iSide 0
+    }
+    Andx_UnimogSeatingAction "{58F5AC4A161ABAFA}" {
+     ParentContextList {
+      "seating_r"
+     }
+     Duration 2
+     m_iSide 1
+    }
+    Andx_UnimogRoomLightAction "{EF19686A0DE9A2AE}" {
+     ParentContextList {
+      "doctor" "room_light"
+     }
+     Duration 0.2
+     "Sort Priority" 30
     }
    }
   }

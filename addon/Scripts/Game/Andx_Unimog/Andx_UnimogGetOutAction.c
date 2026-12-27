@@ -14,6 +14,10 @@ class Andx_UnimogGetOutAction : SCR_GetOutAction
 		if (!access || !controller || controller.IsUnconscious())
 			return;
 
+		Andx_UnimogAmbulanceComponent ambulance = Andx_UnimogAmbulanceComponent.Get(pOwnerEntity);
+		if (ambulance)
+			ambulance.PassDoor(GetRelevantDoorIndex(pUserEntity));
+
 		access.GetOutVehicle(EGetOutType.TELEPORT, GetRelevantDoorIndex(pUserEntity), ECloseDoorAfterActions.RETURN_TO_PREVIOUS_STATE, false);
 	}
 }

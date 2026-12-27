@@ -39,6 +39,10 @@ class Andx_UnimogSignalAction : ScriptedUserAction
 			return;
 
 		bool open = !IsOpen();
+		Andx_UnimogAmbulanceComponent ambulance = Andx_UnimogAmbulanceComponent.Get(pOwnerEntity);
+		if (ambulance)
+			ambulance.KeepDoor(m_aSignals[0]);
+
 		foreach (string signalName : m_aSignals)
 			Andx_UnimogSignalsComponent.Set(pOwnerEntity.GetRootParent(), signalName, open);
 	}

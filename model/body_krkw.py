@@ -5,7 +5,7 @@ old = names()
 BY, BZ, BX = (-2.900, .340), (1.127, 2.500), 1.120; BFLOOR = 1.172; STRETCHER = {'low': BFLOOR + .36, 'high': BFLOOR + .92}      # surface of the stretchers [212]
 CREAM = mat('Inside', (.62, .57, .44), .6); FRAME_W = mat('Frame_White', (.70, .68, .60), .45); KFLOOR = mat('Floor_Grey', (.20, .21, .21), .8); VINYL = mat('Vinyl_Brown', (.055, .045, .036), .55); CLOTH = mat('Stretcher_Cloth', (.050, .052, .036), .85); BLANKET = mat('Blanket', (.115, .078, .045), .95)
 TAPE = mat('Tape_Blue', (.01, .16, .50), .4); KORANGE = mat('Lever_Orange', (.70, .20, .02), .45); ALU = mat('Alu', (.42, .43, .43), .4); REDX = mat('Extinguisher', (.45, .012, .010), .3); BLIND = mat('Blind', (.72, .76, .76), .4); SIGN_W = mat('Emblem_White', (.75, .75, .73), .6)
-BLUE = bpy.data.materials['Light_Blue']; KS = ((-1, 'L'), (1, 'R'))
+BLUE = bpy.data.materials['Glass_Blue']; KS = ((-1, 'L'), (1, 'R'))
 # ---- shell: sloping hood behind, small bevel in front [070, 036, 160]
 KROOF = lambda x, a=.50, z=2.757: z if abs(x) < a else 2.5 + (BX - abs(x)) / (BX - a) * (z - 2.5)
 kv = [(x, y, z) for y, a, r in ((BY[0], .50, 2.757), (-2.72, .54, 2.830), (.22, .54, 2.830), (BY[1], .50, 2.765)) for x, z in ((BX, BZ[0]), (BX, BZ[1]), (a, r), (-a, r), (-BX, BZ[1]), (-BX, BZ[0]))]
@@ -122,7 +122,7 @@ for s, n in KS:
 old = names(); leaf('KDoor_Side', rect((-.536, .248), (1.152, 2.484), .010), ((-.414, .125), (2.050, 2.400), .075), ((-.455, .165), (1.235, 1.800), .085), 'x', 1.120, -1)
 for z in (1.245, 2.440): strap(f'KDoor_Side_Strap_{z}', 'x', 1.120, 1, .290, -.020, z)
 boxes('KDoor_Side_Clips', [((1.120, 1.132), (y, y + .055), (2.425, 2.435)) for y in (-.36, .03)] + [((1.120, 1.134), (y, y + .016), (1.960, 1.995)) for y in (-.42, .13)], DARK, .11); lathe('KDoor_Side_Boss', [(.026, 1.120), (.026, 1.132), (.014, 1.134), (.014, 1.146)], (0, -.485, 1.856), DARK, 18); tube('KDoor_Side_Handle', bend([(1.140, -.485, 1.856), (1.146, -.455, 1.864), (1.146, -.330, 1.858)], .02), .009, DARK, res=1)
-tube('KDoor_Side_Grip', bend([(1.074, -.47, 1.86), (1.030, -.47, 1.86), (1.030, -.36, 1.90), (1.074, -.36, 1.90)], .015), .008, BLACK, res=1); boxes('KDoor_Side_Basket', [((1.030, 1.036), (y, y + .005), (1.43, 1.66)) for y in [-.30 + .045 * i for i in range(8)]] + [((1.030, 1.036), (-.30, .02), (z, z + .005)) for z in (1.43, 1.655)] + [((1.036, 1.080), (y, y + .005), (z, z + .005)) for y in (-.30, .015) for z in (1.43, 1.655)], FRAME_W, .25); box('KDoor_Side_Label', (1.0725, 1.074), (-.08, .06), (1.87, 1.96), SIGN_W, 0)
+tube('KDoor_Side_Grip', bend([(1.074, -.47, 1.86), (1.030, -.47, 1.86), (1.030, -.36, 1.90), (1.074, -.36, 1.90)], .015), .008, BLACK, res=1); boxes('KDoor_Side_Basket', [((1.030, 1.038), (y, y + .009), (1.43, 1.664)) for y in [-.30 + .045 * i for i in range(8)]] + [((1.030, 1.038), (-.30, .024), (z, z + .009)) for z in (1.43, 1.655)] + [((1.036, 1.080), (y, y + .009), (z, z + .009)) for y in (-.30, .015) for z in (1.43, 1.655)], FRAME_W, .25); box('KDoor_Side_Label', (1.0725, 1.074), (-.08, .06), (1.87, 1.96), SIGN_W, 0)
 part('krkw_door_side', old)
 # ---- steps, stowed. Rear: three treads, lies between floor and frame [046, 146, 436]. Side: a frame that turns down [208, 290, 358]
 old = names(); KX = (.130, .500)
@@ -132,7 +132,8 @@ small(bpy.data.objects['KStep_Rails'], 2); part('krkw_step_rear', old)
 old = names(); boxes('KSide_Arms', [((1.128, 1.140), (y - .012, y + .012), (.785, 1.100)) for y in (KSY[0] + .012, KSY[1] - .012)], GREEN, 2); box('KSide_Tread', (1.050, 1.140), KSY, (1.078, 1.100), GREEN, .004)['size'] = 2; q = []
 for a in (1.075, 1.113): q += [((a, KSY[0] + .044 + i * .046, 1.0785), (0, 0, -1)) for i in range(8)]
 studs('KSide_Rims', q, .015, .004, GREEN, 10, .12); studs('KSide_Holes', [((a, c, z - .0038), n) for (a, c, z), n in q], .010, .0004, BLACK, 10, .12); part('krkw_step_side', old)
-KP = dict(krkw_floor=(0, 0, BFLOOR), krkw_door_l=(-1.140, -2.915, 1.15), krkw_door_r=(1.140, -2.915, 1.15), krkw_door_side=(1.138, .290, 1.15), krkw_step_rear=(.315, -2.870, 1.073), krkw_step_side=(1.134, -.395, .795))
+KP = {f'krkw_{k}_{n.lower()}': (s * (.95 if k == 'carrier' else .70), -1.70, STRETCHER['high'] - .135 if k == 'carrier' else BFLOOR) for s, n in KS for k in ('carrier', 'lying', 'seats')}      # upper carrier with its hinge at the wall; what is there while lying, while seated
+KP.update(krkw_floor=(0, 0, BFLOOR), krkw_door_l=(-1.140, -2.915, 1.15), krkw_door_r=(1.140, -2.915, 1.15), krkw_door_side=(1.138, .290, 1.15), krkw_step_rear=(.315, -2.870, 1.073), krkw_step_side=(1.134, -.395, .795))
 
 # ==== the room. fz = height above its floor
 old = names(); fz = lambda h: BFLOOR + h; slope = lambda x: 2.455 + (1.060 - abs(x)) / .54 * .297 if abs(x) > .52 else 2.752
@@ -184,6 +185,18 @@ for s, n in KS:
     box(f'Room_Backboard_{n}', (s * 1.052, s * 1.036), (-2.58, -.88), (fz(.47), fz(.83)), VINYL, .006)
     for i, y in enumerate((-2.50, -1.93, -1.36)): soft(box(f'Room_Backrest_{n}{i}', (s * 1.036, s * .996), (y, y + .40), (fz(.475), fz(.80)), PAD, .018), .020)
     for i, y in enumerate((-2.42, -2.02, -1.62, -1.22)): box(f'Room_Reel_{n}{i}', (s * 1.055, s * .995), (y - .045, y + .045), (fz(.30), fz(.37)), BLACK, .020); ribbon(f'Room_Reel_Belt_{n}{i}', [(s * 1.01, y, fz(.31)), (s * 1.02, y, fz(.20)), (s * 1.035, y + .01, fz(.13))], .045, (0, 1, 0), BLACK)['size'] = .2; box(f'Room_Reel_Tongue_{n}{i}', (s * 1.040, s * 1.022), (y - .016, y + .036), (fz(.10), fz(.15)), DARK, .004)
+# ---- bench for three, set up while the upper carrier is folded up: tray over the lower carrier, cushion, a pad at each end, the bent tubes hang at the roof [276, 298, 334, 340]
+for s, n in KS:
+    TRAY = fz(.395); q = lambda a, c: (s * a, s * c)
+    boxes(f'Room_Bench_Tray_{n}', [(q(.475, .505), (-2.66, -.74), (TRAY, TRAY + .035)), (q(.930, .960), (-2.66, -.74), (TRAY, TRAY + .035)), *((q(.505, .930), (y - .016, y + .016), (TRAY + .003, TRAY + .030)) for y in (-2.64, -2.0, -1.38, -.76))], ALU)
+    soft(box(f'Room_Bench_Cushion_{n}', q(.470, .945), (-2.60, -.80), (TRAY + .030, TRAY + .095), VINYL, .02), .022)
+    for k, y in enumerate((-2.66, -.74)):
+        soft(prism(f'Room_Bench_Pad_{n}{k}', rect(q(.500, .900), (fz(.53), fz(.98)), .07), 'y', y - .022, y + .022, PAD, .01), .018)
+        for x in (.56, .84): tube(f'Room_Bench_Rod_{n}{k}{x}', [(s * x, y, TRAY + .01), (s * x, y, fz(.56))], .010, ALU, res=1)
+        tube(f'Room_Bench_Leg_{n}{k}', [(s * .490, y * .97 - .03, TRAY + .01), (s * .475, y * .97 - .03, fz(.23))], .009, ALU, res=1)
+    for i, y in enumerate((-2.25, -1.70, -1.15)):
+        for e in (-1, 1): ribbon(f'Room_Bench_Belt_{n}{i}{e}', [(s * .930, y + e * .20, TRAY + .10), (s * .80, y + e * .20, TRAY + .104), (s * .62, y + e * .16, TRAY + .106)], .045, (0, 1, 0), BLACK)['size'] = .2
+    for y in (-2.70, -.68): tube(f'Room_Hung_{n}{y}', bend([(s * .790, y, 2.46), (s * .700, y, 2.62), (s * .560, y, 2.700), (s * .375, y, 2.715)], .05), .0185, FRAME_W, res=2); box(f'Room_Hung_Hook_{n}{y}', q(.355, .395), (y - .03, y + .03), (2.690, 2.742), FRAME_W, .005)
 # ---- front wall: cabinet with the switches, the medic's seat on it, facing the patients [272, 274, 298]
 box('Room_Cabinet', (-.42, .50), (-.170, .278), (fz(0), fz(.355)), FRAME_W, .010); boxes('Room_Cabinet_Lid', [((-.425, .505), (-.176, .278), (fz(.357), fz(.370)))], FRAME_W); boxes('Room_Cabinet_Gaps', [((x, x + .003), (-.1712, -.169), (fz(.03), fz(.35))) for x in (-.14, .20)], BLACK, .3); box('Room_Panel', (.500, .506), (-.150, .010), (fz(.05), fz(.33)), CREAM, .003)
 for i, (h, m) in enumerate(((.285, BLACK), (.235, REDX), (.180, BLACK), (.125, BLACK))): lathe(f'Room_Switch_{i}', [(.017, .506), (.017, .512), (.011, .514), (.010, .526)], (0, -.07, fz(h)), m, 14)
@@ -204,3 +217,8 @@ for i, (x, w, h0, h1, m) in enumerate(((.67, .14, .634, .76, CLOTH), (.82, .10, 
 for s, x in ((-1, -.52), (1, .22)):
     tube(f'Room_Net_Rim_{s}', [(a, .232, z) for a, z in rect((x, x + .30), (2.40, 2.56), .01)], .004, BLACK, True, 0); soft(box(f'Room_Net_Load_{s}', (x + .03, x + .27), (.240, .275), (2.405, 2.49), BLANKET if s < 0 else CLOTH, .01), .014)
 part('krkw', old)
+for o in col.objects:      # what moves or changes with the seating
+    for s, n in KS:
+        if re.match(rf'Room_(Rails|Bar|Tape)_High\d{n}$|Room_(Release_High|Arm_High){"_"}?{n}$|Room_Rest_High{n}|Room_Cushion_{n}', o.name): o['part'] = 'krkw_carrier_' + n.lower()
+        elif re.match(rf'Room_High_{n}_|Room_Tube_{n}', o.name): o['part'] = 'krkw_lying_' + n.lower()
+        elif re.match(rf'Room_(Bench_\w+|Hung|Hung_Hook)_{n}', o.name): o['part'] = 'krkw_seats_' + n.lower()

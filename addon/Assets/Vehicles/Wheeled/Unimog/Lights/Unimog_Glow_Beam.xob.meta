@@ -1,0 +1,48 @@
+MetaFileClass {
+ Name "{9641AFE3EE0D2B89}Assets/Vehicles/Wheeled/Unimog/Lights/Unimog_Glow_Beam.xob"
+ Configurations {
+  FBXResourceClass PC {
+   SourceFile "Unimog_Glow_Beam.fbx"
+   MergeMeshes 0
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{F3ADC302471A35B8}" {
+     SourceMaterial "Blue_Core"
+     AssignedMaterial "{E1D262C0B26FB24E}Assets/Vehicles/Wheeled/Unimog/Lights/Data/Lamp_Blue_Core.emat"
+    }
+    MaterialAssignClass "{FFAE4DF81D46F327}" {
+     SourceMaterial "Blue_Haze"
+     AssignedMaterial "{BB234990A205E504}Assets/Vehicles/Wheeled/Unimog/Lights/Data/Lamp_Blue_Haze.emat"
+    }
+    MaterialAssignClass "{2FCE3F19ACCD20EF}" {
+     SourceMaterial "Blue_Mid"
+     AssignedMaterial "{104E90B803566D53}Assets/Vehicles/Wheeled/Unimog/Lights/Data/Lamp_Blue_Mid.emat"
+    }
+    MaterialAssignClass "{8FF4A9AC051C2E2C}" {
+     SourceMaterial "Blue_Soft"
+     AssignedMaterial "{A2CF70819B2B48E7}Assets/Vehicles/Wheeled/Unimog/Lights/Data/Lamp_Blue_Soft.emat"
+    }
+   }
+   Common TXOCommonClass "{80004DBB9D16B9CE}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{FA4AF83828F4CD24}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{84D41DE9A9E521C5}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{57806E7E2FD8A2AC}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{67DB99BAD89648EA}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

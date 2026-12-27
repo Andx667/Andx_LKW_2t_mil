@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{7AD6F6B4D482BBDF}Assets/Vehicles/Wheeled/Unimog/Data/Unimog_Dials_EM.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Unimog_Dials_EM.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,12 @@
+GenericEntity {
+ ID "6CF67CEF36E92118"
+ components {
+  MeshObject "{ED78B01369EC19C4}" {
+   Object "{4BC253F172F18350}Assets/Vehicles/Wheeled/Unimog/Unimog_KrKw_Carrier_R.xob"
+  }
+  Hierarchy "{EAC3F1BFA8DF20FA}" {
+  }
+  Andx_UnimogPartComponent "{1B0A19F52EDB61D4}" {
+  }
+ }
+}

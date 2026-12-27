@@ -1,0 +1,10 @@
+GenericEntity {
+ ID "1B0A0F8C5E57713F"
+ components {
+  MeshObject "{301DDA2D407B8C0A}" {
+   Object "{32262D923212A135}Assets/Vehicles/Wheeled/Unimog/Lights/Unimog_Glow_Room.xob"
+  }
+  Hierarchy "{598ACF9BF2603B17}" {
+  }
+ }
+}

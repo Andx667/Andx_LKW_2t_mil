@@ -134,6 +134,32 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
      }
      ParentSurface "Light_Indicator_RR"
     }
+    SCR_LightSlot "{D0DB240E507FF3BD}" : "{50D459CD2CEC9DAD}Prefabs/Vehicles/Core/Lights/Light_Dashboard.conf" {
+     LightType SearchLight
+     LightPositionInfo EntitySlotInfo "{C8ED01D0E30AC995}" {
+      Offset -0.06 0.755 -2.981
+     }
+     LightPrefab "{47E7444C0693878E}Prefabs/Vehicles/Core/Lights/VehicleLight_Dashboard_small.et"
+     LightRadiusOverride 0.1
+     ParentSurface "Light_Convoy"
+    }
+    SCR_LightSlot "{D065F8F827C2FD68}" : "{50D459CD2CEC9DAD}Prefabs/Vehicles/Core/Lights/Light_Dashboard.conf" {
+     LightType Dashboard
+     LightPositionInfo EntitySlotInfo "{F71338AA7BFA1919}" {
+      Offset -0.517 1.892 1.406
+     }
+     LightPrefab "{47E7444C0693878E}Prefabs/Vehicles/Core/Lights/VehicleLight_Dashboard_small.et"
+     LightRadiusOverride 0.35
+     IsPresenceLight 1
+    }
+    SCR_LightSlot "{7C9178202CF37526}" : "{50D459CD2CEC9DAD}Prefabs/Vehicles/Core/Lights/Light_Dashboard.conf" {
+     LightType SearchLight
+     LightPositionInfo EntitySlotInfo "{26D44B583802CE8D}" {
+      Offset -0.517 1.892 1.406
+     }
+     LightPrefab "{88DC5CC1A762163A}Prefabs/Vehicles/Wheeled/Unimog/Lights/Unimog_dash_blackout.et"
+     LightRadiusOverride 0.35
+    }
    }
    EmissiveSurfaceSlots {
     SCR_EmissiveLightSurfaceSlot Light_Head_L {
@@ -200,6 +226,26 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
      LightType 64
      EmissiveOnMultiplier 30
     }
+    SCR_EmissiveLightSurfaceSlot Light_Convoy {
+     Prefab "{696C6238A03CD1AB}Prefabs/Vehicles/Wheeled/Unimog/Lights/Unimog_ES_Convoy.et"
+     LightType 1024
+     EmissiveOnMultiplier 1
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Dials {
+     Prefab "{ED84760D6715E768}Prefabs/Vehicles/Wheeled/Unimog/Lights/Unimog_ES_Dials.et"
+     LightType 1026
+     EmissiveOnMultiplier 1
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Warn_High {
+     Prefab "{5C08623466980A8E}Prefabs/Vehicles/Wheeled/Unimog/Lights/Unimog_ES_Warn_High.et"
+     LightType 512
+     EmissiveOnMultiplier 1
+    }
+    SCR_EmissiveLightSurfaceSlot Light_Warn_Blink {
+     Prefab "{0FB14CB4E61074E2}Prefabs/Vehicles/Wheeled/Unimog/Lights/Unimog_ES_Warn_Blink.et"
+     LightType 256
+     EmissiveOnMultiplier 1
+    }
    }
    LightAction {
     Andx_UnimogLightsAction "{EA7798C4D9FCB7F4}" : "{543FB4FCD60B1B36}Prefabs/Vehicles/Core/Lights/UA_Lights.conf" {
@@ -225,6 +271,9 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
 
     }
    }
+  }
+  Andx_UnimogWarningLampsComponent "{14D616F0BB068966}" {
+   m_iBrightness 1
   }
   Andx_UnimogSignalsComponent "{A933B2BBFA642BF0}" {
   }
@@ -734,6 +783,18 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
       "v_needle_temp"
      }
     }
+    ProcAnimParams "{3E6E93DF2BDCF0D7}" {
+     ResourceName "{C57DA756838490A2}Assets/Vehicles/Wheeled/Unimog/Anims/Unimog_KrKw_Carrier_L.pap"
+     BoneNames {
+      "v_krkw_carrier_l"
+     }
+    }
+    ProcAnimParams "{E2F2459A91AAFE9C}" {
+     ResourceName "{D129B518307E0821}Assets/Vehicles/Wheeled/Unimog/Anims/Unimog_KrKw_Carrier_R.pap"
+     BoneNames {
+      "v_krkw_carrier_r"
+     }
+    }
     ProcAnimParams "{7BF136F956029A94}" {
      ResourceName "{84561BB9FB6B180F}anims/proc/steering_wheel_placeholder.pap"
      BoneNames {
@@ -777,6 +838,18 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
      DisablePhysicsInteraction 1
      RegisterDamage 1
      m_iWheelIndex 3
+    }
+    EntitySlotInfo Warn_Stop {
+     PivotID "v_root"
+     Prefab "{15442FB607F2EA12}Prefabs/Vehicles/Wheeled/Unimog/Lights/Unimog_ES_Warn_Stop.et"
+    }
+    EntitySlotInfo Warn_Handbrake {
+     PivotID "v_root"
+     Prefab "{E0A8209EA22E3AD8}Prefabs/Vehicles/Wheeled/Unimog/Lights/Unimog_ES_Warn_Handbrake.et"
+    }
+    EntitySlotInfo Warn_Battery {
+     PivotID "v_root"
+     Prefab "{24DE9333DB0A7C4C}Prefabs/Vehicles/Wheeled/Unimog/Lights/Unimog_ES_Warn_Battery.et"
     }
     RegisteringComponentSlotInfo Body {
      PivotID "v_root"
@@ -863,6 +936,46 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
      }
      Radius 0.3
      Omnidirectional 1
+    }
+    UserActionContext "{B513A71E073122BD}" {
+     ContextName "plate_front"
+     Position PointInfo "{C484A5598A4AA270}" {
+      PivotID "v_root"
+      Offset 0.5 1.57 2.35
+     }
+     Radius 0.35
+     Omnidirectional 1
+    }
+    UserActionContext "{CA0A2AA9EBB87B57}" {
+     ContextName "plate_rear"
+     Position PointInfo "{17725FBA8C6CE0E5}" {
+      PivotID "v_root"
+      Offset -0.68 0.84 -2.87
+      Angles 0 180 0
+     }
+     Radius 0.35
+     Omnidirectional 0
+    }
+   }
+   additionalActions {
+    Andx_UnimogPlateTapeAction "{ADBC59047661F2C7}" {
+     ParentContextList {
+      "plate_front" "plate_rear"
+     }
+     Duration 5
+     m_bTape 1
+    }
+    Andx_UnimogPlateTapeAction "{D225811AC13A735A}" {
+     ParentContextList {
+      "plate_front" "plate_rear"
+     }
+     Duration 5
+     m_bTape 0
+    }
+    Andx_UnimogBlackoutAction "{828E17612376E514}" {
+     ParentContextList {
+      "light_switch"
+     }
     }
    }
   }

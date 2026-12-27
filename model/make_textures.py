@@ -1,6 +1,7 @@
 """Draws the textures of the Unimog. Now: Dials, the instruments and labels of the cab, after refs/ulrich_krkw 226, 228, 256, 258; places in atlas.py. Drawn from scratch, nothing is taken out of a photo.
 Run: python model/make_textures.py"""
 import math, os
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from atlas import ATLAS
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', 'addon', 'Assets', 'Vehicles', 'Wheeled', 'Unimog', 'Data'); os.makedirs(OUT, exist_ok=True)
@@ -63,4 +64,9 @@ for i, (a, b) in enumerate((('zul. Gesamtgewicht', '7500'), ('zul. Zuggewicht', 
 text(x + w / 2, y + h - 110, 'Baujahr 1986', 56); screws(x, y, w, h, 34)
 x, y, w, h = area('supply'); d.rectangle((x, y, x + w, y + h), fill=(12, 12, 13)); d.rectangle((x + 6, y + 6, x + w - 6, y + h - 6), outline=(176, 176, 170), width=8); text(x + w * .30, y + h / 2, 'Versorgungsnummer', 62); d.rectangle((x + w * .56, y + 44, x + w - 70, y + h - 44), fill=(168, 168, 162)); text(x + w * .74, y + h / 2, '2320', 66, K); screws(x, y, w, h, 36)
 x, y, w, h = area('depot'); d.rectangle((x, y, x + w, y + h), fill=(26, 24, 24)); d.rectangle((x + 8, y + 8, x + w - 8, y + h - 8), outline=(176, 176, 170), width=5); text(x + w * .32, y + h * .5, 'Instandsetzung\nWerk 2\nMatErhStufe 3', 52); d.rectangle((x + w * .64, y + h * .5, x + w - 34, y + h * .8), fill=(214, 212, 200)); text(x + w * .79, y + h * .65, '11/05', 48, K)
+# ---- what glows of them: marks of the gauges, warning lamps as they look when lit
+glow = Image.new('RGB', im.size)
+for n, k in (('combi', 1), ('speed', 1), ('rpm', 1), ('warn', 1.2)):
+    q = [int(v) for v in area(n)]; box = (q[0], q[1], q[0] + q[2], q[1] + q[3]); p = im.crop(box); mask = np.asarray(p).max(axis=2) > 62; glow.paste(Image.fromarray((np.clip(np.asarray(p).astype(float) * k, 0, 255) * mask[..., None]).astype(np.uint8)), box)
+glow.resize((2048, 2048), Image.LANCZOS).save(os.path.join(OUT, 'Unimog_Dials_EM.tif'), compression='tiff_lzw')
 im = im.resize((2048, 2048), Image.LANCZOS); im.putalpha(110); im.save(os.path.join(OUT, 'Unimog_Dials_BCR.tif'), compression='tiff_lzw'); print('DIALS')

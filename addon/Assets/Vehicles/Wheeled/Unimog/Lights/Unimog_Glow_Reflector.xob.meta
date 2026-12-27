@@ -1,0 +1,44 @@
+MetaFileClass {
+ Name "{49B6C451E39CB366}Assets/Vehicles/Wheeled/Unimog/Lights/Unimog_Glow_Reflector.xob"
+ Configurations {
+  FBXResourceClass PC {
+   SourceFile "Unimog_Glow_Reflector.fbx"
+   MergeMeshes 0
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{AAF8247E6AD4C9B6}" {
+     SourceMaterial "Beacon_Back"
+     AssignedMaterial "{B5E43CD53DBE2B2A}Assets/Vehicles/Wheeled/Unimog/Lights/Data/Beacon_Back.emat"
+    }
+    MaterialAssignClass "{FC255656EAC28376}" {
+     SourceMaterial "Beacon_Bulb"
+     AssignedMaterial "{D34C0EDDF727992F}Assets/Vehicles/Wheeled/Unimog/Lights/Data/Beacon_Bulb.emat"
+    }
+    MaterialAssignClass "{6F4A04BAD6484226}" {
+     SourceMaterial "Beacon_Mirror"
+     AssignedMaterial "{5BA3B82E40C47CBB}Assets/Vehicles/Wheeled/Unimog/Lights/Data/Beacon_Mirror.emat"
+    }
+   }
+   Common TXOCommonClass "{BF1DFB17A13D0522}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{51FEF4E4FB00D7D1}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{4188BB525288667F}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{7549B67AA1047AA8}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{007519AF1A018CCF}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

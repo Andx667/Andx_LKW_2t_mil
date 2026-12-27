@@ -1,0 +1,17 @@
+GenericEntity {
+ ID "E0A8209EA22E3AD8"
+ components {
+  ParametricMaterialInstanceComponent "{5CB19B0C6A3E5533}" {
+   EmissiveMultiplier 0
+   UseUserParamAlpha 0
+   ApplyPropertiesWhenMeshChanged 1
+  }
+  MeshObject "{396EE4CE5F83F95F}" {
+   Object "{78B99D8A83B5F93E}Assets/Vehicles/Wheeled/Unimog/Lights/Unimog_Light_Warn_Handbrake.xob"
+  }
+  Hierarchy "{5B12F7AAF218386E}" {
+  }
+  Andx_UnimogPartComponent "{54346F3731B7ECC8}" {
+  }
+ }
+}

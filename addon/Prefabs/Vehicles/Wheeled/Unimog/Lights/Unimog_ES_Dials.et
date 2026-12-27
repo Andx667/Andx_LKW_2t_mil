@@ -1,0 +1,17 @@
+GenericEntity {
+ ID "ED84760D6715E768"
+ components {
+  ParametricMaterialInstanceComponent "{215451C5AB6A5E04}" {
+   EmissiveMultiplier 0
+   UseUserParamAlpha 0
+   ApplyPropertiesWhenMeshChanged 1
+  }
+  MeshObject "{8DD88A6B3D876885}" {
+   Object "{CB7E51EB1CBB99CE}Assets/Vehicles/Wheeled/Unimog/Lights/Unimog_Light_Dials.xob"
+  }
+  Hierarchy "{708B3932147EC7CC}" {
+  }
+  Andx_UnimogPartComponent "{F6415A90FD211F9E}" {
+  }
+ }
+}

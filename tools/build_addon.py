@@ -3,6 +3,8 @@
 Usage: python tools/build_addon.py      after model/export_unimog.py and model/bake_surface.py, whose manifest it reads
 Every ID is derived from the file path, so a rerun never changes one. Values marked "estimate" have no source yet, see model/PLAN.md.
 """
+import re
+import json
 import sys
 
 from enf import A, animation, CARGO_IDS, CORE, I, MAN, MATERIAL, PILOT_IDS, context, door_actions, emat, game_action, guid, indent, meta, model, nl, prefab, proc, ref, ROOT, seat_actions, write
@@ -13,8 +15,14 @@ CREW = '"{F75723B07DC7667B}Prefabs/Characters/Factions/BLUFOR/Bundeswehr/BWAR_Ch
 SIZE = MAN["size"]
 RADIUS = SIZE["radius"]
 MASS = 6130 + 370      # KrKw 6.13 t with driver's kit, fuel and crew
+SUPPLY_MAX = 100      # as the game's M997, starts empty like that
 SPRING, DAMPER = 118, (5200, 7600)      # kN/m per wheel: load without the wheel / MaxTravelDown, as on the KAT1; dampers estimated the same way
 
+PREVIEWS = "UI/Textures/EditorPreviews/Unimog"
+PREVIEW_KRKW = f"{PREVIEWS}/Unimog_KrKw.edds"      # taken by model/game_pictures.py, 4:3
+PREVIEW = {"PC": "865CD89AB649BDB4", "XBOX_ONE": "695C2F012C2F4577", "XBOX_SERIES": "95AF36FCAEB55435", "PS4": "6A6C8AB20CB27BA5", "PS5": "59E8F4BEF772ED8F", "HEADLESS": "EFB15B79EE1CA4D1"}      # the game's settings for these pictures: sRGB, otherwise the menu shows them too bright
+for tif in sorted((ROOT / PREVIEWS).glob("*.tif")):
+    meta(f"{PREVIEWS}/{tif.stem}.edds", "TIFFResourceClass", f'   SourceFile "{tif.name}"', {p: f' : "{{{g}}}Configs/System/ResourceTypes/{p}/TextureEntityPreview.conf"' for p, g in PREVIEW.items()})
 CABIN = dict(DisableInteriorProbes=0, DisablePriorityProbes=0)      # lit by the probe of the room, needs a BOXVOL_ in the model
 # ---- textures of model/make_surfaces.py, make_sign_textures.py and make_textures.py
 COLOR = {"PC": "EAB5DE3219F9CBA8", "XBOX_ONE": "91D862F89991BFBE", "XBOX_SERIES": "5FEAED1642ECE679", "PS4": "12273E1A0928F0C4", "HEADLESS": "BEAF5CD0C438676E"}
@@ -56,6 +64,7 @@ for s, wet, dry, more in (("Truck", (0.05, 0.12), (0.2, 0.25), {}), ("KrKw", (0.
     MATERIAL["Parts_" + s] = emat("Parts_" + s, "MatPBRMulti", **surface(s, "parts", (f"Unimog_{s}_BCR", f"Unimog_{s}_Metal_NMO"), *dry, 1.1, (4, "rubber", "0.045 0.045 0.045", 2 * MAN["sheets"][s], 1.2, 0, 0.25), False, **more))
 MATERIAL["Wreck_Burnt"] = emat("Wreck_Burnt", BCRMap=tex("Unimog_Wreck_BCR"), NMOMap=tex("Unimog_Paint_NMO"))
 MATERIAL["Dials"] = emat("Dials", **CABIN, BCRMap=tex("Unimog_Dials_BCR"))
+MATERIAL["Dials_Glow"] = emat("Dials_Glow", **CABIN, BCRMap=tex("Unimog_Dials_BCR"), EmissiveMap=tex("Unimog_Dials_EM"), Emissive="1 1 1 0", EmissiveLV=0.5, EmissiveAbsoluteLV=0)
 MATERIAL["Net"] = emat("Net", **CABIN, BCRMap=tex("Unimog_Net_BCR"), OpacityMap=tex("Unimog_Net_A"), AlphaTest=0.4)
 # ---- plates, signs, emblems: Andx_UnimogMarkingsComponent exchanges them
 MATERIAL["Number_Plate"] = emat("Number_Plate", BCRMap=tex("Unimog_Plate_BCR"))      # everything but the digits
@@ -98,8 +107,20 @@ MIRROR_VIEW = emat("Mirror_View", "HDREffect", TargetBrightness=0.18, SpeedDarkT
 MATERIAL["Glass"] = emat("Glass", "MatPBRBasicGlass", Color="0.13 0.17 0.165 1", ZWrite=0, Sort="translucent", CastShadow=0, Cull="none", AlphaMul=0.3, BlendMode="AlphaBlend", RoughnessScale=0.12, DielectricReflectance=0.05, FresnelPower=1.7, FresnelBias=0.1)
 for n, k, c in (("Lamp", "White", "1 0.95 0.86"), ("Light_Red", "Red", "1 0.05 0.04"), ("Light_Orange", "Amber", "1 0.35 0.04")):      # the shells before them that the game lights up
     MATERIAL["Glow_" + n] = emat("Lamp_" + k, folder="Lights/Data", Color=c + " 1", Emissive=c + " 0", EmissiveLV=2.5, EmissiveAbsoluteLV=0, RoughnessScale=0.2)
+# ---- what only glows, from model/export_lights.py: no lamp to shoot out
+for n, c, lv in (("Blue_Soft", "0.02 0.1 1", 3.5), ("Blue_Mid", "0.04 0.16 1", 6), ("Blue_Core", "0.3 0.5 1", 9), ("Room_Glow", "1 0.95 0.86", 4), ("Room_Blackout", "0.15 0.3 1", 0.5)):
+    MATERIAL[n] = emat("Lamp_" + n, folder="Lights/Data", Color=c + " 1", Emissive=c + " 0", EmissiveLV=lv, EmissiveAbsoluteLV=0, RoughnessScale=0.2, **(CABIN if "Room" in n else {}))
+for n, glow_, a in (("Blue_Dim", "0.002 0.012 0.12", 0.15), ("Blue_Haze", "0.004 0.025 0.25", 0.2)):      # lit glass, one still sees through it
+    MATERIAL[n] = emat("Lamp_" + n, folder="Lights/Data", Color="0.02 0.1 1 1", Emissive=glow_ + " 0", EmissiveLV=2, EmissiveAbsoluteLV=0, ZWrite=0, Sort="translucent", CastShadow=0, AlphaMul=a, BlendMode="AlphaBlend", RoughnessScale=0.2)
+MATERIAL["Glow_Cross"] = emat("Glow_Cross", folder="Lights/Data", Color="0.42 0.32 0.17 1", Emissive="1 0.85 0.6 0", EmissiveLV=-1.5, EmissiveAbsoluteLV=0, RoughnessScale=0.7)      # convoy cross
+MATERIAL["Beacon_Mirror"] = emat("Beacon_Mirror", folder="Lights/Data", Color="0.85 0.85 0.87 1", MetalnessScale=1, RoughnessScale=0.15)
+MATERIAL["Beacon_Back"] = emat("Beacon_Back", folder="Lights/Data", Color="0.05 0.05 0.055 1", RoughnessScale=0.6)
+MATERIAL["Beacon_Bulb"] = emat("Beacon_Bulb", folder="Lights/Data", Color="0.8 0.82 0.85 1", RoughnessScale=0.1)
+MATERIAL["Glass_Blue"] = emat("Glass_Blue", "MatPBRBasicGlass", Color="0.01 0.06 0.75 1", ZWrite=0, Sort="translucent", CastShadow=0, Cull="none", AlphaMul=0.55, BlendMode="AlphaBlend", RoughnessScale=0.1, DielectricReflectance=0.05, FresnelPower=1.7, FresnelBias=0.1)
+GLOWS = json.loads((ROOT.parent / "model/export/manifest_lights.json").read_text())
+MAN.update({n: m for n, m in GLOWS.items() if n.startswith("Unimog_")})
 LIGHTS = {n[len("Unimog_Light_"):]: model(n, "Lights") for n in MAN if "_Light_" in n}
-XOB = {n: model(n) for n in MAN if n.startswith("Unimog_") and "_Light_" not in n and "_Mirror_" not in n}
+XOB = {n: model(n) for n in MAN if n.startswith("Unimog_") and "_Light_" not in n and "_Mirror_" not in n and "_Glow_" not in n}
 
 SUSPENSION, ROLL = '"{FEFBB47B33FB500F}anims/proc/wheel_suspension.pap"', '"{21E337B6F88155D7}anims/proc/wheel.pap"'
 MOVES = {"Door_L": ("v_door_l01", "Rotation", 1, 75, 0.7), "Door_R": ("v_door_r01", "Rotation", 1, -75, 0.7),
@@ -107,6 +128,7 @@ MOVES = {"Door_L": ("v_door_l01", "Rotation", 1, 75, 0.7), "Door_R": ("v_door_r0
          "KrKw_Door_L": ("v_krkw_door_l", "Rotation", 1, 266, 1.8), "KrKw_Door_R": ("v_krkw_door_r", "Rotation", 1, -266, 1.8), "KrKw_Door_Side": ("v_krkw_door_side", "Rotation", 1, -100, 1.0), "KrKw_Step_Rear": ("v_krkw_step_rear", "Rotation", 0, -107, 1.2), "KrKw_Step_Side": ("v_krkw_step_side", "Rotation", 2, -180, 1.0),
          # needles: signals of the game, degrees per unit: km/h, revolutions, litres. The water warms up after the start
          "Needle_Speed": ("v_needle_speed", "Rotation", 1, round(260 / 120, 4), 0), "Needle_Rpm": ("v_needle_rpm", "Rotation", 1, round(260 / 3000, 5), 0), "Needle_Tank": ("v_needle_tank", "Rotation", 1, 0.75, 0), "Needle_Temp": ("v_needle_temp", "Rotation", 1, -65, 60)}      # moved by signals: bone, kind, axis (0 right, 1 up, 2 forward), range, seconds
+MOVES.update({f"KrKw_Carrier_{s}": (f"v_krkw_carrier_{s.lower()}", "Rotation", 2, a, 1.2) for s, a in (("L", -70), ("R", 70))})      # upper carriers
 SIGNAL = {"Needle_Speed": "speed", "Needle_Rpm": "engineRPM", "Needle_Tank": "fuel1", "Needle_Temp": "engineOn"}
 PROCS = [proc(s + "01", SUSPENSION, [f"v_wheel_{s}01", f"v_suspension_{s}01", f"v_rotator_{s}01"]) for s in "lr"] + [proc(s + "02", ROLL, [f"v_wheel_{s}02"]) for s in "lr"] + [proc(n, ref(animation(n, *v, XOB["Unimog_Truck"], game=SIGNAL.get(n))), [v[0]]) for n, v in MOVES.items()] + [proc("steering", '"{84561BB9FB6B180F}anims/proc/steering_wheel_placeholder.pap"', ["v_steering_wheel"])]      # the last turns the wheel six times as far as the tyres
 WHEEL = prefab("Unimog_wheel", "VehParts", f'''GenericEntity : "{{8DB4EEC64B2C8A08}}Prefabs/Vehicles/Core/VehicleWheel_base.et" {{
@@ -229,7 +251,18 @@ HIT = nl.join(f'''{k} : "{g}{CORE}Configs/HitZones/{c}.conf" {{
 CONTEXTS = [context("door_l01", "v_door_l01", "-0.1 0 -0.6", 0.7, "0 -90 0"), context("door_r01", "v_door_r01", "0.1 0 -0.6", 0.7, "0 90 0"), context("door_l01_int", "v_door_l01", "0.1 0.1 -0.5", 0.35, "0 90 0"), context("door_r01_int", "v_door_r01", "-0.1 0.1 -0.5", 0.35, "0 -90 0"), context("light_switch", "driver_idle", "0 0.35 0.65", 0.15), context("light_hazard", "driver_idle", "0.2 0.35 0.65", 0.15),
             *(context(p, p, "0 0.15 0.1", 0.3) for p in ("driver_idle", "passenger_r_idle"))]
 
+# at both number plates, from outside; places from model/markings.py
+CONTEXTS += [context("plate_front", "v_root", "0.5 1.57 2.35", 0.35), context("plate_rear", "v_root", "-0.68 0.84 -2.87", 0.35, "0 180 0")]
+TAPE = [f'''Andx_UnimogPlateTapeAction {I("acttape" + str(on))} {{
+ ParentContextList {{
+  "plate_front" "plate_rear"
+ }}
+ Duration 5
+ m_bTape {on}
+}}''' for on in (1, 0)]
+
 # ---------------------------------------------------------------- lights
+GLOW = re.compile(r"Convoy|Dials|Warn_")      # these only glow: no lamp to shoot out or repair
 SURFACE = {n: prefab("Unimog_ES_" + n, "Lights", f'''GameEntity : "{{A50B7F75B249F351}}{CORE}Lights/VehicleEmissiveSurface_Base.et" {{
  ID "@ID@"
  components {{
@@ -237,7 +270,24 @@ SURFACE = {n: prefab("Unimog_ES_" + n, "Lights", f'''GameEntity : "{{A50B7F75B24
    Object {ref(x)}
   }}
  }}
-}}''') for n, x in LIGHTS.items()}
+}}''') for n, x in LIGHTS.items() if not GLOW.match(n)}
+SURFACE.update({n: prefab("Unimog_ES_" + n, "Lights", f'''GenericEntity {{
+ ID "@ID@"
+ components {{
+  ParametricMaterialInstanceComponent {I(n + "glow")} {{
+   EmissiveMultiplier 0
+   UseUserParamAlpha 0
+   ApplyPropertiesWhenMeshChanged 1
+  }}
+  MeshObject {I(n + "mesh")} {{
+   Object {ref(x)}
+  }}
+  Hierarchy {I(n + "hierarchy")} {{
+  }}
+  Andx_UnimogPartComponent {I(n + "part")} {{
+  }}
+ }}
+}}''') for n, x in LIGHTS.items() if GLOW.match(n)})
 HEAD, HIGH, TAIL, STOP = (f"{{{g}}}{CORE}Lights/Light_{n}.conf" for g, n in (("89853FD0B72E39A1", "Head"), ("FCCBB28A48232EE4", "HiBeam"), ("88DADCB91DCE5E4A", "Rear"), ("3F796555FD10152A", "Brake")))
 HAZARD = {"L": f"{{2F2322478D3C2660}}{CORE}Lights/Light_HazardLeft.conf", "R": f"{{40762EC709F75183}}{CORE}Lights/Light_HazardRight.conf"}
 
@@ -257,7 +307,31 @@ def light(key, conf, lamp, angles, sound=False):
 LIGHT_SLOTS = [q for s, yaw in (("L", -3), ("R", 3)) for q in (light("low" + s, HEAD, "Head_" + s, f"-22 {yaw} 0"), light("high" + s, HIGH, "Head_" + s, f"-10 {yaw / 2} 0"), light("rear" + s, TAIL, "Rear_" + s, "0 180 0"), light("brake" + s, STOP, "Brake_" + s, "0 180 0"),
                                                                light("indF" + s, HAZARD[s], "Indicator_F" + s, "0 0 0", s == "L"), light("indR" + s, HAZARD[s], "Indicator_R" + s, "0 180 0"))]
 KIND = {"Head": (514, 120), "Rear": (18, 20), "Brake": (64, 30), "Indicator": (256, 15)}      # light types: 2 low, 16 rear, 64 brake, 256 hazard and indicator, 512 high; brightness
-SURFACES = [f"SCR_EmissiveLightSurfaceSlot Light_{n} {{\n Prefab {ref(x)}\n RegisterDamage 1\n LightType {KIND[n.split('_')[0]][0]}" + (f"\n LightSide {int(n[-1] == 'R')}" if n[0] == "I" else "") + f"\n EmissiveOnMultiplier {KIND[n.split('_')[0]][1]}\n}}" for n, x in SURFACE.items()]
+SURFACES = [f"SCR_EmissiveLightSurfaceSlot Light_{n} {{\n Prefab {ref(x)}\n RegisterDamage 1\n LightType {KIND[n.split('_')[0]][0]}" + (f"\n LightSide {int(n[-1] == 'R')}" if n[0] == "I" else "") + f"\n EmissiveOnMultiplier {KIND[n.split('_')[0]][1]}\n}}" for n, x in SURFACE.items() if not GLOW.match(n)]
+x, y, z = MAN["Unimog_Light_Convoy"]["centre"]      # a light type only counts as switched on if a light has it. This one reaches 10 cm
+LIGHT_SLOTS.append(f'''SCR_LightSlot {I("lightconvoy")} : "{{50D459CD2CEC9DAD}}{CORE}Lights/Light_Dashboard.conf" {{
+ LightType SearchLight
+ LightPositionInfo EntitySlotInfo {I("lightposconvoy")} {{
+  Offset {x} {z} {round(y - 0.06, 3)}
+ }}
+ LightPrefab "{{47E7444C0693878E}}{CORE}Lights/VehicleLight_Dashboard_small.et"
+ LightRadiusOverride 0.1
+ ParentSurface "Light_Convoy"
+}}''')
+x, y, z = MAN["Unimog_Light_Dials"]["centre"]      # a weak light before the instruments, for needles and rim of the wheel
+DASH = {"Dashboard": '"{47E7444C0693878E}Prefabs/Vehicles/Core/Lights/VehicleLight_Dashboard_small.et"', "SearchLight": ref(prefab("Unimog_dash_blackout", "Lights", '''LightEntity : "{47E7444C0693878E}Prefabs/Vehicles/Core/Lights/VehicleLight_Dashboard_small.et" {
+ ID "514ED7499ABC27FE"
+ LV -2
+}'''))}
+LIGHT_SLOTS += [f'''SCR_LightSlot {I("lightdash" + kind)} : "{{50D459CD2CEC9DAD}}{CORE}Lights/Light_Dashboard.conf" {{
+ LightType {kind}
+ LightPositionInfo EntitySlotInfo {I("lightposdash" + kind)} {{
+  Offset {x} {round(z + 0.10, 3)} {round(y - 0.13, 3)}
+ }}
+ LightPrefab {DASH[kind]}
+ LightRadiusOverride 0.35{nl + " IsPresenceLight 1" if kind == "Dashboard" else ""}
+}}''' for kind in DASH]
+SURFACES += [f"SCR_EmissiveLightSurfaceSlot Light_{n} {{\n Prefab {ref(SURFACE[n])}\n LightType {kind}\n EmissiveOnMultiplier 1\n}}" for n, kind in (("Convoy", 1024), ("Dials", 1026), ("Warn_High", 512), ("Warn_Blink", 256))]      # 1024 search light = blackout; the dials are lit with it and with the normal lights
 LIGHT_ACTIONS = [      # own classes: the game offers them to the whole crew
     game_action("Andx_UnimogLightsAction", "lights", f'"{{543FB4FCD60B1B36}}{CORE}Lights/UA_Lights.conf"', ["light_switch"]), game_action("Andx_UnimogHighBeamAction", "highbeam", f'"{{0B4038621E89171C}}{CORE}Lights/UA_HiBeam.conf"', ["light_switch"]),
     game_action("Andx_UnimogHazardAction", "hazard", f'"{{89078886B54A5AED}}{CORE}Lights/UA_Hazard.conf"', ["light_hazard"], "\n m_eLightType Hazard"),
@@ -338,6 +412,9 @@ BASE = prefab("Unimog_Base", "", f'''Vehicle : "{{E03D5609EEA6E03D}}{CORE}Wheele
    LightAction {{
 {indent(nl.join(LIGHT_ACTIONS), 4)}
    }}
+  }}
+  Andx_UnimogWarningLampsComponent {I("warninglamps")} {{
+   m_iBrightness 1
   }}
   Andx_UnimogSignalsComponent {I("signalvalues")} {{
   }}
@@ -504,6 +581,10 @@ BASE = prefab("Unimog_Base", "", f'''Vehicle : "{{E03D5609EEA6E03D}}{CORE}Wheele
   SlotManagerComponent "{{55BCE45E438E4CFF}}" {{
    Slots {{
 {indent(nl.join(wheel(s, i) for i in (1, 2) for s in "LR"), 4)}
+{indent(nl.join(f"""EntitySlotInfo Warn_{n} [[
+ PivotID "v_root"
+ Prefab {ref(SURFACE["Warn_" + n])}
+]]""".replace("[[", "{").replace("]]", "}") for n in ("Stop", "Handbrake", "Battery")), 4)}
     RegisteringComponentSlotInfo Body {{
      PivotID "v_root"
      MergePhysics 1
@@ -515,6 +596,14 @@ BASE = prefab("Unimog_Base", "", f'''Vehicle : "{{E03D5609EEA6E03D}}{CORE}Wheele
   ActionsManagerComponent "{{C97BE5489221AE18}}" {{
    ActionContexts {{
 {indent(nl.join(CONTEXTS), 4)}
+   }}
+   additionalActions {{
+{indent(nl.join(TAPE), 4)}
+    Andx_UnimogBlackoutAction {I("actblackout")} {{
+     ParentContextList {{
+      "light_switch"
+     }}
+    }}
    }}
   }}
  }}
@@ -534,11 +623,11 @@ BOX = prefab("Unimog_body_krkw", "VehParts", f'''GenericEntity : "{{278E487E19D8
   SCR_UniversalInventoryStorageComponent "{{5E58C207959A9200}}" {{
    Enabled 0
   }}
-  SCR_HealSupportStationComponent {I("heal")} : "{{76E859B22B372797}}Prefabs/Components/SupportStations/Heal/HealSupportStation_Vehicle.ct" {{
+  Andx_UnimogHealStationComponent {I("heal")} : "{{76E859B22B372797}}Prefabs/Components/SupportStations/Heal/HealSupportStation_Vehicle.ct" {{
    m_fRange 5
    m_vOffset 0 1 {REAR}
   }}
-  SCR_LoadCasualtySupportStationComponent {I("load")} {{
+  Andx_UnimogLoadStationComponent {I("load")} {{
    m_bIsVehicle 1
    m_bSendNotificationOnUse 0
    m_bAllowGetFactionFromParent 1
@@ -587,7 +676,7 @@ def get_out_box(seat, contexts):
 def patient(name, x, z):
     get_in, _, _, _, over, door_out = CARGO_IDS
     return f'''SCR_PatientCompartmentSlot {name} : "{{9BD4548866DA1807}}{CORE}Configs/CargoCompartment_Base.conf" {{
- CompartmentAction SCR_GetInUserAction "{{{get_in}}}" {{
+ CompartmentAction Andx_UnimogGetInAction "{{{get_in}}}" {{
   ParentContextList {{
    "door_rear"
   }}
@@ -627,6 +716,52 @@ def patient(name, x, z):
 }}'''
 
 
+CHANGING = {f"KrKw_{k}_{s}": f"v_krkw_{k.lower()}_{s.lower()}" for k in ("Lying", "Seats") for s in "LR"}      # shown or hidden by Andx_UnimogSeatingComponent
+# benches: same pose as the medic, backs to the wall
+SEATS = [(f"Bench_{s}_{i}", x, y) for s, x in (("l", -0.64), ("r", 0.64)) for i, y in enumerate((-2.25, -1.70, -1.15))]
+
+
+def bench(name, x, y):
+    get_in, _, _, switch, over, door_out = CARGO_IDS
+    return f'''CargoCompartmentSlot {name} : "{{9BD4548866DA1807}}{CORE}Configs/CargoCompartment_Base.conf" {{
+ CompartmentAction Andx_UnimogGetInAction "{{{get_in}}}" {{
+  ParentContextList {{
+   "door_rear" "door_side"
+  }}
+ }}
+{indent(get_out_box(name, ["door_rear_int", "door_side_int"]), 1)}
+ SwitchSeatAction Andx_UnimogSwitchSeatAction "{{{switch}}}" {{
+  ParentContextList {{
+   "over_{name}"
+  }}
+ }}
+ AdditionalActions {{
+  SCR_RemoveCasualtyUserAction "{{{over}}}" {{
+   ParentContextList {{
+    "over_{name}"
+   }}
+  }}
+  SCR_RemoveCasualtyUserAction "{{{door_out}}}" {{
+   ParentContextList {{
+    "door_rear"
+   }}
+  }}
+ }}
+ PassengerPositionInfo EntitySlotInfo "{{699366C6D607AD06}}" {{
+  PivotID "v_root"
+  Offset {x} {SIZE["floor"] + 0.435:.3f} {y}
+  Angles 0 {90 if x < 0 else -90} 0
+ }}
+ SkipCharacterDoorAnimationsFromSeat 1
+ SeatType 4
+ DoorInfoList {{
+  2 3
+ }}
+ BaseCoverage 0.3
+ m_iCompartmentSection 1
+}}'''
+
+
 LEAVES = {n: prefab("Unimog_" + n, "VehParts", f'''GenericEntity {{
  ID "@ID@"
  components {{
@@ -638,7 +773,7 @@ LEAVES = {n: prefab("Unimog_" + n, "VehParts", f'''GenericEntity {{
   Andx_UnimogPartComponent {I(n + "part")} {{
   }}
  }}
-}}''') for n in MOVES if n.startswith("KrKw")}      # their burnt ones are part of the wreck
+}}''') for n in (*MOVES, *CHANGING) if n.startswith("KrKw")}      # their burnt ones are part of the wreck
 SIDE = MAN["Unimog_Truck"]["bones"]["v_krkw_door_side"]
 REAR_DOORS, SIDE_DOOR = ("KrKw_Door_L", "KrKw_Door_R", "KrKw_Step_Rear"), ("KrKw_Door_Side", "KrKw_Step_Side")
 
@@ -665,6 +800,103 @@ rear_point = lambda key, z, turn=0: f'''PointInfo {I("rear" + key)} {{
   Offset 0 0 {z}
   Angles 0 {turn} 0
  }}'''
+SUPPLIES = "Configs/Resources/Supplies"
+
+
+def supply_actions(where):
+    return [f'''SCR_ResourceContainerVehicle{n}Action {I("supply" + n)} : "{{{g}}}{SUPPLIES}/Actions/Supplies_Vehicle_{n}.conf" {{
+ ParentContextList {{
+  "{where}"
+ }}
+ "Sort Priority" {order}
+}}''' for n, g, order in (("Load", "A0E53319BFA4E848", 14), ("Unload", "F10C4B3E2E87F15B", 15))]
+
+
+# medical supplies in cupboards and lockers: no stacks to see, only an entity without a model. The game counts nothing but stores in slots, the container on the truck itself shows their sum. Bandages and kits come out of the game's arsenal for ambulances, which pays with them
+LOCKER = prefab("Unimog_supplies", "VehParts", f'''GenericEntity : "{{2E10FD09B66A44FF}}Prefabs/Props/Military/SupplyBox/SupplyPortableContainers/SupplyPortableContainer_01/SupplyPortableContainers_01_large_Vehicle.et" {{
+ ID "@ID@"
+ components {{
+  MeshObject "{{5872F0EB7FA40561}}" {{
+   Object ""
+  }}
+  RigidBody "{{5872F0EB7DFB5A9D}}" {{
+   Enabled 0
+  }}
+  SCR_ResourceComponent "{{5D247A59598D71AE}}" {{
+   m_aContainers {{
+    SCR_ResourceContainer "{{5D3CDAE74F1A6127}}" {{
+     m_fResourceValueCurrent 0
+     m_fResourceValueMax {SUPPLY_MAX}
+     m_bEnableResourceDecay 0
+     m_eOnEmptyBehavior NONE
+    }}
+   }}
+  }}
+ }}
+}}''')
+def glow(name, more="", replace=()):
+    return prefab("Unimog_" + name, "Lights", f'''GenericEntity {{
+ ID "@ID@"
+ components {{
+  MeshObject {I(name + "mesh")} {{
+   Object {ref(GLOW_XOB["Unimog_Glow_" + name.split("_")[1]])}{more}
+  }}
+  Hierarchy {I(name + "hierarchy")} {{
+  }}
+ }}
+}}''')
+
+
+GLOW_XOB = {n: model(n, "Lights") for n in GLOWS if n.startswith("Unimog_")}
+xyz_ = lambda v: f"{v[0]:g} {v[2]:g} {v[1]:g}"
+LAMPS = f'''  Andx_UnimogLampsComponent {I("lamps")} {{
+   m_aBeacons {{
+{indent(nl.join(f"""Andx_UnimogBeacon {I("beacon" + n)} [[
+ m_vPlace {xyz_(v)}
+ m_fPhase {phase}
+ m_fPace {pace}
+]]""".replace("[[", "{").replace("]]", "}") for (n, v), phase, pace in zip(GLOWS["beacons"].items(), (0, 140, 250), (108, 113, 104))), 4)}
+   }}
+   m_sDome {ref(glow("Glow_Dome"))}
+   m_sBeam {ref(glow("Glow_Beam"))}
+   m_sReflector {ref(glow("Glow_Reflector"))}
+   m_sRoomWhite {ref(glow("Glow_Room"))}
+   m_sRoomBlackout {ref(glow("Glow_Room_Blackout", more=nl + f"   Materials {{" + nl + f"    MaterialAssignClass {I('blackoutroom')} {{" + nl + '     SourceMaterial "Room_Glow"' + nl + f"     AssignedMaterial {ref(MATERIAL['Room_Blackout'])}" + nl + "    }" + nl + "   }"))}
+   m_vLampFront {xyz_(GLOWS["room_lamps"][-1])}
+   m_vLampRear {xyz_(GLOWS["room_lamps"][0])}
+  }}
+'''      # turns a minute: real ones about 170, slower looks better in the game (Andx)
+STORE = f'''  SCR_ResourceComponent {I("supplystore")} {{
+   m_aContainers {{
+    SCR_ResourceContainer {I("supplycontainer")} {{
+     m_eResourceRights FACTION
+     m_eStorageType CARGO_VEHICLE
+    }}
+   }}
+   m_aEncapsulators {{
+    SCR_ResourceEncapsulator {I("supplyall")} {{
+     m_sDebugName "Encapsulator - Unimog"
+     m_eResourceRights ALL
+     m_ContainerQueue SCR_ResourceEncapsulatorContainerQueue {I("supplyqueue")} : "{{F214C17E1F29E70A}}{SUPPLIES}/ContainerQueues/Encapsulator/Queue_Encapsulator_Vehicle.conf" {{
+     }}
+    }}
+   }}
+   m_aConsumers {{
+    SCR_ResourceConsumer {I("supplyuse")} : "{{2AAF7114BB83B5E8}}{SUPPLIES}/Consumers/Generic/Consumer_Vehicle.conf" {{
+    }}
+    SCR_ResourceConsumer {I("supplyload")} : "{{4126DC9D9F44E513}}{SUPPLIES}/Consumers/Consumer_VehicleLoad.conf" {{
+    }}
+    SCR_ResourceConsumer {I("supplyunload")} : "{{3FF0B8C036F14239}}{SUPPLIES}/Consumers/Consumer_VehicleUnload.conf" {{
+    }}
+   }}
+   m_aGenerators {{
+    SCR_ResourceGenerator {I("supplyloadto")} : "{{48782547A13061E2}}{SUPPLIES}/Generators/Generator_VehicleLoad.conf" {{
+    }}
+    SCR_ResourceGenerator {I("supplyunloadto")} : "{{F8496BD9E1CE43B3}}{SUPPLIES}/Generators/Generator_VehicleUnload.conf" {{
+    }}
+   }}
+  }}
+'''
 KRKW = prefab("Unimog_KrKw", "", f'''Vehicle : {ref(BASE)} {{
  ID "@ID@"
  components {{
@@ -690,7 +922,7 @@ KRKW = prefab("Unimog_KrKw", "", f'''Vehicle : {ref(BASE)} {{
    CompartmentSlots {{
 {indent(nl.join(patient(*b) for b in BEDS), 4)}
     SCR_DoctorCompartmentSlot Doctor : "{{947BA1327F79D513}}Prefabs/Vehicles/Wheeled/M998/Configs/MedicCompartment_M997.conf" {{
-     CompartmentAction SCR_GetInUserAction "{{{CARGO_IDS[0]}}}" {{
+     CompartmentAction Andx_UnimogGetInAction "{{{CARGO_IDS[0]}}}" {{
       ParentContextList {{
        "door_rear" "door_side"
       }}
@@ -717,6 +949,7 @@ KRKW = prefab("Unimog_KrKw", "", f'''Vehicle : {ref(BASE)} {{
      BaseCoverage 0.3
      m_iCompartmentSection 1
     }}
+{indent(nl.join(bench(*b) for b in SEATS), 4)}
    }}
   }}
   SCR_EditableVehicleComponent "{{50DEB7C26B5EB312}}" {{
@@ -725,28 +958,174 @@ KRKW = prefab("Unimog_KrKw", "", f'''Vehicle : {ref(BASE)} {{
     m_aAuthoredLabels + {{
      TRAIT_MEDICAL
     }}
+    m_Image {ref(PREVIEW_KRKW)}
+    m_EntityBudgetCost {{
+     SCR_EntityBudgetValue "{{5EDC86E4AF8908B6}}" {{
+      m_Value 185
+     }}
+    }}
    }}
   }}
-  SlotManagerComponent "{{55BCE45E438E4CFF}}" {{
+  Andx_UnimogSeatingComponent {I("seating")} {{
+  }}
+  Andx_UnimogAmbulanceComponent {I("ambulance")} {{
+   m_aRearDoors {{
+    {" ".join(f'"Unimog_{s}"' for s in REAR_DOORS)}
+   }}
+   m_aSideDoor {{
+    {" ".join(f'"Unimog_{s}"' for s in SIDE_DOOR)}
+   }}
+  }}
+  SCR_UniversalInventoryStorageComponent "{{5916C58171230A92}}" {{
+   Attributes SCR_ItemAttributeCollection "{{5916C58172622508}}" {{
+    ItemDisplayName SCR_InventoryUIInfo "{{5916C5816FDAFC22}}" {{
+     Name "#AR-Inventory_Trunk"
+     m_aItemHints {{
+      SCR_SupplyAvailableItemHintUIInfo {I("supplyhint")} : "{{B7797523D7C78623}}Configs/Inventory/ItemHints/SupplyAvailable_ItemHint.conf" {{
+      }}
+     }}
+    }}
+   }}
+   UseCapacityCoefficient 0
+   MaxCumulativeVolume 100000
+   m_fMaxWeight 870
+  }}
+{STORE}{LAMPS}  SlotManagerComponent "{{55BCE45E438E4CFF}}" {{
    Slots {{
     RegisteringComponentSlotInfo Body {{
      Prefab {ref(BOX)}
     }}
+    RegisteringComponentSlotInfo Supplies {{
+     Prefab {ref(LOCKER)}
+    }}
+    RegisteringComponentSlotInfo Arsenal {{
+     Prefab "{{65F17676960CBF58}}{CORE}VirtualSlots/Ambulance_VirtualArsenalSlot.et"
+     DisablePhysicsInteraction 1
+    }}
 {indent(nl.join(f"""EntitySlotInfo {n} [[
- PivotID "{MOVES[n][0]}"
+ PivotID "{CHANGING.get(n) or MOVES[n][0]}"
  Prefab {ref(p)}
 ]]""".replace("[[", "{").replace("]]", "}") for n, p in LEAVES.items()), 4)}
    }}
   }}
   ActionsManagerComponent "{{C97BE5489221AE18}}" {{
    ActionContexts {{
-{indent(nl.join([context("door_rear", "v_root", f"0 1.45 {REAR}", 0.7, "0 180 0"), context("door_rear_int", "v_root", f"0 1.45 {REAR}", 0.7), context("door_side", "v_root", f"1.15 1.75 {SIDE[1] - 0.45:.2f}", 0.6, "0 90 0"), context("door_side_int", "v_root", f"1.0 1.75 {SIDE[1] - 0.45:.2f}", 0.5), context("doctor", "v_root", f"0 {SIZE['floor'] + 0.7:.2f} -0.15", 0.3), *(context("over_" + n, "v_root", f"{x * 0.6:.2f} {z + 0.3:.2f} {BED_Y}", 0.3) for n, x, z in BEDS)]), 4)}
+{indent(nl.join([context("door_rear", "v_root", f"0 1.45 {REAR}", 0.7, "0 180 0"), context("door_rear_int", "v_root", f"0 1.45 {REAR}", 0.7), context("door_side", "v_root", f"1.15 1.75 {SIDE[1] - 0.45:.2f}", 0.6, "0 90 0"), context("door_side_int", "v_root", f"1.0 1.75 {SIDE[1] - 0.45:.2f}", 0.5), context("room_light", "v_root", f"0.95 2.0 {REAR + 0.25:.2f}", 0.3), context("doctor", "v_root", f"0 {SIZE['floor'] + 0.7:.2f} -0.15", 0.3), *(context("over_" + n, "v_root", f"{x * 0.6:.2f} {z + 0.3:.2f} {BED_Y}", 0.3) for n, x, z in BEDS), *(context("over_" + n, "v_root", f"{x:.2f} {SIZE['floor'] + 0.75:.2f} {y}", 0.3) for n, x, y in SEATS), *(context("seating_" + s, "v_root", f"{x} {SIZE['floor'] + 0.55:.2f} {REAR + 0.12:.2f}", 0.35) for s, x in (("l", -0.7), ("r", 0.7)))]), 4)}
    }}
    additionalActions {{
 {indent(flap("rear", REAR_DOORS, ["door_rear", "door_rear_int"], "Open rear doors", "Close rear doors"), 4)}
 {indent(flap("side", SIDE_DOOR, ["door_side", "door_side_int"], "Open side door", "Close side door"), 4)}
+{indent(nl.join(supply_actions("door_rear")), 4)}
+{indent(game_action("SCR_OpenVehicleStorageAction", "storage", f'"{{4758882BA3638A5D}}{CORE}Configs/Actions/OpenVehicleStorageAction.conf"', ["door_rear"], chr(10) + ' "Sort Priority" 16'), 4)}
+    Andx_UnimogBlueLightsAction {I("actblue")} {{
+     ParentContextList {{
+      "light_switch" "passenger_r_idle"
+     }}
+     Duration 0.2
+    }}
+{indent(nl.join(f"""Andx_UnimogSeatingAction {I("seating" + s)} [[
+ ParentContextList [[
+  "seating_{s}"
+ ]]
+ Duration 2
+ m_iSide {i}
+]]""".replace("[[", "{").replace("]]", "}") for i, s in enumerate("lr")), 4)}
+    Andx_UnimogRoomLightAction {I("actroom")} {{
+     ParentContextList {{
+      "doctor" "room_light"
+     }}
+     Duration 0.2
+     "Sort Priority" 30
+    }}
    }}
   }}
  }}
 }}''')
+# ---------------------------------------------------------------- Game Master: it only offers what its edit mode lists, so our list is added to the game's prefab (same path and ID = change)
+VEHICLES = [KRKW]
+
+
+def change(path, kind, text, original):
+    """a file of the game with something added: same path and ID as the original"""
+    write(path, text)
+    meta(path, kind)
+    m = ROOT / (path + ".meta")
+    m.write_text(m.read_text(encoding="utf-8").replace(guid(path), original), encoding="utf-8", newline="\n")
+
+
+REG = "Configs/Editor/PlaceableEntities/Unimog_Vehicles.conf"
+write(REG, f'''SCR_PlaceableEntitiesRegistry {{
+ m_sAddon "Andx_Unimog"
+ m_sSourceDirectory "{{F9291FCE0C1F7605}}Prefabs/Vehicles"
+ m_bExposed 1
+ m_Prefabs {{
+  {" ".join(ref(v) for v in VEHICLES)}
+ }}
+}}''')
+meta(REG, "CONFResourceClass")
+change("Prefabs/Editor/Modes/EditorModeEdit.et", "EntityTemplateResourceClass", f'''SCR_EditorModeEntity : "{{E56F54E533ACE527}}Prefabs/Editor/Modes/EditorModeBase.et" {{
+ ID "54F0A77282A3AA3B"
+ components {{
+  SCR_PlacingEditorComponent "{{5145484399BAA2E7}}" {{
+   m_Registries {{
+    SCR_PlaceableEntitiesRegistry {I("gamemaster")} : {ref(REG)} {{
+    }}
+   }}
+  }}
+ }}
+}}''', "59EF8ECAE1DCD417")
+
+# ---- its window with the properties of a vehicle. Only what the vehicle has is shown
+UI = "UI/layouts/Editor/Attributes/AttributePrefabs/AttributePrefab_"
+
+
+def setting(key, title, text, options=()):
+    values = nl.join(f'''SCR_EditorAttributeFloatStringValueHolder {I(f"gm{key}{i}")} {{
+ m_sEntryName "{o}"
+ m_fEntryFloatValue {i}
+}}''' for i, o in enumerate(options))
+    return f'''Andx_Unimog{key}EditorAttribute {I("gm" + key)} {{
+ m_UIInfo SCR_EditorAttributeUIInfo {I("gminfo" + key)} {{
+  Name "{title}"
+  Description "{text}"
+ }}
+ m_CategoryConfig "{{7FA3F309CBFCDACF}}Configs/Editor/AttributeCategories/Vehicle.conf"
+ m_Layout "{("{C3A25A51777A99BD}" + UI + "Spinbox") if options else ("{D0F3CE0C63A5AEBB}" + UI + "Checkbox")}.layout"
+''' + (f" m_aValues {{\n{indent(values, 2)}\n }}\n" if options else "") + "}"
+
+
+change("Configs/Editor/AttributeLists/Edit.conf", "CONFResourceClass", "SCR_EditorAttributeList {\n m_aAttributes {\n" + indent(nl.join([
+    setting("Emblem", "Emblem", "Sign on the white discs of this Unimog.", ("Red Crystal", "Red Cross", "None")),
+    setting("Healing", "Healing at the rear", "Full heals like the game's ambulances. Stabilise stops bleeding and brings people back on their feet, the rest is up to the medic. Off leaves everything to the medic.", ("Full", "Stabilise", "Off")),
+    setting("Seating", "Seating", "Each side of the box carries two stretchers or a bench for three. A side with somebody on it does not change.", ("4 lying", "Bench left, 2 lying", "Bench right, 2 lying", "6 seated")),
+    setting("Blue", "Blue lights", "Rotating blue lights on the roof."),
+    setting("Tape", "Number plates taped", "Covers both number plates with olive tape."),
+]), 2) + "\n }\n}", "F3D6C6D25642352C")
+
+# ---------------------------------------------------------------- Conflict: vehicle depots offer what the catalogue of a faction lists, ours is added to that of the Bundeswehr Mod. A depot has 20 places for all mods together. Never add editor data, or the Game Master lists the truck twice
+change("Configs/EntityCatalog/BWAR/BWAR_Vehicles_EntityCatalog.conf", "CONFResourceClass", "SCR_EntityCatalog {\n m_aEntityEntryList {\n" + nl.join(f'''  SCR_EntityCatalogEntry {I("depot" + v)} {{
+   m_sEntityPrefab {ref(v)}
+   m_aEntityDataList {{
+    SCR_EntityCatalogSpawnerData {I("depotslot" + v)} {{
+     m_eSlotTypes VEHICLE_MEDIUM
+    }}
+    SCR_EntityCatalogAmbientVehicleData {I("ambient" + v)} {{
+     m_fSpawnWeight 0
+    }}
+   }}
+  }}''' for v in VEHICLES) + "\n }\n}", "4C76B16758D08561")
+
+# ---------------------------------------------------------------- saved games: two more lines in the game's list for cars
+change("Configs/Systems/Persistence/Configuration/Vehicle/Car.conf", "CONFResourceClass", f'''EntityPersistenceConfig : "{{C676762C801B4B31}}Configs/Systems/Persistence/Configuration/Vehicle/Vehicle.conf" {{
+ ComponentSerializers {{
+  Andx_UnimogMarkingsComponentSerializer {I("savemarkings")} {{
+  }}
+  Andx_UnimogAmbulanceComponentSerializer {I("saveambulance")} {{
+  }}
+  Andx_UnimogSeatingComponentSerializer {I("saveseating")} {{
+  }}
+  Andx_UnimogLampsComponentSerializer {I("savelamps")} {{
+  }}
+ }}
+}}''', "1F9D595A322F3843")
 print("done", BASE, KRKW)

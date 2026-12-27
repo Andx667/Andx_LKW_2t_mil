@@ -1,0 +1,136 @@
+//! Game Master, properties of a Unimog: emblem on the white discs
+[BaseContainerProps(), SCR_BaseEditorAttributeCustomTitle()]
+class Andx_UnimogEmblemEditorAttribute : SCR_BaseFloatValueHolderEditorAttribute
+{
+	//------------------------------------------------------------------------------------------------
+	//! \return the vehicle behind an entry of the editor, null for everything else and for wrecks
+	static IEntity GetVehicle(Managed item)
+	{
+		SCR_EditableEntityComponent editable = SCR_EditableEntityComponent.Cast(item);
+		if (!editable || !editable.GetOwner() || Andx_UnimogMarkingsComponent.IsWreck(editable.GetOwner()))
+			return null;
+
+		return editable.GetOwner();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	static Andx_UnimogMarkingsComponent GetMarkings(Managed item)
+	{
+		IEntity vehicle = GetVehicle(item);
+		if (!vehicle)
+			return null;
+
+		return Andx_UnimogMarkingsComponent.Cast(vehicle.FindComponent(Andx_UnimogMarkingsComponent));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Only ambulances carry one
+	override SCR_BaseEditorAttributeVar ReadVariable(Managed item, SCR_AttributesManagerEditorComponent manager)
+	{
+		Andx_UnimogMarkingsComponent markings = GetMarkings(item);
+		if (!markings || !Andx_UnimogAmbulanceComponent.Get(markings.GetOwner()))
+			return null;
+
+		return SCR_BaseEditorAttributeVar.CreateInt(markings.GetEmblem());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void WriteVariable(Managed item, SCR_BaseEditorAttributeVar var, SCR_AttributesManagerEditorComponent manager, int playerID)
+	{
+		Andx_UnimogMarkingsComponent markings = GetMarkings(item);
+		if (var && markings)
+			markings.SetEmblem(var.GetInt());
+	}
+}
+
+//! Game Master, properties of a Unimog ambulance: how far it heals
+[BaseContainerProps(), SCR_BaseEditorAttributeCustomTitle()]
+class Andx_UnimogHealingEditorAttribute : SCR_BaseFloatValueHolderEditorAttribute
+{
+	//------------------------------------------------------------------------------------------------
+	override SCR_BaseEditorAttributeVar ReadVariable(Managed item, SCR_AttributesManagerEditorComponent manager)
+	{
+		Andx_UnimogAmbulanceComponent ambulance = Andx_UnimogAmbulanceComponent.Get(Andx_UnimogEmblemEditorAttribute.GetVehicle(item));
+		if (!ambulance)
+			return null;
+
+		return SCR_BaseEditorAttributeVar.CreateInt(ambulance.GetHealing());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void WriteVariable(Managed item, SCR_BaseEditorAttributeVar var, SCR_AttributesManagerEditorComponent manager, int playerID)
+	{
+		Andx_UnimogAmbulanceComponent ambulance = Andx_UnimogAmbulanceComponent.Get(Andx_UnimogEmblemEditorAttribute.GetVehicle(item));
+		if (var && ambulance)
+			ambulance.SetHealing(var.GetInt());
+	}
+}
+
+//! Game Master, properties of a Unimog: tape over the number plates
+[BaseContainerProps(), SCR_BaseEditorAttributeCustomTitle()]
+class Andx_UnimogTapeEditorAttribute : SCR_BaseEditorAttribute
+{
+	//------------------------------------------------------------------------------------------------
+	override SCR_BaseEditorAttributeVar ReadVariable(Managed item, SCR_AttributesManagerEditorComponent manager)
+	{
+		Andx_UnimogMarkingsComponent markings = Andx_UnimogEmblemEditorAttribute.GetMarkings(item);
+		if (!markings)
+			return null;
+
+		return SCR_BaseEditorAttributeVar.CreateBool(markings.IsPlateTaped());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void WriteVariable(Managed item, SCR_BaseEditorAttributeVar var, SCR_AttributesManagerEditorComponent manager, int playerID)
+	{
+		Andx_UnimogMarkingsComponent markings = Andx_UnimogEmblemEditorAttribute.GetMarkings(item);
+		if (var && markings)
+			markings.SetPlateTaped(var.GetBool());
+	}
+}
+
+//! Game Master, properties of a Unimog: blue lights
+[BaseContainerProps(), SCR_BaseEditorAttributeCustomTitle()]
+class Andx_UnimogBlueEditorAttribute : SCR_BaseEditorAttribute
+{
+	//------------------------------------------------------------------------------------------------
+	override SCR_BaseEditorAttributeVar ReadVariable(Managed item, SCR_AttributesManagerEditorComponent manager)
+	{
+		Andx_UnimogLampsComponent lamps = Andx_UnimogLampsComponent.Get(Andx_UnimogEmblemEditorAttribute.GetVehicle(item));
+		if (!lamps)
+			return null;
+
+		return SCR_BaseEditorAttributeVar.CreateBool(lamps.IsBlueOn());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void WriteVariable(Managed item, SCR_BaseEditorAttributeVar var, SCR_AttributesManagerEditorComponent manager, int playerID)
+	{
+		Andx_UnimogLampsComponent lamps = Andx_UnimogLampsComponent.Get(Andx_UnimogEmblemEditorAttribute.GetVehicle(item));
+		if (var && lamps)
+			lamps.SetBlue(var.GetBool());
+	}
+}
+
+//! Game Master, properties of a Unimog ambulance: benches or stretchers
+[BaseContainerProps(), SCR_BaseEditorAttributeCustomTitle()]
+class Andx_UnimogSeatingEditorAttribute : SCR_BaseFloatValueHolderEditorAttribute
+{
+	//------------------------------------------------------------------------------------------------
+	override SCR_BaseEditorAttributeVar ReadVariable(Managed item, SCR_AttributesManagerEditorComponent manager)
+	{
+		Andx_UnimogSeatingComponent seating = Andx_UnimogSeatingComponent.Get(Andx_UnimogEmblemEditorAttribute.GetVehicle(item));
+		if (!seating)
+			return null;
+
+		return SCR_BaseEditorAttributeVar.CreateInt(seating.GetSeated());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void WriteVariable(Managed item, SCR_BaseEditorAttributeVar var, SCR_AttributesManagerEditorComponent manager, int playerID)
+	{
+		Andx_UnimogSeatingComponent seating = Andx_UnimogSeatingComponent.Get(Andx_UnimogEmblemEditorAttribute.GetVehicle(item));
+		if (var && seating)
+			seating.SetSeated(var.GetInt());
+	}
+}

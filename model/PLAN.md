@@ -2,7 +2,7 @@
 
 Lkw 2 t tmil gl, Unimog 435 (U1300L). First release: the ambulance (KrKw). Everything is laid out so that the rest of the family follows on the same truck.
 
-State 2026-12-27: trial, truck, cab inside, medical box and surfaces (step 5) are done, functions are next. See "Truck: how it fits together" and "Results of the trial". Points marked **test** are read from files or photos and not tried yet.
+State 2026-12-27: trial, truck, cab inside, medical box and surfaces (step 5) are done, functions (step 6) are done except for two open suggestions. See "Truck: how it fits together" and "Results of the trial". Points marked **test** are read from files or photos and not tried yet.
 
 ## Decisions
 
@@ -21,7 +21,7 @@ State 2026-12-27: trial, truck, cab inside, medical box and surfaces (step 5) ar
 1. `python model/measure.py`: solves the cameras of five photos together with the marked points, scale is the wheelbase. `at(photo, pixel, axis, value)` gives the place of any pixel on a plane. Left and right agree within 1 to 3 cm, the box comes out 3.22 m long (data 3.24)
 2. `blender -b --factory-startup -P model/build_unimog.py [-- fast]`: truck, wheels and `body_krkw.py`, writes `unimog.blend` and with `pictures.py` the views through the same cameras (`renders/match_*.png`)
 3. `python model/make_textures.py`: instruments and labels, places in `model/atlas.py`. Only after a change to them
-4. `blender -b --factory-startup model/unimog.blend -P model/export_unimog.py`: detail levels, skeleton, colliders, lamps, live mirrors, wrecks, `export/manifest.json`
+4. `blender -b --factory-startup model/unimog.blend -P model/export_lights.py` (can run beside the next one) and `blender -b --factory-startup model/unimog.blend -P model/export_unimog.py`: detail levels, skeleton, colliders, lamps, live mirrors, wrecks, `export/manifest.json`
 5. `blender -b --factory-startup model/export/unimog_export.blend -P model/bake_surface.py`: always after 4, second UV set and baked maps, FBX files again. 3 to 4 minutes, close Workbench first (it stops by itself if one runs)
 6. `python model/make_surfaces.py [Paint] [Truck] [Cab] [KrKw] [Room] [Wreck]`: textures, three can run side by side. `python model/make_sign_textures.py` only after a change to plates, signs, emblems or nets
 7. `python tools/build_addon.py`, `python tools/workbench.py import`
@@ -33,6 +33,14 @@ State 2026-12-27: trial, truck, cab inside, medical box and surfaces (step 5) ar
 **Surfaces:** four sheets of 4096 pixels, 340 to 500 pixels per metre: Truck (with wheel), Cab, KrKw (box, doors, steps), Room (inside of the box). A new version of the family brings only its own sheets. The camouflage lies in the first UV set and is traced in metres (`camo_pattern.py`), five views, checked by drawing it over the straightened photos. Plain colours are swatches: `SWATCH` in the export and `WHAT` in `make_surfaces.py` must have the same order. Steel parts that are painted in the photos are in `STEEL_PAINTED`, painted parts without camouflage in `GREEN`.
 
 **Markings:** `markings.py` lays flat faces (`Mark_`) with exchangeable materials. `Andx_UnimogMarkingsComponent` on the truck serves truck, box and doors: emblem (crystal, cross, none), plate, tape over the plates, tactical sign. Editable in the World Editor; the server can change emblem and tape while playing (`SetEmblem`, `SetPlateTaped`). `tool mark "emblem 1"` tests it.
+
+**Lights:** `export_lights.py` makes what turns or glows from `unimog.blend`, without baking (`manifest_lights.json`): mirror and bulb of the blue lights, their lit dome and beam, lit ceiling lamps. `Andx_UnimogLampsComponent` holds the switches on the server; every computer with a picture spawns the glowing parts itself and turns them by the clock of the world. The domes are glass, the mirror inside is always there. Room light: white, blackout, off. The same script makes what glows on the dash and the convoy cross: dials, high beam, indicators and cross belong to the game's light manager, handbrake, battery and stop lamp to `Andx_UnimogWarningLampsComponent`. Blackout light (type SearchLight) lights only cross and dials.
+
+**Seating:** each side carries two stretchers or a bench for three (`Andx_UnimogSeatingComponent`, 4 lying to 6 seated), switched at the open rear or from the medic seat, only while the side is empty. The upper carrier turns on a bone (`KrKw_Carrier`), stretcher and bench are models that are shown or hidden (`KrKw_Lying`, `KrKw_Seats`). The component finds the places by their order in the prefab: stretchers by turns left and right, left bench, right bench. Places that are not there are not offered, not used by the loading station and closed to AI.
+
+**Ambulance:** `Andx_UnimogAmbulanceComponent` has the healing setting (full, stabilise, off) and lets doors open by themselves for whoever gets in, is loaded or leaves; they close after 4 s unless somebody opened them by hand. The healing station on the box asks it. Supplies: 100, starts empty like the game's M997. The game counts only stores in slots, never one on the vehicle itself, so `Unimog_supplies` is the game's supply box without a model.
+
+**Game Master, saves, Conflict:** settings for emblem, healing, seating, blue lights and tape; tape, emblem, healing, seating and lamps are saved; the KrKw stands in the depot catalogue of the Bundeswehr for 185 supplies like the M997. Pictures: `python model/game_pictures.py`.
 
 **Crew poses:** `tools/crew_anims.py` joins two sets of the game: driver and co-driver from the Ural, patients and medic from the M997. Wheel, pedals, gear knob and handbrake stand where the Ural driver's hands and feet go.
 
@@ -47,9 +55,11 @@ The property `part` of an object (truck, wheel, krkw) decides which model it goe
 
 **Estimates of the surfaces:** camouflage of both roofs (no photo shows them), number Y-435 207 and the 2 on the sign are invented.
 
-**Estimates in the box:** depth of cupboard, shelf and cabinet, what lies on the shelves, middle of the roof hatches, place of the lamps, side locker doors.
+**Estimates of the lights:** inside of the blue domes, switch for the room light at the rear right. Real blue lights turn about 170 times a minute, ours 110 (Andx finds that better to look at).
 
-**Known flaws:** radiator guard is provisional. Closed doors of the box stop bullets but not people. AI soldiers leave the box with the game's animation and may end inside it. Warning lamps and dials do not light up yet (step 6). Air pressure needles stand still, the game has no signal for it.
+**Estimates in the box:** depth of cupboard, shelf and cabinet, what lies on the shelves, middle of the roof hatches, place of the lamps, side locker doors, size of the bench. The upper stretcher vanishes while the bench is up.
+
+**Known flaws:** radiator guard is provisional. Closed doors of the box stop bullets but not people. AI soldiers leave the box with the game's animation and may end inside it. Air pressure needles stand still, the game has no signal for it.
 
 **Lessons**
 - The game deletes a body in a slot together with its truck unless its handler has `m_bDeleteAfterParentDestroyed 0`.
@@ -62,9 +72,13 @@ The property `part` of an object (truck, wheel, krkw) decides which model it goe
 - The game's animations for getting out of stretchers and medic seat end about a metre beside the seat, inside our box, not at the exit point. `Andx_UnimogGetOutAction` uses the teleport exit; the key for getting out runs the same action.
 - With `AnimDoorIndex 3` the soldier counts as seated but stays standing outside. The side door uses 2 like the rear.
 - Doors with `FakeDoor` need no open and close actions of the game, they would only show entries without effect.
-- Open: the 5 mm wires of the basket on the side door flicker into strokes from about 7 m, where a wire is one pixel wide. Make them thicker or a picture with holes like the nets, at the next change to the model.
+- Wires in the model need 9 mm, or they flicker from a few metres on.
+- After switching light in a dark room wait 5 s before a picture: the eye of the game adapts slowly.
 - Baking beside an open Workbench took 14 instead of 3 minutes: it holds the graphics memory.
 - Pictures taken right after spawning show the coarsest model. Wait, or take the first picture twice.
+- A light in the cab follows the main switch only with `IsPresenceLight 1`, the light type `Presence` alone does nothing.
+- A disc or shell that shows from behind but not from the front has its faces the wrong way round.
+- The truck tilting on the test server after some seconds is the sloping meadow: it settles as soon as its physics wake up.
 - A soldier whose way to the door is blocked is put into the seat without the door opening. Test doors on open ground.
 
 ## Results of the trial
@@ -153,8 +167,7 @@ At 1.55 m nobody stands upright in the box. The medic sits, patients are loaded 
 | Rear doors, side lockers, step | as on the KAT1 | own |
 | Interior light, white and blackout | as in the command post | own |
 
-- **Changing the seating:** the game loads a casualty into the first free patient seat and does not ask whether it is folded away. The KAT1 also showed that `SetCompartmentAccessible` keeps nobody out, only a lock component does. So the loading component must be taught which places exist (**test**). Fallback: three fixed versions.
-- Folding only while the affected places are empty. State is replicated, right for late joiners and stored in saved games.
+- **Changing the seating:** the game loads a casualty into the first free patient seat and does not ask whether it is folded away. The KAT1 also showed that `SetCompartmentAccessible` keeps nobody out, only a lock component does. So the loading station has its own list of places (tested on a server).
 - No MG3 on ambulance and BAT. It belongs to the flatbed.
 
 ## ACE Medical
@@ -217,8 +230,8 @@ Each step ends with a test and pictures, then Andx decides.
 3. Done: cab inside.
 4. Done: medical box.
 5. Done: surfaces.
-6. **Functions:** folding the seating, doors (open by themselves for loading? driving with open doors? closed doors keep people out), lockers that open, lamps in the room, light, supplies, healing station with its setting, emblem in the Game Master's window, action for the plate tape, convoy flag, wreck, saved games, Game Master, Conflict.
-7. **ACE add-on**, tests with ACE Medical, Carrying, Circulation and Breathing.
+6. **Functions.** Done: automatic doors, healing setting, supplies, plate tape, blue lights, room light, warning lamps and dials, blackout light, seating, saves, Game Master, Conflict. Suggested: leave out lockers that open (the storage opens at the rear), convoy flag together with the flatbed. Open: siren.
+7. **ACE add-on:** put off, comes later (Andx). The ambulance works without it.
 8. **Server test**, then an evening with several players: one drives, one treats, others get wounded.
 9. **Guide, Workshop texts, 1.0.0:** GitHub release, then Workshop.
 10. **BAT**, then flatbed, then cabin, each as a release of its own.

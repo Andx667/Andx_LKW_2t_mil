@@ -10,11 +10,11 @@ GenericEntity : "{278E487E19D82680}Prefabs/Vehicles/Core/Vehicle_Cargo_Base.et" 
   SCR_UniversalInventoryStorageComponent "{5E58C207959A9200}" {
    Enabled 0
   }
-  SCR_HealSupportStationComponent "{ACBEC6030713F7FF}" : "{76E859B22B372797}Prefabs/Components/SupportStations/Heal/HealSupportStation_Vehicle.ct" {
+  Andx_UnimogHealStationComponent "{ACBEC6030713F7FF}" : "{76E859B22B372797}Prefabs/Components/SupportStations/Heal/HealSupportStation_Vehicle.ct" {
    m_fRange 5
    m_vOffset 0 1 -2.9
   }
-  SCR_LoadCasualtySupportStationComponent "{0B641786511E1B48}" {
+  Andx_UnimogLoadStationComponent "{0B641786511E1B48}" {
    m_bIsVehicle 1
    m_bSendNotificationOnUse 0
    m_bAllowGetFactionFromParent 1

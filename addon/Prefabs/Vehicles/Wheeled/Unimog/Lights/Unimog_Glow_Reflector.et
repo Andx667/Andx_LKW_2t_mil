@@ -1,0 +1,10 @@
+GenericEntity {
+ ID "680294E998622748"
+ components {
+  MeshObject "{9B5252417233FF59}" {
+   Object "{49B6C451E39CB366}Assets/Vehicles/Wheeled/Unimog/Lights/Unimog_Glow_Reflector.xob"
+  }
+  Hierarchy "{7D9D1226110BB0BA}" {
+  }
+ }
+}

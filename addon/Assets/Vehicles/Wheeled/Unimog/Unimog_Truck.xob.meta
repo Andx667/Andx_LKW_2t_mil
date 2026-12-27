@@ -90,21 +90,6 @@ MetaFileClass {
      SourceMaterial "Sign_Symbol"
      AssignedMaterial "{44DCCD2AD90F74DB}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Symbol_MedicalCentre.emat"
     }
-    MaterialAssignClass "{6B373D5402B242AC}" {
-     SourceMaterial "DefaultGeneratedMaterial"
-     AssignedMaterial "{64C595986A6DFDCE}system/materials/meshObjectDefault.emat"
-    }
-   }
-   VolumeParams {
-    VolumeParam BOXVOL_Cabin {
-     Lerp 0
-     Ev 0
-     FarEvBias 0
-    }
-   }
-   MeshParams {
-    MeshParam Unimog_Truck {
-    }
    }
    GeometryParams {
     GeometryParam UCX_Bonnet {
@@ -294,9 +279,6 @@ MetaFileClass {
    }
    Common TXOCommonClass "{6080FA1C7AD42094}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
    }
-   ApplicationVendor "Blender Foundation"
-   ApplicationName "Blender (stable FBX IO)"
-   ApplicationVersion "5.3.1"
   }
   FBXResourceClass XBOX_ONE : PC {
    Common TXOCommonClass "{A92B5054BFD1A93F}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {

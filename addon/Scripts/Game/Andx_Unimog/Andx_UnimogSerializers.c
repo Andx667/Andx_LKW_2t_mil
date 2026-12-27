@@ -1,0 +1,100 @@
+//! Saved games: emblem and tape on the number plates
+class Andx_UnimogMarkingsComponentSerializer : ScriptedComponentSerializer
+{
+	//------------------------------------------------------------------------------------------------
+	override static typename GetTargetType()
+	{
+		return Andx_UnimogMarkingsComponent;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override protected ESerializeResult Serialize(notnull IEntity owner, notnull GenericComponent component, notnull SaveContext context)
+	{
+		Andx_UnimogMarkingsComponent markings = Andx_UnimogMarkingsComponent.Cast(component);
+		bool taped = markings.IsPlateTaped();
+		int emblem = markings.GetEmblem();
+		context.WriteValue("version", 1);
+		context.WriteValue("plateTaped", taped);
+		context.WriteValue("emblem", emblem);
+		return ESerializeResult.OK;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override protected bool Deserialize(notnull IEntity owner, notnull GenericComponent component, notnull LoadContext context)
+	{
+		Andx_UnimogMarkingsComponent markings = Andx_UnimogMarkingsComponent.Cast(component);
+		int version;
+		context.ReadValue("version", version);
+		bool taped;
+		if (context.ReadValue("plateTaped", taped))
+			markings.SetPlateTaped(taped);
+
+		int emblem;
+		if (context.ReadValue("emblem", emblem))
+			markings.SetEmblem(emblem);
+
+		return true;
+	}
+}
+
+//! Saved games: how far the ambulance heals
+class Andx_UnimogAmbulanceComponentSerializer : ScriptedComponentSerializer
+{
+	//------------------------------------------------------------------------------------------------
+	override static typename GetTargetType()
+	{
+		return Andx_UnimogAmbulanceComponent;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override protected ESerializeResult Serialize(notnull IEntity owner, notnull GenericComponent component, notnull SaveContext context)
+	{
+		int healing = Andx_UnimogAmbulanceComponent.Cast(component).GetHealing();
+		context.WriteValue("version", 1);
+		context.WriteValue("healing", healing);
+		return ESerializeResult.OK;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override protected bool Deserialize(notnull IEntity owner, notnull GenericComponent component, notnull LoadContext context)
+	{
+		int version;
+		context.ReadValue("version", version);
+		int healing;
+		if (context.ReadValue("healing", healing))
+			Andx_UnimogAmbulanceComponent.Cast(component).SetHealing(healing);
+
+		return true;
+	}
+}
+
+//! Saved games: which sides of the box have a bench
+class Andx_UnimogSeatingComponentSerializer : ScriptedComponentSerializer
+{
+	//------------------------------------------------------------------------------------------------
+	override static typename GetTargetType()
+	{
+		return Andx_UnimogSeatingComponent;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override protected ESerializeResult Serialize(notnull IEntity owner, notnull GenericComponent component, notnull SaveContext context)
+	{
+		int seated = Andx_UnimogSeatingComponent.Cast(component).GetSeated();
+		context.WriteValue("version", 1);
+		context.WriteValue("seated", seated);
+		return ESerializeResult.OK;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override protected bool Deserialize(notnull IEntity owner, notnull GenericComponent component, notnull LoadContext context)
+	{
+		int version;
+		context.ReadValue("version", version);
+		int seated;
+		if (context.ReadValue("seated", seated))
+			Andx_UnimogSeatingComponent.Cast(component).SetSeated(seated);
+
+		return true;
+	}
+}
