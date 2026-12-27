@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{9ED0C8A0E8805D6E}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Sign_0_Dark.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

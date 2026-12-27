@@ -1,0 +1,7 @@
+MatPBRBasic {
+ Color 0.006 0.006 0.006 1
+ OpacityMap "{EEA7B43817F4E800}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Symbol_MechInfantry_A.edds"
+ Sort translucent
+ BlendMode AlphaBlend
+ RoughnessScale 0.8
+}

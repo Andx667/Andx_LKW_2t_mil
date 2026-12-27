@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{763CC55296BE658C}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Echelon_None.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

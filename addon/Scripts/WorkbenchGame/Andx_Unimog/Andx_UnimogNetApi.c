@@ -162,6 +162,8 @@ class Andx_UnimogTool : NetApiHandler
 			return Seat(arg);
 		if (cmd == "lights")
 			return Lights(arg);
+		if (cmd == "mark")
+			return Mark(arg);
 		if (cmd == "health")
 			return Health(arg);
 		if (cmd == "look")
@@ -964,6 +966,22 @@ class Andx_UnimogTool : NetApiHandler
 		return text + " lights " + slots.Count();
 	}
 
+	//! "emblem 0" crystal, 1 cross, 2 none; "tape 0/1" plates covered
+	protected string Mark(string arg)
+	{
+		Andx_UnimogMarkingsComponent markings = Andx_UnimogMarkingsComponent.Cast(s_Vehicle.FindComponent(Andx_UnimogMarkingsComponent));
+		if (!markings)
+			return "no markings";
+		array<string> words = {};
+		arg.Split(" ", words, true);
+		if (words.Count() > 1 && words[0] == "emblem")
+			markings.SetEmblem(words[1].ToInt());
+		if (words.Count() > 1 && words[0] == "tape")
+			markings.SetPlateTaped(words[1] == "1");
+		return "emblem " + markings.GetEmblem() + " taped " + markings.IsPlateTaped();
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! "zone share" sets a hit zone, "all 0" destroys; without arguments: list
 	protected string Health(string arg)
 	{

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{8A946BBD766A9C94}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Symbol_Engineers.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

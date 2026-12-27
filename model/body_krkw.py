@@ -4,7 +4,7 @@ Names: Room_ = seen only from near by, falls away earlier. K... = variables of t
 old = names()
 BY, BZ, BX = (-2.900, .340), (1.127, 2.500), 1.120; BFLOOR = 1.172; STRETCHER = {'low': BFLOOR + .36, 'high': BFLOOR + .92}      # surface of the stretchers [212]
 CREAM = mat('Inside', (.62, .57, .44), .6); FRAME_W = mat('Frame_White', (.70, .68, .60), .45); KFLOOR = mat('Floor_Grey', (.20, .21, .21), .8); VINYL = mat('Vinyl_Brown', (.055, .045, .036), .55); CLOTH = mat('Stretcher_Cloth', (.050, .052, .036), .85); BLANKET = mat('Blanket', (.115, .078, .045), .95)
-TAPE = mat('Tape_Blue', (.01, .16, .50), .4); KORANGE = mat('Lever_Orange', (.70, .20, .02), .45); ALU = mat('Alu', (.42, .43, .43), .4); REDX = mat('Extinguisher', (.45, .012, .010), .3); BLIND = mat('Blind', (.72, .76, .76), .4); SIGN_W = mat('Emblem_White', (.75, .75, .73), .6); SIGN_R = mat('Emblem_Red', (.55, .012, .012), .6)
+TAPE = mat('Tape_Blue', (.01, .16, .50), .4); KORANGE = mat('Lever_Orange', (.70, .20, .02), .45); ALU = mat('Alu', (.42, .43, .43), .4); REDX = mat('Extinguisher', (.45, .012, .010), .3); BLIND = mat('Blind', (.72, .76, .76), .4); SIGN_W = mat('Emblem_White', (.75, .75, .73), .6)
 BLUE = bpy.data.materials['Light_Blue']; KS = ((-1, 'L'), (1, 'R'))
 # ---- shell: sloping hood behind, small bevel in front [070, 036, 160]
 KROOF = lambda x, a=.50, z=2.757: z if abs(x) < a else 2.5 + (BX - abs(x)) / (BX - a) * (z - 2.5)
@@ -78,14 +78,8 @@ for i, (y, d) in enumerate(((.180, -1), (-1.200, 1))):
     for z in (1.285, 1.490): prism(f'Body_Bracket_{i}{z}', [(y, z + .115), (y + d * .012, z + .115), (y + d * .115, z + .012), (y + d * .115, z), (y, z)], 'x', -1.150, -1.120, DARK, .003); prism(f'Body_Bracket_Hole_{i}{z}', [(y + d * .022, z + .080), (y + d * .080, z + .022), (y + d * .022, z + .022)], 'x', -1.1512, -1.1500, BLACK)['size'] = .1
     y = (-.102, -.917)[i]; boxes(f'Body_Catch_{i}', [((-1.132, -1.120), (y - .014, y + .014), (z, z + .125)) for z in (1.270, 1.470)] + [((-1.150, -1.132), (y - .008, y + .008), (z + .02, z + .10)) for z in (1.270, 1.470)] + [((-1.145, -1.120), (y - .026, y + .026), (z + .100, z + .114)) for z in (1.270, 1.470)], DARK, .25)
 for s in (-1, 1): box(f'Body_Socket_{s}', (s * 1.119, s * 1.136), (-1.855, -1.775), (1.700, 1.750), SIGN_W, .005); lathe(f'Body_Socket_Hole_{s}', [(.016, s * 1.1362), (.001, s * 1.1362)], (0, -1.835, 1.725), DARK, 14)['size'] = .06      # power sockets beside the emblem
-# emblem: the red crystal, default and on every public picture. The cross comes as an option with step 6
 
 
-def crystal(name, axis, c, face, out, r):
-    u, z = c; disc = [(u + r * math.cos(a), z + r * math.sin(a)) for a in (math.pi * k / 24 for k in range(48))]; prism(name + '_Disc', disc, axis, face, face + out * .0015, SIGN_W)['size'] = 2; e = r * .66; ring(name + '_Sign', [(u + e, z), (u, z + e), (u - e, z), (u, z - e)], [(u + e * .58, z), (u, z + e * .58), (u - e * .58, z), (u, z - e * .58)], axis, face + out * .0012, face + out * .0026, SIGN_R)['size'] = 2
-
-
-for s in (-1, 1): crystal(f'Body_Emblem_{s}', 'x', (-1.560, 1.890), s * 1.1200, s, .450)
 # blue light on the hood [148, 340]
 prism('Body_Blue_Foot', [(-2.87, 2.765), (-2.73, 2.822), (-2.73, 2.845), (-2.87, 2.845)], 'x', -.075, .075, DARK, .004); lathe('Body_Blue_Base', [(.062, 0), (.062, .030), (.056, .036)], (0, -2.80, 2.845), DARK, 28, 'z'); lathe('Body_Blue_Light', [(.054, .036), (.055, .05), (.050, .145), (.040, .158), (.005, .162)], (0, -2.80, 2.845), BLUE, 28, 'z')
 for k, d in enumerate((-.075, .075)): tube(f'Body_Blue_Guard_{k}', bend([(d, -2.875, 2.84), (d, -2.875, 3.030), (d, -2.725, 3.030), (d, -2.725, 2.84)], .025), .0065, DARK, res=1)
@@ -124,8 +118,6 @@ for s, n in KS:
     if s > 0: lathe('KDoor_Handle_Boss', [(.026, 0), (.026, -.012), (.014, -.014), (.014, -.026)], (.055, -2.900, 1.830), DARK, 18, 'y'); tube('KDoor_Handle', bend([(.055, -2.920, 1.830), (.085, -2.926, 1.838), (.200, -2.926, 1.834)], .02), .009, DARK, res=1); box('KDoor_Label', (.70, .82), (-2.854, -2.8525), (1.85, 1.94), SIGN_W, 0); boxes('KDoor_Overlap', [((-.022, .022), (-2.9035, -2.8995), (1.153, 2.722))], GREEN)
     else: prism('KDoor_Boards', rect((-.90, -.32), (1.275, 1.70), .02), 'y', -2.876, -2.862, GREEN, .004); prism('KDoor_Boards_2', rect((-.66, -.15), (1.265, 1.72), .02), 'y', -2.868, -2.852, GREEN, .004); boxes('KDoor_Boards_Hooks', [((x, x + .022), (-2.872, -2.846), (1.69, 1.765)) for x in (-.86, -.62, -.40, -.19)], GREEN, .12)
     x = [s * u for u in (.055, .085)]
-    crystal(f'KDoor_Emblem_{n}', 'y', (0, 1.470), -2.9040 if s > 0 else -2.9000, -1, .290)      # one half on each leaf
-    for e in ('Disc', 'Sign'): cut(bpy.data.objects[f'KDoor_Emblem_{n}_{e}'], box('t', (0, -s * 1) if s > 0 else (0, 1), (-3.2, -2.5), (1, 2), bevel=0), 'DIFFERENCE')
     part('krkw_door_' + n.lower(), old)
 old = names(); leaf('KDoor_Side', rect((-.536, .248), (1.152, 2.484), .010), ((-.414, .125), (2.050, 2.400), .075), ((-.455, .165), (1.235, 1.800), .085), 'x', 1.120, -1)
 for z in (1.245, 2.440): strap(f'KDoor_Side_Strap_{z}', 'x', 1.120, 1, .290, -.020, z)
@@ -205,10 +197,10 @@ box('Room_Locker_L', (-1.055, -.425), (-.02, .278), (fz(0), fz(.355)), CREAM, .0
 # cases on the locker, extinguisher, cupboard, shelf, nets [220, 274, 268, 298]
 def case(name, x, y, z, m): box(name, x, y, z, m, .012); h = z[1] - z[0]; boxes(name + '_Bands', [((x[0] - .003, x[1] + .003), (y[0] - .003, y[1] + .003), (z[0] + h * .66, z[0] + h * .70))], DARK, .3); boxes(name + '_Locks', [((x[0] + (x[1] - x[0]) * a - .02, x[0] + (x[1] - x[0]) * a + .02), (y[0] - .012, y[0]), (z[0] + h * .56, z[0] + h * .78)) for a in (.22, .78)], ALU, .11)
 case('Room_Case_1', (-1.03, -.47), (.015, .270), (fz(.372), fz(.560)), GREEN); case('Room_Case_2', (-1.02, -.50), (.025, .270), (fz(.562), fz(.735)), GREEN)
-crystal('Room_Case_Emblem', 'y', (-.75, fz(.455)), .0148, -1, .045); lathe('Room_Extinguisher', [(.010, 0), (.052, .004), (.058, .020), (.058, .30), (.045, .345), (.020, .360), (.020, .385)], (.345, .205, fz(.372)), REDX, 24, 'z'); box('Room_Extinguisher_Valve', (.320, .370), (.12, .235), (fz(.755), fz(.790)), BLACK, .008); boxes('Room_Extinguisher_Strap', [((.284, .406), (.144, .275), (fz(h), fz(h + .022))) for h in (.46, .64)], DARK, .2); tube('Room_Extinguisher_Hose', bend([(.345, .13, fz(.77)), (.345, .085, fz(.74)), (.345, .115, fz(.50))], .04), .009, BLACK, res=1); box('Room_Extinguisher_Label', (.315, .375), (.1455, .160), (fz(.52), fz(.62)), SIGN_W, 0)
+lathe('Room_Extinguisher', [(.010, 0), (.052, .004), (.058, .020), (.058, .30), (.045, .345), (.020, .360), (.020, .385)], (.345, .205, fz(.372)), REDX, 24, 'z'); box('Room_Extinguisher_Valve', (.320, .370), (.12, .235), (fz(.755), fz(.790)), BLACK, .008); boxes('Room_Extinguisher_Strap', [((.284, .406), (.144, .275), (fz(h), fz(h + .022))) for h in (.46, .64)], DARK, .2); tube('Room_Extinguisher_Hose', bend([(.345, .13, fz(.77)), (.345, .085, fz(.74)), (.345, .115, fz(.50))], .04), .009, BLACK, res=1); box('Room_Extinguisher_Label', (.315, .375), (.1455, .160), (fz(.52), fz(.62)), SIGN_W, 0)
 box('Room_Cupboard', (-1.055, -.62), (.020, .278), (fz(.80), 2.440), CREAM, .012); boxes('Room_Cupboard_Gap', [((-.839, -.836), (.0185, .021), (fz(.82), 2.42)), ], BLACK, .3); boxes('Room_Cupboard_Knobs', [((x, x + .02), (.005, .020), (fz(.98), fz(1.04))) for x in (-.875, -.822)], ALU, .1)
 boxes('Room_Shelf', [((.640, 1.055), (.262, .278), (fz(.62), 2.440)), ((.640, .652), (.10, .278), (fz(.62), 2.440)), *(((.640, 1.055), (.10, .278), (fz(h), fz(h + .012))) for h in (.62, .86, 1.06)), *(((.640, 1.055), (.10, .108), (fz(h + .012), fz(h + .055))) for h in (.62, .86, 1.06))], FRAME_W)
 for i, (x, w, h0, h1, m) in enumerate(((.67, .14, .634, .76, CLOTH), (.82, .10, .634, .80, SIGN_W), (.94, .09, .634, .74, GREEN), (.67, .20, .874, .99, SIGN_W), (.89, .13, .874, .97, CLOTH), (.68, .30, 1.074, 1.17, BLANKET))): soft(box(f'Room_Store_{i}', (x, x + w), (.13, .255), (fz(h0), fz(h1)), m, .01), .012)
 for s, x in ((-1, -.52), (1, .22)):
-    q = [((x + .30 * i / 8 - .0015, x + .30 * i / 8 + .0015), (.232, .236), (2.40, 2.56)) for i in range(9)] + [((x, x + .30), (.232, .236), (2.40 + .16 * i / 5 - .0015, 2.40 + .16 * i / 5 + .0015)) for i in range(6)]; boxes(f'Room_Net_{s}', q, BLACK, .11); tube(f'Room_Net_Rim_{s}', [(a, .232, z) for a, z in rect((x, x + .30), (2.40, 2.56), .01)], .004, BLACK, True, 0); soft(box(f'Room_Net_Load_{s}', (x + .03, x + .27), (.240, .275), (2.405, 2.49), BLANKET if s < 0 else CLOTH, .01), .014)
+    tube(f'Room_Net_Rim_{s}', [(a, .232, z) for a, z in rect((x, x + .30), (2.40, 2.56), .01)], .004, BLACK, True, 0); soft(box(f'Room_Net_Load_{s}', (x + .03, x + .27), (.240, .275), (2.405, 2.49), BLANKET if s < 0 else CLOTH, .01), .014)
 part('krkw', old)

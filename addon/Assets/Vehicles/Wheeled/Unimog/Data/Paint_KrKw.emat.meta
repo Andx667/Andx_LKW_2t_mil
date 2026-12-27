@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{2451D626432E8713}Assets/Vehicles/Wheeled/Unimog/Data/Paint_KrKw.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

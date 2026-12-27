@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{DA09BCC8B3813ED9}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Sign_Blank_A.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Sign_Blank_A.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

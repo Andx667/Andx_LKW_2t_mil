@@ -6,17 +6,24 @@ MetaFileClass {
    MergeMeshes 0
    ExportSceneHierarchy 1
    MaterialAssigns {
-    MaterialAssignClass "{EC0CB1C40BDA2E39}" {
-     SourceMaterial "Paint_Green"
-     AssignedMaterial "{5720826A81614177}Assets/Vehicles/Wheeled/Unimog/Data/Paint_Green.emat"
+    MaterialAssignClass "{D6FAF1F6C71627CD}" {
+     SourceMaterial "Paint_KrKw"
+     AssignedMaterial "{2451D626432E8713}Assets/Vehicles/Wheeled/Unimog/Data/Paint_KrKw.emat"
     }
-    MaterialAssignClass "{7A6C4CC19442E2D0}" {
-     SourceMaterial "Rubber"
-     AssignedMaterial "{B9FDB0D4F2D7E1FF}Assets/Vehicles/Wheeled/Unimog/Data/Rubber.emat"
+    MaterialAssignClass "{D56DB0BAB3E49BC3}" {
+     SourceMaterial "Parts_KrKw"
+     AssignedMaterial "{E6F939033044D78F}Assets/Vehicles/Wheeled/Unimog/Data/Parts_KrKw.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Unimog_KrKw_Step_Side {
     }
    }
    Common TXOCommonClass "{F7185926E6A95753}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
    }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.3.1"
   }
   FBXResourceClass XBOX_ONE : PC {
    Common TXOCommonClass "{05C41D71EAD5E373}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {

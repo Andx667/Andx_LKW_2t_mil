@@ -6,89 +6,104 @@ MetaFileClass {
    MergeMeshes 0
    ExportSkinning 1
    MaterialAssigns {
-    MaterialAssignClass "{6CF150F3039A141D}" {
-     SourceMaterial "Brass"
-     AssignedMaterial "{7FC3F098F635E383}Assets/Vehicles/Wheeled/Unimog/Data/Brass.emat"
-    }
-    MaterialAssignClass "{0AFFACD5B4E11369}" {
-     SourceMaterial "Button_Yellow"
-     AssignedMaterial "{ED43F07AF82FCE77}Assets/Vehicles/Wheeled/Unimog/Data/Button_Yellow.emat"
-    }
-    MaterialAssignClass "{DF579160D41A0511}" {
-     SourceMaterial "Chrome"
-     AssignedMaterial "{DF3FB7D8B49C6A30}Assets/Vehicles/Wheeled/Unimog/Data/Chrome.emat"
-    }
-    MaterialAssignClass "{9BED7CB1E75DFDA9}" {
-     SourceMaterial "Dark_Steel"
-     AssignedMaterial "{92015C504517150A}Assets/Vehicles/Wheeled/Unimog/Data/Dark_Steel.emat"
-    }
     MaterialAssignClass "{0DD8DA822B453A9D}" {
      SourceMaterial "Dials"
      AssignedMaterial "{69DE24000F8C1DD7}Assets/Vehicles/Wheeled/Unimog/Data/Dials.emat"
     }
-    MaterialAssignClass "{BD15420C4379463F}" {
-     SourceMaterial "Flap_Blue"
-     AssignedMaterial "{020D98F54D24F9A8}Assets/Vehicles/Wheeled/Unimog/Data/Flap_Blue.emat"
+    MaterialAssignClass "{9146136EF16C266C}" {
+     SourceMaterial "Emblem"
+     AssignedMaterial "{F26D3C1C31704345}Assets/Vehicles/Wheeled/Unimog/Data/Emblem_Crystal.emat"
     }
     MaterialAssignClass "{1B196FE52CF5EAA5}" {
      SourceMaterial "Glass"
      AssignedMaterial "{16B556BDCDD8A460}Assets/Vehicles/Wheeled/Unimog/Data/Glass.emat"
     }
-    MaterialAssignClass "{D54CDFEAC55C3899}" {
-     SourceMaterial "Headlining"
-     AssignedMaterial "{BC2923DD6B4C4963}Assets/Vehicles/Wheeled/Unimog/Data/Headlining.emat"
-    }
-    MaterialAssignClass "{B6ED67ED54E02893}" {
-     SourceMaterial "Lamp"
-     AssignedMaterial "{B3153638FDAE7F23}Assets/Vehicles/Wheeled/Unimog/Data/Lamp.emat"
-    }
-    MaterialAssignClass "{737A74BFA1C0EA9A}" {
-     SourceMaterial "Light_Orange"
-     AssignedMaterial "{A43FB0BECB5C9B17}Assets/Vehicles/Wheeled/Unimog/Data/Light_Orange.emat"
-    }
-    MaterialAssignClass "{17F01B1EBD445DA5}" {
-     SourceMaterial "Light_Red"
-     AssignedMaterial "{8A3759C102582209}Assets/Vehicles/Wheeled/Unimog/Data/Light_Red.emat"
-    }
-    MaterialAssignClass "{4A6402381A16C51E}" {
-     SourceMaterial "Lining"
-     AssignedMaterial "{1AA9554E4C42514A}Assets/Vehicles/Wheeled/Unimog/Data/Lining.emat"
-    }
-    MaterialAssignClass "{0AF58FA21A63834E}" {
-     SourceMaterial "Mat"
-     AssignedMaterial "{794F964E94BDCA9E}Assets/Vehicles/Wheeled/Unimog/Data/Mat.emat"
-    }
-    MaterialAssignClass "{F2790ACBA7A7A26F}" {
-     SourceMaterial "Mat_Brown"
-     AssignedMaterial "{7428D7A02A490031}Assets/Vehicles/Wheeled/Unimog/Data/Mat_Brown.emat"
-    }
-    MaterialAssignClass "{B8F5DC7AECCF064D}" {
-     SourceMaterial "Pack"
-     AssignedMaterial "{75F4C3C66F4D8F22}Assets/Vehicles/Wheeled/Unimog/Data/Pack.emat"
-    }
-    MaterialAssignClass "{4E610B16442EBD6F}" {
-     SourceMaterial "Pad"
-     AssignedMaterial "{ADD38537D95E183C}Assets/Vehicles/Wheeled/Unimog/Data/Pad.emat"
+    MaterialAssignClass "{65D2A959F9424114}" {
+     SourceMaterial "Number_Plate"
+     AssignedMaterial "{EBC11B1BEB25224D}Assets/Vehicles/Wheeled/Unimog/Data/Number_Plate.emat"
     }
     MaterialAssignClass "{2EE40BDCE9BBBD48}" {
      SourceMaterial "Paint_Cab"
      AssignedMaterial "{12026C95EB49E9D6}Assets/Vehicles/Wheeled/Unimog/Data/Paint_Cab.emat"
     }
-    MaterialAssignClass "{5837D417331EA1B9}" {
-     SourceMaterial "Paint_Green"
-     AssignedMaterial "{5720826A81614177}Assets/Vehicles/Wheeled/Unimog/Data/Paint_Green.emat"
+    MaterialAssignClass "{1937BB6E5CE8CD7A}" {
+     SourceMaterial "Paint_Truck"
+     AssignedMaterial "{342F5A3ABB7F3D17}Assets/Vehicles/Wheeled/Unimog/Data/Paint_Truck.emat"
     }
-    MaterialAssignClass "{760FDD627C67DB4A}" {
-     SourceMaterial "Plate_White"
-     AssignedMaterial "{CC4D434F9AEBFD72}Assets/Vehicles/Wheeled/Unimog/Data/Plate_White.emat"
+    MaterialAssignClass "{66CD2F4DFDBEAA1A}" {
+     SourceMaterial "Parts_Cab"
+     AssignedMaterial "{3E21926E1ED271B2}Assets/Vehicles/Wheeled/Unimog/Data/Parts_Cab.emat"
     }
-    MaterialAssignClass "{CAA376AAEA64CE9D}" {
-     SourceMaterial "Rubber"
-     AssignedMaterial "{B9FDB0D4F2D7E1FF}Assets/Vehicles/Wheeled/Unimog/Data/Rubber.emat"
+    MaterialAssignClass "{488FBCA5E4A53367}" {
+     SourceMaterial "Parts_Truck"
+     AssignedMaterial "{06810E9AC103C343}Assets/Vehicles/Wheeled/Unimog/Data/Parts_Truck.emat"
     }
-    MaterialAssignClass "{0A7C9107AB013A21}" {
-     SourceMaterial "Seat"
-     AssignedMaterial "{444DB44B6DDE6090}Assets/Vehicles/Wheeled/Unimog/Data/Seat.emat"
+    MaterialAssignClass "{C9FB415797BCF677}" {
+     SourceMaterial "Plate_Digit1"
+     AssignedMaterial "{E3D57549BEEDCF3C}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Sign_4_Dark.emat"
+    }
+    MaterialAssignClass "{31F14221B7EBB9D0}" {
+     SourceMaterial "Plate_Digit2"
+     AssignedMaterial "{D347FF235E764422}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Sign_3_Dark.emat"
+    }
+    MaterialAssignClass "{B45CF482F16E2914}" {
+     SourceMaterial "Plate_Digit3"
+     AssignedMaterial "{725A0A5A2C3230BC}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Sign_5_Dark.emat"
+    }
+    MaterialAssignClass "{8BE5DC5B586D85CE}" {
+     SourceMaterial "Plate_Digit4"
+     AssignedMaterial "{69E5555962BD2E70}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Sign_2_Dark.emat"
+    }
+    MaterialAssignClass "{5C6C5A8C93547992}" {
+     SourceMaterial "Plate_Digit5"
+     AssignedMaterial "{9ED0C8A0E8805D6E}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Sign_0_Dark.emat"
+    }
+    MaterialAssignClass "{A7E7722898F7C0AF}" {
+     SourceMaterial "Plate_Digit6"
+     AssignedMaterial "{70447C6A4B9C403D}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Sign_7_Dark.emat"
+    }
+    MaterialAssignClass "{DA460C06C5AEC15B}" {
+     SourceMaterial "Sign_Echelon"
+     AssignedMaterial "{1B6149C6C83D01F1}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Echelon_Company.emat"
+    }
+    MaterialAssignClass "{3C39F26E6C19F7F4}" {
+     SourceMaterial "Sign_Left1"
+     AssignedMaterial "{DF50C4D049A6E52B}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Sign_Blank.emat"
+    }
+    MaterialAssignClass "{7AEEA20CF7EE54C1}" {
+     SourceMaterial "Sign_Left2"
+     AssignedMaterial "{14BC0CA088ABFDC2}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Sign_2.emat"
+    }
+    MaterialAssignClass "{D6D94611A107AEFA}" {
+     SourceMaterial "Sign_Right1"
+     AssignedMaterial "{DF50C4D049A6E52B}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Sign_Blank.emat"
+    }
+    MaterialAssignClass "{86536ED0B21D05AF}" {
+     SourceMaterial "Sign_Right2"
+     AssignedMaterial "{DF50C4D049A6E52B}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Sign_Blank.emat"
+    }
+    MaterialAssignClass "{5A16A37E53870D52}" {
+     SourceMaterial "Sign_Right3"
+     AssignedMaterial "{DF50C4D049A6E52B}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Sign_Blank.emat"
+    }
+    MaterialAssignClass "{EC53974E973EA853}" {
+     SourceMaterial "Sign_Symbol"
+     AssignedMaterial "{44DCCD2AD90F74DB}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Symbol_MedicalCentre.emat"
+    }
+    MaterialAssignClass "{6B373D5402B242AC}" {
+     SourceMaterial "DefaultGeneratedMaterial"
+     AssignedMaterial "{64C595986A6DFDCE}system/materials/meshObjectDefault.emat"
+    }
+   }
+   VolumeParams {
+    VolumeParam BOXVOL_Cabin {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+   }
+   MeshParams {
+    MeshParam Unimog_Truck {
     }
    }
    GeometryParams {
@@ -279,6 +294,9 @@ MetaFileClass {
    }
    Common TXOCommonClass "{6080FA1C7AD42094}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
    }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.3.1"
   }
   FBXResourceClass XBOX_ONE : PC {
    Common TXOCommonClass "{A92B5054BFD1A93F}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {

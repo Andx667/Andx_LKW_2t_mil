@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{36C5D0CBB4F73ABE}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Sign_V.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

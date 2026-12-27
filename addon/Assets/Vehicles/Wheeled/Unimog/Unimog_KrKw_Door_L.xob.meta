@@ -6,33 +6,53 @@ MetaFileClass {
    MergeMeshes 0
    ExportSceneHierarchy 1
    MaterialAssigns {
-    MaterialAssignClass "{C28B0266E39F5C46}" {
-     SourceMaterial "Blind"
-     AssignedMaterial "{229338A981B884F8}Assets/Vehicles/Wheeled/Unimog/Data/Blind.emat"
-    }
-    MaterialAssignClass "{61A185E9FA906725}" {
-     SourceMaterial "Dark_Steel"
-     AssignedMaterial "{92015C504517150A}Assets/Vehicles/Wheeled/Unimog/Data/Dark_Steel.emat"
-    }
-    MaterialAssignClass "{DD53845142196A12}" {
-     SourceMaterial "Emblem_Red"
-     AssignedMaterial "{071D58A98D11064B}Assets/Vehicles/Wheeled/Unimog/Data/Emblem_Red.emat"
-    }
-    MaterialAssignClass "{E40CF0683A040363}" {
-     SourceMaterial "Emblem_White"
-     AssignedMaterial "{04DC75AC426BF3C0}Assets/Vehicles/Wheeled/Unimog/Data/Emblem_White.emat"
+    MaterialAssignClass "{277A2C83101B54A0}" {
+     SourceMaterial "Emblem"
+     AssignedMaterial "{F26D3C1C31704345}Assets/Vehicles/Wheeled/Unimog/Data/Emblem_Crystal.emat"
     }
     MaterialAssignClass "{2D29F0E7A4C04CEC}" {
      SourceMaterial "Glass"
      AssignedMaterial "{16B556BDCDD8A460}Assets/Vehicles/Wheeled/Unimog/Data/Glass.emat"
     }
-    MaterialAssignClass "{1E9E2A24DE6288CF}" {
-     SourceMaterial "Paint_Green"
-     AssignedMaterial "{5720826A81614177}Assets/Vehicles/Wheeled/Unimog/Data/Paint_Green.emat"
+    MaterialAssignClass "{487F0B7051DC323C}" {
+     SourceMaterial "Paint_KrKw"
+     AssignedMaterial "{2451D626432E8713}Assets/Vehicles/Wheeled/Unimog/Data/Paint_KrKw.emat"
     }
-    MaterialAssignClass "{F5BBA9A545B896A0}" {
-     SourceMaterial "Rubber"
-     AssignedMaterial "{B9FDB0D4F2D7E1FF}Assets/Vehicles/Wheeled/Unimog/Data/Rubber.emat"
+    MaterialAssignClass "{A794831405A6813D}" {
+     SourceMaterial "Parts_KrKw"
+     AssignedMaterial "{E6F939033044D78F}Assets/Vehicles/Wheeled/Unimog/Data/Parts_KrKw.emat"
+    }
+    MaterialAssignClass "{EE6DD6F7F3879A46}" {
+     SourceMaterial "Sign_Echelon"
+     AssignedMaterial "{1B6149C6C83D01F1}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Echelon_Company.emat"
+    }
+    MaterialAssignClass "{E89AA0E17A3DD6F2}" {
+     SourceMaterial "Sign_Left1"
+     AssignedMaterial "{DF50C4D049A6E52B}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Sign_Blank.emat"
+    }
+    MaterialAssignClass "{3A4902FFC37ABD95}" {
+     SourceMaterial "Sign_Left2"
+     AssignedMaterial "{14BC0CA088ABFDC2}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Sign_2.emat"
+    }
+    MaterialAssignClass "{CCF8ABF3935BC5C4}" {
+     SourceMaterial "Sign_Right1"
+     AssignedMaterial "{DF50C4D049A6E52B}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Sign_Blank.emat"
+    }
+    MaterialAssignClass "{E193C716D3A4CDD2}" {
+     SourceMaterial "Sign_Right2"
+     AssignedMaterial "{DF50C4D049A6E52B}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Sign_Blank.emat"
+    }
+    MaterialAssignClass "{76E07E46A42E6395}" {
+     SourceMaterial "Sign_Right3"
+     AssignedMaterial "{DF50C4D049A6E52B}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Sign_Blank.emat"
+    }
+    MaterialAssignClass "{2A3CE276961C17DD}" {
+     SourceMaterial "Sign_Symbol"
+     AssignedMaterial "{44DCCD2AD90F74DB}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Symbol_MedicalCentre.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Unimog_KrKw_Door_L {
     }
    }
    GeometryParams {
@@ -47,6 +67,9 @@ MetaFileClass {
    }
    Common TXOCommonClass "{5849CDCFAA9C09C3}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
    }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.3.1"
   }
   FBXResourceClass XBOX_ONE : PC {
    Common TXOCommonClass "{23789486C04DF670}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {

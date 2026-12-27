@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{283818F5FFAB7449}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Symbol_Frame.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

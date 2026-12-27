@@ -2,7 +2,7 @@
 
 Lkw 2 t tmil gl, Unimog 435 (U1300L). First release: the ambulance (KrKw). Everything is laid out so that the rest of the family follows on the same truck.
 
-State 2026-12-27: trial, truck, cab inside and medical box (step 4) are done, surfaces are next. See "Truck: how it fits together" and "Results of the trial". Points marked **test** are read from files or photos and not tried yet.
+State 2026-12-27: trial, truck, cab inside, medical box and surfaces (step 5) are done, functions are next. See "Truck: how it fits together" and "Results of the trial". Points marked **test** are read from files or photos and not tried yet.
 
 ## Decisions
 
@@ -22,11 +22,17 @@ State 2026-12-27: trial, truck, cab inside and medical box (step 4) are done, su
 2. `blender -b --factory-startup -P model/build_unimog.py [-- fast]`: truck, wheels and `body_krkw.py`, writes `unimog.blend` and with `pictures.py` the views through the same cameras (`renders/match_*.png`)
 3. `python model/make_textures.py`: instruments and labels, places in `model/atlas.py`. Only after a change to them
 4. `blender -b --factory-startup model/unimog.blend -P model/export_unimog.py`: detail levels, skeleton, colliders, lamps, live mirrors, wrecks, `export/manifest.json`
-5. `python tools/build_addon.py`, `python tools/workbench.py import`
+5. `blender -b --factory-startup model/export/unimog_export.blend -P model/bake_surface.py`: always after 4, second UV set and baked maps, FBX files again. 3 to 4 minutes, close Workbench first (it stops by itself if one runs)
+6. `python model/make_surfaces.py [Paint] [Truck] [Cab] [KrKw] [Room] [Wreck]`: textures, three can run side by side. `python model/make_sign_textures.py` only after a change to plates, signs, emblems or nets
+7. `python tools/build_addon.py`, `python tools/workbench.py import`
 
 `build_unimog.py` also runs `cab_interior.py`. Names decide the bone: `Steering_` turns with the wheel, `Needle_` has a bone each, `Door_In_..._L` moves with the door, `In_` is fixed.
 
 **Medical box:** `body_krkw.py`. Doors and steps are models of their own (`LEAVES` in the export) in slots on bones of the truck (`v_krkw_...`). One action (`Andx_UnimogSignalAction`) moves both rear doors and the ladder, one the side door and its step; the server keeps the state. Names starting with `Room_` fall away earlier with distance. The burnt doors are part of the wreck. Right side door as on the Flecktarn trucks in the photos, also a way in for the medic.
+
+**Surfaces:** four sheets of 4096 pixels, 340 to 500 pixels per metre: Truck (with wheel), Cab, KrKw (box, doors, steps), Room (inside of the box). A new version of the family brings only its own sheets. The camouflage lies in the first UV set and is traced in metres (`camo_pattern.py`), five views, checked by drawing it over the straightened photos. Plain colours are swatches: `SWATCH` in the export and `WHAT` in `make_surfaces.py` must have the same order. Steel parts that are painted in the photos are in `STEEL_PAINTED`, painted parts without camouflage in `GREEN`.
+
+**Markings:** `markings.py` lays flat faces (`Mark_`) with exchangeable materials. `Andx_UnimogMarkingsComponent` on the truck serves truck, box and doors: emblem (crystal, cross, none), plate, tape over the plates, tactical sign. Editable in the World Editor; the server can change emblem and tape while playing (`SetEmblem`, `SetPlateTaped`). `tool mark "emblem 1"` tests it.
 
 **Crew poses:** `tools/crew_anims.py` joins two sets of the game: driver and co-driver from the Ural, patients and medic from the M997. Wheel, pedals, gear knob and handbrake stand where the Ural driver's hands and feet go.
 
@@ -39,9 +45,11 @@ The property `part` of an object (truck, wheel, krkw) decides which model it goe
 
 **Estimates:** gears (7, evenly spaced, top gear direct), axle ratio 6.5, springs and dampers, torque 363 Nm, rolling drag, seat height, roof of the cab inside (headlining, visors, lamp), left half of the combined gauge, unread labels, middle of the spare wheel, everything behind the wheels that no photo shows from the side. Engine sound is that of the game's M923A1, also an inline six diesel; nobody has listened to it yet.
 
+**Estimates of the surfaces:** camouflage of both roofs (no photo shows them), number Y-435 207 and the 2 on the sign are invented.
+
 **Estimates in the box:** depth of cupboard, shelf and cabinet, what lies on the shelves, middle of the roof hatches, place of the lamps, side locker doors.
 
-**Known flaws:** radiator guard is provisional. Closed doors of the box stop bullets but not people. AI soldiers leave the box with the game's animation and may end inside it. Warning lamps and dials do not light up yet (step 6). Air pressure needles stand still, the game has no signal for it. Plain colours until step 5.
+**Known flaws:** radiator guard is provisional. Closed doors of the box stop bullets but not people. AI soldiers leave the box with the game's animation and may end inside it. Warning lamps and dials do not light up yet (step 6). Air pressure needles stand still, the game has no signal for it.
 
 **Lessons**
 - The game deletes a body in a slot together with its truck unless its handler has `m_bDeleteAfterParentDestroyed 0`.
@@ -54,6 +62,9 @@ The property `part` of an object (truck, wheel, krkw) decides which model it goe
 - The game's animations for getting out of stretchers and medic seat end about a metre beside the seat, inside our box, not at the exit point. `Andx_UnimogGetOutAction` uses the teleport exit; the key for getting out runs the same action.
 - With `AnimDoorIndex 3` the soldier counts as seated but stays standing outside. The side door uses 2 like the rear.
 - Doors with `FakeDoor` need no open and close actions of the game, they would only show entries without effect.
+- Open: the 5 mm wires of the basket on the side door flicker into strokes from about 7 m, where a wire is one pixel wide. Make them thicker or a picture with holes like the nets, at the next change to the model.
+- Baking beside an open Workbench took 14 instead of 3 minutes: it holds the graphics memory.
+- Pictures taken right after spawning show the coarsest model. Wait, or take the first picture twice.
 - A soldier whose way to the door is blocked is put into the seat without the door opening. Test doors on open ground.
 
 ## Results of the trial
@@ -205,8 +216,8 @@ Each step ends with a test and pictures, then Andx decides.
 2. Done: truck.
 3. Done: cab inside.
 4. Done: medical box.
-5. **Surfaces:** Flecktarn after photos, a sheet of its own for the room (players look at it longest), storage nets as a texture with holes, emblem (crystal and cross), plates and signs.
-6. **Functions:** folding the seating, doors (open by themselves for loading? driving with open doors? closed doors keep people out), lockers that open, lamps in the room, light, supplies, healing station with its setting, plate tape, convoy flag, wreck, saved games, Game Master, Conflict.
+5. Done: surfaces.
+6. **Functions:** folding the seating, doors (open by themselves for loading? driving with open doors? closed doors keep people out), lockers that open, lamps in the room, light, supplies, healing station with its setting, emblem in the Game Master's window, action for the plate tape, convoy flag, wreck, saved games, Game Master, Conflict.
 7. **ACE add-on**, tests with ACE Medical, Carrying, Circulation and Breathing.
 8. **Server test**, then an evening with several players: one drives, one treats, others get wounded.
 9. **Guide, Workshop texts, 1.0.0:** GitHub release, then Workshop.

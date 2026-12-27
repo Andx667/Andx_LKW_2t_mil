@@ -1,0 +1,7 @@
+MatPBRBasic {
+ Color 0.006 0.006 0.006 1
+ OpacityMap "{C80D85C08F924EB6}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Sign_0_A.edds"
+ Sort translucent
+ BlendMode AlphaBlend
+ RoughnessScale 0.8
+}

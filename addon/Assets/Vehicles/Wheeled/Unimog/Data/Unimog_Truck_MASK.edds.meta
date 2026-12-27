@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{32ABE5000EADA11E}Assets/Vehicles/Wheeled/Unimog/Data/Unimog_Truck_MASK.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Unimog_Truck_MASK.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

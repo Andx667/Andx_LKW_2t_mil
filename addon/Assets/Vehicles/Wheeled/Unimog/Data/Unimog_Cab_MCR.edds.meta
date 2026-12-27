@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{34DC88719AFBAF05}Assets/Vehicles/Wheeled/Unimog/Data/Unimog_Cab_MCR.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Unimog_Cab_MCR.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

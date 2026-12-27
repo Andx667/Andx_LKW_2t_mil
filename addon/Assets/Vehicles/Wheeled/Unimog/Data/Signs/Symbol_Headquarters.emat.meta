@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{9B4538417760A5F3}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Symbol_Headquarters.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

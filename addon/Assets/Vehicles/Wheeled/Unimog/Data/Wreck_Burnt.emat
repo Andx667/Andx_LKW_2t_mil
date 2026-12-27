@@ -1,5 +1,4 @@
 MatPBRBasic {
- Color 0.02 0.017 0.015 1
- RoughnessScale 0.95
- MetalnessScale 0
+ BCRMap "{274B1850399C7FFB}Assets/Vehicles/Wheeled/Unimog/Data/Unimog_Wreck_BCR.edds"
+ NMOMap "{74E58C47BC93574F}Assets/Vehicles/Wheeled/Unimog/Data/Unimog_Paint_NMO.edds"
 }

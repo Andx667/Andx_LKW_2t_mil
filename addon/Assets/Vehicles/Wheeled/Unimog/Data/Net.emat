@@ -1,0 +1,7 @@
+MatPBRBasic {
+ DisableInteriorProbes 0
+ DisablePriorityProbes 0
+ BCRMap "{F8E5AF26104F2AA7}Assets/Vehicles/Wheeled/Unimog/Data/Unimog_Net_BCR.edds"
+ OpacityMap "{4CF8FAF63084E366}Assets/Vehicles/Wheeled/Unimog/Data/Unimog_Net_A.edds"
+ AlphaTest 0.4
+}

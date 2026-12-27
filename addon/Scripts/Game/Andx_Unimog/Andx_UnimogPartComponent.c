@@ -12,6 +12,7 @@ class Andx_UnimogPartComponent : ScriptComponent
 	protected static const int INTERVAL = 250;
 
 	protected bool m_bDestroyed;
+	protected bool m_bMarked;
 
 	//------------------------------------------------------------------------------------------------
 	//! \return true if the vehicle this entity belongs to is a wreck
@@ -37,6 +38,12 @@ class Andx_UnimogPartComponent : ScriptComponent
 		if (!owner || !owner.GetParent())
 			return;
 
+		if (!m_bMarked)
+		{
+			m_bMarked = true;
+			Andx_UnimogMarkingsComponent.Mark(owner);
+		}
+
 		bool destroyed = IsWreck(owner);
 		if (destroyed == m_bDestroyed)
 			return;
@@ -56,6 +63,7 @@ class Andx_UnimogPartComponent : ScriptComponent
 		if (!destroyed)
 		{
 			EntityUtils.SetVObjectFromPrefab(owner, EntityUtils.GetEntityPrefabName(owner));
+			m_bMarked = false; // the fresh model has none yet
 			return;
 		}
 

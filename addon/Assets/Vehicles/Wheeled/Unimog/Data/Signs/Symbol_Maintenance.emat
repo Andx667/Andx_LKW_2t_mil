@@ -1,0 +1,7 @@
+MatPBRBasic {
+ Color 0.31 0.34 0.35 1
+ OpacityMap "{7C666024781C6C16}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Symbol_Maintenance_A.edds"
+ Sort translucent
+ BlendMode AlphaBlend
+ RoughnessScale 0.8
+}

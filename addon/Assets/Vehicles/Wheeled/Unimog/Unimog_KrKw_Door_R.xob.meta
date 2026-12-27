@@ -6,33 +6,25 @@ MetaFileClass {
    MergeMeshes 0
    ExportSceneHierarchy 1
    MaterialAssigns {
-    MaterialAssignClass "{B1AEB78EA16EB90D}" {
-     SourceMaterial "Blind"
-     AssignedMaterial "{229338A981B884F8}Assets/Vehicles/Wheeled/Unimog/Data/Blind.emat"
-    }
-    MaterialAssignClass "{6B8F8BB5F3C1DD30}" {
-     SourceMaterial "Dark_Steel"
-     AssignedMaterial "{92015C504517150A}Assets/Vehicles/Wheeled/Unimog/Data/Dark_Steel.emat"
-    }
-    MaterialAssignClass "{C266E642333A14A9}" {
-     SourceMaterial "Emblem_Red"
-     AssignedMaterial "{071D58A98D11064B}Assets/Vehicles/Wheeled/Unimog/Data/Emblem_Red.emat"
-    }
-    MaterialAssignClass "{4210ECDABB33437C}" {
-     SourceMaterial "Emblem_White"
-     AssignedMaterial "{04DC75AC426BF3C0}Assets/Vehicles/Wheeled/Unimog/Data/Emblem_White.emat"
+    MaterialAssignClass "{B6F7F8ED0761B17A}" {
+     SourceMaterial "Emblem"
+     AssignedMaterial "{F26D3C1C31704345}Assets/Vehicles/Wheeled/Unimog/Data/Emblem_Crystal.emat"
     }
     MaterialAssignClass "{3250BAC02D236F83}" {
      SourceMaterial "Glass"
      AssignedMaterial "{16B556BDCDD8A460}Assets/Vehicles/Wheeled/Unimog/Data/Glass.emat"
     }
-    MaterialAssignClass "{8683821921E2656C}" {
-     SourceMaterial "Paint_Green"
-     AssignedMaterial "{5720826A81614177}Assets/Vehicles/Wheeled/Unimog/Data/Paint_Green.emat"
+    MaterialAssignClass "{DF14DA7A91E128FA}" {
+     SourceMaterial "Paint_KrKw"
+     AssignedMaterial "{2451D626432E8713}Assets/Vehicles/Wheeled/Unimog/Data/Paint_KrKw.emat"
     }
-    MaterialAssignClass "{BCA3D19F39021C84}" {
-     SourceMaterial "Rubber"
-     AssignedMaterial "{B9FDB0D4F2D7E1FF}Assets/Vehicles/Wheeled/Unimog/Data/Rubber.emat"
+    MaterialAssignClass "{BC85DD44D3933EB1}" {
+     SourceMaterial "Parts_KrKw"
+     AssignedMaterial "{E6F939033044D78F}Assets/Vehicles/Wheeled/Unimog/Data/Parts_KrKw.emat"
+    }
+   }
+   MeshParams {
+    MeshParam Unimog_KrKw_Door_R {
     }
    }
    GeometryParams {
@@ -47,6 +39,9 @@ MetaFileClass {
    }
    Common TXOCommonClass "{DBFE31B5F6103A5B}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
    }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.3.1"
   }
   FBXResourceClass XBOX_ONE : PC {
    Common TXOCommonClass "{F22E0AB47F8B4277}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {

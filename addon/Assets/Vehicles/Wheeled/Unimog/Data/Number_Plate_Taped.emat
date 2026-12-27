@@ -1,0 +1,4 @@
+MatPBRBasic {
+ BCRMap "{F941C6809FF7DF1E}Assets/Vehicles/Wheeled/Unimog/Data/Unimog_Plate_Tape_BCR.edds"
+ NMOMap "{7FDF3116F27D89EC}Assets/Vehicles/Wheeled/Unimog/Data/Unimog_Plate_Tape_NMO.edds"
+}

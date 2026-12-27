@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{5F53B13ABAC9403C}Assets/Vehicles/Wheeled/Unimog/Data/Unimog_Cab_MASK.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Unimog_Cab_MASK.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

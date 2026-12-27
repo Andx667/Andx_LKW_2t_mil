@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{6F20C622F99E92E5}Assets/Vehicles/Wheeled/Unimog/Data/Paint_Room.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

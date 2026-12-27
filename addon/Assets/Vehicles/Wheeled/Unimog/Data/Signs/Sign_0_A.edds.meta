@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{C80D85C08F924EB6}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Sign_0_A.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Sign_0_A.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,7 @@
+MatPBRBasic {
+ Color 0.31 0.34 0.35 1
+ OpacityMap "{2B84B162244AD8CD}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Symbol_MedicalCentre_A.edds"
+ Sort translucent
+ BlendMode AlphaBlend
+ RoughnessScale 0.8
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{BB790440EF2602B7}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Symbol_Supply.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}
