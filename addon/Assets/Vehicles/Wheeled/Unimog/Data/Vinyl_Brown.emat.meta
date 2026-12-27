@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{BBF0A7E910ED4E37}Assets/Vehicles/Wheeled/Unimog/Data/Vinyl_Brown.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

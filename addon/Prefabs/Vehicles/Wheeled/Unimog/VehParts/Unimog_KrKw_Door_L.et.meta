@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{D50B0EDF49E4B97D}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_KrKw_Door_L.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

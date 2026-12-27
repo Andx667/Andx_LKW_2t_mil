@@ -677,6 +677,36 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
       "v_door_r01"
      }
     }
+    ProcAnimParams "{16F00E524C1C3566}" {
+     ResourceName "{A3FEF41BFBA6E707}Assets/Vehicles/Wheeled/Unimog/Anims/Unimog_KrKw_Door_L.pap"
+     BoneNames {
+      "v_krkw_door_l"
+     }
+    }
+    ProcAnimParams "{2E504FB1FA03C9CC}" {
+     ResourceName "{5298AD4B5B6DBC1B}Assets/Vehicles/Wheeled/Unimog/Anims/Unimog_KrKw_Door_R.pap"
+     BoneNames {
+      "v_krkw_door_r"
+     }
+    }
+    ProcAnimParams "{5373D32E58C6FFBE}" {
+     ResourceName "{838070A6B92F5E01}Assets/Vehicles/Wheeled/Unimog/Anims/Unimog_KrKw_Door_Side.pap"
+     BoneNames {
+      "v_krkw_door_side"
+     }
+    }
+    ProcAnimParams "{9C35DE50C4335E60}" {
+     ResourceName "{D0134B2D5969EAF2}Assets/Vehicles/Wheeled/Unimog/Anims/Unimog_KrKw_Step_Rear.pap"
+     BoneNames {
+      "v_krkw_step_rear"
+     }
+    }
+    ProcAnimParams "{241D433668910F40}" {
+     ResourceName "{39BAAB759A6CFB41}Assets/Vehicles/Wheeled/Unimog/Anims/Unimog_KrKw_Step_Side.pap"
+     BoneNames {
+      "v_krkw_step_side"
+     }
+    }
     ProcAnimParams "{BDB55BBD66F46492}" {
      ResourceName "{1C87B28DDC9F0955}Assets/Vehicles/Wheeled/Unimog/Anims/Unimog_Needle_Speed.pap"
      BoneNames {

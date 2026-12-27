@@ -14,10 +14,11 @@ for n, me in MESH.items(): me.transform(O[n].matrix_world)
 def bb(n): return [(min(v.co[i] for v in MESH[n].vertices), max(v.co[i] for v in MESH[n].vertices)) for i in range(3)]
 
 
-INSIDE = re.compile(r'(In_|Door_In_|Steering_|Needle_)')      # seen only from near by: falls away earlier
+INSIDE = re.compile(r'(In_|Room_|Door_In_|Steering_|Needle_)')      # seen only from near by: falls away earlier
 (tx0, tx1), (y0, y1), (z0, z1) = bb('Tyre_R1'); TX, AXLE, RADIUS = (round((a + b) / 2, 3) for a, b in ((tx0, tx1), (y0, y1), (z0, z1)))
 NEEDLES = ('Needle_Speed', 'Needle_Rpm', 'Needle_Tank', 'Needle_Temp')      # each turns about the axis out of the panel
-BONES = [('v_root', None, Matrix()), ('v_body', 'v_root', T((0, 0, 1))), ('v_door_l01', 'v_body', T(P['door_l'])), ('v_door_r01', 'v_body', T(P['door_r'])), ('v_steering_wheel', 'v_body', O['Steering_Rim'].matrix_world.copy())] + [('v_' + n.lower(), 'v_body', O[n].matrix_world.copy()) for n in NEEDLES]
+LEAVES = {'krkw_door_l': 'Unimog_KrKw_Door_L', 'krkw_door_r': 'Unimog_KrKw_Door_R', 'krkw_door_side': 'Unimog_KrKw_Door_Side', 'krkw_step_rear': 'Unimog_KrKw_Step_Rear', 'krkw_step_side': 'Unimog_KrKw_Step_Side'}      # moving parts of the medical box: models of their own on a bone of the truck
+BONES = [('v_root', None, Matrix()), ('v_body', 'v_root', T((0, 0, 1))), ('v_door_l01', 'v_body', T(P['door_l'])), ('v_door_r01', 'v_body', T(P['door_r'])), ('v_steering_wheel', 'v_body', O['Steering_Rim'].matrix_world.copy())] + [('v_' + n.lower(), 'v_body', O[n].matrix_world.copy()) for n in NEEDLES] + [('v_' + n, 'v_body', T(P[n])) for n in LEAVES]
 for i, y in enumerate((AXLE, -AXLE), 1):
     for s, side in ((-1, 'l'), (1, 'r')):
         n = f'{side}0{i}'; m = T((s * TX, y, RADIUS)); BONES.append(('v_suspension_' + n, 'v_body', m))
@@ -133,7 +134,7 @@ def save(col, folder=''):
     print('FBX', col.name, round(len(d) / 1e6, 2), 'MB', len(m['colliders']), 'colliders')
 
 
-by = {k: [n for n in MESH if O[n].get('part', 'truck') == k] for k in ('truck', 'wheel', 'krkw')}; by['wheel'] = [n for n in by['wheel'] if n.endswith('R1')]
+by = {k: [n for n in MESH if O[n].get('part', 'truck') == k] for k in ('truck', 'wheel', 'krkw', *LEAVES)}; by['wheel'] = [n for n in by['wheel'] if n.endswith('R1')]
 # ---- truck
 C = coll('Unimog_Truck'); A = armature('Unimog_Truck', C)
 for k in range(LEVELS): lod('Unimog_Truck', by['truck'], k, C, A)
@@ -154,17 +155,24 @@ C = coll('Unimog_Wheel'); inv = T((-TX, -AXLE, -RADIUS))
 for k in range(LEVELS): lod('Unimog_Wheel', by['wheel'], k, C, inv=inv)
 for n, u in (('VC', 'VehicleComplex'), ('FG', 'FireGeo')): collider(f'UCX_{n}_Wheel', hull(raw(['Tyre_R1'], inv)), C, u, TYRE)
 save(C)
-# ---- medical box: walls as colliders, rear open until its doors come
-bx, by_, bz = bb('Body'); floor = round(bb('Body_Beds')[2][0], 3); top = bz[1]; WALLS = {'Floor': (bx, by_, (bz[0], floor)), 'Roof': ((-.60, .60), by_, (top - .06, top)), 'Left': ((bx[0], bx[0] + .06), by_, (floor, 2.5)), 'Right': ((bx[1] - .06, bx[1]), by_, (floor, 2.5)), 'Front': (bx, (by_[1] - .06, by_[1]), (floor, 2.6))}
+# ---- medical box: walls, stretcher frames and cabinet as colliders, openings free
+bx, by_, bz = bb('Body'); floor = round(P['krkw_floor'].z, 3); top = bz[1]; ys = [v for v in bb('KDoor_Side')[1]]; WALLS = {'Floor': (bx, by_, (bz[0], floor)), 'Roof': ((-.60, .60), by_, (top - .06, top)), 'Left': ((bx[0], bx[0] + .06), by_, (floor, 2.5)), 'Right': ((bx[1] - .06, bx[1]), (by_[0], ys[0]), (floor, 2.5)), 'Right_F': ((bx[1] - .06, bx[1]), (ys[1], by_[1]), (floor, 2.5)), 'Front': (bx, (by_[1] - .06, by_[1]), (floor, 2.6))}
 
 
 def box_colliders(C, d=0):
     for n, (x, y, z) in WALLS.items(): z = (z[0] + d, z[1] + d); cube('UCX_' + n, x, y, z, C, 'Vehicle'); cube('UCX_FG_' + n, x, y, z, C, 'FireGeo')
 
 
-C = coll('Unimog_Body_KrKw')
+C = coll('Unimog_Body_KrKw'); BEDS = [((s * .42, s * 1.03), (-2.72, -.60), z) for s in (-1, 1) for z in ((floor, floor + .28), (floor + .68, floor + .84))] + [((-1.05, .50), (-.17, .28), (floor, floor + .36))]
 for k in range(LEVELS): lod('Unimog_Body_KrKw', by['krkw'], k, C)
-box_colliders(C); save(C)
+box_colliders(C)
+for i, r in enumerate(BEDS): cube(f'UCX_Inside_{i}', *r, C, 'Vehicle')
+cube('BOXVOL_Box', (bx[0] + .03, bx[1] - .03), (by_[0] + .04, by_[1] - .03), (floor - .02, 2.80), C, 'none'); O['BOXVOL_Box'].data.materials.clear(); del O['BOXVOL_Box']['usage']; save(C)
+for k, name in LEAVES.items():      # origin = hinge
+    C = coll(name); inv = T(-P[k])
+    for i in range(LEVELS): lod(name, by[k], i, C, inv=inv)
+    if 'Door' in name: collider('UTM_FG_Leaf', tri(raw(['K' + name[12:]], inv)), C, 'FireGeo')
+    save(C)
 # ---- lamps: a thin shell over each lens that glows, with hit box and repair point, as the game's lamp prefab needs them
 for side in 'LR':
     for n, src in (('Head', 'Headlamp_'), ('Indicator_F', 'Indicator_'), ('Indicator_R', 'Rear_Indicator_'), ('Rear', 'Rear_Tail_'), ('Brake', 'Rear_Brake_')):
@@ -180,11 +188,12 @@ for side in 'LR':
     me.update(); me.polygons[0].normal.dot(face) < 0 and me.flip_normals(); C = coll('Unimog_Mirror_' + side); C.objects.link(O.new(C.name + '_LOD0', me)); save(C, 'Mirrors'); at = mid + face * .001 - P['door_' + side.lower()]
     MAN[C.name].update(centre=[round(v, 4) for v in at], face=[round(v, 4) for v in face], size=[round(2 * w, 4), round(2 * h, 4)])
 # ---- burnt-out wrecks: no glass, tyres, small parts; on the rims, a little lopsided, driver's door open
-GONE = re.compile(r'Tyre|Tread|Spare|Glass|Seal|Windscreen|Wiper|Door_Mirror|Mud_Flap|Lamp|Indicator|Repeater|Reflector|Rear_(Tail|Brake)|Headlamp|Plate|Bolts|Nuts|Horn|Blue_(Light|Guard)|Body_Blue|Valve|Star|Badge|^In_(?!Console|Tunnel|Seat_(Base|Feet)|Bench_(Frame|Leg)|Column)|^Needle|^Door_In_|^Steering_(?!Rim)')
+GONE = re.compile(r'Tyre|Tread|Spare|Glass|Seal|Windscreen|Wiper|Door_Mirror|Mud_Flap|Lamp|Indicator|Repeater|Reflector|Rear_(Tail|Brake)|Headlamp|Plate|Bolts|Nuts|Horn|Blue_(Light|Guard)|Body_Blue|Valve|Star|Badge|^In_(?!Console|Tunnel|Seat_(Base|Feet)|Bench_(Frame|Leg)|Column)|^Needle|^Door_In_|^Steering_(?!Rim)|^Room_(?!Post_[LR]-|Rails|Tube_[LR]|Cabinet$|Locker_L$|Base|Seat_Plate|Grab)|_Film|_Rubber|Emblem|Socket|Seal|Body_Can|Hatch|Clips|KDoor_(Label|Side_(Label|Basket))')
 rim = (bb('Rim_R1')[2][1] - bb('Rim_R1')[2][0]) / 2; d = rim - RADIUS; DN = T((0, 0, d)) @ Matrix.Rotation(math.radians(1.2), 4, 'Y'); turn = T(P['door_l']) @ Matrix.Rotation(math.radians(-48), 4, 'Z') @ T(-P['door_l'])
 for n in MESH:
     if bone(n) == 'v_door_l01': MESH[n].transform(turn)
-burnt = lambda k: [n for n in (MESH if k == 'truck' else by[k]) if (k != 'truck' or O[n].get('part', 'truck') != 'krkw') and not GONE.search(n) and Vector(b - a for a, b in bb(n)).length > .12]
+    if O[n].get('part') == 'krkw_door_l': MESH[n].transform(T(P['krkw_door_l']) @ Matrix.Rotation(math.radians(-115), 4, 'Z') @ T(-P['krkw_door_l']))
+burnt = lambda k: [n for n in MESH if (O[n].get('part', 'truck').startswith('krkw') if k == 'krkw' else not O[n].get('part', 'truck').startswith('krkw')) and not GONE.search(n) and Vector(b - a for a, b in bb(n)).length > .12]
 C = coll('Unimog_Wreck')
 for k in range(LEVELS): lod('Unimog_Wreck', burnt('truck'), k, C, inv=DN, only='Wreck_Burnt')
 for n, (y, z) in SHAPES.items(): collider('UCX_' + n, hull(raw(['Cab'], DN), y, (z[0] + d, z[1] + d)), C, 'Vehicle')

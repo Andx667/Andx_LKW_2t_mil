@@ -1,0 +1,70 @@
+MetaFileClass {
+ Name "{76C453AC63A2E147}Assets/Vehicles/Wheeled/Unimog/Unimog_KrKw_Door_Side.xob"
+ Configurations {
+  FBXResourceClass PC {
+   SourceFile "Unimog_KrKw_Door_Side.fbx"
+   MergeMeshes 0
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{74A680B9B7144A0F}" {
+     SourceMaterial "Blind"
+     AssignedMaterial "{229338A981B884F8}Assets/Vehicles/Wheeled/Unimog/Data/Blind.emat"
+    }
+    MaterialAssignClass "{D01F6E7A312BAFC1}" {
+     SourceMaterial "Dark_Steel"
+     AssignedMaterial "{92015C504517150A}Assets/Vehicles/Wheeled/Unimog/Data/Dark_Steel.emat"
+    }
+    MaterialAssignClass "{F329FEBB237A1275}" {
+     SourceMaterial "Emblem_White"
+     AssignedMaterial "{04DC75AC426BF3C0}Assets/Vehicles/Wheeled/Unimog/Data/Emblem_White.emat"
+    }
+    MaterialAssignClass "{983E1271ACCF4C78}" {
+     SourceMaterial "Frame_White"
+     AssignedMaterial "{029A59A67292F7A6}Assets/Vehicles/Wheeled/Unimog/Data/Frame_White.emat"
+    }
+    MaterialAssignClass "{1919563462C895C4}" {
+     SourceMaterial "Glass"
+     AssignedMaterial "{16B556BDCDD8A460}Assets/Vehicles/Wheeled/Unimog/Data/Glass.emat"
+    }
+    MaterialAssignClass "{07B4B4AB25CC1ED2}" {
+     SourceMaterial "Paint_Green"
+     AssignedMaterial "{5720826A81614177}Assets/Vehicles/Wheeled/Unimog/Data/Paint_Green.emat"
+    }
+    MaterialAssignClass "{5A2F5825DF71E668}" {
+     SourceMaterial "Rubber"
+     AssignedMaterial "{B9FDB0D4F2D7E1FF}Assets/Vehicles/Wheeled/Unimog/Data/Rubber.emat"
+    }
+   }
+   GeometryParams {
+    GeometryParam UTM_FG_Leaf {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{1DBC160A5D032B21}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{0085EAFBD13F47A6}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{E46BE6C13E95417E}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{F5322282C2BB20E4}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{B6AE5FE8AD601E0F}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

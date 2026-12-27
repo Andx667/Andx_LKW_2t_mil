@@ -14,13 +14,15 @@ MASS = 6130 + 370      # KrKw 6.13 t with driver's kit, fuel and crew
 SPRING, DAMPER = 118, (5200, 7600)      # kN/m per wheel: load without the wheel / MaxTravelDown, as on the KAT1; dampers estimated the same way
 
 CABIN = dict(DisableInteriorProbes=0, DisablePriorityProbes=0)      # lit by the probe of the cabin, needs BOXVOL_Cabin in the model
-INSIDE = ("Paint_Cab", "Seat", "Pad", "Lining", "Mat_Brown", "Mat", "Flap_Blue", "Button_Yellow", "Pack", "Headlining", "Brass")
-for n, c, r in (("Paint_Cab", "0.045 0.06 0.035 1", 0.75), ("Paint_Green", "0.045 0.06 0.035 1", 0.75), ("Rubber", "0.012 0.012 0.012 1", 0.9), ("Dark_Steel", "0.022 0.023 0.022 1", 0.7), ("Plate_White", "0.6 0.6 0.6 1", 0.5), ("Light_Blue", "0.01 0.03 0.45 1", 0.15), ("Inside", "0.45 0.42 0.34 1", 0.7), ("Wreck_Burnt", "0.02 0.017 0.015 1", 0.95),
+INSIDE = ("Paint_Cab", "Seat", "Pad", "Lining", "Mat_Brown", "Mat", "Flap_Blue", "Button_Yellow", "Pack", "Headlining", "Brass", "Inside", "Frame_White", "Floor_Grey", "Vinyl_Brown", "Stretcher_Cloth", "Blanket", "Tape_Blue", "Lever_Orange", "Extinguisher")
+for n, c, r in (("Paint_Cab", "0.045 0.06 0.035 1", 0.75), ("Paint_Green", "0.045 0.06 0.035 1", 0.75), ("Rubber", "0.012 0.012 0.012 1", 0.9), ("Dark_Steel", "0.022 0.023 0.022 1", 0.7), ("Plate_White", "0.6 0.6 0.6 1", 0.5), ("Light_Blue", "0.01 0.03 0.45 1", 0.15), ("Inside", "0.62 0.57 0.44 1", 0.6), ("Frame_White", "0.70 0.68 0.60 1", 0.5), ("Floor_Grey", "0.20 0.21 0.21 1", 0.85), ("Vinyl_Brown", "0.055 0.045 0.036 1", 0.55), ("Stretcher_Cloth", "0.050 0.052 0.036 1", 0.9), ("Blanket", "0.115 0.078 0.045 1", 0.95),
+                ("Tape_Blue", "0.01 0.16 0.50 1", 0.45), ("Lever_Orange", "0.70 0.20 0.02 1", 0.5), ("Extinguisher", "0.45 0.012 0.010 1", 0.35), ("Blind", "0.72 0.76 0.76 1", 0.4), ("Emblem_White", "0.75 0.75 0.73 1", 0.6), ("Emblem_Red", "0.55 0.012 0.012 1", 0.6), ("Wreck_Burnt", "0.02 0.017 0.015 1", 0.95),
                 # inside of the cab
                 ("Seat", "0.120 0.100 0.078 1", 0.6), ("Pad", "0.018 0.018 0.019 1", 0.7), ("Lining", "0.085 0.040 0.034 1", 0.75), ("Mat_Brown", "0.075 0.058 0.046 1", 0.9), ("Mat", "0.030 0.031 0.032 1", 0.9), ("Flap_Blue", "0.01 0.16 0.42 1", 0.4), ("Button_Yellow", "0.75 0.62 0.02 1", 0.4),
                 ("Pack", "0.150 0.130 0.085 1", 0.95), ("Headlining", "0.30 0.29 0.25 1", 0.9), ("Brass", "0.17 0.13 0.06 1", 0.5)):
     MATERIAL[n] = emat(n, Color=c, RoughnessScale=r, MetalnessScale=0, **(CABIN if n in INSIDE else {}))
 MATERIAL["Chrome"] = emat("Chrome", **CABIN, Color="0.45 0.45 0.44 1", RoughnessScale=0.35, MetalnessScale=1)
+MATERIAL["Alu"] = emat("Alu", **CABIN, Color="0.42 0.43 0.43 1", RoughnessScale=0.45, MetalnessScale=0.8)
 for tif in sorted((ROOT / A / "Data").glob("*_BCR.tif")):      # pictures of model/make_textures.py
     meta(tif.with_suffix(".edds").relative_to(ROOT).as_posix(), "TIFFResourceClass", f'   SourceFile "{tif.name}"', {p: f' : "{{{g}}}Configs/System/ResourceTypes/{p}/TextureColorMap.conf"' for p, g in {"PC": "EAB5DE3219F9CBA8", "XBOX_ONE": "91D862F89991BFBE", "XBOX_SERIES": "5FEAED1642ECE679", "PS4": "12273E1A0928F0C4", "HEADLESS": "BEAF5CD0C438676E"}.items()})
 MATERIAL["Dials"] = emat("Dials", **CABIN, BCRMap=ref(f"{A}/Data/Unimog_Dials_BCR.edds"))
@@ -36,6 +38,8 @@ XOB = {n: model(n) for n in MAN if n.startswith("Unimog_") and "_Light_" not in 
 
 SUSPENSION, ROLL = '"{FEFBB47B33FB500F}anims/proc/wheel_suspension.pap"', '"{21E337B6F88155D7}anims/proc/wheel.pap"'
 MOVES = {"Door_L": ("v_door_l01", "Rotation", 1, 75, 0.7), "Door_R": ("v_door_r01", "Rotation", 1, -75, 0.7),
+         # medical box: both leaves swing right round to the side walls, the steps fold out
+         "KrKw_Door_L": ("v_krkw_door_l", "Rotation", 1, 266, 1.8), "KrKw_Door_R": ("v_krkw_door_r", "Rotation", 1, -266, 1.8), "KrKw_Door_Side": ("v_krkw_door_side", "Rotation", 1, -100, 1.0), "KrKw_Step_Rear": ("v_krkw_step_rear", "Rotation", 0, -107, 1.2), "KrKw_Step_Side": ("v_krkw_step_side", "Rotation", 2, -180, 1.0),
          # needles: signals of the game, degrees per unit: km/h, revolutions, litres. The water warms up after the start
          "Needle_Speed": ("v_needle_speed", "Rotation", 1, round(260 / 120, 4), 0), "Needle_Rpm": ("v_needle_rpm", "Rotation", 1, round(260 / 3000, 5), 0), "Needle_Tank": ("v_needle_tank", "Rotation", 1, 0.75, 0), "Needle_Temp": ("v_needle_temp", "Rotation", 1, -65, 60)}      # moved by signals: bone, kind, axis (0 right, 1 up, 2 forward), range, seconds
 SIGNAL = {"Needle_Speed": "speed", "Needle_Rpm": "engineRPM", "Needle_Tank": "fuel1", "Needle_Temp": "engineOn"}
@@ -497,19 +501,30 @@ BEDS = [(f"Patient_{s}_{h}", x, SIZE[h]) for h in ("low", "high") for s, x in ((
 BED_Y = -1.60      # middle of the stretchers. The patients lie with their heads to the medic: turned round, so the poses of left and right change places
 
 
+def get_out_box(seat, contexts):
+    """puts whoever leaves down at the door, see Andx_UnimogGetOutAction"""
+    return f'''GetOutAction Andx_UnimogGetOutAction {I("getout" + seat)} {{
+ ParentContextList {{
+  {" ".join(chr(34) + c + chr(34) for c in contexts)}
+ }}
+ UIInfo SCR_ActionUIInfo {I("getoutui" + seat)} : "{{6B098766DC92FCA3}}Prefabs/Vehicles/Core/Configs/Actions/ActionUIInfo/ActionUIInfo_GetOut.conf" {{
+  Name "#AR-UserAction_GetOut"
+  m_sIconName "getOutCommand"
+ }}
+ Duration 0
+ VisibilityRange 6
+}}'''
+
+
 def patient(name, x, z):
-    get_in, get_out, _, _, over, door_out = CARGO_IDS
+    get_in, _, _, _, over, door_out = CARGO_IDS
     return f'''SCR_PatientCompartmentSlot {name} : "{{9BD4548866DA1807}}{CORE}Configs/CargoCompartment_Base.conf" {{
  CompartmentAction SCR_GetInUserAction "{{{get_in}}}" {{
   ParentContextList {{
    "door_rear"
   }}
  }}
- GetOutAction SCR_GetOutAction "{{{get_out}}}" {{
-  ParentContextList {{
-   "door_rear_int"
-  }}
- }}
+{indent(get_out_box(name, ["door_rear_int"]), 1)}
  AdditionalActions {{
   SCR_RemoveCasualtyUserAction "{{{over}}}" {{
    ParentContextList {{
@@ -544,6 +559,38 @@ def patient(name, x, z):
 }}'''
 
 
+LEAVES = {n: prefab("Unimog_" + n, "VehParts", f'''GenericEntity {{
+ ID "@ID@"
+ components {{
+  MeshObject {I(n + "mesh")} {{
+   Object {ref(XOB["Unimog_" + n])}
+  }}
+  Hierarchy {I(n + "hierarchy")} {{
+  }}
+  Andx_UnimogPartComponent {I(n + "part")} {{
+  }}
+ }}
+}}''') for n in MOVES if n.startswith("KrKw")}      # their burnt ones are part of the wreck
+SIDE = MAN["Unimog_Truck"]["bones"]["v_krkw_door_side"]
+REAR_DOORS, SIDE_DOOR = ("KrKw_Door_L", "KrKw_Door_R", "KrKw_Step_Rear"), ("KrKw_Door_Side", "KrKw_Step_Side")
+
+
+def flap(key, signals, contexts, on, off):
+    """opens or closes several parts at once; the server decides"""
+    return f'''Andx_UnimogSignalAction {I("flap" + key)} {{
+ ParentContextList {{
+  {" ".join(chr(34) + c + chr(34) for c in contexts)}
+ }}
+ Duration 0.3
+ "Sort Priority" 20
+ m_aSignals {{
+  {" ".join(f'"Unimog_{s}"' for s in signals)}
+ }}
+ m_sTextOn "{on}"
+ m_sTextOff "{off}"
+}}'''
+
+
 # FakeDoor: without it the game waits for the opening of an animated door, which only the M997's own model has, and no patient ever gets out (measured on a server). Our door will move by a signal, as on the KAT1
 rear_point = lambda key, z, turn=0: f'''PointInfo {I("rear" + key)} {{
   PivotID "v_root"
@@ -558,14 +605,29 @@ KRKW = prefab("Unimog_KrKw", "", f'''Vehicle : {ref(BASE)} {{
     CompartmentDoorInfo {I("doorrear")} {{
      AnimDoorIndex 2
      ContextName "door_rear"
-{indent(door_actions("rear", ["door_rear", "door_rear_int"]), 5)}
 {indent(nl.join(f"{k} {rear_point(k, REAR - d, t)}" for k, d, t in (("EntryPositionInfo", 0.8, 0), ("ExitPositionInfo", 0.8, 0), ("ExitTeleportPositionInfo", 0.8, 180))), 5)}
+     FakeDoor 1
+    }}
+    CompartmentDoorInfo {I("doorside")} {{
+     AnimDoorIndex 2
+     ContextName "door_side"
+{indent(nl.join(f"""{k} PointInfo {I("side" + k)} {{{{
+  PivotID "v_root"
+  Offset 1.9 0 {(SIDE[1] - 0.45):.2f}
+  Angles 0 {t} 0
+ }}}}""".replace("{{", "{").replace("}}", "}") for k, t in (("EntryPositionInfo", -90), ("ExitPositionInfo", -90), ("ExitTeleportPositionInfo", 90))), 5)}
      FakeDoor 1
     }}
    }}
    CompartmentSlots {{
 {indent(nl.join(patient(*b) for b in BEDS), 4)}
     SCR_DoctorCompartmentSlot Doctor : "{{947BA1327F79D513}}Prefabs/Vehicles/Wheeled/M998/Configs/MedicCompartment_M997.conf" {{
+     CompartmentAction SCR_GetInUserAction "{{{CARGO_IDS[0]}}}" {{
+      ParentContextList {{
+       "door_rear" "door_side"
+      }}
+     }}
+{indent(get_out_box("Doctor", ["door_rear_int", "door_side_int"]), 5)}
      SwitchSeatAction SCR_SwitchSeatAction "{{{CARGO_IDS[3]}}}" {{
       ParentContextList {{
        "doctor"
@@ -579,7 +641,7 @@ KRKW = prefab("Unimog_KrKw", "", f'''Vehicle : {ref(BASE)} {{
      SkipCharacterDoorAnimationsFromSeat 1
      SeatType 4
      DoorInfoList {{
-      2
+      2 3
      }}
      UIInfo UIInfo "{{50870A10CE897250}}" {{
       Name "#AR-VehiclePosition_Doctor"
@@ -602,11 +664,19 @@ KRKW = prefab("Unimog_KrKw", "", f'''Vehicle : {ref(BASE)} {{
     RegisteringComponentSlotInfo Body {{
      Prefab {ref(BOX)}
     }}
+{indent(nl.join(f"""EntitySlotInfo {n} [[
+ PivotID "{MOVES[n][0]}"
+ Prefab {ref(p)}
+]]""".replace("[[", "{").replace("]]", "}") for n, p in LEAVES.items()), 4)}
    }}
   }}
   ActionsManagerComponent "{{C97BE5489221AE18}}" {{
    ActionContexts {{
-{indent(nl.join([context("door_rear", "v_root", f"0 1.45 {REAR}", 0.7, "0 180 0"), context("door_rear_int", "v_root", f"0 1.45 {REAR}", 0.7), context("doctor", "v_root", f"0 {SIZE['floor'] + 0.7:.2f} -0.15", 0.3), *(context("over_" + n, "v_root", f"{x * 0.6:.2f} {z + 0.3:.2f} {BED_Y}", 0.3) for n, x, z in BEDS)]), 4)}
+{indent(nl.join([context("door_rear", "v_root", f"0 1.45 {REAR}", 0.7, "0 180 0"), context("door_rear_int", "v_root", f"0 1.45 {REAR}", 0.7), context("door_side", "v_root", f"1.15 1.75 {SIDE[1] - 0.45:.2f}", 0.6, "0 90 0"), context("door_side_int", "v_root", f"1.0 1.75 {SIDE[1] - 0.45:.2f}", 0.5), context("doctor", "v_root", f"0 {SIZE['floor'] + 0.7:.2f} -0.15", 0.3), *(context("over_" + n, "v_root", f"{x * 0.6:.2f} {z + 0.3:.2f} {BED_Y}", 0.3) for n, x, z in BEDS)]), 4)}
+   }}
+   additionalActions {{
+{indent(flap("rear", REAR_DOORS, ["door_rear", "door_rear_int"], "Open rear doors", "Close rear doors"), 4)}
+{indent(flap("side", SIDE_DOOR, ["door_side", "door_side_int"], "Open side door", "Close side door"), 4)}
    }}
   }}
  }}

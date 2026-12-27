@@ -1,6 +1,6 @@
 """Builds the Unimog U1300L: frame, axles, wheels, cab. Sizes come from measure.py (five photos solved together), details from refs/ulrich_krkw, numbers in brackets.
 Metres, +Y forward, +X the truck's right, ground Z 0, origin midway between the axles.
-Property 'part' = which model an object goes to: truck (default), wheel, krkw. Names: Door_..._L/R moves with the door, Steering_... with the wheel.
+Property 'part' = which model an object goes to: truck (default), wheel, krkw and its moving parts krkw_... Names: Door_..._L/R moves with the door, Steering_... with the wheel.
 Run: blender -b --factory-startup -P build_unimog.py [-- fast]   -> unimog.blend, renders/*.png"""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -273,10 +273,10 @@ for n, x in (('R', .660), ('L', -.640)):
     for k, d in enumerate((-.075, .075)): tube(f'Blue_Guard_{n}{k}', bend([(x + d, y - .075, z), (x + d, y - .075, z + .195), (x + d, y + .075, z + .195), (x + d, y + .075, z)], .025), .0065, DARK, res=1)
     tube(f'Blue_Guard_{n}2', [(x - .075, y, z + .195), (x + .075, y, z + .195)], .0065, DARK, res=1); tube(f'Blue_Guard_{n}3', [(x - .075, y + .075, z + .10), (x + .075, y + .075, z + .10)], .0065, DARK, res=1)
 part('krkw', old)
-exec(compile(open(os.path.join(HERE, 'body_krkw.py'), encoding='utf8').read(), 'body_krkw.py', 'exec'))
 exec(compile(open(os.path.join(HERE, 'cab_interior.py'), encoding='utf8').read(), 'cab_interior.py', 'exec'))
+exec(compile(open(os.path.join(HERE, 'body_krkw.py'), encoding='utf8').read(), 'body_krkw.py', 'exec'))
 bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); tri = {}
-P = dict(door_l=(-1.03, 1.68, 1.5), door_r=(1.03, 1.68, 1.5), driver_idle=(SX, SY, SZ), passenger_r_idle=(-SX, SY, SZ), driver_getin=(-1.75, .85, 0), passenger_getin=(1.75, .85, 0), fuel=(1.02, .045, 1.08), exhaust=(-1.03, -.60, .60), com=(0, .15, 1.0))
+P = dict(door_l=(-1.03, 1.68, 1.5), door_r=(1.03, 1.68, 1.5), driver_idle=(SX, SY, SZ), passenger_r_idle=(-SX, SY, SZ), driver_getin=(-1.75, .85, 0), passenger_getin=(1.75, .85, 0), fuel=(1.02, .045, 1.08), exhaust=(-1.03, -.60, .60), com=(0, .15, 1.0), **KP)
 for n, p in P.items(): o = bpy.data.objects.new('P_' + n, None); o.location = p; o.empty_display_size = .1; sc.collection.objects.link(o)
 for o in col.objects: tri[o.get('part', 'truck')] = tri.get(o.get('part', 'truck'), 0) + sum(len(p.vertices) - 2 for p in o.evaluated_get(dg).to_mesh().polygons)
 print('TRIS', tri); bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, 'unimog.blend'))

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{945CC90BDD79A32C}Assets/Vehicles/Wheeled/Unimog/Data/Alu.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

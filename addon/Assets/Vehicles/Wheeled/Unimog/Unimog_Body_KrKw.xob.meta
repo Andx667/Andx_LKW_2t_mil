@@ -6,25 +6,85 @@ MetaFileClass {
    MergeMeshes 0
    ExportSceneHierarchy 1
    MaterialAssigns {
+    MaterialAssignClass "{2B5CB80370581EA5}" {
+     SourceMaterial "Alu"
+     AssignedMaterial "{945CC90BDD79A32C}Assets/Vehicles/Wheeled/Unimog/Data/Alu.emat"
+    }
+    MaterialAssignClass "{EF893CD4B94AB338}" {
+     SourceMaterial "Blanket"
+     AssignedMaterial "{663648FADC22C689}Assets/Vehicles/Wheeled/Unimog/Data/Blanket.emat"
+    }
+    MaterialAssignClass "{4016706588246F2E}" {
+     SourceMaterial "Blind"
+     AssignedMaterial "{229338A981B884F8}Assets/Vehicles/Wheeled/Unimog/Data/Blind.emat"
+    }
     MaterialAssignClass "{E5C3552AB2A9A0EC}" {
      SourceMaterial "Dark_Steel"
      AssignedMaterial "{92015C504517150A}Assets/Vehicles/Wheeled/Unimog/Data/Dark_Steel.emat"
+    }
+    MaterialAssignClass "{1237D829C82B0F6C}" {
+     SourceMaterial "Emblem_Red"
+     AssignedMaterial "{071D58A98D11064B}Assets/Vehicles/Wheeled/Unimog/Data/Emblem_Red.emat"
+    }
+    MaterialAssignClass "{1F6CFFAD13A7C1B3}" {
+     SourceMaterial "Emblem_White"
+     AssignedMaterial "{04DC75AC426BF3C0}Assets/Vehicles/Wheeled/Unimog/Data/Emblem_White.emat"
+    }
+    MaterialAssignClass "{21D16869D3867042}" {
+     SourceMaterial "Extinguisher"
+     AssignedMaterial "{2767936EC7AA4953}Assets/Vehicles/Wheeled/Unimog/Data/Extinguisher.emat"
+    }
+    MaterialAssignClass "{36AA6289BA8C5C00}" {
+     SourceMaterial "Floor_Grey"
+     AssignedMaterial "{C03CBBB12E9D2FB0}Assets/Vehicles/Wheeled/Unimog/Data/Floor_Grey.emat"
+    }
+    MaterialAssignClass "{3D6CE72965EAA2B8}" {
+     SourceMaterial "Frame_White"
+     AssignedMaterial "{029A59A67292F7A6}Assets/Vehicles/Wheeled/Unimog/Data/Frame_White.emat"
+    }
+    MaterialAssignClass "{AF929F60C093FB8E}" {
+     SourceMaterial "Glass"
+     AssignedMaterial "{16B556BDCDD8A460}Assets/Vehicles/Wheeled/Unimog/Data/Glass.emat"
     }
     MaterialAssignClass "{F1AAC6B2C8899542}" {
      SourceMaterial "Inside"
      AssignedMaterial "{88101ACC03172F1E}Assets/Vehicles/Wheeled/Unimog/Data/Inside.emat"
     }
+    MaterialAssignClass "{F05091AB42E1E52D}" {
+     SourceMaterial "Lamp"
+     AssignedMaterial "{B3153638FDAE7F23}Assets/Vehicles/Wheeled/Unimog/Data/Lamp.emat"
+    }
+    MaterialAssignClass "{C39E2F589365BB5A}" {
+     SourceMaterial "Lever_Orange"
+     AssignedMaterial "{66C3F6F76C8181A3}Assets/Vehicles/Wheeled/Unimog/Data/Lever_Orange.emat"
+    }
     MaterialAssignClass "{B1CC8C97BBD6E572}" {
      SourceMaterial "Light_Blue"
      AssignedMaterial "{0F43327B33306E39}Assets/Vehicles/Wheeled/Unimog/Data/Light_Blue.emat"
+    }
+    MaterialAssignClass "{E0D4FF580646769D}" {
+     SourceMaterial "Pad"
+     AssignedMaterial "{ADD38537D95E183C}Assets/Vehicles/Wheeled/Unimog/Data/Pad.emat"
     }
     MaterialAssignClass "{E649F8C7FC50E08C}" {
      SourceMaterial "Paint_Green"
      AssignedMaterial "{5720826A81614177}Assets/Vehicles/Wheeled/Unimog/Data/Paint_Green.emat"
     }
-   }
-   MeshParams {
-    MeshParam Unimog_Body_KrKw {
+    MaterialAssignClass "{F4517ADB5ACD76D3}" {
+     SourceMaterial "Rubber"
+     AssignedMaterial "{B9FDB0D4F2D7E1FF}Assets/Vehicles/Wheeled/Unimog/Data/Rubber.emat"
+    }
+    MaterialAssignClass "{B68025FC44C268EA}" {
+     SourceMaterial "Stretcher_Cloth"
+     AssignedMaterial "{1F9CC2E83FBA42AC}Assets/Vehicles/Wheeled/Unimog/Data/Stretcher_Cloth.emat"
+    }
+    MaterialAssignClass "{F41F90AB23EC1CA3}" {
+     SourceMaterial "Tape_Blue"
+     AssignedMaterial "{61D244CFD0810CBC}Assets/Vehicles/Wheeled/Unimog/Data/Tape_Blue.emat"
+    }
+    MaterialAssignClass "{6A77B37784FBE6A1}" {
+     SourceMaterial "Vinyl_Brown"
+     AssignedMaterial "{BBF0A7E910ED4E37}Assets/Vehicles/Wheeled/Unimog/Data/Vinyl_Brown.emat"
     }
    }
    GeometryParams {
@@ -60,6 +120,14 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
+    GeometryParam UCX_FG_Right_F {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
     GeometryParam UCX_FG_Roof {
      LayerPreset "FireGeo"
      SurfaceProperties {
@@ -84,6 +152,46 @@ MetaFileClass {
      Mass 0
      Margin 0
     }
+    GeometryParam UCX_Inside_0 {
+     LayerPreset "Vehicle"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Inside_1 {
+     LayerPreset "Vehicle"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Inside_2 {
+     LayerPreset "Vehicle"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Inside_3 {
+     LayerPreset "Vehicle"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Inside_4 {
+     LayerPreset "Vehicle"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
     GeometryParam UCX_Left {
      LayerPreset "Vehicle"
      SurfaceProperties {
@@ -93,6 +201,14 @@ MetaFileClass {
      Margin 0
     }
     GeometryParam UCX_Right {
+     LayerPreset "Vehicle"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Right_F {
      LayerPreset "Vehicle"
      SurfaceProperties {
       "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
@@ -111,9 +227,6 @@ MetaFileClass {
    }
    Common TXOCommonClass "{8AD702C2EE8714AE}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
    }
-   ApplicationVendor "Blender Foundation"
-   ApplicationName "Blender (stable FBX IO)"
-   ApplicationVersion "5.3.1"
   }
   FBXResourceClass XBOX_ONE : PC {
    Common TXOCommonClass "{90330B40D0DE601F}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {

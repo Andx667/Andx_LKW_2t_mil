@@ -1186,7 +1186,7 @@ class Andx_UnimogTool : NetApiHandler
 
 	protected bool AddNear(IEntity entity)
 	{
-		if (entity.GetPrefabData() && entity.GetPrefabData().GetPrefabName().Contains("KAT1") && entity.FindComponent(ActionsManagerComponent))
+		if (entity.GetPrefabData() && entity.GetPrefabData().GetPrefabName().Contains("Unimog") && entity.FindComponent(ActionsManagerComponent))
 			s_aNear.Insert(entity);
 		return true;
 	}

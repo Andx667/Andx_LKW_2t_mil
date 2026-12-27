@@ -2,7 +2,7 @@
 
 Lkw 2 t tmil gl, Unimog 435 (U1300L). First release: the ambulance (KrKw). Everything is laid out so that the rest of the family follows on the same truck.
 
-State 2026-12-27: trial, truck and the cab inside (step 3) are done, the medical box is next. See "Truck: how it fits together" and "Results of the trial". Points marked **test** are read from files or photos and not tried yet.
+State 2026-12-27: trial, truck, cab inside and medical box (step 4) are done, surfaces are next. See "Truck: how it fits together" and "Results of the trial". Points marked **test** are read from files or photos and not tried yet.
 
 ## Decisions
 
@@ -26,6 +26,8 @@ State 2026-12-27: trial, truck and the cab inside (step 3) are done, the medical
 
 `build_unimog.py` also runs `cab_interior.py`. Names decide the bone: `Steering_` turns with the wheel, `Needle_` has a bone each, `Door_In_..._L` moves with the door, `In_` is fixed.
 
+**Medical box:** `body_krkw.py`. Doors and steps are models of their own (`LEAVES` in the export) in slots on bones of the truck (`v_krkw_...`). One action (`Andx_UnimogSignalAction`) moves both rear doors and the ladder, one the side door and its step; the server keeps the state. Names starting with `Room_` fall away earlier with distance. The burnt doors are part of the wreck. Right side door as on the Flecktarn trucks in the photos, also a way in for the medic.
+
 **Crew poses:** `tools/crew_anims.py` joins two sets of the game: driver and co-driver from the Ural, patients and medic from the M997. Wheel, pedals, gear knob and handbrake stand where the Ural driver's hands and feet go.
 
 The property `part` of an object (truck, wheel, krkw) decides which model it goes to; blue lights and horns belong to the ambulance.
@@ -37,7 +39,9 @@ The property `part` of an object (truck, wheel, krkw) decides which model it goe
 
 **Estimates:** gears (7, evenly spaced, top gear direct), axle ratio 6.5, springs and dampers, torque 363 Nm, rolling drag, seat height, roof of the cab inside (headlining, visors, lamp), left half of the combined gauge, unread labels, middle of the spare wheel, everything behind the wheels that no photo shows from the side. Engine sound is that of the game's M923A1, also an inline six diesel; nobody has listened to it yet.
 
-**Known flaws:** radiator guard is provisional. Warning lamps and dials do not light up yet (step 6). Air pressure needles stand still, the game has no signal for it. Plain colours until step 5.
+**Estimates in the box:** depth of cupboard, shelf and cabinet, what lies on the shelves, middle of the roof hatches, place of the lamps, side locker doors.
+
+**Known flaws:** radiator guard is provisional. Closed doors of the box stop bullets but not people. AI soldiers leave the box with the game's animation and may end inside it. Warning lamps and dials do not light up yet (step 6). Air pressure needles stand still, the game has no signal for it. Plain colours until step 5.
 
 **Lessons**
 - The game deletes a body in a slot together with its truck unless its handler has `m_bDeleteAfterParentDestroyed 0`.
@@ -47,6 +51,9 @@ The property `part` of an object (truck, wheel, krkw) decides which model it goe
 - Holes in the cab show only from inside: cast rays from the seats in all directions.
 - Stop the game before opening another world, or Workbench hangs. A new script class in a prefab needs a restart of Workbench.
 - Low beam hangs on the light type `Presence`, not on `Head`.
+- The game's animations for getting out of stretchers and medic seat end about a metre beside the seat, inside our box, not at the exit point. `Andx_UnimogGetOutAction` uses the teleport exit; the key for getting out runs the same action.
+- With `AnimDoorIndex 3` the soldier counts as seated but stays standing outside. The side door uses 2 like the rear.
+- Doors with `FakeDoor` need no open and close actions of the game, they would only show entries without effect.
 - A soldier whose way to the door is blocked is put into the seat without the door opening. Test doors on open ground.
 
 ## Results of the trial
@@ -197,9 +204,9 @@ Each step ends with a test and pictures, then Andx decides.
 1. Done: trial.
 2. Done: truck.
 3. Done: cab inside.
-4. **Medical box:** outside, rear doors, step, lockers; inside stretchers, benches, medic seat, cupboards, lamps. This is where players look longest, so it gets a sheet of its own.
-5. **Surfaces:** Flecktarn after photos, emblem (crystal and cross), plates and signs.
-6. **Functions:** folding the seating, light, supplies, healing station with its setting, plate tape, convoy flag, wreck, saved games, Game Master, Conflict.
+4. Done: medical box.
+5. **Surfaces:** Flecktarn after photos, a sheet of its own for the room (players look at it longest), storage nets as a texture with holes, emblem (crystal and cross), plates and signs.
+6. **Functions:** folding the seating, doors (open by themselves for loading? driving with open doors? closed doors keep people out), lockers that open, lamps in the room, light, supplies, healing station with its setting, plate tape, convoy flag, wreck, saved games, Game Master, Conflict.
 7. **ACE add-on**, tests with ACE Medical, Carrying, Circulation and Breathing.
 8. **Server test**, then an evening with several players: one drives, one treats, others get wounded.
 9. **Guide, Workshop texts, 1.0.0:** GitHub release, then Workshop.

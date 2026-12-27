@@ -1,0 +1,40 @@
+MetaFileClass {
+ Name "{351C6B9C6F3BE55B}Assets/Vehicles/Wheeled/Unimog/Unimog_KrKw_Step_Side.xob"
+ Configurations {
+  FBXResourceClass PC {
+   SourceFile "Unimog_KrKw_Step_Side.fbx"
+   MergeMeshes 0
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{EC0CB1C40BDA2E39}" {
+     SourceMaterial "Paint_Green"
+     AssignedMaterial "{5720826A81614177}Assets/Vehicles/Wheeled/Unimog/Data/Paint_Green.emat"
+    }
+    MaterialAssignClass "{7A6C4CC19442E2D0}" {
+     SourceMaterial "Rubber"
+     AssignedMaterial "{B9FDB0D4F2D7E1FF}Assets/Vehicles/Wheeled/Unimog/Data/Rubber.emat"
+    }
+   }
+   Common TXOCommonClass "{F7185926E6A95753}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{05C41D71EAD5E373}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{28DC0FB550C7B75A}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{B78561E8781C5BEC}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{6E1B7C7300388EDA}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

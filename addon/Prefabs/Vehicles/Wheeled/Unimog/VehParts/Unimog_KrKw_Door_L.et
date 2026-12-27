@@ -1,0 +1,12 @@
+GenericEntity {
+ ID "D50B0EDF49E4B97D"
+ components {
+  MeshObject "{7940A1EDDB719EEC}" {
+   Object "{A23A1594A035811C}Assets/Vehicles/Wheeled/Unimog/Unimog_KrKw_Door_L.xob"
+  }
+  Hierarchy "{9A9FA990528BA3AA}" {
+  }
+  Andx_UnimogPartComponent "{73C91EFA8F2C9502}" {
+  }
+ }
+}

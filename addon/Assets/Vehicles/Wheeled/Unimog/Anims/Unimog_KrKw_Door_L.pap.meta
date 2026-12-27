@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{A3FEF41BFBA6E707}Assets/Vehicles/Wheeled/Unimog/Anims/Unimog_KrKw_Door_L.pap"
+ Configurations {
+  ProcAnimProjectResourceClass PC {
+  }
+  ProcAnimProjectResourceClass XBOX_ONE : PC {
+  }
+  ProcAnimProjectResourceClass XBOX_SERIES : PC {
+  }
+  ProcAnimProjectResourceClass PS4 : PC {
+  }
+  ProcAnimProjectResourceClass PS5 : PC {
+  }
+  ProcAnimProjectResourceClass HEADLESS : PC {
+  }
+ }
+}

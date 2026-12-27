@@ -11,10 +11,6 @@ MetaFileClass {
      AssignedMaterial "{F888BA56A290D809}Assets/Vehicles/Wheeled/Unimog/Lights/Data/Lamp_Red.emat"
     }
    }
-   MeshParams {
-    MeshParam Unimog_Light_Brake_L {
-    }
-   }
    GeometryParams {
     GeometryParam UCX_FG_Light {
      LayerPreset "FireGeo"
@@ -27,9 +23,6 @@ MetaFileClass {
    }
    Common TXOCommonClass "{43654892230262F6}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
    }
-   ApplicationVendor "Blender Foundation"
-   ApplicationName "Blender (stable FBX IO)"
-   ApplicationVersion "5.3.1"
   }
   FBXResourceClass XBOX_ONE : PC {
    Common TXOCommonClass "{C2E78113B00F48E0}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
