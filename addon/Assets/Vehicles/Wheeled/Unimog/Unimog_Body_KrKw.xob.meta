@@ -23,6 +23,10 @@ MetaFileClass {
      AssignedMaterial "{5720826A81614177}Assets/Vehicles/Wheeled/Unimog/Data/Paint_Green.emat"
     }
    }
+   MeshParams {
+    MeshParam Unimog_Body_KrKw {
+    }
+   }
    GeometryParams {
     GeometryParam UCX_FG_Floor {
      LayerPreset "FireGeo"
@@ -107,6 +111,9 @@ MetaFileClass {
    }
    Common TXOCommonClass "{8AD702C2EE8714AE}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
    }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.3.1"
   }
   FBXResourceClass XBOX_ONE : PC {
    Common TXOCommonClass "{90330B40D0DE601F}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {

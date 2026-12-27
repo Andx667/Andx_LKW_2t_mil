@@ -14,8 +14,10 @@ for n, me in MESH.items(): me.transform(O[n].matrix_world)
 def bb(n): return [(min(v.co[i] for v in MESH[n].vertices), max(v.co[i] for v in MESH[n].vertices)) for i in range(3)]
 
 
+INSIDE = re.compile(r'(In_|Door_In_|Steering_|Needle_)')      # seen only from near by: falls away earlier
 (tx0, tx1), (y0, y1), (z0, z1) = bb('Tyre_R1'); TX, AXLE, RADIUS = (round((a + b) / 2, 3) for a, b in ((tx0, tx1), (y0, y1), (z0, z1)))
-BONES = [('v_root', None, Matrix()), ('v_body', 'v_root', T((0, 0, 1))), ('v_door_l01', 'v_body', T(P['door_l'])), ('v_door_r01', 'v_body', T(P['door_r']))]
+NEEDLES = ('Needle_Speed', 'Needle_Rpm', 'Needle_Tank', 'Needle_Temp')      # each turns about the axis out of the panel
+BONES = [('v_root', None, Matrix()), ('v_body', 'v_root', T((0, 0, 1))), ('v_door_l01', 'v_body', T(P['door_l'])), ('v_door_r01', 'v_body', T(P['door_r'])), ('v_steering_wheel', 'v_body', O['Steering_Rim'].matrix_world.copy())] + [('v_' + n.lower(), 'v_body', O[n].matrix_world.copy()) for n in NEEDLES]
 for i, y in enumerate((AXLE, -AXLE), 1):
     for s, side in ((-1, 'l'), (1, 'r')):
         n = f'{side}0{i}'; m = T((s * TX, y, RADIUS)); BONES.append(('v_suspension_' + n, 'v_body', m))
@@ -24,7 +26,18 @@ for i, y in enumerate((AXLE, -AXLE), 1):
 
 
 def bone(n):
-    m = re.match(r'Door_(?:\w+_)?([LR])$', n); return f'v_door_{m[1].lower()}01' if m else 'v_body'
+    m = re.match(r'Door_(?:\w+_)?([LR])$', n); return f'v_door_{m[1].lower()}01' if m else 'v_steering_wheel' if n.startswith('Steering_') else 'v_' + n.lower() if n in NEEDLES else 'v_body'
+
+
+# the painted faces inside the cab get a material of their own: it takes its light from the cab, not from the open sky
+ROOM = ((-1.0, 1.0), (.44, 1.98), (1.17, 2.67)); HEART = Vector((0, 1.1, 1.85))
+for n, me in MESH.items():
+    if O[n].get('part', 'truck') != 'truck' or not (INSIDE.match(n) or n in ('Cab', 'Door_L', 'Door_R') or n.startswith('Grab_')): continue
+    names = [m.name for m in me.materials]
+    if 'Paint_Green' not in names: continue
+    old, new = names.index('Paint_Green'), len(names); me.materials.append(material('Paint_Cab'))
+    for p in me.polygons:
+        if p.material_index == old and (INSIDE.match(n) or all(a < v < b for (a, b), v in zip(ROOM, p.center)) and p.normal.dot(HEART - p.center) > 0): p.material_index = new
 
 
 def coll(n): c = bpy.data.collections.new(n); sc.collection.children.link(c); return c
@@ -46,7 +59,7 @@ def lod(name, parts, k, col, arm=None, inv=Matrix(), only=None):
     """one mesh per detail level: small parts fall away, the rest is thinned out; every part weighted 100 % to its bone"""
     tmp = []
     for n in parts:
-        size = O[n].get('size', Vector(b - a for a, b in bb(n)).length)
+        size = O[n].get('size', Vector(b - a for a, b in bb(n)).length) * (.6 if k > 1 and INSIDE.match(n) else 1)
         if not MESH[n].polygons or size < (0, .12, .5, 1)[k]: continue
         me = MESH[n].copy(); me.transform(inv); o = O.new('tmp', me); col.objects.link(o); tmp.append(o)
         if arm: o.vertex_groups.new(name=bone(n)).add(range(len(me.vertices)), 1, 'REPLACE')
@@ -56,12 +69,15 @@ def lod(name, parts, k, col, arm=None, inv=Matrix(), only=None):
     b = bmesh.new(); b.from_mesh(me); bmesh.ops.dissolve_degenerate(b, dist=.0002, edges=b.edges); bmesh.ops.triangulate(b, faces=b.faces, ngon_method='EAR_CLIP'); b.to_mesh(me); b.free()
     if k: q = o.modifiers.new('d', 'DECIMATE'); q.ratio = (1, .6, .35, .2)[k]; bpy.ops.object.modifier_apply(modifier='d')
     if only: me.materials.clear(); me.materials.append(material(only)); me.polygons.foreach_set('material_index', [0] * len(me.polygons))
+    drawn = [tuple(q.uv) for q in me.uv_layers['dial'].data] if 'dial' in me.uv_layers else None      # places on the sheet Dials
     while me.uv_layers: me.uv_layers.remove(me.uv_layers[0])
     for u in ('UVMap', 'UV_Metres'): me.uv_layers.new(name=u)
     u, w = (me.uv_layers[q].data for q in ('UVMap', 'UV_Metres'))
     for p in me.polygons:
         i, j = ((1, 2), (0, 2), (0, 1))[max(range(3), key=lambda q: abs(p.normal[q]))]
         for l in p.loop_indices: c = me.vertices[me.loops[l].vertex_index].co; u[l].uv = w[l].uv = (c[i], c[j])
+        if drawn and me.materials[p.material_index].name == 'Dials':
+            for l in p.loop_indices: u[l].uv = drawn[l]
     bpy.ops.object.shade_smooth_by_angle(angle=math.radians(35))
     if arm: o.parent = arm; o.modifiers.new('Armature', 'ARMATURE').object = arm
     print('LOD', o.name, len(me.polygons), 'tris,', len(me.materials), 'materials')
@@ -109,6 +125,7 @@ def save(col, folder=''):
     for o in sorted(col.all_objects, key=lambda x: x.name):
         if o.type == 'ARMATURE': m['bones'] = {b.name: [round(v, 4) for v in b.matrix_local.translation] for b in o.data.bones}
         elif o.type == 'EMPTY': m['points'][o.name] = [round(v, 4) for v in o.matrix_world.translation]
+        elif o.name.startswith('BOXVOL_'): pass
         elif re.match(r'(UCX|UTM)_', o.name): m['colliders'][o.name] = {'usage': o['usage'], 'materials': [s.material.name for s in o.material_slots]}
         else: m['meshes'][o.name] = len(o.data.polygons); m['materials'] = sorted(set(m['materials']) | {s.material.name for s in o.material_slots})
     low = [o.name for o in col.all_objects if o.get('usage') == 'Vehicle' and 'Wreck' not in col.name and min((o.matrix_world @ v.co).z for v in o.data.vertices) < .8]
@@ -130,6 +147,7 @@ for n, r, g in (('Engine', ((-.30, .30), (1.15, 2.15), (.80, 1.50)), 'engine_0B9
 for i, y in enumerate((AXLE, -AXLE), 1):
     for s, side in ((-1, 'l'), (1, 'r')): cube(f'UCX_MT_wheel_{side}0{i}', (s * TX - .16, s * TX + .16), (y - .4, y + .4), (.02, 1.0), C, 'MineTrigger', 'rubber_tire_8F1BCCA995D7FA4B', A)
 for n, p, r in (('driver_idle', 'driver_idle', 0), ('passenger_r_idle', 'passenger_r_idle', 0), ('driver_getin', 'driver_getin', -90), ('passenger_getin', 'passenger_getin', 90), ('v_fuel_cap', 'fuel', 0), ('v_fx_exhaust', 'exhaust', 0), ('COM_Unimog', 'com', 0)): point(n, P[p], C, A, r)
+cube('BOXVOL_Cabin', (-1.04, 1.04), (.41, 1.98), (1.13, 2.67), C, 'none', arm=A); O['BOXVOL_Cabin'].data.materials.clear(); del O['BOXVOL_Cabin']['usage']      # tells the engine where the cabin is
 save(C)
 # ---- wheel
 C = coll('Unimog_Wheel'); inv = T((-TX, -AXLE, -RADIUS))
@@ -154,8 +172,15 @@ for side in 'LR':
         for v in q.verts: v.co += v.normal * .0015
         bmesh.ops.triangulate(q, faces=q.faces); me = bpy.data.meshes.new(name); q.to_mesh(me); q.free(); me.materials.append(material('Glow_' + O[src + side].data.materials[0].name)); me.uv_layers.new(name='UV_Metres'); C.objects.link(O.new(name + '_LOD0', me)); r = bb(src + side); mid = [round((a + b) / 2, 3) for a, b in r]
         cube('UCX_FG_Light', *r, C, 'FireGeo', LENS); point('interaction_point', mid, C); save(C, 'Lights'); MAN[name]['centre'] = mid
+# ---- live glass of the mirrors, 1 mm before the modelled one. A render target fills a whole entity, so each has a model of its own
+for side in 'LR':
+    me = MESH['Door_Mirror_Glass_' + side]; p = max(me.polygons, key=lambda p: -p.normal.y * p.area); face = p.normal.copy(); co = [me.vertices[i].co for i in p.vertices]; mid = Vector([(min(c[i] for c in co) + max(c[i] for c in co)) / 2 for i in range(3)]); right, up = Vector((-face.y, face.x, 0)).normalized(), Vector((0, 0, 1))
+    q = [((c - mid).dot(right), (c - mid).dot(up)) for c in co]; w, h = (max(abs(a[i]) for a in q) for i in (0, 1)); me = bpy.data.meshes.new('Mirror'); me.from_pydata([right * a + up * b for a, b in q], [], [tuple(range(len(q)))]); me.materials.append(material('Mirror')); uv = me.uv_layers.new(name='UVMap').data
+    for l in me.loops: a, b = q[l.vertex_index]; uv[l.index].uv = ((1 - a / w) / 2, (b / h + 1) / 2)      # left and right swapped
+    me.update(); me.polygons[0].normal.dot(face) < 0 and me.flip_normals(); C = coll('Unimog_Mirror_' + side); C.objects.link(O.new(C.name + '_LOD0', me)); save(C, 'Mirrors'); at = mid + face * .001 - P['door_' + side.lower()]
+    MAN[C.name].update(centre=[round(v, 4) for v in at], face=[round(v, 4) for v in face], size=[round(2 * w, 4), round(2 * h, 4)])
 # ---- burnt-out wrecks: no glass, tyres, small parts; on the rims, a little lopsided, driver's door open
-GONE = re.compile(r'Tyre|Tread|Spare|Glass|Seal|Windscreen|Wiper|Door_Mirror|Mud_Flap|Lamp|Indicator|Repeater|Reflector|Rear_(Tail|Brake)|Headlamp|Plate|Bolts|Nuts|Horn|Blue_(Light|Guard)|Body_Blue|Valve|Star|Badge')
+GONE = re.compile(r'Tyre|Tread|Spare|Glass|Seal|Windscreen|Wiper|Door_Mirror|Mud_Flap|Lamp|Indicator|Repeater|Reflector|Rear_(Tail|Brake)|Headlamp|Plate|Bolts|Nuts|Horn|Blue_(Light|Guard)|Body_Blue|Valve|Star|Badge|^In_(?!Console|Tunnel|Seat_(Base|Feet)|Bench_(Frame|Leg)|Column)|^Needle|^Door_In_|^Steering_(?!Rim)')
 rim = (bb('Rim_R1')[2][1] - bb('Rim_R1')[2][0]) / 2; d = rim - RADIUS; DN = T((0, 0, d)) @ Matrix.Rotation(math.radians(1.2), 4, 'Y'); turn = T(P['door_l']) @ Matrix.Rotation(math.radians(-48), 4, 'Z') @ T(-P['door_l'])
 for n in MESH:
     if bone(n) == 'v_door_l01': MESH[n].transform(turn)

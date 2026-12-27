@@ -1,0 +1,5 @@
+MatPBRBasic {
+ DisableInteriorProbes 0
+ DisablePriorityProbes 0
+ BCRMap "{C1C9C7A5D8AE6BDE}Assets/Vehicles/Wheeled/Unimog/Data/Unimog_Dials_BCR.edds"
+}

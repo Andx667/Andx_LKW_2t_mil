@@ -1,0 +1,10 @@
+GenericEntity {
+ ID "8ED0A9A30D9F41C9"
+ components {
+  MeshObject "{FD8B87FD3A2A2C26}" {
+   Object "{9E67B3D51723366C}Assets/Vehicles/Wheeled/Unimog/Mirrors/Unimog_Mirror_R.xob"
+  }
+  Hierarchy "{C5B3803D380F0424}" {
+  }
+ }
+}

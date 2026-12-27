@@ -90,7 +90,7 @@ def newest_log():
     return logs[-1] if logs else None
 
 
-ORDER = (".edds", ".emat", ".xob", ".siga", ".pap", ".conf", ".et")
+ORDER = (".edds", ".emat", ".xob", ".siga", ".pap", ".asi", ".conf", ".et")
 
 
 def import_all(kinds=ORDER):

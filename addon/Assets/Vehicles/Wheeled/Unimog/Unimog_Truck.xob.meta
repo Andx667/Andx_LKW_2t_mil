@@ -6,13 +6,37 @@ MetaFileClass {
    MergeMeshes 0
    ExportSkinning 1
    MaterialAssigns {
+    MaterialAssignClass "{6CF150F3039A141D}" {
+     SourceMaterial "Brass"
+     AssignedMaterial "{7FC3F098F635E383}Assets/Vehicles/Wheeled/Unimog/Data/Brass.emat"
+    }
+    MaterialAssignClass "{0AFFACD5B4E11369}" {
+     SourceMaterial "Button_Yellow"
+     AssignedMaterial "{ED43F07AF82FCE77}Assets/Vehicles/Wheeled/Unimog/Data/Button_Yellow.emat"
+    }
+    MaterialAssignClass "{DF579160D41A0511}" {
+     SourceMaterial "Chrome"
+     AssignedMaterial "{DF3FB7D8B49C6A30}Assets/Vehicles/Wheeled/Unimog/Data/Chrome.emat"
+    }
     MaterialAssignClass "{9BED7CB1E75DFDA9}" {
      SourceMaterial "Dark_Steel"
      AssignedMaterial "{92015C504517150A}Assets/Vehicles/Wheeled/Unimog/Data/Dark_Steel.emat"
     }
+    MaterialAssignClass "{0DD8DA822B453A9D}" {
+     SourceMaterial "Dials"
+     AssignedMaterial "{69DE24000F8C1DD7}Assets/Vehicles/Wheeled/Unimog/Data/Dials.emat"
+    }
+    MaterialAssignClass "{BD15420C4379463F}" {
+     SourceMaterial "Flap_Blue"
+     AssignedMaterial "{020D98F54D24F9A8}Assets/Vehicles/Wheeled/Unimog/Data/Flap_Blue.emat"
+    }
     MaterialAssignClass "{1B196FE52CF5EAA5}" {
      SourceMaterial "Glass"
      AssignedMaterial "{16B556BDCDD8A460}Assets/Vehicles/Wheeled/Unimog/Data/Glass.emat"
+    }
+    MaterialAssignClass "{D54CDFEAC55C3899}" {
+     SourceMaterial "Headlining"
+     AssignedMaterial "{BC2923DD6B4C4963}Assets/Vehicles/Wheeled/Unimog/Data/Headlining.emat"
     }
     MaterialAssignClass "{B6ED67ED54E02893}" {
      SourceMaterial "Lamp"
@@ -26,6 +50,30 @@ MetaFileClass {
      SourceMaterial "Light_Red"
      AssignedMaterial "{8A3759C102582209}Assets/Vehicles/Wheeled/Unimog/Data/Light_Red.emat"
     }
+    MaterialAssignClass "{4A6402381A16C51E}" {
+     SourceMaterial "Lining"
+     AssignedMaterial "{1AA9554E4C42514A}Assets/Vehicles/Wheeled/Unimog/Data/Lining.emat"
+    }
+    MaterialAssignClass "{0AF58FA21A63834E}" {
+     SourceMaterial "Mat"
+     AssignedMaterial "{794F964E94BDCA9E}Assets/Vehicles/Wheeled/Unimog/Data/Mat.emat"
+    }
+    MaterialAssignClass "{F2790ACBA7A7A26F}" {
+     SourceMaterial "Mat_Brown"
+     AssignedMaterial "{7428D7A02A490031}Assets/Vehicles/Wheeled/Unimog/Data/Mat_Brown.emat"
+    }
+    MaterialAssignClass "{B8F5DC7AECCF064D}" {
+     SourceMaterial "Pack"
+     AssignedMaterial "{75F4C3C66F4D8F22}Assets/Vehicles/Wheeled/Unimog/Data/Pack.emat"
+    }
+    MaterialAssignClass "{4E610B16442EBD6F}" {
+     SourceMaterial "Pad"
+     AssignedMaterial "{ADD38537D95E183C}Assets/Vehicles/Wheeled/Unimog/Data/Pad.emat"
+    }
+    MaterialAssignClass "{2EE40BDCE9BBBD48}" {
+     SourceMaterial "Paint_Cab"
+     AssignedMaterial "{12026C95EB49E9D6}Assets/Vehicles/Wheeled/Unimog/Data/Paint_Cab.emat"
+    }
     MaterialAssignClass "{5837D417331EA1B9}" {
      SourceMaterial "Paint_Green"
      AssignedMaterial "{5720826A81614177}Assets/Vehicles/Wheeled/Unimog/Data/Paint_Green.emat"
@@ -37,6 +85,25 @@ MetaFileClass {
     MaterialAssignClass "{CAA376AAEA64CE9D}" {
      SourceMaterial "Rubber"
      AssignedMaterial "{B9FDB0D4F2D7E1FF}Assets/Vehicles/Wheeled/Unimog/Data/Rubber.emat"
+    }
+    MaterialAssignClass "{0A7C9107AB013A21}" {
+     SourceMaterial "Seat"
+     AssignedMaterial "{444DB44B6DDE6090}Assets/Vehicles/Wheeled/Unimog/Data/Seat.emat"
+    }
+    MaterialAssignClass "{6B372761119F01CA}" {
+     SourceMaterial "DefaultGeneratedMaterial"
+     AssignedMaterial "{64C595986A6DFDCE}system/materials/meshObjectDefault.emat"
+    }
+   }
+   VolumeParams {
+    VolumeParam BOXVOL_Cabin {
+     Lerp 0
+     Ev 0
+     FarEvBias 0
+    }
+   }
+   MeshParams {
+    MeshParam Unimog_Truck {
     }
    }
    GeometryParams {
@@ -227,6 +294,9 @@ MetaFileClass {
    }
    Common TXOCommonClass "{6080FA1C7AD42094}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
    }
+   ApplicationVendor "Blender Foundation"
+   ApplicationName "Blender (stable FBX IO)"
+   ApplicationVersion "5.3.1"
   }
   FBXResourceClass XBOX_ONE : PC {
    Common TXOCommonClass "{A92B5054BFD1A93F}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {

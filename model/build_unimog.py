@@ -124,12 +124,12 @@ plan = lambda y: 1.04 if y < 1.70 else 1.04 - (y - 1.70) * .125      # the bonne
 cab = prism('Cab', side, 'x', -1.3, 1.3); cut(cab, prism('t', section(0), 'y', CB - .1, 2.7), 'INTERSECT')
 cut(cab, prism('t', fillet([(-1.04, 0), (-1.04, 1.70), (-plan(2.6), 2.6), (plan(2.6), 2.6), (1.04, 1.70), (1.04, 0)], [0, .3, 0, 0, .3, 0]), 'z_', .9, 2.9), 'INTERSECT')
 ARCH = [(AXLE + .02 + .775 * math.cos(math.pi * k / 24), WR + .02 + .775 * math.sin(math.pi * k / 24)) for k in range(25)]
-for s in (-1, 1): cut(cab, prism('t', ARCH, 'x', s * .62, s * 1.4), 'DIFFERENCE')
+for s in (-1, 1): cut(cab, prism('t', ARCH, 'x', s * .73, s * 1.4), 'DIFFERENCE'); t = prism('t', ARCH, 'x', s * .62, s * .74); cut(t, box('t2', (s * .5, s * .9), (0, 3), (1.145, 2), bevel=0), 'DIFFERENCE'); cut(cab, t, 'DIFFERENCE')      # lower in the footwell
 cut(cab, box('t', (-.62, .62), (CB + .3, 2.40), (1.0, 1.125), bevel=0), 'DIFFERENCE')
-W = .045; FLOOR, FOOT, HUMP = 1.19, 1.24, 1.36      # floor at the seats, footwell between the wheel arches, top of the arches inside
-room = prism('t', [(CB + W, FLOOR), (1.10, FLOOR), (1.25, FOOT), (1.90, FOOT), (1.96, 1.78), (WS(1.90) + .02, 1.86), (WS(1.90) - .02, 1.93), (WS(2.62) - .03, 2.8), (CB + W, 2.8)], 'x', -1.3, 1.3); cut(room, prism('t2', section(W), 'y', 0, 3), 'INTERSECT')
+W = .045; FLOOR, HUMP = 1.19, 1.36      # floor, top of the arches inside
+room = prism('t', [(CB + W, FLOOR), (1.50, FLOOR), (1.68, 1.325), (1.84, 1.50), (1.93, 1.62), (1.96, 1.78), (WS(1.90) + .02, 1.86), (WS(1.90) - .02, 1.93), (WS(2.8) - .035, 2.8), (.57, 2.8), (CB + W, 2.54)], 'x', -1.3, 1.3); cut(room, prism('t2', section(W), 'y', 0, 3), 'INTERSECT')
 cut(room, prism('t2', [(1.45, 1.0), (2.2, 1.0), (2.2, 1.87), (1.45, 1.87)], 'x', 1.0 - W, 1.4), 'DIFFERENCE')
-for s in (-1, 1): cut(room, prism('t2', [(1.06, 1.0), (1.06, FLOOR), (1.34, HUMP), (2.2, HUMP), (2.2, 1.0)], 'x', s * .62, s * 1.4), 'DIFFERENCE')
+for s in (-1, 1): cut(room, prism('t2', [(1.06, 1.0), (1.06, FLOOR), (1.34, HUMP), (2.2, HUMP), (2.2, 1.0)], 'x', s * .705, s * 1.4), 'DIFFERENCE')
 cut(cab, room, 'DIFFERENCE')
 SCREEN = fillet([(-.875, 1.955), (.875, 1.955), (.812, 2.545), (-.812, 2.545)], [.06, .06, .08, .08]); cut(cab, prism('t', SCREEN, 'y', 1.38, 2.1), 'DIFFERENCE')
 REAR = rect((-.32, .32), (1.98, 2.40), .06); cut(cab, prism('t', REAR, 'y', CB - .1, CB + .1), 'DIFFERENCE')
@@ -140,7 +140,7 @@ WIN = fillet([(.700, 1.885), (1.555, 1.885), (WS(2.44) - .135, 2.44), (.680, 2.4
 mid = Vector((1.13, 1.85)); shrink = lambda P, d: [tuple(mid + (Vector(p) - mid) * (1 - d / (Vector(p) - mid).length)) for p in P]
 for s, n in ((-1, 'L'), (1, 'R')):
     d = cab.copy(); d.data = cab.data.copy(); d.name = 'Door_' + n; col.objects.link(d)
-    cut(d, prism('t', shrink(DOOR, .005), 'x', s * .80, s * 1.5), 'INTERSECT'); cut(d, box('t', (s * .5, s * (1.040 - W)), (0, 3), (1.0, FLOOR + .3), bevel=0), 'DIFFERENCE'); cut(cab, prism('t', DOOR, 'x', s * (1.040 - W - .0005), s * 1.5), 'DIFFERENCE')
+    cut(d, prism('t', shrink(DOOR, .005), 'x', s * .80, s * 1.5), 'INTERSECT'); cut(d, box('t', (s * .5, s * (1.040 - W)), (0, 3), (1.0, FLOOR + .3), bevel=0), 'DIFFERENCE'); cut(cab, prism('t', DOOR, 'x', s * .93, s * 1.5), 'DIFFERENCE')      # above the wheel arch, so no hole
     t = prism('t', DOOR, 'x', s * .80, s * 1.5); cut(t, box('t2', (s * .5, s * 1.5), (0, 3), (.9, HUMP + .30), bevel=0), 'DIFFERENCE'); cut(cab, t, 'DIFFERENCE')
     cut(d, prism('t', WIN, 'x', s * .7, s * 1.5), 'DIFFERENCE'); q = d.modifiers.new('Bevel', 'BEVEL'); q.width = .004; q.segments = 2; q.limit_method = 'ANGLE'
 q = cab.modifiers.new('Bevel', 'BEVEL'); q.width = .010; q.segments = 3; q.limit_method = 'ANGLE'; q.angle_limit = math.radians(25)
@@ -199,7 +199,7 @@ for i, z in enumerate((1.545, 1.580, 1.615)):
 tube('Lip_Handle', bend([(-.60, lip(1.59), 1.59), (-.60, lip(1.59) + .03, 1.60), (-.46, lip(1.59) + .03, 1.60), (-.46, lip(1.59), 1.59)], .02), .010, GREEN, res=1)
 lathe('Lip_Badge', [(.028, 0), (.028, .006), (.005, .008)], (0, lip(1.60), 1.60), BLACK, 20, 'y')['size'] = .1
 # vent on the left side [070], air intake on the right [188]
-VENT = [(2.150, 1.500), (1.905, 1.500), (1.868, 1.735), (2.085, 1.705)]; p = [(-plan(y) - .002, y, z) for y, z in fillet(VENT, .02)]; k = len(p); mesh('Vent', p, [tuple(range(k))], BLACK)
+VENT = [(2.150, 1.500), (1.905, 1.500), (1.868, 1.735), (2.085, 1.705)]; cut(cab, prism('t', fillet(VENT, .02), 'x', -1.2, -plan(2.0) + .030), 'DIFFERENCE'); p = [(-plan(y) + .026, y, z) for y, z in fillet(VENT, .02)]; k = len(p); mesh('Vent', p, [tuple(range(k))], BLACK)
 boxes('Vent_Slats', [((-plan(1.92) - .003, -plan(2.1) + .02), (1.905 + .02 - (z - 1.5) * .15, 2.145 - (z - 1.5) * .28), (z, z + .012)) for z in [1.525 + k * .031 for k in range(6)]], GREEN, .1)
 sn = prism('Snorkel_Box', fillet([(1.665, 1.570), (2.050, 1.570), (2.050, 1.665), (1.985, 1.765), (1.800, 1.795), (1.770, 1.95), (1.655, 1.95)], [.03, .04, .04, .05, .06, .03, .03]), 'x', .97, 1.105, DARK, .022); studs('Snorkel_Bolts', [((1.103, y, z), (1, 0, 0)) for y, z in ((1.71, 1.60), (1.86, 1.60), (2.01, 1.60), (1.95, 1.74))], .010, .006)
 tube('Snorkel_Pipe', bend([(1.045, 1.712, 1.90), (1.040, 1.708, 2.00), (.968, 1.612, 2.50), (.955, 1.600, 2.63)], .08), .057, DARK, res=4); lathe('Snorkel_Head', [(.062, 2.52), (.066, 2.525), (.066, 2.60), (.060, 2.62), (.088, 2.635), (.094, 2.655), (.080, 2.690), (.045, 2.712), (.005, 2.718)], (.955, 1.601, 0), DARK, 28, 'z')
@@ -207,7 +207,7 @@ lathe('Snorkel_Clamp', [(.063, 2.05), (.066, 2.055), (.066, 2.075), (.063, 2.08)
 # ---- fenders with a rolled lip, mud flaps
 FEN = spline([(2.36, .88), (2.285, .93), (2.16, 1.115), (1.945, 1.275), (1.645, 1.335), (1.355, 1.280), (1.155, 1.115), (1.045, .90), (1.005, .78)], 5)
 for s, n in ((-1, 'L'), (1, 'R')):
-    sweep(f'Fender_{n}', FEN, [(s * x, -d) for x, d in ((.64, 0), (1.115, 0), (1.145, -.006), (1.160, -.022), (1.164, -.055), (1.156, -.055), (1.150, -.026), (1.138, -.014), (1.112, -.009), (.64, -.009))])
+    sweep(f'Fender_{n}', FEN, [(s * x, -d) for x, d in ((.73, 0), (1.115, 0), (1.145, -.006), (1.160, -.022), (1.164, -.055), (1.156, -.055), (1.150, -.026), (1.138, -.014), (1.112, -.009), (.73, -.009))])
     prism(f'Mud_Flap_{n}1', [(1.000, .80), (1.012, .80), (.965, .44), (.953, .44)], 'x', s * .76, s * 1.12, BLACK); studs(f'Flap_Bolts_{n}1', [((s * x, 1.006, .79), (0, -1, .1)) for x in (.82, .94, 1.06)], .010, .016)
     # rear: flat top under the body, sloping ends [070]
     sweep(f'Rear_Fender_{n}', [(-2.31, .67), (-2.285, .70), (-2.05, 1.085), (-2.01, 1.105), (-1.24, 1.105), (-1.20, 1.085), (-.985, .72), (-.965, .69)][::-1], [(s * x, -d) for x, d in ((.72, 0), (1.10, 0), (1.115, -.012), (1.115, -.035), (1.108, -.035), (1.105, -.012), (.72, -.008))])
@@ -274,8 +274,9 @@ for n, x in (('R', .660), ('L', -.640)):
     tube(f'Blue_Guard_{n}2', [(x - .075, y, z + .195), (x + .075, y, z + .195)], .0065, DARK, res=1); tube(f'Blue_Guard_{n}3', [(x - .075, y + .075, z + .10), (x + .075, y + .075, z + .10)], .0065, DARK, res=1)
 part('krkw', old)
 exec(compile(open(os.path.join(HERE, 'body_krkw.py'), encoding='utf8').read(), 'body_krkw.py', 'exec'))
+exec(compile(open(os.path.join(HERE, 'cab_interior.py'), encoding='utf8').read(), 'cab_interior.py', 'exec'))
 bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); tri = {}
-P = dict(door_l=(-1.03, 1.68, 1.5), door_r=(1.03, 1.68, 1.5), driver_idle=(-.53, .74, 1.52), passenger_r_idle=(.53, .74, 1.52), driver_getin=(-1.75, .85, 0), passenger_getin=(1.75, .85, 0), fuel=(1.02, .045, 1.08), exhaust=(-1.03, -.60, .60), com=(0, .15, 1.0))      # seats: estimate, the HMMWV pose decides
+P = dict(door_l=(-1.03, 1.68, 1.5), door_r=(1.03, 1.68, 1.5), driver_idle=(SX, SY, SZ), passenger_r_idle=(-SX, SY, SZ), driver_getin=(-1.75, .85, 0), passenger_getin=(1.75, .85, 0), fuel=(1.02, .045, 1.08), exhaust=(-1.03, -.60, .60), com=(0, .15, 1.0))
 for n, p in P.items(): o = bpy.data.objects.new('P_' + n, None); o.location = p; o.empty_display_size = .1; sc.collection.objects.link(o)
 for o in col.objects: tri[o.get('part', 'truck')] = tri.get(o.get('part', 'truck'), 0) + sum(len(p.vertices) - 2 for p in o.evaluated_get(dg).to_mesh().polygons)
 print('TRIS', tri); bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, 'unimog.blend'))

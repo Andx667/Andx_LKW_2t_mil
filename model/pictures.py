@@ -20,6 +20,7 @@ for v, c in json.load(open(os.path.join(HERE, 'refs', 'cameras.json'))).items():
     if ONLY and v not in ONLY: continue
     sc.render.resolution_x, sc.render.resolution_y = 1000, 665; cam.data.lens = 36 * c['focal']; cam.matrix_world = Matrix.Translation(c['pos']) @ Matrix(c['rot']).transposed().to_4x4(); shoot('match_' + v)
 sc.render.resolution_x, sc.render.resolution_y = 1000, 665
-for n, p, t, lens in (('rear', (3.2, -6.8, 1.9), (0, -1.6, 1.4), 40), ('under', (-1.5, 3.8, .25), (0, .6, .8), 24), ('close_front', (1.9, 4.6, 1.75), (.35, 2.2, 1.4), 38), ('close_right', (3.0, .9, 1.3), (.9, .5, 1.05), 32), ('close_left', (-3.0, .6, 1.4), (-.9, .5, 1.15), 32), ('top', (-3.2, 4.6, 4.2), (0, 1.0, 1.9), 40)):
+for n, p, t, lens in (('rear', (3.2, -6.8, 1.9), (0, -1.6, 1.4), 40), ('under', (-1.5, 3.8, .25), (0, .6, .8), 24), ('close_front', (1.9, 4.6, 1.75), (.35, 2.2, 1.4), 38), ('close_right', (3.0, .9, 1.3), (.9, .5, 1.05), 32), ('close_left', (-3.0, .6, 1.4), (-.9, .5, 1.15), 32), ('top', (-3.2, 4.6, 4.2), (0, 1.0, 1.9), 40), ('cab_dash', (-.62, .80, 2.27), (-.36, 1.65, 1.78), 20), ('cab_left', (-2.3, .62, 1.95), (-.4, 1.15, 1.60), 30), ('cab_right', (2.1, .95, 2.0), (.2, .95, 1.55), 26), ('cab_back', (-.1, 1.62, 2.25), (.1, .45, 1.70), 17)):
     if ONLY and n not in ONLY: continue
+    for o in bpy.data.objects: o.hide_render = n in ('cab_left', 'cab_right') and o.name.startswith('Door_') and o.name.endswith('_L' if n == 'cab_left' else '_R')      # look through the open door
     cam.location = p; cam.data.lens = lens; cam.rotation_euler = (Vector(t) - Vector(p)).to_track_quat('-Z', 'Y').to_euler(); shoot(n)

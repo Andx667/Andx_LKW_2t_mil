@@ -3,7 +3,8 @@
 Usage: python tools/build_addon.py      after model/export_unimog.py, whose manifest it reads
 Every ID is derived from the file path, so a rerun never changes one. Values marked "estimate" have no source yet, see model/PLAN.md.
 """
-from enf import animation, CARGO_IDS, CORE, I, MAN, MATERIAL, PILOT_IDS, context, door_actions, emat, game_action, indent, model, nl, prefab, proc, ref, seat_actions
+from enf import A, animation, CARGO_IDS, CORE, I, MAN, MATERIAL, PILOT_IDS, context, door_actions, emat, game_action, indent, meta, model, nl, prefab, proc, ref, ROOT, seat_actions, write
+from crew_anims import M997, URAL
 
 FACTION = "BWAR"      # Bundeswehr of the Bundeswehr Mod
 CREW = '"{F75723B07DC7667B}Prefabs/Characters/Factions/BLUFOR/Bundeswehr/BWAR_Character_Crewman.et"'
@@ -12,19 +13,33 @@ RADIUS = SIZE["radius"]
 MASS = 6130 + 370      # KrKw 6.13 t with driver's kit, fuel and crew
 SPRING, DAMPER = 118, (5200, 7600)      # kN/m per wheel: load without the wheel / MaxTravelDown, as on the KAT1; dampers estimated the same way
 
-for n, c, r in (("Paint_Green", "0.045 0.06 0.035 1", 0.75), ("Rubber", "0.012 0.012 0.012 1", 0.9), ("Dark_Steel", "0.022 0.023 0.022 1", 0.7), ("Plate_White", "0.6 0.6 0.6 1", 0.5), ("Light_Blue", "0.01 0.03 0.45 1", 0.15), ("Inside", "0.45 0.42 0.34 1", 0.7), ("Wreck_Burnt", "0.02 0.017 0.015 1", 0.95)):
-    MATERIAL[n] = emat(n, Color=c, RoughnessScale=r, MetalnessScale=0)
+CABIN = dict(DisableInteriorProbes=0, DisablePriorityProbes=0)      # lit by the probe of the cabin, needs BOXVOL_Cabin in the model
+INSIDE = ("Paint_Cab", "Seat", "Pad", "Lining", "Mat_Brown", "Mat", "Flap_Blue", "Button_Yellow", "Pack", "Headlining", "Brass")
+for n, c, r in (("Paint_Cab", "0.045 0.06 0.035 1", 0.75), ("Paint_Green", "0.045 0.06 0.035 1", 0.75), ("Rubber", "0.012 0.012 0.012 1", 0.9), ("Dark_Steel", "0.022 0.023 0.022 1", 0.7), ("Plate_White", "0.6 0.6 0.6 1", 0.5), ("Light_Blue", "0.01 0.03 0.45 1", 0.15), ("Inside", "0.45 0.42 0.34 1", 0.7), ("Wreck_Burnt", "0.02 0.017 0.015 1", 0.95),
+                # inside of the cab
+                ("Seat", "0.120 0.100 0.078 1", 0.6), ("Pad", "0.018 0.018 0.019 1", 0.7), ("Lining", "0.085 0.040 0.034 1", 0.75), ("Mat_Brown", "0.075 0.058 0.046 1", 0.9), ("Mat", "0.030 0.031 0.032 1", 0.9), ("Flap_Blue", "0.01 0.16 0.42 1", 0.4), ("Button_Yellow", "0.75 0.62 0.02 1", 0.4),
+                ("Pack", "0.150 0.130 0.085 1", 0.95), ("Headlining", "0.30 0.29 0.25 1", 0.9), ("Brass", "0.17 0.13 0.06 1", 0.5)):
+    MATERIAL[n] = emat(n, Color=c, RoughnessScale=r, MetalnessScale=0, **(CABIN if n in INSIDE else {}))
+MATERIAL["Chrome"] = emat("Chrome", **CABIN, Color="0.45 0.45 0.44 1", RoughnessScale=0.35, MetalnessScale=1)
+for tif in sorted((ROOT / A / "Data").glob("*_BCR.tif")):      # pictures of model/make_textures.py
+    meta(tif.with_suffix(".edds").relative_to(ROOT).as_posix(), "TIFFResourceClass", f'   SourceFile "{tif.name}"', {p: f' : "{{{g}}}Configs/System/ResourceTypes/{p}/TextureColorMap.conf"' for p, g in {"PC": "EAB5DE3219F9CBA8", "XBOX_ONE": "91D862F89991BFBE", "XBOX_SERIES": "5FEAED1642ECE679", "PS4": "12273E1A0928F0C4", "HEADLESS": "BEAF5CD0C438676E"}.items()})
+MATERIAL["Dials"] = emat("Dials", **CABIN, BCRMap=ref(f"{A}/Data/Unimog_Dials_BCR.edds"))
+MATERIAL["Mirror"] = emat("Mirror", "MatCommon", Color="0.9 0.9 0.9 1", CastShadow=0, ReceiveShadow=0, NoDecals=1, CrossFade=0, AlbedoMap='"$rendertarget"', DisablePrexposure=0, DisableEmptyRTRender=1)      # live picture, see Andx_UnimogMirrorsComponent
+MIRROR_VIEW = emat("Mirror_View", "HDREffect", TargetBrightness=0.18, SpeedDarkToBright=20, SpeedBrightToDark=20, ToneMapping="Linear", HDR=0, BloomIntensity=0, Vignette=0)      # leaves the picture unexposed, the player's eye exposes it with everything else
 MATERIAL["Glass"] = emat("Glass", "MatPBRBasicGlass", Color="0.13 0.17 0.165 1", ZWrite=0, Sort="translucent", CastShadow=0, Cull="none", AlphaMul=0.3, BlendMode="AlphaBlend", RoughnessScale=0.12, DielectricReflectance=0.05, FresnelPower=1.7, FresnelBias=0.1)
 for n, c in (("Lamp", "0.75 0.74 0.70"), ("Light_Red", "0.42 0.01 0.008"), ("Light_Orange", "0.75 0.20 0.01")):      # lenses, unlit
     MATERIAL[n] = emat(n, Color=c + " 1", RoughnessScale=0.2, MetalnessScale=0)
 for n, k, c in (("Lamp", "White", "1 0.95 0.86"), ("Light_Red", "Red", "1 0.05 0.04"), ("Light_Orange", "Amber", "1 0.35 0.04")):      # the shells before them that the game lights up
     MATERIAL["Glow_" + n] = emat("Lamp_" + k, folder="Lights/Data", Color=c + " 1", Emissive=c + " 0", EmissiveLV=2.5, EmissiveAbsoluteLV=0, RoughnessScale=0.2)
 LIGHTS = {n[len("Unimog_Light_"):]: model(n, "Lights") for n in MAN if "_Light_" in n}
-XOB = {n: model(n) for n in MAN if n.startswith("Unimog_") and "_Light_" not in n}
+XOB = {n: model(n) for n in MAN if n.startswith("Unimog_") and "_Light_" not in n and "_Mirror_" not in n}
 
 SUSPENSION, ROLL = '"{FEFBB47B33FB500F}anims/proc/wheel_suspension.pap"', '"{21E337B6F88155D7}anims/proc/wheel.pap"'
-MOVES = {"Door_L": ("v_door_l01", "Rotation", 1, 75, 0.7), "Door_R": ("v_door_r01", "Rotation", 1, -75, 0.7)}      # moved by signals: bone, kind, axis (0 right, 1 up, 2 forward), range, seconds
-PROCS = [proc(s + "01", SUSPENSION, [f"v_wheel_{s}01", f"v_suspension_{s}01", f"v_rotator_{s}01"]) for s in "lr"] + [proc(s + "02", ROLL, [f"v_wheel_{s}02"]) for s in "lr"] + [proc(n, ref(animation(n, *v, XOB["Unimog_Truck"])), [v[0]]) for n, v in MOVES.items()]
+MOVES = {"Door_L": ("v_door_l01", "Rotation", 1, 75, 0.7), "Door_R": ("v_door_r01", "Rotation", 1, -75, 0.7),
+         # needles: signals of the game, degrees per unit: km/h, revolutions, litres. The water warms up after the start
+         "Needle_Speed": ("v_needle_speed", "Rotation", 1, round(260 / 120, 4), 0), "Needle_Rpm": ("v_needle_rpm", "Rotation", 1, round(260 / 3000, 5), 0), "Needle_Tank": ("v_needle_tank", "Rotation", 1, 0.75, 0), "Needle_Temp": ("v_needle_temp", "Rotation", 1, -65, 60)}      # moved by signals: bone, kind, axis (0 right, 1 up, 2 forward), range, seconds
+SIGNAL = {"Needle_Speed": "speed", "Needle_Rpm": "engineRPM", "Needle_Tank": "fuel1", "Needle_Temp": "engineOn"}
+PROCS = [proc(s + "01", SUSPENSION, [f"v_wheel_{s}01", f"v_suspension_{s}01", f"v_rotator_{s}01"]) for s in "lr"] + [proc(s + "02", ROLL, [f"v_wheel_{s}02"]) for s in "lr"] + [proc(n, ref(animation(n, *v, XOB["Unimog_Truck"], game=SIGNAL.get(n))), [v[0]]) for n, v in MOVES.items()] + [proc("steering", '"{84561BB9FB6B180F}anims/proc/steering_wheel_placeholder.pap"', ["v_steering_wheel"])]      # the last turns the wheel six times as far as the tyres
 WHEEL = prefab("Unimog_wheel", "VehParts", f'''GenericEntity : "{{8DB4EEC64B2C8A08}}Prefabs/Vehicles/Core/VehicleWheel_base.et" {{
  ID "@ID@"
  components {{
@@ -186,7 +201,39 @@ SOUNDS = nl.join(f'''VehicleWheelSound {n} {{
   PivotID "v_wheel_{b}"
  }}
 }}''' for n, b, g, f in (("L_01", "l01", "{58B4EAD8230C865B}", "l_1"), ("R_01", "r01", "{18D4C82EFFAAFD6D}", "r_1"), ("L_02", "l02", "{C1AA53413EEBB7CB}", "l_2"), ("R_02", "r02", "{81CA71B7E24DCCFD}", "r_2")))
-# The whole crew uses the animations of the game's M997: a vehicle has only one set, and this is the one with patients and medic
+# A vehicle has one set of crew animations. Ours joins two of the game's: see tools/crew_anims.py
+CREW_ANIMS = f"{A}/Anims/Unimog_crew.asi"
+write(CREW_ANIMS, 'AnimSetInstanceSource {\n Template "{E46CFFA94C03F475}Assets/Vehicles/Wheeled/M998/workspaces/M997.ast"\n Lines {\n' + "".join(f'  AnimSetInstanceSource_Line "{k}" {{\n   Resource "{v}"\n  }}\n' for k, v in sorted({**M997, **URAL}.items())) + " }\n}")
+meta(CREW_ANIMS, "AnimSetInstanceResourceClass")
+MIRRORS = {"L": ("184 -8 0", 40, 640, 3, 30, 600), "R": ("176 -8 0", 40, 640, 3, 30, 600)}      # direction, field of view, height in pixels, distance, pictures per second, range
+
+
+def mirror(n):
+    m = MAN["Unimog_Mirror_" + n]; aim, fov, high, near, fps, view = MIRRORS[n]; xyz = lambda v: f"{v[0]:g} {v[2]:g} {v[1]:g}"
+    pane = prefab("Unimog_mirror_" + n, "VehParts", f'''GenericEntity {{
+ ID "@ID@"
+ components {{
+  MeshObject {I("mirrormesh")} {{
+   Object {ref(model("Unimog_Mirror_" + n, "Mirrors"))}
+  }}
+  Hierarchy {I("mirrorhierarchy")} {{
+  }}
+ }}
+}}''')
+    return f'''Andx_UnimogMirror {I("mirror" + n)} {{
+ m_sPane {ref(pane)}
+ m_sBone "v_door_{n.lower()}01"
+ m_vPosition {xyz(m["centre"])}
+ m_vFace {xyz(m["face"])}
+ m_vAim {aim}
+ m_fFov {fov}
+ m_vPixels {round(high * m["size"][0] / m["size"][1])} {high} 0
+ m_fDistance {near}
+ m_iFps {fps}
+ m_fView {view}
+}}'''
+
+
 BASE = prefab("Unimog_Base", "", f'''Vehicle : "{{E03D5609EEA6E03D}}{CORE}Wheeled_Truck_Base.et" {{
  ID "@ID@"
  components {{
@@ -222,6 +269,12 @@ BASE = prefab("Unimog_Base", "", f'''Vehicle : "{{E03D5609EEA6E03D}}{CORE}Wheele
   }}
   Andx_UnimogSignalsComponent {I("signalvalues")} {{
   }}
+  Andx_UnimogMirrorsComponent {I("mirrors")} {{
+   m_sExposure {ref(MIRROR_VIEW)}
+   m_aMirrors {{
+{indent(nl.join(mirror(n) for n in MIRRORS), 4)}
+   }}
+  }}
   Andx_UnimogDoorComponent {I("doors")} {{
    m_aSignals {{
     "Unimog_Door_L" "Unimog_Door_R"
@@ -230,7 +283,7 @@ BASE = prefab("Unimog_Base", "", f'''Vehicle : "{{E03D5609EEA6E03D}}{CORE}Wheele
   VehicleAnimationComponent "{{50B803EAA459B0AF}}" {{
    AnimInjection AnimationAttachmentInfo "{{50B803EA8AD25BC8}}" {{
     AnimGraph "{{F69E99A97BC62086}}Assets/Vehicles/Wheeled/M998/workspaces/M997.agr"
-    AnimInstance "{{3E1B9F266F041170}}Assets/Vehicles/Wheeled/M998/workspaces/M997_player.asi"
+    AnimInstance {ref(CREW_ANIMS)}
    }}
   }}
   MeshObject "{{51DAA09FEFBFC0E7}}" {{

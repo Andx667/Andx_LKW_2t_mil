@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{66DB6DF9939D4C82}Assets/Vehicles/Wheeled/Unimog/Anims/Unimog_Needle_Rpm.siga"
+ Configurations {
+  ProcAnimSignalResourceClass PC {
+  }
+  ProcAnimSignalResourceClass XBOX_ONE : PC {
+  }
+  ProcAnimSignalResourceClass XBOX_SERIES : PC {
+  }
+  ProcAnimSignalResourceClass PS4 : PC {
+  }
+  ProcAnimSignalResourceClass PS5 : PC {
+  }
+  ProcAnimSignalResourceClass HEADLESS : PC {
+  }
+ }
+}

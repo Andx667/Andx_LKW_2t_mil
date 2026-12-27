@@ -1,0 +1,10 @@
+MatCommon {
+ Color 0.9 0.9 0.9 1
+ CastShadow 0
+ ReceiveShadow 0
+ NoDecals 1
+ CrossFade 0
+ AlbedoMap "$rendertarget"
+ DisablePrexposure 0
+ DisableEmptyRTRender 1
+}

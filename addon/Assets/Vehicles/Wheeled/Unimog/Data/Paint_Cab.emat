@@ -1,0 +1,7 @@
+MatPBRBasic {
+ Color 0.045 0.06 0.035 1
+ RoughnessScale 0.75
+ MetalnessScale 0
+ DisableInteriorProbes 0
+ DisablePriorityProbes 0
+}

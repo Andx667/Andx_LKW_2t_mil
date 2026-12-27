@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{1AA9554E4C42514A}Assets/Vehicles/Wheeled/Unimog/Data/Lining.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -225,6 +225,35 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
   }
   Andx_UnimogSignalsComponent "{A933B2BBFA642BF0}" {
   }
+  Andx_UnimogMirrorsComponent "{1A0A068D963E5E48}" {
+   m_sExposure "{F2C1B88689668C24}Assets/Vehicles/Wheeled/Unimog/Data/Mirror_View.emat"
+   m_aMirrors {
+    Andx_UnimogMirror "{A3F2D54A5767CF9C}" {
+     m_sPane "{7E8012DB2B8AF40A}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_mirror_L.et"
+     m_sBone "v_door_l01"
+     m_vPosition -0.0803 0.685 -0.2232
+     m_vFace 0.1392 -0 -0.9903
+     m_vAim 184 -8 0
+     m_fFov 40
+     m_vPixels 293 640 0
+     m_fDistance 3
+     m_iFps 30
+     m_fView 600
+    }
+    Andx_UnimogMirror "{69F7EEE240287FED}" {
+     m_sPane "{8ED0A9A30D9F41C9}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_mirror_R.et"
+     m_sBone "v_door_r01"
+     m_vPosition 0.0803 0.685 -0.2232
+     m_vFace -0.1392 0 -0.9903
+     m_vAim 176 -8 0
+     m_fFov 40
+     m_vPixels 293 640 0
+     m_fDistance 3
+     m_iFps 30
+     m_fView 600
+    }
+   }
+  }
   Andx_UnimogDoorComponent "{7CF4FD1BF5257763}" {
    m_aSignals {
     "Unimog_Door_L" "Unimog_Door_R"
@@ -233,7 +262,7 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
   VehicleAnimationComponent "{50B803EAA459B0AF}" {
    AnimInjection AnimationAttachmentInfo "{50B803EA8AD25BC8}" {
     AnimGraph "{F69E99A97BC62086}Assets/Vehicles/Wheeled/M998/workspaces/M997.agr"
-    AnimInstance "{3E1B9F266F041170}Assets/Vehicles/Wheeled/M998/workspaces/M997_player.asi"
+    AnimInstance "{A7C27698A5D14D30}Assets/Vehicles/Wheeled/Unimog/Anims/Unimog_crew.asi"
    }
   }
   MeshObject "{51DAA09FEFBFC0E7}" {
@@ -646,6 +675,36 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
      ResourceName "{455B07611484ABB2}Assets/Vehicles/Wheeled/Unimog/Anims/Unimog_Door_R.pap"
      BoneNames {
       "v_door_r01"
+     }
+    }
+    ProcAnimParams "{BDB55BBD66F46492}" {
+     ResourceName "{1C87B28DDC9F0955}Assets/Vehicles/Wheeled/Unimog/Anims/Unimog_Needle_Speed.pap"
+     BoneNames {
+      "v_needle_speed"
+     }
+    }
+    ProcAnimParams "{94BB0CDD59F23B93}" {
+     ResourceName "{90F519D664B77A0C}Assets/Vehicles/Wheeled/Unimog/Anims/Unimog_Needle_Rpm.pap"
+     BoneNames {
+      "v_needle_rpm"
+     }
+    }
+    ProcAnimParams "{C25B4D626A53FCED}" {
+     ResourceName "{5596F94813A70972}Assets/Vehicles/Wheeled/Unimog/Anims/Unimog_Needle_Tank.pap"
+     BoneNames {
+      "v_needle_tank"
+     }
+    }
+    ProcAnimParams "{83D507DCDE6C9239}" {
+     ResourceName "{DA8D2E09853FDDB7}Assets/Vehicles/Wheeled/Unimog/Anims/Unimog_Needle_Temp.pap"
+     BoneNames {
+      "v_needle_temp"
+     }
+    }
+    ProcAnimParams "{7BF136F956029A94}" {
+     ResourceName "{84561BB9FB6B180F}anims/proc/steering_wheel_placeholder.pap"
+     BoneNames {
+      "v_steering_wheel"
      }
     }
    }

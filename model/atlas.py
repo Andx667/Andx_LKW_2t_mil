@@ -1,0 +1,3 @@
+"""Places of the drawn pictures on the sheet Dials: x, y (from below), width, height, all in parts of the sheet. Used by cab_interior.py and make_textures.py"""
+ATLAS = {'combi': (0, .5, .5, .5), 'speed': (.5, .5, .5, .5), 'rpm': (0, 0, .5, .5), 'warn': (.5, .4450, .5, .0500), 'heater': (.5, .3050, .5, .1350), 'type': (.5, .1000, .20, .2000), 'supply': (.7050, .2550, .295, .0450), 'depot': (.7050, .1500, .145, .1000),
+         'card': (.8550, .1000, .145, .1500), 'wash': (.5, .0300, .0650, .0650), 'hazard': (.5700, .0300, .0650, .0650), 'star': (.6400, .0300, .0650, .0650), 'gears': (.7100, .0300, .0650, .0650), 'body': (.7800, .0300, .2, .0600)}

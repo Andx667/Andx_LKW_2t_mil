@@ -2,7 +2,7 @@
 
 Lkw 2 t tmil gl, Unimog 435 (U1300L). First release: the ambulance (KrKw). Everything is laid out so that the rest of the family follows on the same truck.
 
-State 2026-12-27: trial and truck (step 2) are done, the cab inside is next. See "Truck: how it fits together" and "Results of the trial". Points marked **test** are read from files or photos and not tried yet.
+State 2026-12-27: trial, truck and the cab inside (step 3) are done, the medical box is next. See "Truck: how it fits together" and "Results of the trial". Points marked **test** are read from files or photos and not tried yet.
 
 ## Decisions
 
@@ -20,8 +20,13 @@ State 2026-12-27: trial and truck (step 2) are done, the cab inside is next. See
 
 1. `python model/measure.py`: solves the cameras of five photos together with the marked points, scale is the wheelbase. `at(photo, pixel, axis, value)` gives the place of any pixel on a plane. Left and right agree within 1 to 3 cm, the box comes out 3.22 m long (data 3.24)
 2. `blender -b --factory-startup -P model/build_unimog.py [-- fast]`: truck, wheels and `body_krkw.py`, writes `unimog.blend` and with `pictures.py` the views through the same cameras (`renders/match_*.png`)
-3. `blender -b --factory-startup model/unimog.blend -P model/export_unimog.py`: detail levels, skeleton, colliders, lamps, wrecks, `export/manifest.json`
-4. `python tools/build_addon.py`, `python tools/workbench.py import`
+3. `python model/make_textures.py`: instruments and labels, places in `model/atlas.py`. Only after a change to them
+4. `blender -b --factory-startup model/unimog.blend -P model/export_unimog.py`: detail levels, skeleton, colliders, lamps, live mirrors, wrecks, `export/manifest.json`
+5. `python tools/build_addon.py`, `python tools/workbench.py import`
+
+`build_unimog.py` also runs `cab_interior.py`. Names decide the bone: `Steering_` turns with the wheel, `Needle_` has a bone each, `Door_In_..._L` moves with the door, `In_` is fixed.
+
+**Crew poses:** `tools/crew_anims.py` joins two sets of the game: driver and co-driver from the Ural, patients and medic from the M997. Wheel, pedals, gear knob and handbrake stand where the Ural driver's hands and feet go.
 
 The property `part` of an object (truck, wheel, krkw) decides which model it goes to; blue lights and horns belong to the ambulance.
 
@@ -30,13 +35,17 @@ The property `part` of an object (truck, wheel, krkw) decides which model it goe
 | Turning circle | 14.1 m | 13.8 m |
 | Speed held in top gear, 6.5 t, flat | between 71 and 81 km/h | 82 km/h |
 
-**Estimates:** gears (7, evenly spaced, top gear direct), axle ratio 6.5, springs and dampers, torque 363 Nm, rolling drag, height of the seats, middle of the spare wheel, everything behind the wheels that no photo shows from the side. Engine sound is that of the game's M923A1, also an inline six diesel; nobody has listened to it yet.
+**Estimates:** gears (7, evenly spaced, top gear direct), axle ratio 6.5, springs and dampers, torque 363 Nm, rolling drag, seat height, roof of the cab inside (headlining, visors, lamp), left half of the combined gauge, unread labels, middle of the spare wheel, everything behind the wheels that no photo shows from the side. Engine sound is that of the game's M923A1, also an inline six diesel; nobody has listened to it yet.
 
-**Known flaws:** no dark opening behind the slats of the left vent; radiator guard and the crew's hands (no steering wheel yet) are provisional.
+**Known flaws:** radiator guard is provisional. Warning lamps and dials do not light up yet (step 6). Air pressure needles stand still, the game has no signal for it. Plain colours until step 5.
 
 **Lessons**
 - The game deletes a body in a slot together with its truck unless its handler has `m_bDeleteAfterParentDestroyed 0`.
 - Lenses on the truck need unlit materials of their own, only the shells before them use the glowing ones.
+- The HMMWV's hands steer in a plane 66 degrees from level, the Ural's 41. Measure the hands over the whole turn of the wheel, not only straight ahead, and fit the rim to the closed fingers.
+- In the photos of the dash the wheels are turned: straight ahead both spokes point down and the star stands upright.
+- Holes in the cab show only from inside: cast rays from the seats in all directions.
+- Stop the game before opening another world, or Workbench hangs. A new script class in a prefab needs a restart of Workbench.
 - Low beam hangs on the light type `Presence`, not on `Head`.
 - A soldier whose way to the door is blocked is put into the seat without the door opening. Test doors on open ground.
 
@@ -58,7 +67,7 @@ Boxes in real size, local server with one client, driven by a script in place of
 Not tried: whether edges of the real interior block the view of the lower patients, chest seal, medicines, the healing station together with ACE, several players.
 
 **Lessons**
-- A vehicle has one set of crew animations. We use the M997's (`M997_player.asi`): patients seat type 2 and 3, medic 4, driver and co-driver as in the HMMWV. The steering wheel therefore follows the HMMWV's pose, not the Ural's.
+- A vehicle has one set of crew animations. We use the M997's (`M997_player.asi`): patients seat type 2 and 3, medic 4, driver and co-driver as in the HMMWV. Driver and co-driver come from the Ural since step 3, see Crew poses.
 - Patients lie with their heads to the medic: turned by 180 degrees, so seat types 2 and 3 change sides.
 - The rear door needs `FakeDoor 1`. Otherwise the game waits for an animated door and never lets a patient out, without an error message.
 - A wheel without a hit zone is invisible.
@@ -173,7 +182,7 @@ Read in the ACE scripts installed on this computer on 2026-12-27, nothing tried 
 | Hands did not fit the wheel | choose the crew pose first, then place seat and wheel after it |
 | Vests reach through backrests | seat points further forward |
 | `UCX_` shapes that are too thin vanish, windows need colliders of their own | same collider rules from the first export |
-| Every door needs a number the animation graph knows | choose the graph before the doors: M997 for the box |
+| Every door needs a number the animation graph knows | choose the graph before the doors: M997 |
 | Budget and price under a wrong ID count as props | game's ID `{5EDC86E4AF8908B6}` |
 | Conflict checks parking slots and trips over parts without physics | depot slot guard included |
 | Working folder and passwords nearly got published | only `addon/` is the project, server files outside |
@@ -187,7 +196,7 @@ Each step ends with a test and pictures, then Andx decides.
 
 1. Done: trial.
 2. Done: truck.
-3. **Cab inside**, steering wheel after the hands, instruments, mirrors. Wheel after the hands of the HMMWV's pose.
+3. Done: cab inside.
 4. **Medical box:** outside, rear doors, step, lockers; inside stretchers, benches, medic seat, cupboards, lamps. This is where players look longest, so it gets a sheet of its own.
 5. **Surfaces:** Flecktarn after photos, emblem (crystal and cross), plates and signs.
 6. **Functions:** folding the seating, light, supplies, healing station with its setting, plate tape, convoy flag, wreck, saved games, Game Master, Conflict.
