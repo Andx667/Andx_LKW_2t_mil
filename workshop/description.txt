@@ -12,7 +12,7 @@ EVACUATE
 
 TREAT
 - Medic seat that reaches all four patients, also while driving
-- Healing station at the rear: full, stabilise only, or off
+- Healing station around the vehicle, as strong as the M997: full, stabilise only, or off
 - Medical equipment and room for 100 supplies
 - Works with ACE Medical, but does not need it (tried with ACE Dev). CPR and airway care are not possible inside the vehicle
 

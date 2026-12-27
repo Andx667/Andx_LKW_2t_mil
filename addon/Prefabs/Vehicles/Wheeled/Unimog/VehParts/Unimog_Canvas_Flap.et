@@ -1,0 +1,12 @@
+GenericEntity {
+ ID "7ED411C0A86BAA42"
+ components {
+  MeshObject "{B2F87B2BE7B14921}" {
+   Object "{03DEA48FAA46770A}Assets/Vehicles/Wheeled/Unimog/Unimog_Canvas_Flap_Up.xob"
+  }
+  Hierarchy "{0E363645D2104D81}" {
+  }
+  Andx_UnimogPartComponent "{A3C493C0F67DD24D}" {
+  }
+ }
+}

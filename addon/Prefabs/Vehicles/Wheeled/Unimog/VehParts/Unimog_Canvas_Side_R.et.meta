@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{24C9E3F06AF6691C}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Canvas_Side_R.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

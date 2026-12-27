@@ -1,0 +1,10 @@
+MatPBRBasic {
+ BCRMap "{12535F3C23F9BB82}Assets/Vehicles/Wheeled/Unimog/Data/Unimog_Canvas_Camo_BCR.edds"
+ NMOMap "{5A51AD2F7F108E9E}Assets/Vehicles/Wheeled/Unimog/Data/Unimog_Canvas_NMO.edds"
+ DetailNormalPower 0.4
+ DetailNormalMap "{61DE3875B9DBD343}Assets/_SharedData/Fabric/ST_FabricWrinkles_1m_01_NMO.edds"
+ DetailNormalMapUVTransform MatUVTransform "{3EF27BA101E2FDA8}" {
+  TilingU 5
+  TilingV 5
+ }
+}

@@ -18,7 +18,7 @@ The medic sits at the front of the box and reaches **all four patients** from th
 
 ## Healing station
 
-While the ambulance stands, people within **5 m of the rear** can be healed much further than elsewhere, as at the ambulances of the game:
+While the ambulance stands, people within **7.5 m of its middle** can be healed much further than elsewhere. Area and strength are the same as at the game's M997 ambulance:
 
 1. **Bandage** the wounded first. Nobody can be healed while bleeding.
 2. Take a **medical kit** in your hand.

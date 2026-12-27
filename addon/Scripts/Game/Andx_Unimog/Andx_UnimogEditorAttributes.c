@@ -134,3 +134,71 @@ class Andx_UnimogSeatingEditorAttribute : SCR_BaseFloatValueHolderEditorAttribut
 			seating.SetSeated(var.GetInt());
 	}
 }
+
+//! Game Master, properties of a Unimog flatbed: canvas
+[BaseContainerProps(), SCR_BaseEditorAttributeCustomTitle()]
+class Andx_UnimogCanvasEditorAttribute : SCR_BaseFloatValueHolderEditorAttribute
+{
+	//------------------------------------------------------------------------------------------------
+	//! \return 0 taken down, 1 up with open rear, 2 closed all round, 3 at least one side rolled up
+	protected int Read(notnull Andx_UnimogCanvasComponent canvas)
+	{
+		if (!canvas.IsFitted())
+			return 0;
+
+		if (canvas.IsSideUp(Andx_UnimogCanvasComponent.LEFT) || canvas.IsSideUp(Andx_UnimogCanvasComponent.RIGHT))
+			return 3;
+
+		if (canvas.IsFlapClosed())
+			return 2;
+
+		return 1;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override SCR_BaseEditorAttributeVar ReadVariable(Managed item, SCR_AttributesManagerEditorComponent manager)
+	{
+		Andx_UnimogCanvasComponent canvas = Andx_UnimogCanvasComponent.Get(Andx_UnimogEmblemEditorAttribute.GetVehicle(item));
+		if (!canvas)
+			return null;
+
+		return SCR_BaseEditorAttributeVar.CreateInt(Read(canvas));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void WriteVariable(Managed item, SCR_BaseEditorAttributeVar var, SCR_AttributesManagerEditorComponent manager, int playerID)
+	{
+		Andx_UnimogCanvasComponent canvas = Andx_UnimogCanvasComponent.Get(Andx_UnimogEmblemEditorAttribute.GetVehicle(item));
+		if (!var || !canvas || var.GetInt() == Read(canvas))
+			return;
+
+		int state = var.GetInt();
+		if (state == 0)
+			canvas.SetFitted(false);
+		else
+			canvas.Set(true, state == 3, state == 3, state == 2);
+	}
+}
+
+//! Game Master, properties of a Unimog flatbed: olive or camouflaged canvas
+[BaseContainerProps(), SCR_BaseEditorAttributeCustomTitle()]
+class Andx_UnimogCamouflageEditorAttribute : SCR_BaseEditorAttribute
+{
+	//------------------------------------------------------------------------------------------------
+	override SCR_BaseEditorAttributeVar ReadVariable(Managed item, SCR_AttributesManagerEditorComponent manager)
+	{
+		Andx_UnimogCanvasComponent canvas = Andx_UnimogCanvasComponent.Get(Andx_UnimogEmblemEditorAttribute.GetVehicle(item));
+		if (!canvas)
+			return null;
+
+		return SCR_BaseEditorAttributeVar.CreateBool(canvas.IsCamouflaged());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void WriteVariable(Managed item, SCR_BaseEditorAttributeVar var, SCR_AttributesManagerEditorComponent manager, int playerID)
+	{
+		Andx_UnimogCanvasComponent canvas = Andx_UnimogCanvasComponent.Get(Andx_UnimogEmblemEditorAttribute.GetVehicle(item));
+		if (var && canvas)
+			canvas.SetCamouflaged(var.GetBool());
+	}
+}

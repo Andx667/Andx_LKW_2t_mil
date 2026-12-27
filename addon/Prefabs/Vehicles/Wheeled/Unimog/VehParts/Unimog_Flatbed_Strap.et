@@ -1,0 +1,12 @@
+GenericEntity {
+ ID "5E83316D96CC4B20"
+ components {
+  MeshObject "{E11EA558C9087E7A}" {
+   Object "{E356BBDA546D54CD}Assets/Vehicles/Wheeled/Unimog/Unimog_Flatbed_Strap.xob"
+  }
+  Hierarchy "{70DDEE32FFE10D65}" {
+  }
+  Andx_UnimogPartComponent "{8CF09E41342B979D}" {
+  }
+ }
+}

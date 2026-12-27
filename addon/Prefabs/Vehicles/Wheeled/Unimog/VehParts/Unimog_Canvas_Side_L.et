@@ -1,0 +1,12 @@
+GenericEntity {
+ ID "49723889E7FBFCA8"
+ components {
+  MeshObject "{F3344FE1BBE938BB}" {
+   Object "{7E760DB1C092BA27}Assets/Vehicles/Wheeled/Unimog/Unimog_Canvas_Side_L.xob"
+  }
+  Hierarchy "{632DBBF91FC90B28}" {
+  }
+  Andx_UnimogPartComponent "{0B2D627C736C6213}" {
+  }
+ }
+}

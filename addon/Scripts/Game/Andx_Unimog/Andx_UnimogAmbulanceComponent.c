@@ -1,4 +1,4 @@
-//! How far the ambulance heals people standing around its rear
+//! How far the ambulance heals people standing around it
 enum Andx_EUnimogHealing
 {
 	Full,
@@ -14,7 +14,7 @@ class Andx_UnimogAmbulanceComponentClass : ScriptComponentClass
 //! Sits on the truck. The healing and loading stations on the medical box ask it.
 class Andx_UnimogAmbulanceComponent : ScriptComponent
 {
-	[Attribute(defvalue: "0", uiwidget: UIWidgets.ComboBox, desc: "Healing at the rear. Full: like the game's ambulances. Stabilise: health only up to half. Off: only what the crew treats by hand", enumType: Andx_EUnimogHealing), RplProp()]
+	[Attribute(defvalue: "0", uiwidget: UIWidgets.ComboBox, desc: "Healing station. Full: like the game's ambulances. Stabilise: health only up to half. Off: only what the crew treats by hand", enumType: Andx_EUnimogHealing), RplProp()]
 	protected Andx_EUnimogHealing m_eHealing;
 
 	[Attribute("", UIWidgets.Auto, "Signals of the rear doors and their ladder")]

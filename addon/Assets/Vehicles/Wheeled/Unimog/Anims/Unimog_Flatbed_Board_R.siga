@@ -15,7 +15,7 @@ ProcAnimSignalResClass {
    children {
     3
    }
-   value -162
+   value 162
   }
  }
  Ops {

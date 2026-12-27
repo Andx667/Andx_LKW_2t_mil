@@ -11,8 +11,8 @@ GenericEntity : "{278E487E19D82680}Prefabs/Vehicles/Core/Vehicle_Cargo_Base.et" 
    Enabled 0
   }
   Andx_UnimogHealStationComponent "{ACBEC6030713F7FF}" : "{76E859B22B372797}Prefabs/Components/SupportStations/Heal/HealSupportStation_Vehicle.ct" {
-   m_fRange 5
-   m_vOffset 0 1 -2.9
+   m_fRange 7.5
+   m_vOffset 0 0 -0.5
   }
   Andx_UnimogLoadStationComponent "{0B641786511E1B48}" {
    m_bIsVehicle 1

@@ -1,0 +1,44 @@
+MetaFileClass {
+ Name "{D039E0D6A6FFAC40}Assets/Vehicles/Wheeled/Unimog/Unimog_Canvas.xob"
+ Configurations {
+  FBXResourceClass PC {
+   SourceFile "Unimog_Canvas.fbx"
+   MergeMeshes 0
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{C941904108F54E6D}" {
+     SourceMaterial "Canvas"
+     AssignedMaterial "{A6F063913A78DA86}Assets/Vehicles/Wheeled/Unimog/Data/Canvas.emat"
+    }
+    MaterialAssignClass "{D5D7359080A71B11}" {
+     SourceMaterial "Canvas_Inside"
+     AssignedMaterial "{5442674C608ED964}Assets/Vehicles/Wheeled/Unimog/Data/Canvas_Inside.emat"
+    }
+    MaterialAssignClass "{3948AA0B445ACBF2}" {
+     SourceMaterial "Glass"
+     AssignedMaterial "{16B556BDCDD8A460}Assets/Vehicles/Wheeled/Unimog/Data/Glass.emat"
+    }
+   }
+   Common TXOCommonClass "{D7B3D00CAE465DB6}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{035DD4FFB59F32B8}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{E423946FCA343F96}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{51573C13F27865E4}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{E07FCAD6F5FCC856}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

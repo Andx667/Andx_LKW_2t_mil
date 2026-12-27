@@ -173,6 +173,10 @@ class Andx_UnimogTool : NetApiHandler
 			return Setting(Andx_UnimogHealingEditorAttribute, arg);
 		if (cmd == "seating") // 0 lying, 1 bench left, 2 right, 3 both
 			return Setting(Andx_UnimogSeatingEditorAttribute, arg);
+		if (cmd == "canvas") // 0 down, 1 up, 2 closed all round, 3 sides rolled up
+			return Setting(Andx_UnimogCanvasEditorAttribute, arg);
+		if (cmd == "camouflage")
+			return Setting(Andx_UnimogCamouflageEditorAttribute, arg);
 		if (cmd == "blue")
 			return Setting(Andx_UnimogBlueEditorAttribute, arg);
 		if (cmd == "room") // 0 off, 1 white, 2 blackout

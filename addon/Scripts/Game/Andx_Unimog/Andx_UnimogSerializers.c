@@ -68,6 +68,55 @@ class Andx_UnimogAmbulanceComponentSerializer : ScriptedComponentSerializer
 	}
 }
 
+//! Saved games: canvas of the flatbed. The boards are not saved, they start closed
+class Andx_UnimogCanvasComponentSerializer : ScriptedComponentSerializer
+{
+	//------------------------------------------------------------------------------------------------
+	override static typename GetTargetType()
+	{
+		return Andx_UnimogCanvasComponent;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override protected ESerializeResult Serialize(notnull IEntity owner, notnull GenericComponent component, notnull SaveContext context)
+	{
+		Andx_UnimogCanvasComponent canvas = Andx_UnimogCanvasComponent.Cast(component);
+		bool fitted = canvas.IsFitted();
+		bool camouflage = canvas.IsCamouflaged();
+		bool leftUp = canvas.IsSideUp(Andx_UnimogCanvasComponent.LEFT);
+		bool rightUp = canvas.IsSideUp(Andx_UnimogCanvasComponent.RIGHT);
+		bool flapClosed = canvas.IsFlapClosed();
+		context.WriteValue("version", 1);
+		context.WriteValue("fitted", fitted);
+		context.WriteValue("camouflage", camouflage);
+		context.WriteValue("leftUp", leftUp);
+		context.WriteValue("rightUp", rightUp);
+		context.WriteValue("flapClosed", flapClosed);
+		return ESerializeResult.OK;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override protected bool Deserialize(notnull IEntity owner, notnull GenericComponent component, notnull LoadContext context)
+	{
+		Andx_UnimogCanvasComponent canvas = Andx_UnimogCanvasComponent.Cast(component);
+		int version;
+		context.ReadValue("version", version);
+		// in the order in which they were written, otherwise nothing is found
+		bool fitted;
+		bool camouflage;
+		bool leftUp;
+		bool rightUp;
+		bool flapClosed;
+		if (context.ReadValue("fitted", fitted) && context.ReadValue("camouflage", camouflage) && context.ReadValue("leftUp", leftUp) && context.ReadValue("rightUp", rightUp) && context.ReadValue("flapClosed", flapClosed))
+		{
+			canvas.SetCamouflaged(camouflage);
+			canvas.Set(fitted, leftUp, rightUp, flapClosed);
+		}
+
+		return true;
+	}
+}
+
 //! Saved games: which sides of the box have a bench
 class Andx_UnimogSeatingComponentSerializer : ScriptedComponentSerializer
 {

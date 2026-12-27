@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{7ED411C0A86BAA42}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Canvas_Flap.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

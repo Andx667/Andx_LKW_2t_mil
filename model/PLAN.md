@@ -73,15 +73,16 @@ Why the flatbed comes before the BAT: two later releases stand on it, it is by f
 - **MG3:** ring over the hatch at the rear of the cab roof (photos), 500 rounds in two boxes (data)
 - **Winch:** Werner F 64, 56 kN, 45 m, at the front only. Part of its own on the bumper, truck 0.31 m longer. On every flatbed (Andx), can be left out in the Workbench. Photos show it on some only
 - **Bed:** 3.15 x 2.20 m, side boards with their rails and the gate fold down (a model of its own each), two bows with five poles, canvas olive or Flecktarn, two windows in its front wall. Measured with five photos (`measure_flatbed.py`)
+- **Canvas:** put up and taken down at the rear in 10 s while the truck stands; each side and the flap roll up and down in 2 s, from outside or from the seats. Olive by default, Flecktarn in the Workbench or by the Game Master. Estimates: camouflage of the roof and of the front wall, seams, the folds
 - **Cab:** the flatbed has two large rear windows and a round hatch in the roof, the KrKw one small window and none: part of the step with the gun
 - **Also here:** convoy flag, coupling at the rear (looks only: the trailer belongs to the KAT1 mod, and this mod must work without it)
-- **Order:** bed, seats and supplies are done and tested on a server with one client. Next: canvas, gun with the changed cab, winch, convoy flag, preview pictures, guide
+- **Order:** bed, seats, supplies and canvas are done and tested on a server with one client. Next: gun with the changed cab, winch, convoy flag, preview pictures, guide
 
 ### 1.2 BAT
 
 - The box is that of the KrKw. New are the generator (1.9 kW) in front of the grille, the number plate below it, the air conditioner at the rear edge of the roof with a guard rail, and the right half of the room: cupboard wall with drawers, monitor, ventilator, oxygen
 - **Seats:** driver, co-driver, medic, doctor; left side 2 lying or 3 seated. `Andx_UnimogSeatingComponent` works with one side (**test**: it counts places by their order)
-- **More than the KrKw:** a second treating seat beside the patients, 200 instead of 100 supplies. The healing area stays at 5 m and the generator is only for show: a larger area was turned down (Andx)
+- **More than the KrKw:** a second treating seat beside the patients, 200 instead of 100 supplies. The healing area stays as on the KrKw and the generator is only for show: a larger area was turned down (Andx)
 - **Limits:** two patients less. So it is a treatment place, the KrKw the transporter
 
 ### 1.3 Command post
@@ -151,7 +152,7 @@ At 1.55 m nobody stands upright in the box. The medic sits, patients are loaded 
 | Load casualty | `SCR_LoadCasualtySupportStationComponent` at the rear, takes the first free stretcher | game |
 | Take casualty out | `SCR_RemoveCasualtyUserAction` at each stretcher and at the door | game |
 | Medic seat that can treat | `SCR_DoctorCompartmentSlot`, reaches all four | game |
-| Treatment outside, 5 m around the rear | `SCR_HealSupportStationComponent` | game |
+| Treatment outside, 7.5 m around the vehicle, same area and strength as the M997 (Andx) | `SCR_HealSupportStationComponent` | game |
 | Medical supplies | `Ambulance_VirtualArsenalSlot`, small supply store | game |
 | 2 + 3 and 6 seated | benches fold down, action at the rear, server decides | own |
 | Rear doors, side lockers, step | as on the KAT1 | own |

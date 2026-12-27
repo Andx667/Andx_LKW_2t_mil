@@ -67,6 +67,8 @@ MATERIAL["Dials"] = emat("Dials", **CABIN, BCRMap=tex("Unimog_Dials_BCR"))
 MATERIAL["Dials_Glow"] = emat("Dials_Glow", **CABIN, BCRMap=tex("Unimog_Dials_BCR"), EmissiveMap=tex("Unimog_Dials_EM"), Emissive="1 1 1 0", EmissiveLV=0.5, EmissiveAbsoluteLV=0)
 MATERIAL["Net"] = emat("Net", **CABIN, BCRMap=tex("Unimog_Net_BCR"), OpacityMap=tex("Unimog_Net_A"), AlphaTest=0.4)
 # ---- plates, signs, emblems: Andx_UnimogMarkingsComponent exchanges them
+CLOTHS = {n: emat(n, BCRMap=tex(f"Unimog_{'Canvas_Camo' if n == 'Canvas_Camo' else 'Canvas'}_BCR"), NMOMap=tex("Unimog_Canvas_NMO"), DetailNormalPower=0.4, DetailNormalMap='"{61DE3875B9DBD343}Assets/_SharedData/Fabric/ST_FabricWrinkles_1m_01_NMO.edds"', DetailNormalMapUVTransform=f"MatUVTransform {I('weave' + n)} {{\n  TilingU 5\n  TilingV 5\n }}") for n in ("Canvas", "Canvas_Camo", "Canvas_Inside")}      # sheet of 4.85 m, see model/canvas.py
+MATERIAL.update(Canvas=CLOTHS["Canvas"], Canvas_Inside=CLOTHS["Canvas_Inside"])
 MATERIAL["Number_Plate"] = emat("Number_Plate", BCRMap=tex("Unimog_Plate_BCR"))      # everything but the digits
 TAPED = emat("Number_Plate_Taped", BCRMap=tex("Unimog_Plate_Tape_BCR"), NMOMap=tex("Unimog_Plate_Tape_NMO"))
 SIGN = {}
@@ -125,11 +127,11 @@ XOB = {n: model(n) for n in MAN if n.startswith("Unimog_") and "_Light_" not in 
 SUSPENSION, ROLL = '"{FEFBB47B33FB500F}anims/proc/wheel_suspension.pap"', '"{21E337B6F88155D7}anims/proc/wheel.pap"'
 MOVES = {"Door_L": ("v_door_l01", "Rotation", 1, 75, 0.7), "Door_R": ("v_door_r01", "Rotation", 1, -75, 0.7),
          # medical box: both leaves swing right round to the side walls, the steps fold out
-         "KrKw_Door_L": ("v_krkw_door_l", "Rotation", 1, 266, 1.8), "KrKw_Door_R": ("v_krkw_door_r", "Rotation", 1, -266, 1.8), "KrKw_Door_Side": ("v_krkw_door_side", "Rotation", 1, -100, 1.0), "KrKw_Step_Rear": ("v_krkw_step_rear", "Rotation", 0, -107, 1.2), "KrKw_Step_Side": ("v_krkw_step_side", "Rotation", 2, -180, 1.0),
+         "KrKw_Door_L": ("v_krkw_door_l", "Rotation", 1, 266, 1.8), "KrKw_Door_R": ("v_krkw_door_r", "Rotation", 1, -266, 1.8), "KrKw_Door_Side": ("v_krkw_door_side", "Rotation", 1, -100, 1.0), "KrKw_Step_Rear": ("v_krkw_step_rear", "Rotation", 0, -107, 1.2), "KrKw_Step_Side": ("v_krkw_step_side", "Rotation", 2, 180, 1.0),
          # needles: signals of the game, degrees per unit: km/h, revolutions, litres. The water warms up after the start
-         "Needle_Speed": ("v_needle_speed", "Rotation", 1, round(260 / 120, 4), 0), "Needle_Rpm": ("v_needle_rpm", "Rotation", 1, round(260 / 3000, 5), 0), "Needle_Tank": ("v_needle_tank", "Rotation", 1, 0.75, 0), "Needle_Temp": ("v_needle_temp", "Rotation", 1, -65, 60)}      # moved by signals: bone, kind, axis (0 right, 1 up, 2 forward), range, seconds
+         "Needle_Speed": ("v_needle_speed", "Rotation", 1, round(260 / 120, 4), 0), "Needle_Rpm": ("v_needle_rpm", "Rotation", 1, round(260 / 3000, 5), 0), "Needle_Tank": ("v_needle_tank", "Rotation", 1, 0.75, 0), "Needle_Temp": ("v_needle_temp", "Rotation", 1, -65, 60)}      # moved by signals: bone, kind, axis (0 right, 1 up, 2 forward; about forward plus tilts the top to the right), range, seconds
 MOVES.update({f"KrKw_Carrier_{s}": (f"v_krkw_carrier_{s.lower()}", "Rotation", 2, a, 1.2) for s, a in (("L", -70), ("R", 70))})      # upper carriers
-MOVES.update({"Flatbed_Board_L": ("v_flatbed_board_l", "Rotation", 2, 162, 1.4), "Flatbed_Board_R": ("v_flatbed_board_r", "Rotation", 2, -162, 1.4), "Flatbed_Gate": ("v_flatbed_gate", "Rotation", 0, 140, 1.2)})      # side boards hang down, the gate comes to rest on the coupling
+MOVES.update({"Flatbed_Board_L": ("v_flatbed_board_l", "Rotation", 2, -162, 1.4), "Flatbed_Board_R": ("v_flatbed_board_r", "Rotation", 2, 162, 1.4), "Flatbed_Gate": ("v_flatbed_gate", "Rotation", 0, 140, 1.2)})      # side boards hang down, the gate comes to rest on the coupling
 SIGNAL = {"Needle_Speed": "speed", "Needle_Rpm": "engineRPM", "Needle_Tank": "fuel1", "Needle_Temp": "engineOn"}
 PROCS = [proc(s + "01", SUSPENSION, [f"v_wheel_{s}01", f"v_suspension_{s}01", f"v_rotator_{s}01"]) for s in "lr"] + [proc(s + "02", ROLL, [f"v_wheel_{s}02"]) for s in "lr"] + [proc(n, ref(animation(n, *v, XOB["Unimog_Truck"], game=SIGNAL.get(n))), [v[0]]) for n, v in MOVES.items()] + [proc("steering", '"{84561BB9FB6B180F}anims/proc/steering_wheel_placeholder.pap"', ["v_steering_wheel"])]      # the last turns the wheel six times as far as the tyres
 WHEEL = prefab("Unimog_wheel", "VehParts", f'''GenericEntity : "{{8DB4EEC64B2C8A08}}Prefabs/Vehicles/Core/VehicleWheel_base.et" {{
@@ -625,8 +627,8 @@ BOX = prefab("Unimog_body_krkw", "VehParts", f'''GenericEntity : "{{278E487E19D8
    Enabled 0
   }}
   Andx_UnimogHealStationComponent {I("heal")} : "{{76E859B22B372797}}Prefabs/Components/SupportStations/Heal/HealSupportStation_Vehicle.ct" {{
-   m_fRange 5
-   m_vOffset 0 1 {REAR}
+   m_fRange 7.5
+   m_vOffset 0 0 -0.5
   }}
   Andx_UnimogLoadStationComponent {I("load")} {{
    m_bIsVehicle 1
@@ -1093,6 +1095,21 @@ FLAT_PARTS = {n: prefab("Unimog_" + n, "VehParts", f'''GenericEntity {{
 ''' if n == "Flatbed_Seats" else "") + '''  }
  }
 }''') for n in ("Flatbed_Board_L", "Flatbed_Board_R", "Flatbed_Gate", "Flatbed_Bows", "Flatbed_Seats")}      # boards and gate are part of the bed's wreck
+CLOTH_PARTS = {n: prefab("Unimog_" + n, "VehParts", f'''GenericEntity {{
+ ID "@ID@"
+ components {{
+  MeshObject {I(n + "mesh")} {{
+   Object {ref(XOB["Unimog_" + m])}
+  }}
+  Hierarchy {I(n + "hierarchy")} {{
+  }}
+  Andx_UnimogPartComponent {I(n + "part")} {{
+  }}
+ }}
+}}''') for n, m in (("Canvas", "Canvas"), ("Canvas_Side_L", "Canvas_Side_L"), ("Canvas_Side_R", "Canvas_Side_R"), ("Canvas_Flap", "Canvas_Flap_Up"), ("Flatbed_Strap", "Flatbed_Strap"))}      # Andx_UnimogCanvasComponent changes their models
+CANVAS = f'''  Andx_UnimogCanvasComponent {I("canvasscript")} {{
+   m_sCamouflage {ref(CLOTHS["Canvas_Camo"])}
+''' + "".join(f"   m_s{k} {ref(XOB['Unimog_Canvas' + m])}\n" for k, m in (("Roof", ""), ("LeftDown", "_Side_L"), ("LeftUp", "_Side_L_Up"), ("RightDown", "_Side_R"), ("RightUp", "_Side_R_Up"), ("FlapDown", "_Flap"), ("FlapUp", "_Flap_Up")))      # its last line follows in flatbed()
 # eight seats back to back, looking outwards; the pose of the medic: his place lies 0.17 m before the back and 0.055 m below the top of the cushion
 FLAT_SEATS = [(f"Seat_{k}", (-1 if k[0] == "l" else 1) * 0.34, y) for k, (_, y, _) in sorted(SIZE["bed_seats"].items(), key=lambda q: (q[0][1], q[0][0]))]
 
@@ -1210,7 +1227,10 @@ def flatbed(troops):
  PivotID "v_{n.lower()}"
  MergePhysics {int(n != "Flatbed_Bows")}
  Prefab {ref(p)}
-}}''' for n, p in FLAT_PARTS.items() if troops or n != "Flatbed_Seats"] + ([] if troops else [f'''EntitySlotInfo SupplyStorage_{i + 1:02} {{
+}}''' for n, p in FLAT_PARTS.items() if troops or n != "Flatbed_Seats"] + [f'''EntitySlotInfo {n} {{
+ PivotID "v_root"
+ Prefab {ref(p)}
+}}''' for n, p in CLOTH_PARTS.items() if troops or n != "Flatbed_Strap"] + ([] if troops else [f'''EntitySlotInfo SupplyStorage_{i + 1:02} {{
  PivotID "v_root"
  Offset {(-0.545, 0.545)[i]} {SIZE["bed"]} -0.85
  Angles 0 {(1.2, 179.1)[i]} 0
@@ -1218,8 +1238,15 @@ def flatbed(troops):
  Prefab {ref(FLAT_STACK)}
 }}''' for i in range(2)])
     places = [context("door_rear", "v_root", f"0 1.45 {B_REAR}", 0.75, "0 180 0"), context("door_rear_int", "v_root", f"0 1.75 {B_REAR + 0.15:.2f}", 0.6), *(context(f"board_{s}{i}", f"v_flatbed_board_{s}", "0 0.25 0", 0.8, f"0 {b} 0") for s, a in (("l", -90), ("r", 90)) for i, b in (("", a), ("_int", -a)))]      # _int: from the seats
-    acts = [flap("gate", ("Flatbed_Gate",), ["door_rear", "door_rear_int"], "Open tailgate", "Close tailgate"), *(flap("board" + s, ("Flatbed_Board_" + s,), ["board_" + s.lower(), f"board_{s.lower()}_int"], "Open side board", "Close side board") for s in "LR"),
+    acts = [flap("gate", ("Flatbed_Gate",), ["door_rear", "door_rear_int"], "Open tailgate", "Close tailgate"), *(flap("board" + s, ("Flatbed_Board_" + s,), ["board_" + s.lower(), f"board_{s.lower()}_int"], "Open side board", "Close side board").replace("Andx_UnimogSignalAction", "Andx_UnimogBoardAction", 1)[:-1] + f" m_iSide {int(s == 'R')}" + nl + "}" for s in "LR"),
             game_action("SCR_OpenVehicleStorageAction", "storage", f'"{{4758882BA3638A5D}}{CORE}Configs/Actions/OpenVehicleStorageAction.conf"', ["door_rear"], chr(10) + ' "Sort Priority" 16')]
+    places += [context("canvas", "v_root", f"0.8 2.3 {B_REAR}", 0.5), context("flap", "v_root", f"0 2.5 {B_REAR}", 0.6), *(context(f"side_{s}", "v_root", f"{x} 2.15 -1.2", 0.9) for s, x in (("l", -1.1), ("r", 1.1)))]
+    acts += [f'''Andx_UnimogCanvas{cls}Action {I("canvas" + ctx)} {{
+ ParentContextList {{
+  "{ctx}"
+ }}
+ Duration {t}
+{more}}}''' for cls, ctx, t, more in (("Fit", "canvas", 10, ""), ("Flap", "flap", 2, ""), ("Side", "side_l", 2, " m_iSide 0" + nl), ("Side", "side_r", 2, " m_iSide 1" + nl))]
     if troops: places += [context("over_" + n, "v_root", f"{x * 1.2:.2f} {SIZE['bed_seat'] + 0.3:.2f} {y}", 0.3) for n, x, y in FLAT_SEATS]
     else: acts += supply_actions("door_rear")
     return prefab(name, "", f'''Vehicle : {ref(BASE)} {{
@@ -1253,7 +1280,8 @@ def flatbed(troops):
    MaxCumulativeVolume 400000
    m_fMaxWeight {1000 if troops else 2000}
   }}
-{"" if troops else FLAT_STORE}  SlotManagerComponent "{{55BCE45E438E4CFF}}" {{
+{"" if troops else FLAT_STORE}{CANVAS}{("   m_sStrap " + ref(XOB["Unimog_Flatbed_Strap"]) + nl) if troops else ""}  }}
+  SlotManagerComponent "{{55BCE45E438E4CFF}}" {{
    Slots {{
 {indent(nl.join(slots), 4)}
    }}
@@ -1326,9 +1354,11 @@ def setting(key, title, text, options=()):
 
 change("Configs/Editor/AttributeLists/Edit.conf", "CONFResourceClass", "SCR_EditorAttributeList {\n m_aAttributes {\n" + indent(nl.join([
     setting("Emblem", "Emblem", "Sign on the white discs of this Unimog.", ("Red Crystal", "Red Cross", "None")),
-    setting("Healing", "Healing at the rear", "Full heals like the game's ambulances. Stabilise heals only up to half, the rest is up to the medic. Off leaves everything to the medic.", ("Full", "Stabilise", "Off")),
+    setting("Healing", "Healing station", "Full heals like the game's ambulances. Stabilise heals only up to half, the rest is up to the medic. Off leaves everything to the medic.", ("Full", "Stabilise", "Off")),
     setting("Seating", "Seating", "Each side of the box carries two stretchers or a bench for three. A side with somebody on it does not change.", ("4 lying", "Bench left, 2 lying", "Bench right, 2 lying", "6 seated")),
     setting("Blue", "Blue lights", "Rotating blue lights on the roof."),
+    setting("Canvas", "Canvas", "Canvas of the flatbed. Side boards close below a side that hangs down.", ("Taken down", "Up", "Up, closed all round", "Up, sides rolled up")),
+    setting("Camouflage", "Camouflaged canvas", "Canvas in flecktarn colours instead of plain olive."),
     setting("Tape", "Number plates taped", "Covers both number plates with olive tape."),
 ]), 2) + "\n }\n}", "F3D6C6D25642352C")
 
@@ -1355,6 +1385,8 @@ change("Configs/Systems/Persistence/Configuration/Vehicle/Car.conf", "CONFResour
   Andx_UnimogSeatingComponentSerializer {I("saveseating")} {{
   }}
   Andx_UnimogLampsComponentSerializer {I("savelamps")} {{
+  }}
+  Andx_UnimogCanvasComponentSerializer {I("savecanvas")} {{
   }}
  }}
 }}''', "1F9D595A322F3843")

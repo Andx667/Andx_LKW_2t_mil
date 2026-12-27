@@ -19,7 +19,7 @@ The Unimog 435 carried the Bundeswehr's wounded for decades, on roads and far aw
 
 - **Carry the wounded:** [load them](ambulance.md#load-a-casualty) at the rear, four lying
 - **Treat on the way:** the [medic's seat](ambulance.md#treat-on-the-way) reaches all four patients
-- **Heal at a standstill:** [healing station](ambulance.md#healing-station) at the rear
+- **Heal at a standstill:** [healing station](ambulance.md#healing-station) around the vehicle
 - **Carry people who can sit:** swap stretchers for [benches](seating.md), up to six seated
 - **Bring supplies:** [100 supplies and medical equipment](ambulance.md#supplies-and-equipment)
 - **Be seen, or not:** [blue lights](crew.md#blue-lights), [blackout lights](crew.md#blackout-lights), a [room light](crew.md#room-light) with blackout setting, tape for the [number plates](crew.md#tape-over-the-number-plates)

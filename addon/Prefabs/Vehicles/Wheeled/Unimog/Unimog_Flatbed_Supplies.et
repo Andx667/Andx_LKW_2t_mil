@@ -71,6 +71,16 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
   }
   Andx_UnimogSuppliesComponent "{CB3D7E1744962708}" {
   }
+  Andx_UnimogCanvasComponent "{6FBAACDD6BB70519}" {
+   m_sCamouflage "{1B748F9BA399918A}Assets/Vehicles/Wheeled/Unimog/Data/Canvas_Camo.emat"
+   m_sRoof "{D039E0D6A6FFAC40}Assets/Vehicles/Wheeled/Unimog/Unimog_Canvas.xob"
+   m_sLeftDown "{7E760DB1C092BA27}Assets/Vehicles/Wheeled/Unimog/Unimog_Canvas_Side_L.xob"
+   m_sLeftUp "{0353E4E9ECB71121}Assets/Vehicles/Wheeled/Unimog/Unimog_Canvas_Side_L_Up.xob"
+   m_sRightDown "{365E7FEE9761C774}Assets/Vehicles/Wheeled/Unimog/Unimog_Canvas_Side_R.xob"
+   m_sRightUp "{3167AD87AE2C2771}Assets/Vehicles/Wheeled/Unimog/Unimog_Canvas_Side_R_Up.xob"
+   m_sFlapDown "{B532BA49575B11CC}Assets/Vehicles/Wheeled/Unimog/Unimog_Canvas_Flap.xob"
+   m_sFlapUp "{03DEA48FAA46770A}Assets/Vehicles/Wheeled/Unimog/Unimog_Canvas_Flap_Up.xob"
+  }
   SlotManagerComponent "{55BCE45E438E4CFF}" {
    Slots {
     RegisteringComponentSlotInfo Body {
@@ -95,6 +105,22 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
      PivotID "v_flatbed_bows"
      MergePhysics 0
      Prefab "{A03FB5EE83C37F36}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Flatbed_Bows.et"
+    }
+    EntitySlotInfo Canvas {
+     PivotID "v_root"
+     Prefab "{223503F8188B4E5F}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Canvas.et"
+    }
+    EntitySlotInfo Canvas_Side_L {
+     PivotID "v_root"
+     Prefab "{49723889E7FBFCA8}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Canvas_Side_L.et"
+    }
+    EntitySlotInfo Canvas_Side_R {
+     PivotID "v_root"
+     Prefab "{24C9E3F06AF6691C}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Canvas_Side_R.et"
+    }
+    EntitySlotInfo Canvas_Flap {
+     PivotID "v_root"
+     Prefab "{7ED411C0A86BAA42}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Canvas_Flap.et"
     }
     EntitySlotInfo SupplyStorage_01 {
      PivotID "v_root"
@@ -173,6 +199,42 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
      Radius 0.8
      Omnidirectional 0
     }
+    UserActionContext "{880389A15F475B11}" {
+     ContextName "canvas"
+     Position PointInfo "{5A764536CC94DA18}" {
+      PivotID "v_root"
+      Offset 0.8 2.3 -2.815
+     }
+     Radius 0.5
+     Omnidirectional 1
+    }
+    UserActionContext "{AAFEDC3B105353B6}" {
+     ContextName "flap"
+     Position PointInfo "{5B2896DE90F1601A}" {
+      PivotID "v_root"
+      Offset 0 2.5 -2.815
+     }
+     Radius 0.6
+     Omnidirectional 1
+    }
+    UserActionContext "{8AC16AAB2E3F843F}" {
+     ContextName "side_l"
+     Position PointInfo "{32DB5630BD6B7159}" {
+      PivotID "v_root"
+      Offset -1.1 2.15 -1.2
+     }
+     Radius 0.9
+     Omnidirectional 1
+    }
+    UserActionContext "{137BA908F04A2ED4}" {
+     ContextName "side_r"
+     Position PointInfo "{2BC096473C410032}" {
+      PivotID "v_root"
+      Offset 1.1 2.15 -1.2
+     }
+     Radius 0.9
+     Omnidirectional 1
+    }
    }
    additionalActions {
     Andx_UnimogSignalAction "{F86D637EBCB2DB3A}" {
@@ -187,7 +249,7 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
      m_sTextOn "Open tailgate"
      m_sTextOff "Close tailgate"
     }
-    Andx_UnimogSignalAction "{B7707680E52C5736}" {
+    Andx_UnimogBoardAction "{B7707680E52C5736}" {
      ParentContextList {
       "board_l" "board_l_int"
      }
@@ -198,8 +260,9 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
      }
      m_sTextOn "Open side board"
      m_sTextOff "Close side board"
+     m_iSide 0
     }
-    Andx_UnimogSignalAction "{C02C8931453D5FEA}" {
+    Andx_UnimogBoardAction "{C02C8931453D5FEA}" {
      ParentContextList {
       "board_r" "board_r_int"
      }
@@ -210,12 +273,39 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
      }
      m_sTextOn "Open side board"
      m_sTextOff "Close side board"
+     m_iSide 1
     }
     SCR_OpenVehicleStorageAction "{B827F2ADE094BC9D}" : "{4758882BA3638A5D}Prefabs/Vehicles/Core/Configs/Actions/OpenVehicleStorageAction.conf" {
      ParentContextList {
       "door_rear"
      }
      "Sort Priority" 16
+    }
+    Andx_UnimogCanvasFitAction "{8D7EAAEB349D3CC0}" {
+     ParentContextList {
+      "canvas"
+     }
+     Duration 10
+    }
+    Andx_UnimogCanvasFlapAction "{FC04164529FFA272}" {
+     ParentContextList {
+      "flap"
+     }
+     Duration 2
+    }
+    Andx_UnimogCanvasSideAction "{00650F15D9203E0F}" {
+     ParentContextList {
+      "side_l"
+     }
+     Duration 2
+     m_iSide 0
+    }
+    Andx_UnimogCanvasSideAction "{82551AFC96E53071}" {
+     ParentContextList {
+      "side_r"
+     }
+     Duration 2
+     m_iSide 1
     }
     SCR_ResourceContainerVehicleLoadAction "{462033D39CAACEFE}" : "{A0E53319BFA4E848}Configs/Resources/Supplies/Actions/Supplies_Vehicle_Load.conf" {
      ParentContextList {

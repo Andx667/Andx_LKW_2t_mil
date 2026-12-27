@@ -19,7 +19,7 @@ Open the **properties** of a placed ambulance. Besides the usual settings of a v
 | Setting | Choices | Effect |
 | --- | --- | --- |
 | **Emblem** | **Red Crystal**, Red Cross, None | Sign on all white discs. With **None** the discs go too, for vehicles that should not stand out |
-| **Healing at the rear** | **Full**, Stabilise, Off | How far the [healing station](ambulance.md#healing-station) heals |
+| **Healing station** | **Full**, Stabilise, Off | How far the [healing station](ambulance.md#healing-station) heals |
 | **Seating** | **4 lying**, Bench left, Bench right, 6 seated | [Stretchers or benches](seating.md). A side with somebody on it does not change |
 | **Blue lights** | on, **off** | Switches them from outside |
 | **Number plates taped** | on, **off** | Covers both number plates |
