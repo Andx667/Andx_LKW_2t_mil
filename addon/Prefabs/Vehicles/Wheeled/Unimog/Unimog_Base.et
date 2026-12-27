@@ -795,6 +795,24 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
       "v_krkw_carrier_r"
      }
     }
+    ProcAnimParams "{411309918C964121}" {
+     ResourceName "{FC3C33EF76944D11}Assets/Vehicles/Wheeled/Unimog/Anims/Unimog_Flatbed_Board_L.pap"
+     BoneNames {
+      "v_flatbed_board_l"
+     }
+    }
+    ProcAnimParams "{E2A017E9958567DF}" {
+     ResourceName "{C4DC200447C13AEA}Assets/Vehicles/Wheeled/Unimog/Anims/Unimog_Flatbed_Board_R.pap"
+     BoneNames {
+      "v_flatbed_board_r"
+     }
+    }
+    ProcAnimParams "{FE7F47EEDFDF9ACD}" {
+     ResourceName "{81D00C047AA1321E}Assets/Vehicles/Wheeled/Unimog/Anims/Unimog_Flatbed_Gate.pap"
+     BoneNames {
+      "v_flatbed_gate"
+     }
+    }
     ProcAnimParams "{7BF136F956029A94}" {
      ResourceName "{84561BB9FB6B180F}anims/proc/steering_wheel_placeholder.pap"
      BoneNames {

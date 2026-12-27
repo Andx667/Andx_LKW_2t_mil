@@ -1,6 +1,6 @@
 """Gives every part its own place on a sheet (second UV set) and bakes edges, recesses and rounded normals. After the KAT1's script of the same name.
-Four sheets: Truck (truck and wheel), Cab (its inside), KrKw (medical box, doors, steps) and Room (inside of the box). Painted parts keep the camouflage in the first UV set, plain-colour parts take their colour from the sheet.
-Run after export_unimog.py: blender -b export/unimog_export.blend -P bake_surface.py   -> export/surf_*.png, the .fbx files again, metres per sheet in manifest.json. Close Workbench first, it takes the graphics memory"""
+Six sheets: Truck (truck and wheel), Cab (its inside), KrKw (medical box, doors, steps), Room (inside of the box), Bed (flatbed) and Seats (on the flatbed). Painted parts keep the camouflage in the first UV set, plain-colour parts take their colour from the sheet.
+Run after export_unimog.py: blender -b export/unimog_export.blend -P bake_surface.py   -> export/surf_*.png, the .fbx files again, metres per sheet in manifest.json. -- flatbed or -- rest: only the models of the flatbed or only the others, they share no sheet, so both can run side by side. Close Workbench first, it takes the graphics memory"""
 import bpy, bmesh, json, math, os, re, subprocess, sys, time
 import numpy as np
 from mathutils import Matrix, Vector
@@ -8,10 +8,11 @@ from mathutils.bvhtree import BVHTree
 if 'anyway' not in sys.argv and 'Workbench' in subprocess.run(['tasklist'], capture_output=True, text=True, errors='replace').stdout: raise SystemExit('a Workbench is running and holds the graphics memory, baking would take 15 minutes instead of 3: close it, or add -- anyway')
 OUT = os.path.dirname(bpy.data.filepath); FBX = os.path.join(OUT, '..', '..', 'addon', 'Assets', 'Vehicles', 'Wheeled', 'Unimog'); SIZE = 4096; O = bpy.data.objects; sc = bpy.context.scene; t0 = time.time()
 say = lambda *a: print('SURF %5.1f s' % (time.time() - t0), *a, flush=True)
-MANIFEST = os.path.join(OUT, 'manifest.json'); SHEETS = ('Truck', 'Cab', 'KrKw', 'Room'); LODS = {}
+MANIFEST = os.path.join(OUT, 'manifest.json'); SHEETS = ('Truck', 'Cab', 'KrKw', 'Room', 'Bed', 'Seats'); LODS = {}; GROUP = next((g for g in ('flatbed', 'rest') if g in sys.argv), '')
+if GROUP: SHEETS = SHEETS[4:] if GROUP == 'flatbed' else SHEETS[:4]
 for o in O:
-    m = re.match(r'(Unimog_(?:Truck|Wheel|Body_KrKw|KrKw_\w+))_LOD(\d)$', o.name)
-    if o.type == 'MESH' and m: LODS.setdefault(m[1], {})[int(m[2])] = o
+    m = re.match(r'(Unimog_(?:Truck|Wheel|Body_KrKw|KrKw_\w+|Body_Flatbed|Flatbed_(?:\w+_[LR]|Gate|Bows|Seats)))_LOD(\d)$', o.name)
+    if o.type == 'MESH' and m and (not GROUP or ('Flatbed' in m[1]) == (GROUP == 'flatbed')): LODS.setdefault(m[1], {})[int(m[2])] = o
 BASE = {n: d[0] for n, d in LODS.items()}; LIFT = json.load(open(MANIFEST))['lift']
 PICTURE = ('Glass', 'Dials', 'Emblem', 'Net', 'Number_Plate', 'Plate_Digit', 'Sign_')      # not on the sheets
 for o in bpy.context.view_layer.objects: o.hide_set(False); o.select_set(False)
@@ -177,4 +178,4 @@ for n in LODS:
     f = os.path.join(FBX, n + '.fbx'); bpy.context.view_layer.update()
     bpy.ops.export_scene.fbx(filepath=f, collection=n, global_scale=1.0, check_existing=False, use_selection=False, object_types={'MESH', 'OTHER', 'EMPTY', 'ARMATURE'}, use_custom_props=True, add_leaf_bones=False, bake_anim=False)
     u = os.path.basename(os.path.expanduser('~')).encode(); d = open(f, 'rb').read(); open(f, 'wb').write(d.replace(b'Users\\' + u, b'Users\\' + b'x' * len(u)).replace(b'Users/' + u, b'Users/' + b'x' * len(u)))
-f = MANIFEST; M = json.load(open(f)); M['sheets'] = METRES; json.dump(M, open(f, 'w'), indent=1); say('done', METRES)
+f = MANIFEST; M = json.load(open(f)); M['sheets'] = {**M.get('sheets', {}), **METRES}; json.dump(M, open(f, 'w'), indent=1); say('done', METRES)

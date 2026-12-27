@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{AD66AEAFC2FE8500}Assets/Vehicles/Wheeled/Unimog/Data/Unimog_Seats_MCR.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Unimog_Seats_MCR.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

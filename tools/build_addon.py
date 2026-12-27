@@ -58,9 +58,9 @@ def surface(sheet, seed, base, dirt, mud, rough, over, tint, **more):
     return out
 
 
-# every part has its own place on one of four sheets, the second UV set (model/bake_surface.py): sheet, dirt and mud, dirt and mud on plain colours, more
-for s, wet, dry, more in (("Truck", (0.05, 0.12), (0.2, 0.25), {}), ("KrKw", (0.05, 0.12), (0.2, 0.25), {}), ("Cab", (0.04, 0.02), (0.06, 0.03), CABIN), ("Room", (0.02, 0), (0.02, 0), CABIN)):
-    MATERIAL["Paint_" + s] = emat("Paint_" + s, "MatPBRMulti", **surface(s, "paint", ("Unimog_Paint_Flecktarn_BCR", "Unimog_Paint_NMO"), *wet, 1.3, (2, "steel", "0.16 0.155 0.145", 4, 1.2, 0.4, 0.5), True, **more))
+# every part has its own place on one of six sheets, the second UV set (model/bake_surface.py): sheet, dirt and mud, dirt and mud on plain colours, more
+for s, wet, dry, more in (("Truck", (0.05, 0.12), (0.2, 0.25), {}), ("KrKw", (0.05, 0.12), (0.2, 0.25), {}), ("Cab", (0.04, 0.02), (0.06, 0.03), CABIN), ("Room", (0.02, 0), (0.02, 0), CABIN), ("Bed", (0.05, 0.12), (0.2, 0.25), {}), ("Seats", (0.03, 0.06), (0.06, 0.06), {})):
+    MATERIAL["Paint_" + s] = emat("Paint_" + s, "MatPBRMulti", **surface(s, "paint", ("Unimog_Paint_Flecktarn_Bed_BCR" if s == "Bed" else "Unimog_Paint_Flecktarn_BCR", "Unimog_Paint_NMO"), *wet, 1.3, (2, "steel", "0.16 0.155 0.145", 4, 1.2, 0.4, 0.5), True, **more))
     MATERIAL["Parts_" + s] = emat("Parts_" + s, "MatPBRMulti", **surface(s, "parts", (f"Unimog_{s}_BCR", f"Unimog_{s}_Metal_NMO"), *dry, 1.1, (4, "rubber", "0.045 0.045 0.045", 2 * MAN["sheets"][s], 1.2, 0, 0.25), False, **more))
 MATERIAL["Wreck_Burnt"] = emat("Wreck_Burnt", BCRMap=tex("Unimog_Wreck_BCR"), NMOMap=tex("Unimog_Paint_NMO"))
 MATERIAL["Dials"] = emat("Dials", **CABIN, BCRMap=tex("Unimog_Dials_BCR"))
@@ -129,6 +129,7 @@ MOVES = {"Door_L": ("v_door_l01", "Rotation", 1, 75, 0.7), "Door_R": ("v_door_r0
          # needles: signals of the game, degrees per unit: km/h, revolutions, litres. The water warms up after the start
          "Needle_Speed": ("v_needle_speed", "Rotation", 1, round(260 / 120, 4), 0), "Needle_Rpm": ("v_needle_rpm", "Rotation", 1, round(260 / 3000, 5), 0), "Needle_Tank": ("v_needle_tank", "Rotation", 1, 0.75, 0), "Needle_Temp": ("v_needle_temp", "Rotation", 1, -65, 60)}      # moved by signals: bone, kind, axis (0 right, 1 up, 2 forward), range, seconds
 MOVES.update({f"KrKw_Carrier_{s}": (f"v_krkw_carrier_{s.lower()}", "Rotation", 2, a, 1.2) for s, a in (("L", -70), ("R", 70))})      # upper carriers
+MOVES.update({"Flatbed_Board_L": ("v_flatbed_board_l", "Rotation", 2, 162, 1.4), "Flatbed_Board_R": ("v_flatbed_board_r", "Rotation", 2, -162, 1.4), "Flatbed_Gate": ("v_flatbed_gate", "Rotation", 0, 140, 1.2)})      # side boards hang down, the gate comes to rest on the coupling
 SIGNAL = {"Needle_Speed": "speed", "Needle_Rpm": "engineRPM", "Needle_Tank": "fuel1", "Needle_Temp": "engineOn"}
 PROCS = [proc(s + "01", SUSPENSION, [f"v_wheel_{s}01", f"v_suspension_{s}01", f"v_rotator_{s}01"]) for s in "lr"] + [proc(s + "02", ROLL, [f"v_wheel_{s}02"]) for s in "lr"] + [proc(n, ref(animation(n, *v, XOB["Unimog_Truck"], game=SIGNAL.get(n))), [v[0]]) for n, v in MOVES.items()] + [proc("steering", '"{84561BB9FB6B180F}anims/proc/steering_wheel_placeholder.pap"', ["v_steering_wheel"])]      # the last turns the wheel six times as far as the tyres
 WHEEL = prefab("Unimog_wheel", "VehParts", f'''GenericEntity : "{{8DB4EEC64B2C8A08}}Prefabs/Vehicles/Core/VehicleWheel_base.et" {{
@@ -658,8 +659,8 @@ BEDS = [(f"Patient_{s}_{h}", x, SIZE[h]) for h in ("low", "high") for s, x in ((
 BED_Y = -1.60      # middle of the stretchers. The patients lie with their heads to the medic: turned round, so the poses of left and right change places
 
 
-def get_out_box(seat, contexts):
-    """puts whoever leaves down at the door, see Andx_UnimogGetOutAction"""
+def get_out_box(seat, contexts, board=None):
+    """puts whoever leaves down at the door, see Andx_UnimogGetOutAction. board: (signal, number of the door) of a side board to leave over while it is down"""
     return f'''GetOutAction Andx_UnimogGetOutAction {I("getout" + seat)} {{
  ParentContextList {{
   {" ".join(chr(34) + c + chr(34) for c in contexts)}
@@ -669,7 +670,9 @@ def get_out_box(seat, contexts):
   m_sIconName "getOutCommand"
  }}
  Duration 0
- VisibilityRange 6
+ VisibilityRange 6{f"""
+ m_sBoard "{board[0]}"
+ m_iBoardDoor {board[1]}""" if board else ""}
 }}'''
 
 
@@ -1041,8 +1044,235 @@ KRKW = prefab("Unimog_KrKw", "", f'''Vehicle : {ref(BASE)} {{
   }}
  }}
 }}''')
+# ---------------------------------------------------------------- flatbed: floor, front wall and posts as the body, side boards, gate, bows and seats as parts of their own on bones of the truck
+FLAT_MASS = 5250 + 200      # 5.25 t with driver's kit and fuel (data), crew
+FLAT_SUPPLIES = 400      # two of the game's stacks
+FLATBED_BODY = prefab("Unimog_body_flatbed", "VehParts", f'''GenericEntity : "{{278E487E19D82680}}{CORE}Vehicle_Cargo_Base.et" {{
+ ID "@ID@"
+ components {{
+  MeshObject "{{4B42E716914465B9}}" {{
+   Object {ref(XOB["Unimog_Body_Flatbed"])}
+  }}
+  SCR_BaseCompartmentManagerComponent "{{2CD4A765A7D52986}}" {{
+   Enabled 0
+  }}
+  SCR_UniversalInventoryStorageComponent "{{5E58C207959A9200}}" {{
+   Enabled 0
+  }}
+  SCR_DamageManagerComponent "{{3EBB276D48AFFF41}}" {{
+   "Additional hit zones" {{
+    SCR_DestructibleHitzone Cargo {{
+     m_pDestructionHandler SCR_DestructionBaseHandler "{{5C77025948537C40}}" {{
+      m_sWreckModel {ref(XOB["Unimog_Body_Flatbed_Wreck"])}
+      m_bAllowHideWreck 0
+      m_bDeleteAfterParentDestroyed 0
+     }}
+    }}
+   }}
+  }}
+  Andx_UnimogPartComponent {I("part")} {{
+   m_sWreckModel {ref(XOB["Unimog_Body_Flatbed_Wreck"])}
+  }}
+ }}
+}}''')
+FLAT_PARTS = {n: prefab("Unimog_" + n, "VehParts", f'''GenericEntity {{
+ ID "@ID@"
+ components {{
+  MeshObject {I(n + "mesh")} {{
+   Object {ref(XOB["Unimog_" + n])}
+  }}
+  Hierarchy {I(n + "hierarchy")} {{
+  }}
+''' + (f'''  RigidBody {I(n + "body")} {{
+   SimState Collision
+   ModelGeometry 1
+   Kinematic 1
+  }}
+''' if n != "Flatbed_Bows" else "") + f'''  Andx_UnimogPartComponent {I(n + "part")} {{
+''' + (f'''   m_sWreckModel {ref(XOB["Unimog_Flatbed_Seats_Wreck"])}
+''' if n == "Flatbed_Seats" else "") + '''  }
+ }
+}''') for n in ("Flatbed_Board_L", "Flatbed_Board_R", "Flatbed_Gate", "Flatbed_Bows", "Flatbed_Seats")}      # boards and gate are part of the bed's wreck
+# eight seats back to back, looking outwards; the pose of the medic: his place lies 0.17 m before the back and 0.055 m below the top of the cushion
+FLAT_SEATS = [(f"Seat_{k}", (-1 if k[0] == "l" else 1) * 0.34, y) for k, (_, y, _) in sorted(SIZE["bed_seats"].items(), key=lambda q: (q[0][1], q[0][0]))]
+
+
+def outward(name, x, y):
+    get_in, _, _, switch, over, door_out = CARGO_IDS; side = "lr"[x > 0]; board = f"Unimog_Flatbed_Board_{side.upper()}", 3 + (x > 0)
+    return f'''CargoCompartmentSlot {name} : "{{9BD4548866DA1807}}{CORE}Configs/CargoCompartment_Base.conf" {{
+ CompartmentAction Andx_UnimogBoardGetInAction "{{{get_in}}}" {{
+  ParentContextList {{
+   "door_rear" "board_{side}"
+  }}
+  m_sBoard "{board[0]}"
+  m_sBoardContext "board_{side}"
+ }}
+{indent(get_out_box(name, ["door_rear_int", f"board_{side}_int"], board), 1)}
+ SwitchSeatAction SCR_SwitchSeatAction "{{{switch}}}" {{
+  ParentContextList {{
+   "over_{name}"
+  }}
+ }}
+ AdditionalActions {{
+  SCR_RemoveCasualtyUserAction "{{{over}}}" {{
+   ParentContextList {{
+    "over_{name}"
+   }}
+  }}
+  SCR_RemoveCasualtyUserAction "{{{door_out}}}" {{
+   ParentContextList {{
+    "door_rear"
+   }}
+  }}
+ }}
+ PassengerPositionInfo EntitySlotInfo "{{699366C6D607AD06}}" {{
+  PivotID "v_root"
+  Offset {x} {SIZE["bed_seat"] - 0.055:.3f} {y}
+  Angles 0 {90 if x > 0 else -90} 0
+ }}
+ SkipCharacterDoorAnimationsFromSeat 1
+ SeatType 4
+ DoorInfoList {{
+  2 {board[1]}
+ }}
+ BaseCoverage 0.1
+ m_iCompartmentSection 1
+}}'''
+
+
+FLAT_STACK = prefab("Unimog_supply_stack", "VehParts", f'''GenericEntity : "{{0527710F8BE6CB02}}Prefabs/Props/Military/SupplyBox/SupplyStack/SupplyStack_Small_01/SupplyStack_Small_01_Vehicle_CanvasTruck.et" {{
+ ID "@ID@"
+ components {{
+  SCR_ResourceComponent "{{5D247A59598D71AE}}" {{
+   m_aContainers {{
+    SCR_ResourceContainer "{{5D3CDAE74F1A6127}}" {{
+     m_fResourceValueCurrent {FLAT_SUPPLIES // 2}
+     m_fResourceValueMax {FLAT_SUPPLIES // 2}
+    }}
+   }}
+  }}
+ }}
+}}''')
+q = f"SCR_ResourceEncapsulatorContainerQueue {I('supplyqueue')} : \"{{F214C17E1F29E70A}}{SUPPLIES}/ContainerQueues/Encapsulator/Queue_Encapsulator_Vehicle.conf\" {{\n     }}\n"
+assert q in STORE
+FLAT_STORE = STORE.replace(q, q + f'''     m_aActions {{
+      SCR_ResourceEncapsulatorActionChangeDecay {I("supplydecay")} {{
+      }}
+      SCR_ResourceEncapsulatorActionChangeGain {I("supplygain")} {{
+      }}
+      SCR_ResourceEncapsulatorActionChangeOnEmptyBehavior {I("supplyempty")} {{
+       m_eOnEmptyBehavior HIDE
+      }}
+      SCR_ResourceEncapsulatorActionChangeResourceValue {I("supplyvalue")} {{
+       m_fResourceValueCurrent 0
+      }}
+     }}
+''') + f'''  Andx_UnimogSuppliesComponent {I("supplyscript")} {{
+  }}
+'''      # as on the KAT1: starts empty, an empty stack hides
+B_REAR = MAN["Unimog_Truck"]["bones"]["v_flatbed_gate"][1]
+
+
+def board_door(s):
+    """over the lowered side board, s: -1 left, 1 right"""
+    side = "l" if s < 0 else "r"
+    points = nl.join(f'''{k} PointInfo {I(f"board{side}{k}")} {{
+ PivotID "v_root"
+ Offset {2.0 * s} 0 -1.1
+ Angles 0 {t} 0
+}}''' for k, t in (("EntryPositionInfo", -90 * s), ("ExitPositionInfo", -90 * s), ("ExitTeleportPositionInfo", 90 * s)))
+    return f'''CompartmentDoorInfo {I("doorboard" + side)} {{
+ AnimDoorIndex 2
+ ContextName "board_{side}"
+{indent(points, 1)}
+ FakeDoor 1
+}}'''
+
+
+def flatbed(troops):
+    name, title = ("Unimog_Flatbed_Troops", "Unimog 435") if troops else ("Unimog_Flatbed_Supplies", "Unimog 435 (supplies)")
+    seats = f'''   DoorInfoList {{
+    CompartmentDoorInfo {I("doorgate")} {{
+     AnimDoorIndex 2
+     ContextName "door_rear"
+{indent(nl.join(f"{k} {rear_point('gate' + k, round(B_REAR - 1.0, 2), t)}" for k, t in (("EntryPositionInfo", 0), ("ExitPositionInfo", 0), ("ExitTeleportPositionInfo", 180))), 5)}
+     FakeDoor 1
+    }}
+{indent(nl.join(board_door(s) for s in (-1, 1)), 4)}
+   }}
+   CompartmentSlots {{
+{indent(nl.join(outward(*b) for b in FLAT_SEATS), 4)}
+   }}
+''' if troops else ""
+    slots = [f'''RegisteringComponentSlotInfo Body {{
+ Prefab {ref(FLATBED_BODY)}
+}}'''] + [f'''EntitySlotInfo {n} {{
+ PivotID "v_{n.lower()}"
+ MergePhysics {int(n != "Flatbed_Bows")}
+ Prefab {ref(p)}
+}}''' for n, p in FLAT_PARTS.items() if troops or n != "Flatbed_Seats"] + ([] if troops else [f'''EntitySlotInfo SupplyStorage_{i + 1:02} {{
+ PivotID "v_root"
+ Offset {(-0.545, 0.545)[i]} {SIZE["bed"]} -0.85
+ Angles 0 {(1.2, 179.1)[i]} 0
+ MergePhysics 1
+ Prefab {ref(FLAT_STACK)}
+}}''' for i in range(2)])
+    places = [context("door_rear", "v_root", f"0 1.45 {B_REAR}", 0.75, "0 180 0"), context("door_rear_int", "v_root", f"0 1.75 {B_REAR + 0.15:.2f}", 0.6), *(context(f"board_{s}{i}", f"v_flatbed_board_{s}", "0 0.25 0", 0.8, f"0 {b} 0") for s, a in (("l", -90), ("r", 90)) for i, b in (("", a), ("_int", -a)))]      # _int: from the seats
+    acts = [flap("gate", ("Flatbed_Gate",), ["door_rear", "door_rear_int"], "Open tailgate", "Close tailgate"), *(flap("board" + s, ("Flatbed_Board_" + s,), ["board_" + s.lower(), f"board_{s.lower()}_int"], "Open side board", "Close side board") for s in "LR"),
+            game_action("SCR_OpenVehicleStorageAction", "storage", f'"{{4758882BA3638A5D}}{CORE}Configs/Actions/OpenVehicleStorageAction.conf"', ["door_rear"], chr(10) + ' "Sort Priority" 16')]
+    if troops: places += [context("over_" + n, "v_root", f"{x * 1.2:.2f} {SIZE['bed_seat'] + 0.3:.2f} {y}", 0.3) for n, x, y in FLAT_SEATS]
+    else: acts += supply_actions("door_rear")
+    return prefab(name, "", f'''Vehicle : {ref(BASE)} {{
+ ID "@ID@"
+ components {{
+  RigidBody "{{51DAA09FECF52BBF}}" {{
+   Mass {FLAT_MASS}
+  }}
+''' + (f'''  SCR_BaseCompartmentManagerComponent "{{20FB66C5DCB8DF72}}" {{
+{seats}  }}
+''' if troops else "") + f'''  SCR_EditableVehicleComponent "{{50DEB7C26B5EB312}}" {{
+   m_UIInfo SCR_EditableVehicleUIInfo "{{5298E609432D192D}}" {{
+    Name "{title}"
+    m_aAuthoredLabels + {{
+     {"TRAIT_PASSENGERS_LARGE" if troops else "TRAIT_SUPPLYSTORAGE_LARGE"}
+    }}
+    m_EntityBudgetCost {{
+     SCR_EntityBudgetValue "{{5EDC86E4AF8908B6}}" {{
+      m_Value {150 if troops else 130}
+     }}
+    }}
+   }}
+  }}
+  SCR_UniversalInventoryStorageComponent "{{5916C58171230A92}}" {{
+   Attributes SCR_ItemAttributeCollection "{{5916C58172622508}}" {{
+    ItemDisplayName SCR_InventoryUIInfo "{{5916C5816FDAFC22}}" {{
+     Name "#AR-Inventory_Trunk"
+    }}
+   }}
+   UseCapacityCoefficient 0
+   MaxCumulativeVolume 400000
+   m_fMaxWeight {1000 if troops else 2000}
+  }}
+{"" if troops else FLAT_STORE}  SlotManagerComponent "{{55BCE45E438E4CFF}}" {{
+   Slots {{
+{indent(nl.join(slots), 4)}
+   }}
+  }}
+  ActionsManagerComponent "{{C97BE5489221AE18}}" {{
+   ActionContexts {{
+{indent(nl.join(places), 4)}
+   }}
+   additionalActions {{
+{indent(nl.join(acts), 4)}
+   }}
+  }}
+ }}{"" if troops else nl + " m_eVehicleType SUPPLY_TRUCK"}
+}}''')
+
+
+FLATBEDS = [flatbed(True), flatbed(False)]
 # ---------------------------------------------------------------- Game Master: it only offers what its edit mode lists, so our list is added to the game's prefab (same path and ID = change)
-VEHICLES = [KRKW]
+VEHICLES = [KRKW, *FLATBEDS]
 
 
 def change(path, kind, text, original):

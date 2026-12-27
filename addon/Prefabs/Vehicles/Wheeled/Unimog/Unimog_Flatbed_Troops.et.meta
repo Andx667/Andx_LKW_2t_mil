@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{78F838AD489B3FAF}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Flatbed_Troops.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

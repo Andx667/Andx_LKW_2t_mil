@@ -68,13 +68,14 @@ Why the flatbed comes before the BAT: two later releases stand on it, it is by f
 ### 1.1 Flatbed
 
 - **In the game:** `Unimog 435` (troops) and `Unimog 435 (supplies)`, each with and without MG3: four entries. The canvas is put up and taken down in the game and in the Game Master's settings, so it needs no entries of its own. Fewer entries than on the KAT1, where open and canvas stand side by side
-- **Seats:** the data list allows 2 to 11 people in all. Suggested: driver, co-driver (gunner in the MG3 versions) and 8 on two benches, 10 together. The older benches were folding wood, the newer ones padded seats with backrests: newer. Count and place: measure on the photos
-- **Supplies:** 400. The KAT1 has 1000 at 5 t, the Unimog carries 2 t
+- **Seats:** driver, co-driver (gunner in the MG3 versions) and 8 on the bed, 10 together. Not benches: padded seats with belts, back to back along the middle, looking outwards, on two frames of square tube (photos 389 to 423). The label on the front wall allows 8 people
+- **Supplies:** 400, two of the game's stacks side by side. The KAT1 has 1000 at 5 t, the Unimog carries 2 t
 - **MG3:** ring over the hatch at the rear of the cab roof (photos), 500 rounds in two boxes (data)
 - **Winch:** Werner F 64, 56 kN, 45 m, at the front only. Part of its own on the bumper, truck 0.31 m longer. On every flatbed (Andx), can be left out in the Workbench. Photos show it on some only
-- **Bed:** 3.15 x 2.20 m, ribbed side boards that fold down (bone each, as on the KAT1), tailgate, board extensions, seven bows, canvas olive or Flecktarn, two windows in its front wall
+- **Bed:** 3.15 x 2.20 m, side boards with their rails and the gate fold down (a model of its own each), two bows with five poles, canvas olive or Flecktarn, two windows in its front wall. Measured with five photos (`measure_flatbed.py`)
+- **Cab:** the flatbed has two large rear windows and a round hatch in the roof, the KrKw one small window and none: part of the step with the gun
 - **Also here:** convoy flag, coupling at the rear (looks only: the trailer belongs to the KAT1 mod, and this mod must work without it)
-- **Order:** bed with collider and seats, server test, canvas, gun, winch, surfaces, guide
+- **Order:** bed, seats and supplies are done and tested on a server with one client. Next: canvas, gun with the changed cab, winch, convoy flag, preview pictures, guide
 
 ### 1.2 BAT
 

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{A03FB5EE83C37F36}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Flatbed_Bows.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

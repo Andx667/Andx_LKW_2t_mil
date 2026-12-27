@@ -1,4 +1,4 @@
-"""Surfaces of the Unimog. After the KAT1's script; needs numpy and Pillow. Usage: python model/make_surfaces.py [Paint] [Truck] [Cab] [KrKw] [Room] [Wreck]     (nothing named: all, one after the other; three at a time can run side by side)
+"""Surfaces of the Unimog. After the KAT1's script; needs numpy and Pillow. Usage: python model/make_surfaces.py [Paint] [Paint_Bed] [Truck] [Cab] [KrKw] [Room] [Bed] [Seats] [Wreck]     (nothing named: all, one after the other; three at a time can run side by side)
 Paint: Unimog_Paint_Flecktarn_BCR, the traced camouflage for the first UV set (layout in camo_pattern.py), and Unimog_Paint_NMO, its fine grain. Wreck: burnt metal.
 Truck, Cab, KrKw, Room: from the baked maps of bake_surface.py, second UV set: _BCR colour + roughness of the plain-colour parts, _NMO normals, metal, shading, _Metal_NMO only the metal, _MCR tint of painted parts (grey = no change),
 _MASK red = bare metal, blue = rubber, _VFX where dust and mud may lie."""
@@ -6,7 +6,7 @@ import os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); sys.dont_write_bytecode = True; import camo_pattern as CP
-Image.MAX_IMAGE_PIXELS = None; OUT = os.path.join(H, '..', 'addon', 'Assets', 'Vehicles', 'Wheeled', 'Unimog', 'Data'); N, T, F = 4096, 2048, 'float32'; TODO = sys.argv[1:] or ['Paint', 'Truck', 'Cab', 'KrKw', 'Room', 'Wreck']
+Image.MAX_IMAGE_PIXELS = None; OUT = os.path.join(H, '..', 'addon', 'Assets', 'Vehicles', 'Wheeled', 'Unimog', 'Data'); N, T, F = 4096, 2048, 'float32'; TODO = sys.argv[1:] or ['Paint', 'Paint_Bed', 'Truck', 'Cab', 'KrKw', 'Room', 'Bed', 'Seats', 'Wreck']
 fx = np.fft.fftfreq(T, 1 / T)[:, None]; fy = np.fft.rfftfreq(T, 1 / T)[None]; R = np.hypot(fx, fy)
 
 
@@ -26,29 +26,31 @@ def save(name, *ch, size=N):
     im.save(os.path.join(OUT, f'Unimog_{name}.tif'), compression='tiff_lzw')
 
 
-def paint():
-    pm = N / CP.SHEET; wob, cloud, blot, fine = noise(5, 12, 70, 1.), noise(11, 2, 60, 1.2), noise(71, 3, 26, 1.1), noise(12, 60, 500, .5)
+def paint(S=CP, name='Paint_Flecktarn_BCR'):
+    pm = N / S.SHEET; wob, cloud, blot, fine = noise(5, 12, 70, 1.), noise(11, 2, 60, 1.2), noise(71, 3, 26, 1.1), noise(12, 60, 500, .5)
     def shapes(colour):
         im = Image.new('L', (N, N))
-        for v, polys in CP.VIEW.items():
-            ox, oy, w, h = CP.AREA[v]; a0, b0 = CP.ORIGIN[v]; t = Image.new('L', (int(w * pm) + 1, int(h * pm) + 1)); q = ImageDraw.Draw(t)
+        for v, polys in S.VIEW.items():
+            ox, oy, w, h = S.AREA[v]; a0, b0 = S.ORIGIN[v]; t = Image.new('L', (int(w * pm) + 1, int(h * pm) + 1)); q = ImageDraw.Draw(t)
             for c, p in polys: q.polygon([((x - a0) * pm, t.height - (y - b0) * pm) for x, y in p], fill=255 if c == colour else 0)
             im.paste(t, (int(ox * pm), N - int(oy * pm) - t.height))
         m = np.asarray(im.filter(ImageFilter.GaussianBlur(.05 * pm)), F) / 255; return np.clip((m - .5 + wob * .035) / .16 + .5, 0, 1)      # sprayed: round corners, soft edge
     black = shapes('B'); brown = shapes('N') * (1 - black); C = lambda *c: np.array(c, F)[None, None]
     a = np.broadcast_to(C(66, 72, 56), (N, N, 3)).copy()
     for m, c in ((brown, (80, 67, 58)), (black, (43, 43, 42))): a += (C(*c) - a) * m[..., None]
-    a *= (1 + .05 * cloud + .012 * fine + .035 * blot)[..., None]; save('Paint_Flecktarn_BCR', a / 255, .72 + .035 * cloud + .02 * fine)
+    a *= (1 + .05 * cloud + .012 * fine + .035 * blot)[..., None]; save(name, a / 255, .72 + .035 * cloud + .02 * fine)
+    print('PAINT', name, 'black %.2f brown %.2f' % (black.mean(), brown.mean()))
+    if S is not CP: return      # the grain is the same
     h = noise(31, 160, 900, .4, False) * .4; dx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * .006; dy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * .006; z = 1 / np.sqrt(1 + dx * dx + dy * dy)
     save('Paint_NMO', -dx * z * .5 + .5, -dy * z * .5 + .5, np.zeros((T, T)), np.ones((T, T)))
-    print('PAINT black %.2f brown %.2f' % (black.mean(), brown.mean()))
 
 
 # swatches in the order of SWATCH in export_unimog.py: colour (linear), roughness, metal, kind; kind: worn colour, roughness, metal, amount of wear, grain in the normals, dirt in recesses
 WHAT = [((.017, .017, .0175), .90, 0, 'rubber'), ((.024, .025, .024), .62, .25, 'coat'), ((.58, .58, .56), .55, 0, 'plastic'), ((.010, .030, .42), .15, 0, 'gloss'), ((.56, .57, .57), .12, .75, 'gloss'), ((.42, .012, .010), .30, 0, 'gloss'), ((.62, .14, .012), .30, 0, 'gloss'), ((.48, .48, .47), .30, 1, 'metal'), ((.42, .43, .43), .50, .7, 'alu'),
         ((.120, .100, .078), .58, 0, 'leather'), ((.018, .018, .019), .60, 0, 'pad'), ((.085, .040, .034), .75, 0, 'leather'), ((.075, .058, .046), .85, 0, 'mat'), ((.030, .031, .032), .88, 0, 'mat'), ((.010, .160, .420), .40, 0, 'plastic'), ((.75, .62, .02), .40, 0, 'plastic'), ((.150, .130, .085), .95, 0, 'cloth'), ((.30, .29, .25), .90, 0, 'cloth'), ((.17, .13, .06), .45, .8, 'metal'),
-        ((.60, .555, .435), .55, 0, 'wall'), ((.68, .66, .585), .45, 0, 'enamel'), ((.150, .158, .158), .80, 0, 'mat'), ((.055, .045, .036), .50, 0, 'leather'), ((.050, .052, .036), .88, 0, 'cloth'), ((.115, .078, .045), .97, 0, 'cloth'), ((.010, .160, .500), .45, 0, 'plastic'), ((.70, .20, .02), .45, 0, 'plastic'), ((.45, .012, .010), .30, 0, 'enamel'), ((.70, .74, .74), .40, 0, 'wall'), ((.70, .70, .68), .55, 0, 'plastic'), ((.72, .73, .74), .06, 1, 'gloss'), ((.42, .32, .17), .70, 0, 'plastic')]
-KIND = {'alu': ((.46, .47, .47), .42, .8, .15, .03, .4), 'pad': ((.040, .040, .039), .50, 0, .35, .10, .5), 'enamel': ((.16, .155, .145), .45, .6, .35, .03, .45), 'wall': ((.50, .46, .36), .55, 0, .10, .015, .45), 'gun': ((.20, .197, .19), .33, .95, 1., .12, .6), 'coat': ((.20, .19, .18), .45, .5, .7, .16, .75), 'plastic': ((.40, .40, .39), .55, 0, .3, .1, .5), 'rubber': ((.040, .040, .040), .85, 0, .5, .45, .8), 'cloth': ((.085, .088, .06), .95, 0, .35, .55, .55), 'gloss': ((.5, .5, .5), .3, 0, 0, 0, .1), 'leather': ((.13, .125, .10), .42, 0, .35, .55, .6), 'panel': ((.19, .185, .15), .45, .3, .55, .14, .6), 'metal': ((.35, .35, .34), .35, 1, .4, .1, .6), 'mat': ((.050, .047, .040), .9, 0, .7, .3, 1.), 'wood': ((.185, .175, .150), .9, 0, .9, .5, .8)}
+        ((.60, .555, .435), .55, 0, 'wall'), ((.68, .66, .585), .45, 0, 'enamel'), ((.150, .158, .158), .80, 0, 'mat'), ((.055, .045, .036), .50, 0, 'leather'), ((.050, .052, .036), .88, 0, 'cloth'), ((.115, .078, .045), .97, 0, 'cloth'), ((.010, .160, .500), .45, 0, 'plastic'), ((.70, .20, .02), .45, 0, 'plastic'), ((.45, .012, .010), .30, 0, 'enamel'), ((.70, .74, .74), .40, 0, 'wall'), ((.70, .70, .68), .55, 0, 'plastic'), ((.72, .73, .74), .06, 1, 'gloss'), ((.42, .32, .17), .70, 0, 'plastic'),
+        ((.075, .055, .042), .80, 0, 'wood'), ((.040, .041, .043), .78, 0, 'foam'), ((.105, .110, .070), .92, 0, 'cloth'), ((.70, .70, .68), .55, 0, 'plastic'), ((.62, .20, .02), .35, 0, 'plastic')]
+KIND = {'foam': ((.075, .076, .078), .70, 0, .45, .60, .6), 'alu': ((.46, .47, .47), .42, .8, .15, .03, .4), 'pad': ((.040, .040, .039), .50, 0, .35, .10, .5), 'enamel': ((.16, .155, .145), .45, .6, .35, .03, .45), 'wall': ((.50, .46, .36), .55, 0, .10, .015, .45), 'gun': ((.20, .197, .19), .33, .95, 1., .12, .6), 'coat': ((.20, .19, .18), .45, .5, .7, .16, .75), 'plastic': ((.40, .40, .39), .55, 0, .3, .1, .5), 'rubber': ((.040, .040, .040), .85, 0, .5, .45, .8), 'cloth': ((.085, .088, .06), .95, 0, .35, .55, .55), 'gloss': ((.5, .5, .5), .3, 0, 0, 0, .1), 'leather': ((.13, .125, .10), .42, 0, .35, .55, .6), 'panel': ((.19, .185, .15), .45, .3, .55, .14, .6), 'metal': ((.35, .35, .34), .35, 1, .4, .1, .6), 'mat': ((.050, .047, .040), .9, 0, .7, .3, 1.), 'wood': ((.185, .175, .150), .9, 0, .9, .5, .8)}
 PAINTED = 40
 
 
@@ -89,4 +91,4 @@ def wreck():
 
 
 os.makedirs(OUT, exist_ok=True)
-for t in TODO: paint() if t == 'Paint' else wreck() if t == 'Wreck' else surface(t)
+for t in TODO: paint() if t == 'Paint' else paint(CP.Bed, 'Paint_Flecktarn_Bed_BCR') if t == 'Paint_Bed' else wreck() if t == 'Wreck' else surface(t)

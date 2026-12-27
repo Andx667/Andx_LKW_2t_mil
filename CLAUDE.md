@@ -1,6 +1,6 @@
 # Andx' Unimog (Andx_Unimog)
 
-Arma Reforger mod: the Bundeswehr's Unimog 435, first the ambulance (KrKw), made by scripts like the Fennek and the KAT1. Own project of Andx.
+Arma Reforger mod: the Bundeswehr's Unimog 435, the ambulance (KrKw) and the flatbed, made by scripts like the Fennek and the KAT1. Own project of Andx.
 
 - **Prefix** `Andx_Unimog`, also the seed for resource IDs. Never change either after the first release
 - **Hard dependency**: Bundeswehr Mod (`59673B087BFF710C`). Refer to its files, never copy them
@@ -22,11 +22,11 @@ Arma Reforger mod: the Bundeswehr's Unimog 435, first the ambulance (KrKw), made
 
 ## Build
 1. `python model/measure.py`: solves the cameras of five photos together with the marked points, scale is the wheelbase. `at(photo, pixel, axis, value)` gives the place of any pixel on a plane. Left and right agree within 1 to 3 cm, the box comes out 3.22 m long (data 3.24)
-2. `blender -b --factory-startup -P model/build_unimog.py [-- fast]`: truck, wheels and `body_krkw.py`, writes `unimog.blend` and with `pictures.py` the views through the same cameras (`renders/match_*.png`)
+2. `blender -b --factory-startup -P model/build_unimog.py [-- fast]`: truck, wheels, `body_krkw.py` and `body_flatbed.py`, writes `unimog.blend` and with `pictures.py` the views through the same cameras (`renders/match_*.png`)
 3. `python model/make_textures.py`: instruments and labels, places in `model/atlas.py`. Only after a change to them
 4. `blender -b --factory-startup model/unimog.blend -P model/export_lights.py` (can run beside the next one) and `blender -b --factory-startup model/unimog.blend -P model/export_unimog.py`: detail levels, skeleton, colliders, lamps, live mirrors, wrecks, `export/manifest.json`
-5. `blender -b --factory-startup model/export/unimog_export.blend -P model/bake_surface.py`: always after 4, second UV set and baked maps, FBX files again. 3 to 4 minutes, close Workbench first (it stops by itself if one runs)
-6. `python model/make_surfaces.py [Paint] [Truck] [Cab] [KrKw] [Room] [Wreck]`: textures, three can run side by side. `python model/make_sign_textures.py` only after a change to plates, signs, emblems or nets
+5. `blender -b --factory-startup model/export/unimog_export.blend -P model/bake_surface.py`: always after 4, second UV set and baked maps, FBX files again. 3 to 4 minutes, close Workbench first (it stops by itself if one runs). `-- flatbed` and `-- rest` bake only one half each and can run side by side; `-- flatbed` also exists for the export
+6. `python model/make_surfaces.py [Paint] [Truck] [Cab] [KrKw] [Room] [Bed] [Seats] [Wreck]`: textures, three can run side by side. `python model/make_sign_textures.py` only after a change to plates, signs, emblems or nets
 7. `python tools/build_addon.py`, `python tools/workbench.py import`
 
 `python tools/workbench.py start`, then `import`, `tool <command>` (`Andx_UnimogNetApi.c`). Never bake while a Workbench runs.
@@ -38,7 +38,9 @@ Arma Reforger mod: the Bundeswehr's Unimog 435, first the ambulance (KrKw), made
 
 **Medical box:** `body_krkw.py`. Doors and steps are models of their own (`LEAVES` in the export) in slots on bones of the truck (`v_krkw_...`). One action (`Andx_UnimogSignalAction`) moves both rear doors and the ladder, one the side door and its step; the server keeps the state. Names starting with `Room_` fall away earlier with distance. The burnt doors are part of the wreck. Right side door as on the Flecktarn trucks in the photos, also a way in for the medic.
 
-**Surfaces:** four sheets of 4096 pixels, 340 to 500 pixels per metre: Truck (with wheel), Cab, KrKw (box, doors, steps), Room (inside of the box). A new version of the family brings only its own sheets. The camouflage lies in the first UV set and is traced in metres (`camo_pattern.py`), five views, checked by drawing it over the straightened photos. Plain colours are swatches: `SWATCH` in the export and `WHAT` in `make_surfaces.py` must have the same order. Steel parts that are painted in the photos are in `STEEL_PAINTED`, painted parts without camouflage in `GREEN`.
+**Flatbed:** `body_flatbed.py`, measured with `measure_flatbed.py`. Two vehicles: `Unimog_Flatbed_Troops` (eight seats back to back, looking outwards) and `Unimog_Flatbed_Supplies` (400 supplies in two stacks). Boards, gate, bows and seats are models of their own on bones of the truck (`v_flatbed_...`). Boards open to 162 degrees, more would push their rails into the rear tyres; the gate to 140, where it rests on the coupling. People get in over the gate at any time, over a side board only while it is down, and leave over their own board if it is down (`Andx_UnimogBoardGetInAction`, `Andx_UnimogGetOutAction`). `Andx_UnimogSuppliesComponent` burns the supplies with the truck.
+
+**Surfaces:** six sheets of 4096 pixels, 340 to 500 pixels per metre: Truck (with wheel), Cab, KrKw (box, doors, steps), Room (inside of the box), Bed (flatbed) and Seats (its seats). A new version of the family brings only its own sheets. The camouflage lies in the first UV set and is traced in metres (`camo_pattern.py`), five views, checked by drawing it over the straightened photos. Plain colours are swatches: `SWATCH` in the export and `WHAT` in `make_surfaces.py` must have the same order. Steel parts that are painted in the photos are in `STEEL_PAINTED`, painted parts without camouflage in `GREEN`.
 
 **Markings:** `markings.py` lays flat faces (`Mark_`) with exchangeable materials. `Andx_UnimogMarkingsComponent` on the truck serves truck, box and doors: emblem (crystal, cross, none), plate, tape over the plates, tactical sign. Editable in the World Editor; the server can change emblem and tape while playing (`SetEmblem`, `SetPlateTaped`). `tool mark "emblem 1"` tests it.
 
@@ -55,6 +57,8 @@ Arma Reforger mod: the Bundeswehr's Unimog 435, first the ambulance (KrKw), made
 The property `part` of an object (truck, wheel, krkw) decides which model it goes to; blue lights and horns belong to the ambulance.
 
 ## Lessons
+- Parts with colliders of their own that move with the truck need `SimState Collision`, `ModelGeometry 1`, `Kinematic 1` and `MergePhysics 1` in their slot, like the doors of the UAZ-469. With `Static 1` the parked truck trembles at 0.2 m/s for good and shoots off as soon as a part is removed.
+- A truck just spawned sleeps in the air and reads 0 mm/s. Wake it (`tool drive "1 0 0 1"`, then `tool rest park`) before measuring whether it is at rest.
 - The game deletes a body in a slot together with its truck unless its handler has `m_bDeleteAfterParentDestroyed 0`.
 - Lenses on the truck need unlit materials of their own, only the shells before them use the glowing ones.
 - The HMMWV's hands steer in a plane 66 degrees from level, the Ural's 41. Measure the hands over the whole turn of the wheel, not only straight ahead, and fit the rim to the closed fingers.

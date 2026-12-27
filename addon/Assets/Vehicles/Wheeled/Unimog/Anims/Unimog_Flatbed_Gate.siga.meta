@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{86C13EA4320A90FD}Assets/Vehicles/Wheeled/Unimog/Anims/Unimog_Flatbed_Gate.siga"
+ Configurations {
+  ProcAnimSignalResourceClass PC {
+  }
+  ProcAnimSignalResourceClass XBOX_ONE : PC {
+  }
+  ProcAnimSignalResourceClass XBOX_SERIES : PC {
+  }
+  ProcAnimSignalResourceClass PS4 : PC {
+  }
+  ProcAnimSignalResourceClass PS5 : PC {
+  }
+  ProcAnimSignalResourceClass HEADLESS : PC {
+  }
+ }
+}

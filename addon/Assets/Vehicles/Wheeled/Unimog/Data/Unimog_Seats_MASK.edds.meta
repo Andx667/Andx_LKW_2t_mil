@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{DDD8A00A12E71C7A}Assets/Vehicles/Wheeled/Unimog/Data/Unimog_Seats_MASK.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Unimog_Seats_MASK.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

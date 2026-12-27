@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{20C059BA61CEC54A}Assets/Vehicles/Wheeled/Unimog/Data/Unimog_Bed_VFX.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Unimog_Bed_VFX.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

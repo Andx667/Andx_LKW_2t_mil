@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{3E47040215240E48}Assets/Vehicles/Wheeled/Unimog/Data/Parts_Seats.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

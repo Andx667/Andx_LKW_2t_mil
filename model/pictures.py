@@ -20,15 +20,29 @@ def swing(on):
         if o.get('part') in TURN: a, x = TURN[o['part']]; c = Matrix.Translation(bpy.data.objects['P_' + o['part']].location); o.matrix_world = c @ Matrix.Rotation(math.radians(a if on else 0), 4, x) @ c.inverted() @ REST[o.name]
 
 
+def show(body, without=()):
+    """only one of the bodies; without = parts left out"""
+    for o in bpy.data.objects: p = o.get('part', 'truck'); o.hide_render = (p.startswith('krkw') or p.startswith('flatbed') or o.name.startswith('Mark_')) and not p.startswith(body) or p in without
+def fold(on):
+    """side boards and gate of the flatbed down"""
+    for o in bpy.data.objects:
+        if o.get('part') in FOLD: a, x = FOLD[o['part']]; c = Matrix.Translation(bpy.data.objects['P_' + o['part']].location); o.matrix_world = c @ Matrix.Rotation(math.radians(a if on else 0), 4, x) @ c.inverted() @ REST[o.name]
+
+
+FOLD = {'flatbed_board_l': (-162, 'Y'), 'flatbed_board_r': (162, 'Y'), 'flatbed_gate': (140, 'X')}      # the gate comes to rest on the coupling
 def shoot(n): sc.render.filepath = os.path.join(OUT, n + '.png'); bpy.ops.render.render(write_still=True)
 
 
-for v, c in json.load(open(os.path.join(HERE, 'refs', 'cameras.json'))).items():
+CAMERAS = {**json.load(open(os.path.join(HERE, 'refs', 'cameras.json'))), **{'bed_' + v: c for v, c in json.load(open(os.path.join(HERE, 'refs', 'cameras_flatbed.json'))).items()}}
+for v, c in CAMERAS.items():
     if ONLY and v not in ONLY: continue
+    show('flatbed' if v.startswith('bed_') else 'krkw', ('flatbed_seats',) if v.startswith('bed_') else ())
     sc.render.resolution_x, sc.render.resolution_y = 1000, 665; cam.data.lens = 36 * c['focal']; cam.matrix_world = Matrix.Translation(c['pos']) @ Matrix(c['rot']).transposed().to_4x4(); shoot('match_' + v)
 sc.render.resolution_x, sc.render.resolution_y = 1000, 665
-for n, p, t, lens in (('rear', (3.2, -6.8, 1.9), (0, -1.6, 1.4), 40), ('under', (-1.5, 3.8, .25), (0, .6, .8), 24), ('close_front', (1.9, 4.6, 1.75), (.35, 2.2, 1.4), 38), ('close_right', (3.0, .9, 1.3), (.9, .5, 1.05), 32), ('close_left', (-3.0, .6, 1.4), (-.9, .5, 1.15), 32), ('top', (-3.2, 4.6, 4.2), (0, 1.0, 1.9), 40), ('cab_dash', (-.62, .80, 2.27), (-.36, 1.65, 1.78), 20), ('cab_left', (-2.3, .62, 1.95), (-.4, 1.15, 1.60), 30), ('cab_right', (2.1, .95, 2.0), (.2, .95, 1.55), 26), ('cab_back', (-.1, 1.62, 2.25), (.1, .45, 1.70), 17), ('box_rear', (.35, -5.4, 2.0), (0, -1.0, 1.9), 34), ('box_in', (0, -2.75, 2.25), (0, .2, 1.72), 17), ('box_medic', (0, .05, 2.25), (0, -2.8, 1.75), 17), ('box_side', (2.4, -.9, 2.05), (0, .05, 1.75), 26), ('box_left', (-4.2, -3.6, 2.2), (-.9, -1.2, 1.85), 34), ('box_right', (4.0, -3.2, 2.6), (.6, -1.0, 1.7), 34), ('box_front', (-.75, -1.25, 2.15), (.25, .3, 1.75), 19)):
+for n, p, t, lens in (('rear', (3.2, -6.8, 1.9), (0, -1.6, 1.4), 40), ('under', (-1.5, 3.8, .25), (0, .6, .8), 24), ('close_front', (1.9, 4.6, 1.75), (.35, 2.2, 1.4), 38), ('close_right', (3.0, .9, 1.3), (.9, .5, 1.05), 32), ('close_left', (-3.0, .6, 1.4), (-.9, .5, 1.15), 32), ('top', (-3.2, 4.6, 4.2), (0, 1.0, 1.9), 40), ('cab_dash', (-.62, .80, 2.27), (-.36, 1.65, 1.78), 20), ('cab_left', (-2.3, .62, 1.95), (-.4, 1.15, 1.60), 30), ('cab_right', (2.1, .95, 2.0), (.2, .95, 1.55), 26), ('cab_back', (-.1, 1.62, 2.25), (.1, .45, 1.70), 17), ('box_rear', (.35, -5.4, 2.0), (0, -1.0, 1.9), 34), ('box_in', (0, -2.75, 2.25), (0, .2, 1.72), 17), ('box_medic', (0, .05, 2.25), (0, -2.8, 1.75), 17), ('box_side', (2.4, -.9, 2.05), (0, .05, 1.75), 26), ('box_left', (-4.2, -3.6, 2.2), (-.9, -1.2, 1.85), 34), ('box_right', (4.0, -3.2, 2.6), (.6, -1.0, 1.7), 34), ('box_front', (-.75, -1.25, 2.15), (.25, .3, 1.75), 19),
+        ('fb_rear', (2.6, -5.6, 2.5), (0, -1.6, 1.6), 38), ('fb_left', (-4.6, -3.2, 2.2), (-.6, -1.1, 1.5), 32), ('fb_right', (4.2, 2.2, 2.3), (.6, -.9, 1.5), 30), ('fb_top', (-2.2, -4.4, 4.2), (0, -1.2, 1.5), 32), ('fb_open', (3.6, -5.2, 2.6), (0, -1.2, 1.4), 30), ('fb_board', (2.5, -.2, 1.75), (1.1, -1.0, 1.55), 38), ('fb_corner', (1.9, -3.9, 1.9), (.75, -2.8, 1.62), 38), ('fb_in', (.55, -2.70, 2.20), (-.10, -.6, 1.75), 18), ('fb_floor', (.2, -2.9, 2.7), (-.1, -.7, 1.25), 22), ('fb_seat', (1.02, -2.62, 1.95), (.1, -1.7, 1.75), 26), ('fb_under', (-2.6, -4.2, .65), (0, -1.8, 1.0), 26)):
     if ONLY and n not in ONLY: continue
-    swing(n in ('box_rear', 'box_right', 'box_left', 'box_side'))
-    for o in bpy.data.objects: o.hide_render = n in ('cab_left', 'cab_right') and o.name.startswith('Door_') and o.name.endswith('_L' if n == 'cab_left' else '_R')      # look through the open door
+    show('flatbed' if n.startswith('fb_') else 'krkw', ('flatbed_seats', 'flatbed_bows') if n in ('fb_open', 'fb_floor') else ()); fold(n == 'fb_open'); swing(n in ('box_rear', 'box_right', 'box_left', 'box_side'))
+    for o in bpy.data.objects:
+        if n in ('cab_left', 'cab_right') and o.name.startswith('Door_') and o.name.endswith('_L' if n == 'cab_left' else '_R'): o.hide_render = True      # look through the open door
     cam.location = p; cam.data.lens = lens; cam.rotation_euler = (Vector(t) - Vector(p)).to_track_quat('-Z', 'Y').to_euler(); shoot(n)

@@ -1,0 +1,17 @@
+GenericEntity {
+ ID "2362B9FC94E6F9B2"
+ components {
+  MeshObject "{1AD2BA713DC5C7DC}" {
+   Object "{27F1665CCD523CB5}Assets/Vehicles/Wheeled/Unimog/Unimog_Flatbed_Gate.xob"
+  }
+  Hierarchy "{61EC7C47AB972D42}" {
+  }
+  RigidBody "{C8251DC8CCF274C0}" {
+   SimState Collision
+   ModelGeometry 1
+   Kinematic 1
+  }
+  Andx_UnimogPartComponent "{49E9C5F44369EB97}" {
+  }
+ }
+}

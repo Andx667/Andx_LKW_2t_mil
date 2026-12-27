@@ -1,0 +1,12 @@
+GenericEntity {
+ ID "A03FB5EE83C37F36"
+ components {
+  MeshObject "{EF1170E0DBD56495}" {
+   Object "{A71B9035628AC164}Assets/Vehicles/Wheeled/Unimog/Unimog_Flatbed_Bows.xob"
+  }
+  Hierarchy "{DC1DED7A1E02245C}" {
+  }
+  Andx_UnimogPartComponent "{1EC4DD91BD1A33BB}" {
+  }
+ }
+}

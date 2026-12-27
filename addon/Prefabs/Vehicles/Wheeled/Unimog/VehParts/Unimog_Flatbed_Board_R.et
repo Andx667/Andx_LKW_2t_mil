@@ -1,0 +1,17 @@
+GenericEntity {
+ ID "59855DE7D6AE3334"
+ components {
+  MeshObject "{8676DF3C1FD4CF6B}" {
+   Object "{CC4CF42A9A4FFC34}Assets/Vehicles/Wheeled/Unimog/Unimog_Flatbed_Board_R.xob"
+  }
+  Hierarchy "{4B98A4849E95DC8C}" {
+  }
+  RigidBody "{2255B30E82CFCC8F}" {
+   SimState Collision
+   ModelGeometry 1
+   Kinematic 1
+  }
+  Andx_UnimogPartComponent "{EB62E43D33BB583D}" {
+  }
+ }
+}

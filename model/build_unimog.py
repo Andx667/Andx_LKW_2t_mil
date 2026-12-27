@@ -282,6 +282,7 @@ for n, x in (('R', .660), ('L', -.640)):
 part('krkw', old)
 exec(compile(open(os.path.join(HERE, 'cab_interior.py'), encoding='utf8').read(), 'cab_interior.py', 'exec'))
 exec(compile(open(os.path.join(HERE, 'body_krkw.py'), encoding='utf8').read(), 'body_krkw.py', 'exec'))
+exec(compile(open(os.path.join(HERE, 'body_flatbed.py'), encoding='utf8').read(), 'body_flatbed.py', 'exec'))
 exec(compile(open(os.path.join(HERE, 'markings.py'), encoding='utf8').read(), 'markings.py', 'exec'))
 bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); tri = {}
 P = dict(door_l=(-1.03, 1.68, 1.5), door_r=(1.03, 1.68, 1.5), driver_idle=(SX, SY, SZ), passenger_r_idle=(-SX, SY, SZ), driver_getin=(-1.75, .85, 0), passenger_getin=(1.75, .85, 0), fuel=(1.02, .045, 1.08), exhaust=(-1.03, -.60, .60), com=(0, .15, 1.0), **KP)

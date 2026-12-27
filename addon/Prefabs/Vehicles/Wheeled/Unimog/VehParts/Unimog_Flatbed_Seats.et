@@ -1,0 +1,18 @@
+GenericEntity {
+ ID "8B5C1CC7E5DD6F99"
+ components {
+  MeshObject "{8CDD21DD15DD97FD}" {
+   Object "{5648C60A37C5D9CF}Assets/Vehicles/Wheeled/Unimog/Unimog_Flatbed_Seats.xob"
+  }
+  Hierarchy "{B5111CB714E4255C}" {
+  }
+  RigidBody "{B538D99B2E1F4B4F}" {
+   SimState Collision
+   ModelGeometry 1
+   Kinematic 1
+  }
+  Andx_UnimogPartComponent "{596458C20A05863D}" {
+   m_sWreckModel "{34B5C0FB04DDA10F}Assets/Vehicles/Wheeled/Unimog/Unimog_Flatbed_Seats_Wreck.xob"
+  }
+ }
+}

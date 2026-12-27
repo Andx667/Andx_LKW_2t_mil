@@ -34,6 +34,14 @@ class Andx_UnimogSignalsComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! On every computer: whether a part is open, as this computer sees it
+	static bool IsOn(IEntity part, string signalName)
+	{
+		SignalsManagerComponent signals = SignalsManagerComponent.Cast(part.GetRootParent().FindComponent(SignalsManagerComponent));
+		return signals && signals.GetSignalValue(signals.AddOrFindSignal(signalName)) > 0.5;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	protected void SetValue(string signalName, float value, float pace)
 	{
 		int index = m_aNames.Find(signalName);
