@@ -154,6 +154,11 @@ class Andx_UnimogTool : NetApiHandler
 			return Signal(arg);
 		if (cmd == "fill")
 			return Fill();
+		if (cmd == "soldier") // prefab of the next ones for "crew" and "user"
+		{
+			s_sSoldier = arg;
+			return arg;
+		}
 		if (cmd == "crew")
 			return Crew(arg);
 		if (cmd == "user")
@@ -812,12 +817,14 @@ class Andx_UnimogTool : NetApiHandler
 
 	protected static ref array<IEntity> s_aNear;
 
+	protected static ResourceName s_sSoldier = "{26A9756790131354}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Rifleman.et";
+
 	protected IEntity SpawnSoldier(vector position)
 	{
 		EntitySpawnParams params = new EntitySpawnParams();
 		params.TransformMode = ETransformMode.WORLD;
 		params.Transform[3] = position;
-		IEntity soldier = GetGame().SpawnEntityPrefab(Resource.Load("{26A9756790131354}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Rifleman.et"), GetGame().GetWorld(), params);
+		IEntity soldier = GetGame().SpawnEntityPrefab(Resource.Load(s_sSoldier), GetGame().GetWorld(), params);
 		s_aSpawned.Insert(soldier);
 		return soldier;
 	}

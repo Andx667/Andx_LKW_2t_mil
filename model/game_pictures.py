@@ -1,6 +1,7 @@
-"""Take the pictures of the running game for the Game Master and the Workbench launcher.
+"""Take the pictures of the running game for the Game Master, the Workbench launcher, the guide and the Workshop page.
 Before: tools/workbench.py start, tool open worlds/GameMaster/GM_Arland.ent, tool play. Make the World Editor window large.
-Run: python model/game_pictures.py [previews] [thumbnail], then tools/build_addon.py and import .edds. Always with the Red Crystal"""
+Run: python model/game_pictures.py [previews] [thumbnail] [front] [box] [cab] [night] [details]      without names: all.
+After previews: tools/build_addon.py and import .edds. Always with the Red Crystal"""
 import re
 import sys
 import time
@@ -35,31 +36,148 @@ def truck(name):
     t("drive", "1 0 0 1", 3)      # wakes the truck, so that it stands on its wheels
 
 
-def shot(name, cam, w, h):
-    """cam: x y z  tx ty tz  height of the picture in degrees; cut to w x h from the middle"""
+def grab(name):
     file = wb.PROFILE / "profile" / f"uo_{name}.png"
-    for wait in (2, 0.3):      # the first picture still shows coarse models
-        file.unlink(missing_ok=True)
-        t("cam", cam, wait); t("shot", file.stem)
-        size, end = -1, time.time() + 30
-        while time.time() < end:
-            time.sleep(0.5)
-            now = file.stat().st_size if file.exists() else -1
-            if now > 0 and now == size:
-                break
-            size = now
-    a = Image.open(file).convert("RGB")
+    file.unlink(missing_ok=True)
+    t("shot", file.stem)
+    size, end = -1, time.time() + 30
+    while time.time() < end:
+        time.sleep(0.5)
+        now = file.stat().st_size if file.exists() else -1
+        if now > 0 and now == size:
+            break
+        size = now
+    return Image.open(file).convert("RGB")
+
+
+def cut(a, w, h, y=0.5):
+    """Largest section with the wanted shape, y: 0 top, 1 bottom"""
     k = min(a.width / w, a.height / h)
-    x, y = int((a.width - w * k) / 2), int((a.height - h * k) / 2)
+    x, y = int((a.width - w * k) / 2), int((a.height - h * k) * y)
     return a.crop((x, y, x + int(w * k), y + int(h * k))).resize((w, h), Image.LANCZOS)
 
 
-ONLY = sys.argv[1:]
-for name in VEHICLES:
-    truck(name)
-    if not ONLY or "previews" in ONLY:
-        out = wb.ROOT / "UI/Textures/EditorPreviews/Unimog"
-        out.mkdir(parents=True, exist_ok=True)
-        shot(name, "5.4 2.4 7.6 0 1.4 -0.1 29", 800, 600).save(out / f"{name}.tif", compression="tiff_lzw")
-    if name == VEHICLES[0] and (not ONLY or "thumbnail" in ONLY):
-        shot("thumbnail", "5.4 2.3 7.6 0 1.4 -0.1 32", 512, 512).save(wb.ROOT / "thumbnail.png", optimize=True)
+def save(a, path, w, h, y=0.5):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    cut(a, w, h, y).save(path, quality=88, optimize=True, progressive=True)
+
+
+def shot(name, cam, w, h):
+    """cam: x y z  tx ty tz  height of the picture in degrees; cut to w x h from the middle"""
+    for wait in (2, 0.3):      # the first picture still shows coarse models
+        t("cam", cam, wait); a = grab(name)
+    return cut(a, w, h)
+
+
+DOCS, SHOP = wb.ROOT.parent / "docs/images", wb.ROOT.parent / "workshop"
+BW = "Prefabs/Characters/Factions/BLUFOR/Bundeswehr/BWAR_Character_"
+SOLDIER = {"crewman": "{F75723B07DC7667B}" + BW + "Crewman.et", "medic": "{6B2DA1277F16C6B7}" + BW + "Medic.et", "rifleman": "{9A5161184FEEEDBF}" + BW + "Rifleman.et"}
+
+
+def soldier(kind):
+    t("soldier", SOLDIER[kind])
+
+
+def crew(**seats):
+    """kind of soldier = seats"""
+    for kind, places in seats.items():
+        soldier(kind)
+        for seat in places:
+            t("crew", str(seat), 1.2)
+
+
+def act(name):
+    line = next(x for x in t("actions").splitlines() if f"'{name}" in x and "allowed true" in x)
+    t("act", line.split()[0], 3)
+
+
+def shop(name, cam):
+    save(shot(name, cam, 1920, 1080), SHOP / f"{name}.jpg", 1920, 1080)
+
+
+def guide(name, cam, number=None):
+    """Guide 1400 x 875; with a number also for the Workshop page"""
+    save(shot(name, cam, 1400, 875), DOCS / f"{name}.jpg", 1400, 875)
+    if number:
+        shop(f"{number}_{name.replace('-', '_')}", cam)
+
+
+MIRROR = "-0.45 2.1 0.95 -1.23 2.2 1.56 28"      # from the driver's eyes to the left mirror
+
+
+def previews():
+    for name in VEHICLES:
+        truck(name)
+        shot(name, "5.4 2.4 7.6 0 1.4 -0.1 29", 800, 600).save(make(wb.ROOT / "UI/Textures/EditorPreviews/Unimog") / f"{name}.tif", compression="tiff_lzw")
+
+
+def thumbnail():
+    truck(VEHICLES[0])
+    shot("thumbnail", "5.4 2.3 7.6 0 1.4 -0.1 32", 512, 512).save(wb.ROOT / "thumbnail.png", optimize=True)
+
+
+def front():
+    truck(VEHICLES[0]); crew(crewman=(0, 1))
+    guide("krkw", "5.6 2.3 7.9 0 1.45 -0.1 27", "01"); shop("preview", "5.6 2.3 7.9 0 1.45 -0.1 27")
+    save(shot("hero", "5.6 2.3 7.9 0 1.45 -0.1 27", 1800, 1012), DOCS / "hero.jpg", 1800, 1012)
+
+
+INSIDE = "0.1 2.35 -4.3 0 1.85 -1 58"
+
+
+def box():
+    """From behind and inside: four lying, bench on one side, six seated"""
+    truck(VEHICLES[0]); t("user", "0 0 -4.4", 1); act("Open rear doors"); t("room", "1"); t("user", "-12 0 -25", 1)
+    guide("rear-open", "4.4 2.5 -7.4 0 1.65 -1.2 34", "02")
+    crew(rifleman=(2, 3, 4, 5), medic=(6,))
+    guide("four-lying", INSIDE, "03")
+    guide("medic", "0.95 2.45 -0.45 -0.15 1.95 -0.9 80")
+    truck(VEHICLES[0]); t("user", "0 0 -4.4", 1); act("Open rear doors"); t("room", "1"); t("user", "-12 0 -25", 1)
+    t("seating", "1", 3); guide("bench-left", INSIDE)
+    t("seating", "3", 3); crew(rifleman=range(7, 13), medic=(6,))
+    guide("six-seated", INSIDE, "04")
+
+
+def first_person(seat):
+    t("crew", str(seat), 3); t("me", "", 3)
+    for _ in range(3):
+        if "false" in t("gm", "close", 2):
+            break
+
+
+def cab():
+    """From the eyes of the driver"""
+    truck(VEHICLES[0]); soldier("crewman"); first_person(0)
+    save(grab("driver"), DOCS / "driver.jpg", 1400, 875, 0.8); save(grab("driver"), SHOP / "05_driver.jpg", 1920, 1080, 0.8)
+    t("gm", "Unimog", 3)
+    guide("mirror", MIRROR, "08")
+
+
+def brightest(name, cam, w, h, tries=9):
+    """The blue lights turn: of several pictures the one with most light"""
+    from PIL import ImageStat
+    a = [shot(name, cam, w, h) for _ in range(tries)]
+    return max(a, key=lambda i: ImageStat.Stat(i).sum[2])
+
+
+def night():
+    """At dusk: at night there is nothing to see but the lamps"""
+    truck(VEHICLES[0]); crew(crewman=(0, 1)); t("time", "20.25"); t("blue", "1", 5)
+    a = brightest("blue-lights", "5.0 2.0 7.6 0 1.6 0 30", 1920, 1080)
+    save(a, SHOP / "06_blue_lights.jpg", 1920, 1080); save(a, DOCS / "blue-lights.jpg", 1400, 875)
+    truck(VEHICLES[0]); t("time", "20.3"); t("lights", "SearchLight", 5)
+    guide("blackout", "0.3 0.9 -6.2 0 1.05 -2.9 30")
+
+
+def details():
+    truck(VEHICLES[0]); t("user", "3.4 0 -0.2", 1); act("Open side door"); t("user", "-12 0 -25", 1)
+    guide("side-door", "4.6 2.0 1.6 0.9 1.7 -0.1 42", "07")
+    t("tape", "1", 1); guide("plate-tape", "1.5 1.8 5.0 0.45 1.45 2.4 30")
+
+
+ALL = (previews, thumbnail, front, box, cab, night, details)
+if __name__ == "__main__":
+    t("stop", "", 1) if "restart" in sys.argv else None
+    for f in ALL:
+        if len(sys.argv) < 2 or f.__name__ in sys.argv[1:]:
+            f()

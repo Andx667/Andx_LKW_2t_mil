@@ -1,0 +1,57 @@
+The Unimog 435 carried the Bundeswehr's wounded for decades. This mod brings its ambulance, the KrKw, to Arma Reforger.
+
+USER GUIDE: https://andx667.github.io/Andx_Unimog/
+How to use it, with separate parts for players, Game Masters and mission makers.
+
+This mod was made with major contributions from AI. See "Made with AI" below.
+
+EVACUATE
+- Four stretchers: load casualties at the rear, the lower stretchers are filled first
+- Swap the stretchers on each side for a bench: 4 lying, 2 lying and 3 seated, or 6 seated
+- Rear doors with ladder and a side door with step. They open by themselves for whoever gets in, gets out or is loaded
+
+TREAT
+- Medic seat that reaches all four patients, also while driving
+- Healing station at the rear: full, stabilise only, or off
+- Medical equipment and room for 100 supplies
+- Works with ACE Medical, but does not need it (tried with ACE Dev). CPR and airway care are not possible inside the vehicle
+
+BE SEEN, OR NOT
+- Rotating blue lights
+- Blackout lights with a lit cross at the rear for night convoys
+- Room light: white, blackout or off
+- Number plates that can be taped over
+
+A CAB THAT WORKS
+- Live picture in the mirrors
+- Speedometer, rev counter, fuel gauge and warning lamps that follow the truck
+
+VERSIONS
+- Unimog 435 KrKw, ambulance, in Flecktarn
+
+FOR GAME MASTERS
+The ambulance is in the vehicle list of the Bundeswehr. In its properties you change emblem (Red Crystal, red cross or none), healing, seating, blue lights and tape.
+
+FOR MISSION MAKERS
+Prefab: Prefabs/Vehicles/Wheeled/Unimog/Unimog_KrKw.et. Number plate, tactical sign and all settings of the Game Master can be set for each vehicle.
+Conflict: vehicle depots offer the ambulance when the Bundeswehr is a side in the scenario. This mod brings no Conflict scenario of its own.
+
+KNOWN LIMITS
+- Early version. Tested on a local server with one player, not yet with several players
+
+SOURCE AND BUG REPORTS
+GitHub: https://github.com/Andx667/Andx_Unimog
+
+REQUIRED MOD
+Bundeswehr Mod (about 4 GB).
+
+MADE WITH AI
+Most of this mod was made by an AI, Claude by Anthropic: the 3D models, the textures, the scripts and the texts. It built the models from scratch, following reference photos of the real truck. No existing 3D model was used. Andx directed the work, made the decisions and tested it in the game.
+
+THANKS TO THE BUNDESWEHR MOD
+Many thanks to the BWmod team for their work. Their Bundeswehr Mod gives the ambulance its faction and crew. The Unimog uses these parts from their mod and contains none of its files.
+
+CREDITS
+Project by Andx. Vehicle setup adapted from Bohemia Interactive's sample mod SampleMod_NewCar. Medical functions, crew movements, sounds and effects come from Arma Reforger.
+
+Fan project, not affiliated with or endorsed by the BWmod team, Bohemia Interactive, Mercedes-Benz, Daimler Truck, the Bundeswehr or the International Red Cross and Red Crescent Movement.

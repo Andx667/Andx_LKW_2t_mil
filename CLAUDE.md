@@ -1,0 +1,82 @@
+# Andx' Unimog (Andx_Unimog)
+
+Arma Reforger mod: the Bundeswehr's Unimog 435, first the ambulance (KrKw), made by scripts like the Fennek and the KAT1. Own project of Andx.
+
+- **Prefix** `Andx_Unimog`, also the seed for resource IDs. Never change either after the first release
+- **Hard dependency**: Bundeswehr Mod (`59673B087BFF710C`). Refer to its files, never copy them
+- **Read first**: `model/PLAN.md` (decisions, data, estimates, open steps), `docs/technical.md` and the lessons in `../kat1_dev/CLAUDE.md`, above all Vehicle in the engine and Server
+
+## Goals (Andx, for all of their mods)
+- Highest possible quality in textures, models and features, without forgetting user experience and actual playability.
+- Where feasible, choose the server authoritative solution: the server decides and simulates, clients send inputs and show the result.
+
+## Rules
+1. `addon/` is the only part that gets published. Never publish test helpers.
+2. Never edit generated files, change the script that writes them.
+3. Reference photos are for measuring only: not in git, not published. Add every new one to `model/refs/SOURCES.md`.
+4. Mark guesses in `model/PLAN.md` under estimates. Say what was tested and how. The plan is no diary: when a step is done, remove it there, keep lessons here and leave the history to git.
+5. Commit, push, merge or publish only when asked. Every release is a GitHub release first, then the same commit goes on the Workshop under the same version number (see Releases in `CONTRIBUTING.md`). The guide goes online only through the workflow `docs.yml`, started by hand.
+6. Changes that players notice also belong in `docs/` and `workshop/`, all in English only.
+7. **Red Crystal on every public picture**, never the red cross.
+8. The ambulance must work without ACE. Tests with ACE use the development version (ACE Dev).
+
+## Build
+1. `python model/measure.py`: solves the cameras of five photos together with the marked points, scale is the wheelbase. `at(photo, pixel, axis, value)` gives the place of any pixel on a plane. Left and right agree within 1 to 3 cm, the box comes out 3.22 m long (data 3.24)
+2. `blender -b --factory-startup -P model/build_unimog.py [-- fast]`: truck, wheels and `body_krkw.py`, writes `unimog.blend` and with `pictures.py` the views through the same cameras (`renders/match_*.png`)
+3. `python model/make_textures.py`: instruments and labels, places in `model/atlas.py`. Only after a change to them
+4. `blender -b --factory-startup model/unimog.blend -P model/export_lights.py` (can run beside the next one) and `blender -b --factory-startup model/unimog.blend -P model/export_unimog.py`: detail levels, skeleton, colliders, lamps, live mirrors, wrecks, `export/manifest.json`
+5. `blender -b --factory-startup model/export/unimog_export.blend -P model/bake_surface.py`: always after 4, second UV set and baked maps, FBX files again. 3 to 4 minutes, close Workbench first (it stops by itself if one runs)
+6. `python model/make_surfaces.py [Paint] [Truck] [Cab] [KrKw] [Room] [Wreck]`: textures, three can run side by side. `python model/make_sign_textures.py` only after a change to plates, signs, emblems or nets
+7. `python tools/build_addon.py`, `python tools/workbench.py import`
+
+`python tools/workbench.py start`, then `import`, `tool <command>` (`Andx_UnimogNetApi.c`). Never bake while a Workbench runs.
+
+**Pictures:** `python model/game_pictures.py [previews] [thumbnail] [front] [box] [cab] [night] [details]`, with a running game and a large World Editor window. `tool soldier <prefab>` chooses the soldiers for `crew`. Look at each picture before it goes in.
+
+## How it fits together
+`build_unimog.py` also runs `cab_interior.py`. Names decide the bone: `Steering_` turns with the wheel, `Needle_` has a bone each, `Door_In_..._L` moves with the door, `In_` is fixed.
+
+**Medical box:** `body_krkw.py`. Doors and steps are models of their own (`LEAVES` in the export) in slots on bones of the truck (`v_krkw_...`). One action (`Andx_UnimogSignalAction`) moves both rear doors and the ladder, one the side door and its step; the server keeps the state. Names starting with `Room_` fall away earlier with distance. The burnt doors are part of the wreck. Right side door as on the Flecktarn trucks in the photos, also a way in for the medic.
+
+**Surfaces:** four sheets of 4096 pixels, 340 to 500 pixels per metre: Truck (with wheel), Cab, KrKw (box, doors, steps), Room (inside of the box). A new version of the family brings only its own sheets. The camouflage lies in the first UV set and is traced in metres (`camo_pattern.py`), five views, checked by drawing it over the straightened photos. Plain colours are swatches: `SWATCH` in the export and `WHAT` in `make_surfaces.py` must have the same order. Steel parts that are painted in the photos are in `STEEL_PAINTED`, painted parts without camouflage in `GREEN`.
+
+**Markings:** `markings.py` lays flat faces (`Mark_`) with exchangeable materials. `Andx_UnimogMarkingsComponent` on the truck serves truck, box and doors: emblem (crystal, cross, none), plate, tape over the plates, tactical sign. Editable in the World Editor; the server can change emblem and tape while playing (`SetEmblem`, `SetPlateTaped`). `tool mark "emblem 1"` tests it.
+
+**Lights:** `export_lights.py` makes what turns or glows from `unimog.blend`, without baking (`manifest_lights.json`): mirror and bulb of the blue lights, their lit dome and beam, lit ceiling lamps. `Andx_UnimogLampsComponent` holds the switches on the server; every computer with a picture spawns the glowing parts itself and turns them by the clock of the world. The domes are glass, the mirror inside is always there. Room light: white, blackout, off. The same script makes what glows on the dash and the convoy cross: dials, high beam, indicators and cross belong to the game's light manager, handbrake, battery and stop lamp to `Andx_UnimogWarningLampsComponent`. Blackout light (type SearchLight) lights only cross and dials.
+
+**Seating:** each side carries two stretchers or a bench for three (`Andx_UnimogSeatingComponent`, 4 lying to 6 seated), switched at the open rear or from the medic seat, only while the side is empty. The upper carrier turns on a bone (`KrKw_Carrier`), stretcher and bench are models that are shown or hidden (`KrKw_Lying`, `KrKw_Seats`). The component finds the places by their order in the prefab: stretchers by turns left and right, left bench, right bench. Places that are not there are not offered, not used by the loading station and closed to AI.
+
+**Ambulance:** `Andx_UnimogAmbulanceComponent` has the healing setting (full, stabilise, off) and lets doors open by themselves for whoever gets in, is loaded or leaves; they close after 4 s unless somebody opened them by hand. The healing station on the box asks it. Supplies: 100, starts empty like the game's M997. The game counts only stores in slots, never one on the vehicle itself, so `Unimog_supplies` is the game's supply box without a model.
+
+**Game Master, saves, Conflict:** settings for emblem, healing, seating, blue lights and tape; tape, emblem, healing, seating and lamps are saved; the KrKw stands in the depot catalogue of the Bundeswehr for 185 supplies like the M997. Pictures: `python model/game_pictures.py`.
+
+**Crew poses:** `tools/crew_anims.py` joins two sets of the game: driver and co-driver from the Ural, patients and medic from the M997. Wheel, pedals, gear knob and handbrake stand where the Ural driver's hands and feet go.
+
+The property `part` of an object (truck, wheel, krkw) decides which model it goes to; blue lights and horns belong to the ambulance.
+
+## Lessons
+- The game deletes a body in a slot together with its truck unless its handler has `m_bDeleteAfterParentDestroyed 0`.
+- Lenses on the truck need unlit materials of their own, only the shells before them use the glowing ones.
+- The HMMWV's hands steer in a plane 66 degrees from level, the Ural's 41. Measure the hands over the whole turn of the wheel, not only straight ahead, and fit the rim to the closed fingers.
+- In the photos of the dash the wheels are turned: straight ahead both spokes point down and the star stands upright.
+- Holes in the cab show only from inside: cast rays from the seats in all directions.
+- Stop the game before opening another world, or Workbench hangs. A new script class in a prefab needs a restart of Workbench.
+- Low beam hangs on the light type `Presence`, not on `Head`.
+- The game's animations for getting out of stretchers and medic seat end about a metre beside the seat, inside our box, not at the exit point. `Andx_UnimogGetOutAction` uses the teleport exit; the key for getting out runs the same action.
+- With `AnimDoorIndex 3` the soldier counts as seated but stays standing outside. The side door uses 2 like the rear.
+- Doors with `FakeDoor` need no open and close actions of the game, they would only show entries without effect.
+- Wires in the model need 9 mm, or they flicker from a few metres on.
+- After switching light in a dark room wait 5 s before a picture: the eye of the game adapts slowly.
+- Baking beside an open Workbench took 14 instead of 3 minutes: it holds the graphics memory.
+- Pictures taken right after spawning show the coarsest model. Wait, or take the first picture twice.
+- A light in the cab follows the main switch only with `IsPresenceLight 1`, the light type `Presence` alone does nothing.
+- A disc or shell that shows from behind but not from the front has its faces the wrong way round.
+- The truck tilting on the test server after some seconds is the sloping meadow: it settles as soon as its physics wake up.
+- A soldier whose way to the door is blocked is put into the seat without the door opening. Test doors on open ground.
+- A vehicle has one set of crew animations. We use the M997's (`M997_player.asi`): patients seat type 2 and 3, medic 4, driver and co-driver as in the HMMWV. Driver and co-driver come from the Ural since step 3, see Crew poses.
+- Patients lie with their heads to the medic: turned by 180 degrees, so seat types 2 and 3 change sides.
+- The rear door needs `FakeDoor 1`. Otherwise the game waits for an animated door and never lets a patient out, without an error message.
+- A wheel without a hit zone is invisible.
+- ACE has extra code for test builds: server and client both need `-scrDefine ENABLE_DIAG`, otherwise the client is refused (checksum).
+- Actions started by a script need the door set before they are checked.
+- Pictures of lamps: at dusk (20.2 to 20.3 on Arland), at night only the lamps show. The blue lights turn, so take several and keep the brightest.

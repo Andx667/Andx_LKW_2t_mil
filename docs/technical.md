@@ -1,0 +1,55 @@
+# Technical notes
+
+!!! info "You do not need this page to play, to run a game or to build a mission"
+
+    It is for people who want to change the mod or build on it, and for those who want to know how close it is to the real truck.
+
+Sizes, sources and test results are in the [plan](https://github.com/Andx667/Andx_Unimog/blob/main/model/PLAN.md).
+
+## Truck and box
+
+The truck (`Unimog_Base`) and the medical box are separate models. The box sits in the slot `Body` with its own baked textures, colliders and wreck. Another version of the Unimog needs only another body and one prefab. Seats and doors belong to the vehicle, not to the box.
+
+`tools/build_addon.py` writes materials, prefabs, animations and import settings. Resource IDs come from the file path and never change.
+
+## Components
+
+| Component | Task |
+| --- | --- |
+| `Andx_UnimogAmbulanceComponent` | Healing setting, doors that open by themselves |
+| `Andx_UnimogHealStationComponent` | The game's healing station, limited by that setting |
+| `Andx_UnimogSeatingComponent` | Stretchers or bench on each side |
+| `Andx_UnimogLoadStationComponent` | The game's station for loading casualties, uses only stretchers that are set up |
+| `Andx_UnimogLampsComponent` | Blue lights and room light |
+| `Andx_UnimogMarkingsComponent` | Emblem, number plate, tape and tactical sign |
+| `Andx_UnimogWarningLampsComponent` | Warning lamps on the dashboard |
+| `Andx_UnimogMirrorsComponent` | Live pictures in the mirrors |
+| `Andx_UnimogSignalsComponent` | Position of doors, steps and other moving parts |
+| `Andx_UnimogDoorComponent` | Cab doors |
+| `Andx_UnimogPartComponent` | Parts that disappear or burn out on a wreck |
+
+The game's own classes for patient seats, medic seat, loading and taking out are used unchanged or extended, never replaced. Other mods that build on them keep working.
+
+## Who decides
+
+The server decides on doors, seating, lamps, emblem, tape and healing setting. Each machine shows the movement by itself. The blue lights turn by the clock of the world, so all players see them in the same position.
+
+## Saved games
+
+Emblem, tape, healing setting, seating and lamps are stored with the vehicle.
+
+## Differences from the real truck
+
+- The blue lights turn about 110 times a minute, real ones about 170. The slower pace looks better in the game.
+- The upper stretcher disappears while the bench is up.
+- Engine and gearbox sounds come from the game's M923A1, which also has an inline six diesel.
+
+## Estimates
+
+No reliable public figures were available for these, so they may change:
+
+- Gear ratios, axle ratio, engine torque curve, springs and dampers
+- Camouflage on both roofs, and the inside of the cab roof
+- Depth and content of cupboards and shelves, size of the benches, place of the lamps in the box
+- Direction and field of view of the mirrors
+- Number and tactical sign are invented
