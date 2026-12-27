@@ -18,13 +18,21 @@ The medic sits at the front of the box and reaches **all four patients** from th
 
 ## Healing station
 
-While the ambulance stands, everyone within **5 m of the rear** can be healed there, as at the ambulances of the game. How far it goes is up to the Game Master or the mission:
+While the ambulance stands, people within **5 m of the rear** can be healed much further than elsewhere, as at the ambulances of the game:
+
+1. **Bandage** the wounded first. Nobody can be healed while bleeding.
+2. Take a **medical kit** in your hand.
+3. Look at the wounded person and heal them.
+
+How far it goes is up to the Game Master or the mission:
 
 | Setting | Effect |
 | --- | --- |
 | **Full** (default) | Heals completely |
-| **Stabilise** | Stops bleeding and brings people back on their feet. The rest is up to the medic |
-| **Off** | No healing station, only treatment by hand |
+| **Stabilise** | Heals up to half of the health. For the rest they need a field hospital or another medical station |
+| **Off** | No healing station. A medical kit alone heals up to a quarter, as everywhere |
+
+The station heals wounds, not lost **blood**: that takes a saline bag, or time. With ACE Medical other limits apply, see [With ACE](#with-ace).
 
 ## Take a casualty out
 
@@ -51,4 +59,6 @@ ACE itself switches CPR and airway care off in every vehicle. For these, take th
 
 !!! tip "Healing station and ACE"
 
-    On **Full**, the healing station skips most of what ACE Medical is about. Set it to **Stabilise** or **Off** if medics should have work to do.
+    The station closes wounds much faster than a kit, but it does not replace the medic: blood, cardiac arrest, airway and chest injuries still need the treatment of ACE.
+
+    By default ACE lets every medical kit heal **completely, but ten times slower**. So **Stabilise** and **Off** only slow healing down at first. To make them a real limit, also lower `m_fMedicalKitMaxHealScaled` in the ACE Medical settings of the server, for example to 0.25.

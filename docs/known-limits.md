@@ -5,12 +5,8 @@ So far the ambulance was tested in the Workbench and on a local server with one 
 ## Not tested
 
 - Several real players at the same time, and players with a slow connection
-- The setting **Stabilise** on players with real wounds
-- Getting onto the benches as a player on a server
-- Taping the number plates as a player
-- Warning lamps and blackout lights on a server
+- The healing station together with ACE Medical
 - Whether the brake lights stay dark during blackout
-- Saved games
 - A whole match of Conflict
 - Consoles (Xbox, PlayStation)
 - Damage by real weapons, shot-out wheels

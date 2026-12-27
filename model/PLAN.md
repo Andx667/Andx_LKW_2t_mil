@@ -169,11 +169,11 @@ Read in the ACE scripts installed on this computer on 2026-12-27, nothing tried 
 | Check vitals | allowed | works |
 | CPR, tilt head, clear airway, reposition | switched off as soon as medic or patient sits in a vehicle | small add-on, see below |
 | Take a patient out | ACE Carrying puts the patient straight on the shoulder | keep the game's action, works |
-| Healing limit for medical kits | applies only to kits you carry, not to vehicles | our station would heal fully and bypass ACE: limit it |
+| Healing limit for medical kits | applies only to kits you carry, not to vehicles. Default: no limit, 10 health per step | setting full, stabilise, off. The station heals only wounds; blood, heart, airway and chest stay with ACE |
 
 - **The Unimog itself does not depend on ACE.** Without ACE it works like the game's ambulances.
 - **Add-on `Andx_Unimog_ACE`**, needs ACE Medical: allows CPR and airway care from the medic seat on patients on the stretchers, only in our ambulance. Same idea as the mod [ACE Actions in any med vehicle](https://reforger.armaplatform.com/workshop/6972E8D9671A9C18), written by ourselves. ACE plays CPR on the ground beside the patient, so the medic needs a pose in the seat or a progress bar without movement.
-- **Healing station:** a setting for how far it heals, for Game Master and mission. Suggestion: full without ACE, and with the add-on only stabilise, like a carried kit.
+- **Healing station:** with the add-on perhaps only stabilise by default. That limits something only if the server also lowers ACE's own limit for kits.
 - The add-on depends on ACE Dev. The release version has other IDs and would need an add-on of its own.
 - We keep the game's seat classes and loading component without replacing them. Other litter mods (such as Phaseline - Medical, tested by its author with the M997) build on them.
 - Check the ACE licence before writing code against its classes. Copy nothing.
@@ -216,7 +216,7 @@ Each step ends with a test and pictures, then Andx decides.
 
 1. to 6. Done: trial, truck, cab inside, medical box, surfaces, functions. Suggested: leave out lockers that open (the storage opens at the rear), convoy flag together with the flatbed. Open: siren.
 7. **ACE add-on:** put off, comes later (Andx). The ambulance works without it.
-8. **Server test**, then an evening with several players: one drives, one treats, others get wounded.
+8. **An evening with several players:** one drives, one treats, others get wounded. Before that the healing station once with ACE.
 9. **1.0.0:** guide and Workshop texts are written. Left: GitHub repository with Pages (the texts already link to `Andx667/Andx_Unimog`), GitHub release, Workshop, then its link in README, guide (`index.md`, `getting-started.md`).
 10. **The other versions**, each as a release of its own, see The family.
 

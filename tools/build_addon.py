@@ -1096,7 +1096,7 @@ def setting(key, title, text, options=()):
 
 change("Configs/Editor/AttributeLists/Edit.conf", "CONFResourceClass", "SCR_EditorAttributeList {\n m_aAttributes {\n" + indent(nl.join([
     setting("Emblem", "Emblem", "Sign on the white discs of this Unimog.", ("Red Crystal", "Red Cross", "None")),
-    setting("Healing", "Healing at the rear", "Full heals like the game's ambulances. Stabilise stops bleeding and brings people back on their feet, the rest is up to the medic. Off leaves everything to the medic.", ("Full", "Stabilise", "Off")),
+    setting("Healing", "Healing at the rear", "Full heals like the game's ambulances. Stabilise heals only up to half, the rest is up to the medic. Off leaves everything to the medic.", ("Full", "Stabilise", "Off")),
     setting("Seating", "Seating", "Each side of the box carries two stretchers or a bench for three. A side with somebody on it does not change.", ("4 lying", "Bench left, 2 lying", "Bench right, 2 lying", "6 seated")),
     setting("Blue", "Blue lights", "Rotating blue lights on the roof."),
     setting("Tape", "Number plates taped", "Covers both number plates with olive tape."),

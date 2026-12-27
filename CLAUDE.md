@@ -79,4 +79,7 @@ The property `part` of an object (truck, wheel, krkw) decides which model it goe
 - A wheel without a hit zone is invisible.
 - ACE has extra code for test builds: server and client both need `-scrDefine ENABLE_DIAG`, otherwise the client is refused (checksum).
 - Actions started by a script need the door set before they are checked.
+- Healing: the game offers it only with a medical kit held in the hand and never while the wounded bleed. A kit alone reaches 0.25 health at the lowest priority, so a station limited to that would do nothing; ours stabilises to 0.5. The server adds 0.05 on purpose. No action of the game lets a station heal blood.
+- ACE Medical raises the limit of carried kits to 1 (`m_fMedicalKitMaxHealScaled`), 10 instead of 100 health per step, and leaves stations on vehicles alone.
+- Saved games need a real mission (header): a server started with only a world stores nothing.
 - Pictures of lamps: at dusk (20.2 to 20.3 on Arland), at night only the lamps show. The blue lights turn, so take several and keep the brightest.

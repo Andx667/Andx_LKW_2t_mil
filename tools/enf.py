@@ -30,7 +30,7 @@ def write(path, text):
     target = ROOT / path
     target.parent.mkdir(parents=True, exist_ok=True)
     text = text.rstrip() + "\n"
-    if not target.is_file() or target.read_text(encoding="utf-8") != text:
+    if not target.is_file() or target.read_text(encoding="utf-8").rstrip() != text.rstrip():
         target.write_text(text, encoding="utf-8", newline="\n")
         print("wrote", path)
     written.add(path)

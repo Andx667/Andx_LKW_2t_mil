@@ -14,7 +14,7 @@ class Andx_UnimogAmbulanceComponentClass : ScriptComponentClass
 //! Sits on the truck. The healing and loading stations on the medical box ask it.
 class Andx_UnimogAmbulanceComponent : ScriptComponent
 {
-	[Attribute(defvalue: "0", uiwidget: UIWidgets.ComboBox, desc: "Healing at the rear. Full: like the game's ambulances. Stabilise: stops bleeding and brings people back on their feet, no more. Off: only what the crew treats by hand", enumType: Andx_EUnimogHealing), RplProp()]
+	[Attribute(defvalue: "0", uiwidget: UIWidgets.ComboBox, desc: "Healing at the rear. Full: like the game's ambulances. Stabilise: health only up to half. Off: only what the crew treats by hand", enumType: Andx_EUnimogHealing), RplProp()]
 	protected Andx_EUnimogHealing m_eHealing;
 
 	[Attribute("", UIWidgets.Auto, "Signals of the rear doors and their ladder")]
@@ -213,10 +213,10 @@ class Andx_UnimogHealStationComponentClass : SCR_HealSupportStationComponentClas
 //! Everything but the limit is the game's own
 class Andx_UnimogHealStationComponent : SCR_HealSupportStationComponent
 {
-	[Attribute("0.25", UIWidgets.Slider, "Health up to which it heals when it only stabilises, the same as with the game's medical kit", "0.05 1 0.05")]
+	[Attribute("0.5", UIWidgets.Slider, "Health up to which it heals when it only stabilises. A medical kit alone reaches 0.25 anywhere, less than that has no effect", "0.05 1 0.05")]
 	protected float m_fStabiliseHealth;
 
-	[Attribute("0.75", UIWidgets.Slider, "The same for blood", "0.05 1 0.05")]
+	[Attribute("1", UIWidgets.Slider, "The same for blood. A medical kit alone reaches 1", "0.05 1 0.05")]
 	protected float m_fStabiliseBlood;
 
 	//------------------------------------------------------------------------------------------------
