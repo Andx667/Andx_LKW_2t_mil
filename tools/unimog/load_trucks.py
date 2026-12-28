@@ -82,7 +82,7 @@ body = lambda p: f'''RegisteringComponentSlotInfo Body {{
 KITS = {"Engineer_Kit": part("Engineer_Kit", "Unimog_Engineer_Kit_Wreck"), "Workshop_Kit": part("Workshop_Kit", "Unimog_Workshop_Kit_Wreck"), "Workshop_Wall": part("Workshop_Wall"), "Workshop_Door": part("Workshop_Door", more=kinematic("Workshop_Door")), "Workshop_Step": part("Workshop_Step")}
 BUDGETS = [("CAMPAIGN", "SCR_CampaignBuildingBudgetToEvaluateData"), *(("RANK_" + r, "SCR_CampaignBuildingRankBudgetToEvaluateData") for r in ("PRIVATE", "CORPORAL", "SERGEANT", "LIEUTENANT", "CAPTAIN", "MAJOR", "COLONEL", "GENERAL"))]
 PROVIDER = f'''  SCR_CampaignBuildingProviderComponent {I("provider")} {{
-   m_sProviderDisplayName "Unimog"
+   m_sProviderDisplayName "LKW 2t mil"
    m_bUserActionActivationOnly 1
    m_bAnyFactionCanUse 1
    m_fBuildingRadius 35
@@ -94,7 +94,7 @@ PROVIDER = f'''  SCR_CampaignBuildingProviderComponent {I("provider")} {{
    }}
   }}
 '''      # values of the game's engineers truck, but no headquarters (Andx)
-ENGINEERS = loaded("Unimog_Engineers", "Unimog 435 (engineers)", 7, "TRAIT_SUPPLYSTORAGE_LARGE", 190, 100000, 500,
+ENGINEERS = loaded("Unimog_Engineers", "LKW 2t mil (engineers)", 7, "TRAIT_SUPPLYSTORAGE_LARGE", 190, 100000, 500,
     cab("Cab_Rear_Two", "Cab_Roof") + [body(FLATBED_BODY)] + bed_slots(BED + ["Flatbed_Winch"], CLOTH_KEPT) + [fixed("Engineer_Kit", KITS["Engineer_Kit"]), f'''RegisteringComponentSlotInfo Supplies {{
  Prefab {ref(ENGINEER_LOCKER)}
 }}'''],
@@ -189,7 +189,7 @@ SHOP_BODY = prefab("Unimog_body_workshop", "VehParts", f'''GenericEntity : "{{B7
 }}''')      # repairing, salvaging, store and arsenal are those of the game's repair trucks; the last entity shows the Game Master how far it reaches
 TUBE = glow("Glow_Tube", "Tube", more=f"  Andx_UnimogPartComponent {I('tubepart')} {{\n  }}\n")
 SHOP_BEACONS = {k: [SHOP[k][0], SHOP[k][1], round(SHOP[k][2] + 0.032, 3)] for k in ("beacon_r", "beacon_l")}      # the glass begins 3.2 cm above the base
-WORKSHOP = loaded("Unimog_Maintenance", "Unimog 435 (maintenance)", 14, "TRAIT_REPAIRING TRAIT_ARSENAL TRAIT_SUPPLYSTORAGE_LARGE TRAIT_VEHICLE_REARMING", 125, 100000, 500,
+WORKSHOP = loaded("Unimog_Maintenance", "LKW 2t mil (maintenance)", 14, "TRAIT_REPAIRING TRAIT_ARSENAL TRAIT_SUPPLYSTORAGE_LARGE TRAIT_VEHICLE_REARMING", 125, 100000, 500,
     cab("Cab_Rear_Two", "Cab_Roof") + [body(SHOP_BODY)] + bed_slots(BED, CLOTH_KEPT) + [fixed(n, p) for n, p in ({n: KITS[n] for n in ("Workshop_Kit", "Workshop_Wall")} | RUNNING).items()] + [f'''EntitySlotInfo {n} {{
  {placed("Unimog_" + n)}
  Prefab {ref(KITS[n])}

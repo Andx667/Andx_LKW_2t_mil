@@ -6,11 +6,11 @@
 
     Version 1.0.0 is released on GitHub, the Workshop follows. These steps work once it is there.
 
-1. Open the **Workshop** in the main menu of Arma Reforger and search for **Andx Unimog**.
+1. Open the **Workshop** in the main menu of Arma Reforger and search for **Andx LKW 2t mil**.
 2. Download the mod. It needs the **Bundeswehr Mod** (about 4 GB), which the game downloads together with it.
 3. Enable the mod, or join a server that uses it.
 
-## Get a Unimog
+## Get a truck
 
 You do not have to do anything for it: the truck stands where the mission or the Game Master puts it. In **Conflict** you order it at a vehicle depot, if the Bundeswehr is a side in the scenario.
 
@@ -29,7 +29,7 @@ You do not have to do anything for it: the truck stands where the mission or the
 
 All functions work like doors: look at the part and use the action that appears.
 
-**On every Unimog**
+**On every truck**
 
 | Where | What you can do |
 | --- | --- |

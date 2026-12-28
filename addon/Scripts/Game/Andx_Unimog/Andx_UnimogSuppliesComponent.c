@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "Andx/Unimog", description: "The supplies on the bed burn with the truck")]
+[ComponentEditorProps(category: "Andx/LKW 2t mil", description: "The supplies on the bed burn with the truck")]
 class Andx_UnimogSuppliesComponentClass : ScriptComponentClass
 {
 }

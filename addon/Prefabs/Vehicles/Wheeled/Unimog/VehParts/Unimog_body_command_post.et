@@ -29,7 +29,7 @@ GenericEntity : "{059484D1484C4F3F}Prefabs/Vehicles/Core/Vehicle_Command_Base.et
    }
    coords 0 0 -6.72
    m_Info SCR_UIInfo "{5E3EA4953A7E903F}" {
-    Name "Unimog 435 (command post)"
+    Name "LKW 2t mil (command post)"
    }
   }
  }

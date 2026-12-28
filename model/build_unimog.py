@@ -187,11 +187,6 @@ for r in range(8):
     for a, b in ((-.868, -.030), (.030, .868)):
         P = fillet([(a, z - .013), (b, z - .013), (b, z + .013), (a, z + .013)], .012, 3); k = len(v); n = len(P); v += [(x, y, w) for y in (-.05, .1) for x, w in P]; f += [tuple(range(k, k + n)), tuple(range(k + n, k + 2 * n))] + [(k + i, k + (i + 1) % n, k + n + (i + 1) % n, k + n + i) for i in range(n)]
 cut(g, mesh('t', v, f, BLACK), 'DIFFERENCE'); lean(g); lean(boxes('Grille_Ribs', [((a, b), (.030, .040), (1.151 + r * .0432 + .016, 1.151 + r * .0432 + .024)) for r in range(8) for a, b in ((-.875, -.030), (.030, .875))], GREEN, .5))
-lean(tube('t', [(.140 * math.cos(a), .058, 1.318 + .140 * math.sin(a)) for a in (2 * math.pi * k / 40 for k in range(40))], .010, BLACK, True, 1)) if 0 else None
-yg = 2.455 + (1.50 - 1.318) * .1316 + .050; tube('Star_Ring', [(.140 * math.cos(a), yg - .1316 * .140 * math.sin(a), 1.318 + .140 * math.sin(a)) for a in (2 * math.pi * k / 40 for k in range(40))], .010, BLACK, True, 1)['size'] = .4
-v = [(0, .064, 1.318)]; f = []
-for k in range(6): a = math.pi / 2 + k * math.pi / 3; r = .024 if k % 2 else .134; v.append((r * math.cos(a), .046 if k % 2 == 0 else .050, 1.318 + r * math.sin(a)))
-v.append((0, .036, 1.318)); f = [(0, 1 + k, 1 + (k + 1) % 6) for k in range(6)] + [(7, 1 + (k + 1) % 6, 1 + k) for k in range(6)]; lean(mesh('Star', v, f, BLACK))['size'] = .4
 # air slots with the handle in the lip of the bonnet, on the truck's left [074]
 lip = lambda z: 2.455 - (z - 1.50) * .613
 for i, z in enumerate((1.545, 1.580, 1.615)):

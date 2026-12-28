@@ -2,7 +2,7 @@
 
 ![Command post, set up](images/command-post.jpg)
 
-The command post is a cabin on the bed of the Unimog. Once it is set up, your side can **spawn** there.
+The command post is a cabin on the bed of the truck. Once it is set up, your side can **spawn** there.
 
 ## Set up and pack up
 

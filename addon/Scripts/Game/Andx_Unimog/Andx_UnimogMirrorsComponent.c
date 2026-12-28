@@ -145,7 +145,7 @@ class Andx_UnimogMirror
 	}
 }
 
-[ComponentEditorProps(category: "Andx/Unimog", description: "Live pictures in the mirrors")]
+[ComponentEditorProps(category: "Andx/LKW 2t mil", description: "Live pictures in the mirrors")]
 class Andx_UnimogMirrorsComponentClass : ScriptComponentClass
 {
 }

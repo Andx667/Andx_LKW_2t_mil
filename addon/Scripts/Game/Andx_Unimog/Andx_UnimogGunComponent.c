@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "Andx/Unimog", description: "Moves cover, handle, bolt, barrel, belt and box of the MG3 and the gunner's hands")]
+[ComponentEditorProps(category: "Andx/LKW 2t mil", description: "Moves cover, handle, bolt, barrel, belt and box of the MG3 and the gunner's hands")]
 class Andx_UnimogGunComponentClass : ScriptComponentClass
 {
 }

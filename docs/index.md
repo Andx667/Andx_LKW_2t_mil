@@ -1,8 +1,8 @@
-# Andx' Unimog
+# Andx' LKW 2t mil
 
-![Unimog 435 ambulance on a meadow](images/hero.jpg)
+![LKW 2t mil ambulance on a meadow](images/hero.jpg)
 
-The Unimog 435 carried the Bundeswehr's soldiers, supplies and wounded for decades, on roads and far away from them. This mod brings it to **Arma Reforger** in **nine versions**: two ambulances, flatbeds for troops and supplies with or without an MG3, a command post, and trucks for engineers and maintenance.
+The LKW 2t mil carried the Bundeswehr's soldiers, supplies and wounded for decades, on roads and far away from them. This mod brings it to **Arma Reforger** in **nine versions**: two ambulances, flatbeds for troops and supplies with or without an MG3, a command post, and trucks for engineers and maintenance.
 
 [See the vehicles](vehicles.md){ .md-button .md-button--primary } [Getting started](getting-started.md){ .md-button }
 
@@ -11,7 +11,7 @@ The Unimog 435 carried the Bundeswehr's soldiers, supplies and wounded for decad
 | You want to | Read |
 | --- | --- |
 | Drive, treat, transport, build, repair, man the MG3 | [For players](getting-started.md) |
-| Place a Unimog in a running game and change it there | [For Game Masters](game-master.md) |
+| Place a truck in a running game and change it there | [For Game Masters](game-master.md) |
 | Build a mission in the Workbench | [For mission makers](mission-makers.md) |
 | Know what is missing or untested | [Known limits](known-limits.md) |
 

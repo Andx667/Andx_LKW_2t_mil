@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "Andx/Unimog", description: "Workshop on the bed: tailgate, door, ladder, lamp and generator")]
+[ComponentEditorProps(category: "Andx/LKW 2t mil", description: "Workshop on the bed: tailgate, door, ladder, lamp and generator")]
 class Andx_UnimogWorkshopComponentClass : Andx_UnimogStationComponentClass
 {
 }

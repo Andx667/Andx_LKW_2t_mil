@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "Andx/Unimog", description: "Hides an attached part once its vehicle is destroyed, or swaps it for a burnt one")]
+[ComponentEditorProps(category: "Andx/LKW 2t mil", description: "Hides an attached part once its vehicle is destroyed, or swaps it for a burnt one")]
 class Andx_UnimogPartComponentClass : ScriptComponentClass
 {
 }

@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "Andx/Unimog", description: "Base of everything that is set up at a standstill and packed up before driving")]
+[ComponentEditorProps(category: "Andx/LKW 2t mil", description: "Base of everything that is set up at a standstill and packed up before driving")]
 class Andx_UnimogStationComponentClass : ScriptComponentClass
 {
 }

@@ -206,7 +206,7 @@ GUN_CREW = """    m_aOccupantFillCompartmentTypes {
 
 def flatbed(troops, gun=False):
     """with the MG3 the gunner stands in the hatch above the seat of the co-driver, who is missing then"""
-    name = ("Unimog_Flatbed_Troops" if troops else "Unimog_Flatbed_Supplies") + "_MG3" * gun; more = ["supplies"] * (not troops) + ["MG3"] * gun; title = "Unimog 435" + (f" ({', '.join(more)})" if more else "")
+    name = ("Unimog_Flatbed_Troops" if troops else "Unimog_Flatbed_Supplies") + "_MG3" * gun; more = ["supplies"] * (not troops) + ["MG3"] * gun; title = "LKW 2t mil" + (f" ({', '.join(more)})" if more else "")
     seats = f'''   DoorInfoList {{
     CompartmentDoorInfo {I("doorgate")} {{
      AnimDoorIndex 2

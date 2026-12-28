@@ -2,11 +2,11 @@
 
 Everything here is done in the **Game Master** while the game is running. You do not need the Workbench.
 
-## Place a Unimog
+## Place a truck
 
 1. Open the entity browser.
 2. Filter for **vehicles** and for the faction **Bundeswehr**, or for **modded** content.
-3. Pick one of the nine [Unimogs](vehicles.md) and place it.
+3. Pick one of the nine [trucks](vehicles.md) and place it.
 
 !!! note "The search box does not find it"
 

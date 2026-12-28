@@ -59,7 +59,7 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
   }
   SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
    m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
-    Name "Unimog 435 (maintenance)"
+    Name "LKW 2t mil (maintenance)"
     Description "#AR-EditableEntity_SupportStationSystem_Repair_Description"
     Icon "{B2F6F389EB78D030}UI/Textures/Editor/EditableEntities/Vehicles/EditableEntity_Repair_Truck.edds"
     IconSetName ""

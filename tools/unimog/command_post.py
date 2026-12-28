@@ -36,7 +36,7 @@ POST_BODY = prefab("Unimog_body_command_post", "VehParts", f'''GenericEntity : "
    }}
    coords 0 0 {POST["rear"] - 4:.2f}
    m_Info SCR_UIInfo "{{5E3EA4953A7E903F}}" {{
-    Name "Unimog 435 (command post)"
+    Name "LKW 2t mil (command post)"
    }}
   }}
  }}
@@ -182,7 +182,7 @@ def command_post():
   }}
   SCR_EditableVehicleComponent "{{50DEB7C26B5EB312}}" {{
    m_UIInfo SCR_EditableVehicleUIInfo "{{5298E609432D192D}}" {{
-    Name "Unimog 435 (command post)"
+    Name "LKW 2t mil (command post)"
     Icon "{{69691B5E759C0362}}UI/Textures/Editor/EditableEntities/Vehicles/EditableEntity_Vehicle_Truck_Command.edds"
     IconSetName ""
     m_aAuthoredLabels + {{

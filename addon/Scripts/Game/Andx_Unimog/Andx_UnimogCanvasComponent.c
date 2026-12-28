@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "Andx/Unimog", description: "Canvas of the flatbed: put up and taken down, sides and rear flap rolled up or down, olive or camouflaged cloth")]
+[ComponentEditorProps(category: "Andx/LKW 2t mil", description: "Canvas of the flatbed: put up and taken down, sides and rear flap rolled up or down, olive or camouflaged cloth")]
 class Andx_UnimogCanvasComponentClass : ScriptComponentClass
 {
 }

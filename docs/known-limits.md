@@ -1,6 +1,6 @@
 # Known limits
 
-So far the Unimogs were tested in the Workbench and on a local server with one connected player. This list will change with every version.
+So far the trucks were tested in the Workbench and on a local server with one connected player. This list will change with every version.
 
 ## Not tested
 

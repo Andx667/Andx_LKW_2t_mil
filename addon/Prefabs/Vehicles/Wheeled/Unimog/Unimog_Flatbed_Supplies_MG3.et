@@ -10,7 +10,7 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
   }
   SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
    m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
-    Name "Unimog 435 (supplies, MG3)"
+    Name "LKW 2t mil (supplies, MG3)"
     m_aAuthoredLabels + {
      TRAIT_SUPPLYSTORAGE_LARGE TRAIT_ARMED
     }

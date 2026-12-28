@@ -72,7 +72,7 @@ def fixed(n, p):
 
 def ambulance(bat):
     """KrKw: four patients, one medic. BAT: only the left side carries patients, two seats for treating, more supplies, generator and air conditioner"""
-    name, title = ("Unimog_BAT", "Unimog 435 BAT") if bat else ("Unimog_KrKw", "Unimog 435 KrKw")
+    name, title = ("Unimog_BAT", "LKW 2t mil BAT") if bat else ("Unimog_KrKw", "LKW 2t mil KrKw")
     beds, seats = ([b for b in list_ if "_l_" in b[0] or not bat] for list_ in (BEDS, SEATS))
     sides = (("l", -0.7), ("r", 0.7))[:1 if bat else 2]
     medics = [("Doctor", "doctor", SIZE["bat_seats"]["doctor"]), ("Medic", "medic", SIZE["bat_seats"]["medic"])] if bat else [("Doctor", "doctor", 0)]

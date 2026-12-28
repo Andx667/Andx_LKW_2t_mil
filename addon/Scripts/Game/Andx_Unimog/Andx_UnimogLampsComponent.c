@@ -24,7 +24,7 @@ class Andx_UnimogBeacon
 	LightEntity m_Light;
 }
 
-[ComponentEditorProps(category: "Andx/Unimog", description: "Rotating lights on the roof and the lamps in the medical box")]
+[ComponentEditorProps(category: "Andx/LKW 2t mil", description: "Rotating lights on the roof and the lamps in the medical box")]
 class Andx_UnimogLampsComponentClass : ScriptComponentClass
 {
 }

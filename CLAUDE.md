@@ -1,6 +1,6 @@
-# Andx' Unimog (Andx_Unimog)
+# Andx' LKW 2t mil (Andx_Unimog)
 
-Arma Reforger mod: the Bundeswehr's Unimog 435 in six versions (KrKw, BAT, flatbed, command post, engineers, maintenance; nine vehicles), made by scripts like the Fennek and the KAT1. Own project of Andx.
+Arma Reforger mod: the Bundeswehr's LKW 2t mil in six versions (KrKw, BAT, flatbed, command post, engineers, maintenance; nine vehicles), made by scripts like the Fennek and the KAT1. Own project of Andx.
 
 - **Prefix** `Andx_Unimog`, also the seed for resource IDs. Never change either after the first release
 - **Hard dependency**: Bundeswehr Mod (`59673B087BFF710C`). Refer to its files, never copy them
@@ -81,7 +81,7 @@ The property `part` of an object (truck, wheel, krkw) decides which model it goe
 - Saved games: read the values in the order in which they were written. A skipped one makes all later ones fail without an error.
 - Lenses on the truck need unlit materials of their own, only the shells before them use the glowing ones.
 - The HMMWV's hands steer in a plane 66 degrees from level, the Ural's 41. Measure the hands over the whole turn of the wheel, not only straight ahead, and fit the rim to the closed fingers.
-- In the photos of the dash the wheels are turned: straight ahead both spokes point down and the star stands upright.
+- In the photos of the dash the wheels are turned: straight ahead both spokes point down.
 - Holes in the cab show only from inside: cast rays from the seats in all directions.
 - Stop the game before opening another world, or Workbench hangs. A new script class in a prefab needs a restart of Workbench.
 - Low beam hangs on the light type `Presence`, not on `Head`.

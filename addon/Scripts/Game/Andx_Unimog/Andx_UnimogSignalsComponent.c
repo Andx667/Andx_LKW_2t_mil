@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "Andx/Unimog", description: "Holds the position of flaps, mirrors and other moving parts on the server and shows it to all players")]
+[ComponentEditorProps(category: "Andx/LKW 2t mil", description: "Holds the position of flaps, mirrors and other moving parts on the server and shows it to all players")]
 class Andx_UnimogSignalsComponentClass : ScriptComponentClass
 {
 }
