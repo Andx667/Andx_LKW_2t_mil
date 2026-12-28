@@ -196,6 +196,8 @@ def gun():
     guide("mg3", "2.4 3.6 3.7 0.35 2.95 1.15 27", "10")
     truck(TROOPS_MG3); soldier("crewman"); first_person(9)
     save(grab("mg3-gunner"), DOCS / "mg3-gunner.jpg", 1400, 875, 0.8)
+    t("cam", "-0.75 3.65 1.75 0.33 3.08 1.15 34", 2); t("input", "TurretReload 1 0.3", 3.9)      # the only way to a reload that takes its time is the key of a player
+    save(grab("mg3-reload"), DOCS / "mg3-reload.jpg", 1400, 875)
     t("gm", "Unimog", 3)
 
 

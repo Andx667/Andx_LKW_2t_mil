@@ -1,6 +1,6 @@
 """Gives every part its own place on a sheet (second UV set) and bakes edges, recesses and rounded normals. After the KAT1's script of the same name.
 Sheets: Truck (truck and wheel), Cab (its inside), KrKw (medical box, doors, steps), Room (inside of the box), Bed (flatbed) Seats (on the flatbed), Gun (MG3 with its ring), Bat (what only the BAT has), Gear (generator), Fm1 (cabin of the command post) and Post (its inside), Engineer and Workshop (loads of those two). Painted parts keep the camouflage in the first UV set, plain-colour parts take their colour from the sheet.
-Run after export_unimog.py: blender -b export/rest_export.blend -P bake_surface.py -- rest   -> export/surf_*.png, the .fbx files again, metres per sheet in manifest.json. -- flatbed, bat, gear, fm1, kits or rest: only the models of this group, they share no sheet, so two or three can run side by side. Close Workbench first, it takes the graphics memory"""
+Run after export_unimog.py: blender -b export/rest_export.blend -P bake_surface.py -- rest   -> export/surf_*.png, the .fbx files again, metres per sheet in manifest.json. -- gun, flatbed, bat, gear, fm1, kits or rest: only the models of this group, they share no sheet, so two or three can run side by side. Close Workbench first, it takes the graphics memory"""
 import bpy, bmesh, json, math, os, re, subprocess, sys, time
 import numpy as np
 from mathutils import Matrix, Vector

@@ -1,4 +1,8 @@
 """MG3 on the ring over the hatch. Part of tools/build_addon.py"""
+import ast
+import re
+
+from enf import REPO
 from unimog.ambulances import *      # with everything that the parts before it define
 
 # ---------------------------------------------------------------- MG3 on the ring over the hatch. The ring turns with the gunner like the one of the game's HMMWV, the gunner's pose is that of the PKM on the UAZ-469: both only referenced. Taken over from the KAT1
@@ -22,13 +26,24 @@ GUNNER_DOOR = f'''CompartmentDoorInfo {I("gunnerdoor")} {{
 BELT = '"{96DD0591AFDCC579}Prefabs/Weapons/Magazines/Magazine_M240_Coax/Box_762x51_M240_coax_200rnd_4Ball_1Tracer.et"'
 
 
-def hand(side, offset, angles):
-    """where a hand holds the gun, measured on the UAZ-469 and moved to the grip and stock of the MG3"""
+# the belt's path as the model has it, seen from the post of the gun
+_gun = (REPO / "model" / "roof_gun.py").read_text(encoding="utf-8"); _bones = MAN["Unimog_MG3"]["bones"]; _belt = _bones["w_belt_00"]
+_path = ast.literal_eval(re.search(r"BELT_PATH = (\[.*?\])", _gun)[1]); ROUND_PITCH = float(re.search(r"PITCH_ROUND, ROUNDS = ([.\d]+)", _gun)[1])
+BELT_PATH = " ".join(f"{round(x + _bones['w_cover'][0], 4)} {round(z + _bones['w_barrel'][2], 4)} {_belt[1]}" for x, z in _path)
+TILT = " ".join(str(_bones["w_turret_vertical"][i]) for i in (0, 2, 1))
+
+
+# degrees by which one shot can turn the gun: left and right, up and down. The game's mounted M60 has 0.032 0.07, its M2 0.103 0.18; the coaxial gun this one is made from has none.
+# Same cartridge as the M60, but 1200 rounds a minute on a light arm. The bias lets the muzzle climb
+KICK, KICK_BIAS = "0.1 0.22 0", "0 0.17 0"
+
+
+def hand(side, angles):
+    """the hands follow bones of the gun (HINGES in model/roof_gun.py): at grip and stock while aiming, Andx_UnimogGunComponent moves them for the reload. Angles measured on the UAZ-469"""
     return f'''AnimationIKTargetInfo {I("ik" + side)} {{
  BindingName "{side}HandIKTarget"
  PositionInfo PointInfo {I("ikpos" + side)} {{
-  PivotID "w_turret_vertical"
-  Offset {offset}
+  PivotID "w_hand_{side.lower()}"
   Angles {angles}
  }}
 }}'''
@@ -38,6 +53,11 @@ MG3 = prefab("Unimog_MG3", "Weapons", f'''GenericEntity : "{{D557477145C304EC}}P
  ID "@ID@"
  components {{
   Andx_UnimogPartComponent {I("part")} {{
+  }}
+  Andx_UnimogGunComponent {I("gunparts")} {{
+   m_sBeltPath "{BELT_PATH}"
+   m_fRoundPitch {ROUND_PITCH}
+   m_vTiltAxis {TILT}
   }}
   MeshObject "{{CFBAA4B701F95D69}}" {{
    Object {ref(XOB["Unimog_MG3"])}
@@ -60,8 +80,8 @@ MG3 = prefab("Unimog_MG3", "Weapons", f'''GenericEntity : "{{D557477145C304EC}}P
    components {{
     SightsComponent {I("gunsights")} {{
      SightsPosition PointInfo {I("gunsightspos")} {{
-      PivotID "w_turret_vertical"
-      Offset 0 0.1405 -0.37
+      PivotID "w_gun"
+      Offset 0 0.1537 -0.0985
      }}
     }}
    }}
@@ -70,8 +90,8 @@ MG3 = prefab("Unimog_MG3", "Weapons", f'''GenericEntity : "{{D557477145C304EC}}P
    }}
    AimingSpeedControls 0.1 0.1
    ikTargets {{
-{indent(hand("L", "-0.066 -0.004 -0.464", "18.49 -94.04 11.36"), 4)}
-{indent(hand("R", "0.028 -0.033 -0.403", "-6.11 -90.64 -91.65"), 4)}
+{indent(hand("L", "18.49 -94.04 11.36"), 4)}
+{indent(hand("R", "-6.11 -90.64 -91.65"), 4)}
    }}
    TurretSpeed 100 120
    TurretAcceleration 343.77 343.77
@@ -92,7 +112,6 @@ MG3 = prefab("Unimog_MG3", "Weapons", f'''GenericEntity : "{{D557477145C304EC}}P
       CaseEjectingEffectComponent "{{5122AAD190FCA21D}}" {{
        EffectPosition EntitySlotInfo "{{513A938439231378}}" {{
         PivotID "mount_bore"
-        Offset 0.05 0 0
        }}
       }}
       SCR_MuzzleEffectComponent "{{C9B3271BB22CDB68}}" {{
@@ -114,6 +133,12 @@ MG3 = prefab("Unimog_MG3", "Weapons", f'''GenericEntity : "{{D557477145C304EC}}P
      FireModes {{
       BaseFireMode "{{B80A64F4A8EF8333}}" {{
        RoundsPerMinute 1200
+      }}
+     }}
+     WeaponAimModifiers {{
+      SCR_RecoilForceAimModifier {I("gunkick")} : "{{B6B1CBED54821D6D}}Prefabs/Weapons/Core/Configs/AimModifiers/RecoilForceAimModifier_MountedM60.conf" {{
+       m_vRotationOffset {KICK}
+       m_vDirectionBias {KICK_BIAS}
       }}
      }}
      MagazinePosition InventoryStorageSlot "{{B80A64F4C834E9CB}}" {{

@@ -22,6 +22,7 @@ The truck (`Unimog_Base`) and its body, the medical box, the flatbed or the cabi
 | `Andx_UnimogLoadStationComponent` | The game's station for loading casualties, uses only stretchers that are set up |
 | `Andx_UnimogCanvasComponent` | Canvas with sides and flap |
 | `Andx_UnimogFlagComponent` | Convoy flag |
+| `Andx_UnimogGunComponent` | Moving parts, belt and reload of the MG3 with the gunner's hands |
 | `Andx_UnimogSuppliesComponent` | Burns the supplies on the bed with the truck |
 | `Andx_UnimogStationComponent` | Base for what is set up while the truck stands: lamps, generator, packing up |
 | `Andx_UnimogCommandPostComponent` | Command post: supports, ladder, door, masts, spawn point |
@@ -49,6 +50,7 @@ Emblem, tape, healing setting, seating, lamps, canvas, flag, command post and wo
 - The blue lights turn about 110 times a minute, real ones about 170. The slower pace looks better in the game.
 - The upper stretcher disappears while the bench is up.
 - The winch has no function. No photo shows it without its cover, so what is below is a guess.
+- The gunner of the MG3 cocks the gun, opens the cover and swaps box and belt in 10 seconds, the time the game gives a reload.
 - The MG3 versions carry five belts of 200 rounds, the real truck 500 rounds in two boxes.
 - Engine and gearbox sounds come from the game's M923A1, which also has an inline six diesel.
 

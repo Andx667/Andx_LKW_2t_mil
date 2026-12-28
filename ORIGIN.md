@@ -2,7 +2,7 @@
 
 ## The model
 
-**The 3D model was made from scratch by an AI**, Claude by Anthropic, working from an extensive collection of reference images of the real truck. The AI wrote Python scripts that build the truck, the bodies, their equipment and the textures in Blender. No existing 3D model was used or converted. People set the requirements and reviewed the results.
+**The 3D model was made from scratch by an AI**, Claude by Anthropic, working from an extensive collection of reference images of the real truck. The AI wrote Python scripts that build the truck, the bodies, their equipment and the textures in Blender. The only exception is the MG3: it is based on [Mg3 Machine Gun](https://sketchfab.com/3d-models/mg3-machine-gun-50075494a92b4400a18a5217dae822d2) by kingstonlee96 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), which the AI took apart, fitted with joints and textured. No other existing 3D model was used or converted. People set the requirements and reviewed the results.
 
 The Blender scripts are in [`model`](model/PLAN.md). The reference images are not part of this repository; [`model/refs`](model/refs/SOURCES.md) lists them with their sources.
 

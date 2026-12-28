@@ -3,6 +3,11 @@ GenericEntity : "{D557477145C304EC}Prefabs/Weapons/MachineGuns/M240/MG_M240_coax
  components {
   Andx_UnimogPartComponent "{08E5698ECAFA0B4D}" {
   }
+  Andx_UnimogGunComponent "{31AF272AE709559B}" {
+   m_sBeltPath "0.008 0.1075 0.076 -0.036 0.1075 0.076 -0.0505 0.1065 0.076 -0.066 0.1055 0.076 -0.082 0.1035 0.076 -0.0965 0.0975 0.076 -0.11 0.0895 0.076 -0.1225 0.0815 0.076 -0.135 0.0755 0.076 -0.1485 0.0705 0.076 -0.1625 0.0665 0.076 -0.1765 0.0645 0.076 -0.191 0.0635 0.076 -0.205 0.0635 0.076 -0.2195 0.0638 0.076 -0.2345 0.064 0.076 -0.242 0.052 0.076 -0.242 -0.015 0.076"
+   m_fRoundPitch 0.0145
+   m_vTiltAxis -0.008 0.0 -0.1955
+  }
   MeshObject "{CFBAA4B701F95D69}" {
    Object "{4F8CF070D89F06A3}Assets/Vehicles/Wheeled/Unimog/Unimog_MG3.xob"
   }
@@ -24,8 +29,8 @@ GenericEntity : "{D557477145C304EC}Prefabs/Weapons/MachineGuns/M240/MG_M240_coax
    components {
     SightsComponent "{2BC61C5E217E2784}" {
      SightsPosition PointInfo "{F4E9E59DEA291F3A}" {
-      PivotID "w_turret_vertical"
-      Offset 0 0.1405 -0.37
+      PivotID "w_gun"
+      Offset 0 0.1537 -0.0985
      }
     }
    }
@@ -37,16 +42,14 @@ GenericEntity : "{D557477145C304EC}Prefabs/Weapons/MachineGuns/M240/MG_M240_coax
     AnimationIKTargetInfo "{465EA7F0BEBC08E7}" {
      BindingName "LHandIKTarget"
      PositionInfo PointInfo "{FDDE9A7CE38653BB}" {
-      PivotID "w_turret_vertical"
-      Offset -0.066 -0.004 -0.464
+      PivotID "w_hand_l"
       Angles 18.49 -94.04 11.36
      }
     }
     AnimationIKTargetInfo "{E79220B375FBE2F5}" {
      BindingName "RHandIKTarget"
      PositionInfo PointInfo "{1BE6B9E1F5852036}" {
-      PivotID "w_turret_vertical"
-      Offset 0.028 -0.033 -0.403
+      PivotID "w_hand_r"
       Angles -6.11 -90.64 -91.65
      }
     }
@@ -70,7 +73,6 @@ GenericEntity : "{D557477145C304EC}Prefabs/Weapons/MachineGuns/M240/MG_M240_coax
       CaseEjectingEffectComponent "{5122AAD190FCA21D}" {
        EffectPosition EntitySlotInfo "{513A938439231378}" {
         PivotID "mount_bore"
-        Offset 0.05 0 0
        }
       }
       SCR_MuzzleEffectComponent "{C9B3271BB22CDB68}" {
@@ -92,6 +94,12 @@ GenericEntity : "{D557477145C304EC}Prefabs/Weapons/MachineGuns/M240/MG_M240_coax
      FireModes {
       BaseFireMode "{B80A64F4A8EF8333}" {
        RoundsPerMinute 1200
+      }
+     }
+     WeaponAimModifiers {
+      SCR_RecoilForceAimModifier "{99F0D8642F475720}" : "{B6B1CBED54821D6D}Prefabs/Weapons/Core/Configs/AimModifiers/RecoilForceAimModifier_MountedM60.conf" {
+       m_vRotationOffset 0.1 0.22 0
+       m_vDirectionBias 0 0.17 0
       }
      }
      MagazinePosition InventoryStorageSlot "{B80A64F4C834E9CB}" {
