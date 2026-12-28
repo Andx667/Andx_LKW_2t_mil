@@ -1,6 +1,7 @@
 1.1.0
 - The mod is now called Andx' LKW 2t mil, and the trucks are listed as LKW 2t mil in the game
 - No maker's marks any more: plain grille, plain steering wheel, type plate with the military designation only
+- Guide cross at the rear corrected: shield-shaped plate in the middle below the coupling instead of a round one beside it
 - New MG3 on the flatbeds, based on the model by kingstonlee96: the belt runs through the gun, bolt, cover and cocking handle move, and the gunner reloads step by step. Noticeably more recoil.
 
 1.0.0

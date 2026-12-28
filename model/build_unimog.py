@@ -249,20 +249,19 @@ for o in [o for o in col.objects if o.name not in old]:
 boxes('Spare_Carrier', [((-1.02, -.38), (y, y + .05), (.655, .675)) for y in (.02, .40)] + [((-1.06, -1.01), (y, y + .05), (.655, .80)) for y in (.02, .40)], DARK)
 # ---- rear: cross member, coupling, lamps, plate [066, 404]
 box('Rear_Cross', (-.62, .62), (-2.845, -2.80), (.74, .98), DARK, .008); prism('Hitch_Plate', fillet([(-.12, .77), (-.17, .85), (-.12, .96), (.12, .96), (.17, .85), (.12, .77)], .03), 'y', -2.885, -2.845, GREEN, .005)
-lathe('Hitch_Shaft', [(.045, -2.98), (.055, -2.97), (.055, -2.88)], (0, 0, .865), DARK, 20, 'y'); prism('Hitch_Jaw', fillet([(-2.95, .81), (-3.06, .795), (-3.06, .825), (-2.98, .845), (-2.98, .885), (-3.06, .905), (-3.06, .935), (-2.95, .92)], .008), 'x', -.055, .055, DARK, .006); lathe('Hitch_Pin', [(.018, .775), (.018, .97), (.028, .972), (.028, .985)], (0, -3.030, 0), DARK, 14, 'z')
+lathe('Hitch_Shaft', [(.045, -2.98), (.055, -2.97), (.055, -2.88)], (0, 0, .865), DARK, 20, 'y'); prism('Hitch_Jaw', fillet([(-2.95, .81), (-3.06, .795), (-3.06, .825), (-2.98, .845), (-2.98, .885), (-3.06, .905), (-3.06, .935), (-2.95, .92)], .008), 'x', -.055, .055, DARK, .006); lathe('Hitch_Pin', [(.018, .800), (.018, .97), (.028, .972), (.028, .985)], (0, -3.030, 0), DARK, 14, 'z')
 for s, n in ((-1, 'L'), (1, 'R')):
     box(f'Rear_Arm_{n}', (s * .60, s * .90), (-2.80, -2.77), (.975, 1.065), DARK, .004); box(f'Rear_Lamp_Case_{n}', (s * .640, s * .885), (-2.845, -2.795), (.970, 1.070), BLACK, .008)
     for nm, a, b, m in (('Rear_Indicator', .800, .878, ORANGE), ('Rear_Brake', .722, .797, RED), ('Rear_Tail', .648, .719, RED)): box(f'{nm}_{n}', (s * a, s * b), (-2.862, -2.843), (.978, 1.062), m, .006)
     lathe(f'Reflector_{n}', [(.040, 0), (.040, -.010), (.034, -.012), (.001, -.012)], (s * .84, -2.80, .74), RED, 24, 'y'); box(f'Reflector_Arm_{n}', (s * .60, s * .87), (-2.80, -2.785), (.72, .78), DARK, .003)
     prism(f'Shackle_{n}', fillet([(-2.845, .905), (-2.92, .90), (-2.94, .87), (-2.92, .84), (-2.845, .835)], .02), 'x', s * .355, s * .405, DARK, .005); lathe(f'Shackle_Ring_{n}', [(.018, s * .35), (.018, s * .41)], (0, -2.905, .87), BLACK, 12)
 box('Reverse_Lamp', (.33, .45), (-2.875, -2.845), (.885, .955), LAMP, .006); box('Rear_Plate_Holder', (-.945, -.42), (-2.868, -2.858), (.780, .905), DARK, .002); boxes('Rear_Plate_Stays', [((x, x + .03), (-2.860, -2.780), (.86, .90)) for x in (-.82, -.60)], DARK, .1)
-# lamp panels with their sockets and the convoy cross below the coupling, tan on black [162, 042]
+# lamp panels with their sockets [162, 042], guide cross below the coupling
 for s, n in ((-1, 'L'), (1, 'R')):
     prism(f'Rear_Panel_{n}', fillet([(s * a, b) for a, b in ((.875, .90), (.505, .90), (.505, 1.02), (.545, 1.075), (.835, 1.075), (.875, 1.03))], .012), 'y', -2.806, -2.798, GREEN, .002)
     for i, x in enumerate((.828, .548)): prism(f'Rear_Socket_Flange_{n}{i}', fillet([(s * x - .043, .928), (s * x, .960), (s * x + .043, .928), (s * x, .896)], .014), 'y', -2.812, -2.805, GREEN); lathe(f'Rear_Socket_{n}{i}', [(.026, 0), (.026, -.034), (.029, -.036), (.029, -.046), (.022, -.050), (.001, -.050)], (s * x, -2.810, .928), DARK, 24, 'y')
     lathe(f'Rear_Button_{n}', [(.026, 0), (.024, -.020), (.010, -.021), (.009, -.024), (.001, -.024)], (s * .562, -2.805, 1.016), BLACK, 20, 'y')
-C_ = (-.060, -2.915, .755); lathe('Convoy_Disc', [(.105, 0), (.105, -.006), (.001, -.006)], C_, BLACK, 40, 'y'); boxes('Convoy_Cross', [((C_[0] - .1, C_[0] + .1), (C_[1] - .0075, C_[1] - .005), (C_[2] - .021, C_[2] + .021)), ((C_[0] - .021, C_[0] + .021), (C_[1] - .0075, C_[1] - .005), (C_[2] - .1, C_[2] + .1))], mat('Convoy_Tan', (.42, .32, .17), .7), .5); box('Convoy_Arm', (C_[0] - .015, C_[0] + .015), (C_[1], -2.80), (C_[2] - .01, C_[2] + .02), DARK, .003)
-for k in range(4): a = math.pi * (.25 + k / 2); tube(f'Convoy_Claw_{k}', [(C_[0], C_[1] - .014, C_[2]), (C_[0] + .055 * math.cos(a), C_[1] - .016, C_[2] + .055 * math.sin(a)), (C_[0] + .062 * math.cos(a), C_[1] - .006, C_[2] + .062 * math.sin(a))], .006, DARK, res=1)
+exec(compile(open(os.path.join(HERE, 'guide_cross.py'), encoding='utf8').read(), 'guide_cross.py', 'exec'))
 # air couplings
 for i, (x, m) in enumerate(((-.30, RED), (-.24, ORANGE))): lathe(f'Air_Coupling_{i}', [(.026, 0), (.026, -.035), (.018, -.045)], (x, -2.845, .925), m, 14, 'y')['size'] = .08
 box('Front_Plate', (.243, .763), (0, .003), (1.517, 1.627), WHITE, 0)
