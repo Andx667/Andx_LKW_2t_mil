@@ -63,12 +63,11 @@ def radio():
     for i in range(14): x = 60 + i * 72; p.r(x, 20, x + 68, 610, (206, 204, 196), (120, 118, 110), 3); p.c(x + 34, 150, 9, (80, 78, 70)); p.t(x + 34, 60, f'{i + 1:02d}', 22, K); p.r(x + 16, 520, x + 52, 600, (232, 230, 220), (150, 146, 136), 3); p.l(x + 34, 535, x + 34, 585, c=(214, 110, 40), w=8); p.led(x + 34, 230, GN, i % 5 != 3, 7)
     p.r(1080, 20, 1500, 610, (198, 198, 192), (120, 118, 110), 4); [p.led(1400, 100 + i * 50, (RD, YL, GN)[i], i == 2) for i in range(3)]; p.t(1240, 100, 'STROMVERSORGUNG', 28, K); p.t(1240, 560, '48 V / 60 V', 30, K)
     # screen, keyboard, sets on the desk
-    p = At('screen', (8, 16, 12)); g.rectangle((p.x, p.y, p.x + p.w, p.y + p.h), fill=(0, 2, 1)); rows = ['FERNMELDEZENTRALE  VERMITTLUNG 3', '', 'RIVO   PEGEL  BER    BETRIEB', ' 1     -52    10-8   DUPLEX', ' 2     -57    10-7   DUPLEX', ' 3     ---    ---    RESERVE', '', 'NETZ 1  FREI    NETZ 2  BELEGT', 'EINGANG  04     AUSGANG 02', '', '> _']
-    for i, t in enumerate(rows): p.lit(50, 60 + i * 64, t, 46, (40, 190, 90))
-    p = At('keys', (176, 170, 150))
+    p = At('screen', (7, 10, 14)); g.rectangle((p.x, p.y, p.x + p.w, p.y + p.h), fill=(0, 0, 1)); p.lit(500, 340, 'LOST', 120, (10, 22, 32), 'mm'); p.lit(500, 440, 'BEREIT', 40, (6, 14, 20), 'mm')      # waits for its user, dim
+    p = At('keys', (22, 23, 24))
     for j in range(5):
-        for i in range(14): p.r(24 + i * 68, 20 + j * 66, 84 + i * 68, 78 + j * 66, (214, 208, 188) if 0 < i < 12 else (150, 146, 132), (96, 92, 80), 3, 8); j < 4 and 0 < i < 11 and p.t(48 + i * 68, 42 + j * 66, ('1234567890', 'QWERTZUIOP', 'ASDFGHJKL\u00d6', 'YXCVBNM,.-')[j][i - 1], 26, K)
-    p.r(228, 284, 696, 342, (214, 208, 188), (96, 92, 80), 3, 8)
+        for i in range(14): p.r(24 + i * 68, 20 + j * 66, 84 + i * 68, 78 + j * 66, (38, 39, 41) if 0 < i < 12 else (30, 31, 33), (12, 12, 13), 3, 8); j < 4 and 0 < i < 11 and p.t(48 + i * 68, 42 + j * 66, ('1234567890', 'QWERTZUIOP', 'ASDFGHJKL\u00d6', 'YXCVBNM,.-')[j][i - 1], 26, (190, 190, 185))
+    p.r(228, 284, 696, 342, (38, 39, 41), (12, 12, 13), 3, 8)
     p = At('set1', OL); p.r(6, 6, 994, 474, None, (48, 53, 40), 8, 12); p.screw((34, 34), (966, 34), (34, 446), (966, 446)); p.r(280, 50, 720, 180, (6, 24, 20), K, 8); p.lit(310, 115, '47.250 MHz', 68, (70, 255, 150)); p.around('set1', 4)
     for j in range(3):
         for i in range(5): p.r(290 + i * 86, 220 + j * 74, 366 + i * 86, 284 + j * 74, (214, 206, 180), K, 4, 8); p.t(328 + i * 86, 252 + j * 74, ('123AF', '456BR', '7890#')[j][i], 38, K)

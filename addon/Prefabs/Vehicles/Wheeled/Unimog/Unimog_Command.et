@@ -19,6 +19,19 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
    m_vLampRear 0 2.895 -1.77
    m_vGenerator -0.07 1.1 2.6
   }
+  BWAR_BMSComponent "{3717D890AC5847FD}" {
+   m_aUserCompartments {
+    "Operator_1" "Operator_2"
+   }
+   m_OwnSymbol SCR_MilitarySymbol "{C368B0FA506775B8}" {
+    m_Identity BLUFOR
+    m_Dimension LAND
+    m_Icons 65536
+   }
+   m_aBootCredits {
+    "Loading map data" "Checking position" "Starting data link"
+   }
+  }
   BaseRadioComponent "{51EAE034CD7B7A2C}" {
    "Turned on" 1
    Transceivers {
@@ -338,6 +351,11 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
      MergePhysics 1
      Prefab "{32904AAE3C982171}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Flatbed_Board_Bare_R.et"
     }
+    EntitySlotInfo LOST_Screen {
+     PivotID "v_root"
+     Offset -0.736 2.3064 -1.39
+     Prefab "{E4D349366A1D4619}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_FM1_Screen.et"
+    }
    }
   }
   ActionsManagerComponent "{C97BE5489221AE18}" {
@@ -409,6 +427,24 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
      Radius 0.35
      Omnidirectional 1
     }
+    UserActionContext "{4A64A5CDEABB1972}" {
+     ContextName "bms"
+     Position PointInfo "{61504FFE95BB32D6}" {
+      PivotID "v_root"
+      Offset -0.736 2.3064 -1.39
+     }
+     Radius 0.13
+     Omnidirectional 1
+    }
+    UserActionContext "{DA811B32715E7765}" {
+     ContextName "bms_power"
+     Position PointInfo "{CB58FDBB7984386A}" {
+      PivotID "v_root"
+      Offset -0.716 2.1414 -1.25
+     }
+     Radius 0.05
+     Omnidirectional 1
+    }
    }
    additionalActions {
     Andx_UnimogStationAction "{F28B90A3F61A3591}" {
@@ -454,6 +490,40 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
       "post"
      }
      "Sort Priority" 16
+    }
+    BWAR_BMSOpenUserAction "{21511322FD49085A}" {
+     ParentContextList {
+      "bms"
+     }
+     UIInfo SCR_ActionUIInfo "{F09B48CC1AAC9F9B}" {
+      Name "#BWAR-BMS-Open"
+     }
+    }
+    BWAR_BMSZoomUserAction "{5C1CF2FD701AC266}" {
+     ParentContextList {
+      "bms"
+     }
+     UIInfo SCR_ActionUIInfo "{9C38FA6E190490CB}" {
+      Name "#BWAR-BMS-Zoom"
+     }
+     Duration -1
+     PerformPerFrame 1
+    }
+    BWAR_BMSFollowUserAction "{E361D66A48842469}" {
+     ParentContextList {
+      "bms"
+     }
+     UIInfo SCR_ActionUIInfo "{ECC297A0FF502870}" {
+      Name "#BWAR-BMS-FollowOn"
+     }
+    }
+    BWAR_BMSPowerUserAction "{0FA9805D3E31CB4A}" {
+     ParentContextList {
+      "bms_power"
+     }
+     UIInfo SCR_ActionUIInfo "{F6AA38C50587DB34}" {
+      Name "#BWAR-BMS-PowerOn"
+     }
     }
    }
   }

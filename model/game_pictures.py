@@ -224,6 +224,8 @@ def command():
     truck(COMMAND); guide("command-packed", "5.6 2.6 7.9 0 1.45 -0.1 27")
     t("time", "9.5"); t("station", "1", 11); guide("command-post", "-7.9 2.4 -12.2 0.8 5.2 -0.8 49", "15")
     t("room", "1"); guide("command-inside", "-0.9 2.75 -2.3 0 1.95 -0.9 75")
+    soldier("crewman"); t("crew", "3", 3); t("me", "", 3); act("#BWAR-BMS-PowerOn"); time.sleep(6)      # LOST shows only to a player in the seat
+    guide("command-lost", "0.0 2.62 -0.90 -0.72 2.24 -1.38 42")
 
 
 def engineers():

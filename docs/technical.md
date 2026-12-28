@@ -57,6 +57,10 @@ Emblem, tape, healing setting, seating, lamps, canvas, flag, command post and wo
 - Building, repairing, rearming and salvaging are those of the game, with its rules and prices. The engineers truck only marks 16 objects of the game as available for the Bundeswehr.
 - The maintenance truck repairs whether the workshop is set up or not.
 
+## LOST in the command post
+
+`BWAR_BMSComponent` of the Bundeswehr Mod sits on the truck, seats `Operator_1` and `Operator_2`. Its screen component on `VehParts/Unimog_FM1_Screen.et` finds it by itself, the four actions use the contexts `bms` and `bms_power`. The glass is a model of its own (`model/desk_screen.py`), because the component hides the whole entity while LOST is off; the standby picture behind it belongs to the room. All of it is in `LOST...` in `tools/unimog/command_post.py`. An update of the Bundeswehr Mod that renames these classes breaks the prefab.
+
 ## Estimates
 
 No reliable public figures were available for these, so they may change:
