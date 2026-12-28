@@ -1,0 +1,25 @@
+GenericEntity {
+ ID "1E641E5F72728416"
+ components {
+  MeshObject "{1C679309742D319C}" {
+   Object "{DAA999CC21AF3DD4}Assets/Vehicles/Wheeled/Unimog/Unimog_FM1_Ladder.xob"
+  }
+  Hierarchy "{236617DDBC5BC681}" {
+  }
+  Andx_UnimogPartComponent "{261E62E68FD29F14}" {
+  }
+ }
+ {
+  GenericEntity {
+   ID "5A5BA1CBBBC5CD02"
+   components {
+    MeshObject "{01F0D7D68BCB62A8}" {
+     Object "{0881FA98E13D2EDA}Assets/Vehicles/Wheeled/Unimog/Unimog_FM1_Rail.xob"
+    }
+    Hierarchy "{6FFD089530A8CFA4}" {
+    }
+   }
+   coords 0.2586 0 -0.066
+  }
+ }
+}

@@ -1,0 +1,12 @@
+GenericEntity {
+ ID "72B020AC18961826"
+ components {
+  MeshObject "{54FB4195D3AA12B8}" {
+   Object "{C49D7B5B82E08F4B}Assets/Vehicles/Wheeled/Unimog/Unimog_FM1_Legs.xob"
+  }
+  Hierarchy "{B4A890A79E66CE0E}" {
+  }
+  Andx_UnimogPartComponent "{12A476D4AC21B792}" {
+  }
+ }
+}

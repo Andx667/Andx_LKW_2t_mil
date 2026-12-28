@@ -18,17 +18,9 @@ MetaFileClass {
      SourceMaterial "Glass_Blue"
      AssignedMaterial "{EF13FE42B9848AF9}Assets/Vehicles/Wheeled/Unimog/Data/Glass_Blue.emat"
     }
-    MaterialAssignClass "{95CE237D9458293D}" {
-     SourceMaterial "Net"
-     AssignedMaterial "{173278D20F39FD51}Assets/Vehicles/Wheeled/Unimog/Data/Net.emat"
-    }
     MaterialAssignClass "{F6B5BC3D1220B58B}" {
      SourceMaterial "Paint_KrKw"
      AssignedMaterial "{2451D626432E8713}Assets/Vehicles/Wheeled/Unimog/Data/Paint_KrKw.emat"
-    }
-    MaterialAssignClass "{514230FA1B57FEEA}" {
-     SourceMaterial "Paint_Room"
-     AssignedMaterial "{6F20C622F99E92E5}Assets/Vehicles/Wheeled/Unimog/Data/Paint_Room.emat"
     }
     MaterialAssignClass "{67F60EDDBAA9BEEB}" {
      SourceMaterial "Parts_KrKw"
@@ -113,30 +105,6 @@ MetaFileClass {
      Margin 0
     }
     GeometryParam UCX_Inside_1 {
-     LayerPreset "Vehicle"
-     SurfaceProperties {
-      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
-     }
-     Mass 0
-     Margin 0
-    }
-    GeometryParam UCX_Inside_2 {
-     LayerPreset "Vehicle"
-     SurfaceProperties {
-      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
-     }
-     Mass 0
-     Margin 0
-    }
-    GeometryParam UCX_Inside_3 {
-     LayerPreset "Vehicle"
-     SurfaceProperties {
-      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
-     }
-     Mass 0
-     Margin 0
-    }
-    GeometryParam UCX_Inside_4 {
      LayerPreset "Vehicle"
      SurfaceProperties {
       "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"

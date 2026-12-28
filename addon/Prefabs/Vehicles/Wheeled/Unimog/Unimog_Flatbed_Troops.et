@@ -701,15 +701,6 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
      Radius 0.5
      Omnidirectional 1
     }
-    UserActionContext "{AAFEDC3B105353B6}" {
-     ContextName "flap"
-     Position PointInfo "{5B2896DE90F1601A}" {
-      PivotID "v_root"
-      Offset 0 2.5 -2.815
-     }
-     Radius 0.6
-     Omnidirectional 1
-    }
     UserActionContext "{8AC16AAB2E3F843F}" {
      ContextName "side_l"
      Position PointInfo "{32DB5630BD6B7159}" {
@@ -726,6 +717,15 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
       Offset 1.1 2.15 -1.2
      }
      Radius 0.9
+     Omnidirectional 1
+    }
+    UserActionContext "{AAFEDC3B105353B6}" {
+     ContextName "flap"
+     Position PointInfo "{5B2896DE90F1601A}" {
+      PivotID "v_root"
+      Offset 0 2.5 -2.815
+     }
+     Radius 0.6
      Omnidirectional 1
     }
     UserActionContext "{BAC284B480F6F0A9}" {

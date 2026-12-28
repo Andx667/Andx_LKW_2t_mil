@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{1984436DDA49E0F6}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_BAT_Door_Side.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

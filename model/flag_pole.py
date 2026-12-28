@@ -1,9 +1,9 @@
 """Pole of the convoy flag with its holder on the left end of the bumper. Its origin lies on the ground below the pole; Andx_UnimogFlagComponent puts it up together with the flag of the game.
 Place and size are guesses: no photo shows a flag on a Unimog; pole and cloth as on Andx' KAT1.
 Run: blender -b --factory-startup -P model/flag_pole.py      independent of everything else"""
-import bpy, json, os
+import bpy, json, os, sys
 from math import cos, pi, sin
-HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', 'addon', 'Assets', 'Vehicles', 'Wheeled', 'Unimog'); N = 'Unimog_Flag_Pole'
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.dont_write_bytecode = True; import manifest; OUT = os.path.join(HERE, '..', 'addon', 'Assets', 'Vehicles', 'Wheeled', 'Unimog'); N = 'Unimog_Flag_Pole'
 PLACE = (-1.225, 2.375); LOW, TOP = .90, 1.80; WALL = -1.176      # metres in the truck: x and y of the pole, its ends, outside of the bumper
 parts = []      # vertices, faces
 
@@ -34,6 +34,6 @@ for i in range(2):
     me = mesh(f'{N}_LOD{i}', i); c.objects.link(bpy.data.objects.new(me.name, me)); MESHES[me.name] = sum(len(p.vertices) - 2 for p in me.polygons)
 f = os.path.join(OUT, N + '.fbx')
 bpy.ops.export_scene.fbx(filepath=f, collection=N, global_scale=1.0, check_existing=False, use_selection=False, object_types={'MESH'}, add_leaf_bones=False, bake_anim=False)
-u = os.path.basename(os.path.expanduser('~')).encode(); d = open(f, 'rb').read(); open(f, 'wb').write(d.replace(b'Users\\' + u, b'Users\\' + b'x' * len(u)).replace(b'Users/' + u, b'Users/' + b'x' * len(u)))      # no user name in shared files
+manifest.no_user_name(f)
 json.dump({N: {'meshes': MESHES, 'colliders': {}, 'materials': ['Flag_Pole'], 'points': {}, 'bones': {}, 'place': PLACE, 'top': TOP}}, open(os.path.join(HERE, 'export', 'manifest_flag.json'), 'w'), indent=1)
 print('FLAG', MESHES)

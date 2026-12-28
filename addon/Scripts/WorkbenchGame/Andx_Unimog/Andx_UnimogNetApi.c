@@ -114,8 +114,6 @@ class Andx_UnimogTool : NetApiHandler
 			return Pick(arg);
 		if (cmd == "fuel")
 			return Fuel(arg);
-		if (cmd == "hitch")
-			return Hitch(arg);
 		if (cmd == "rest") // mm/s and mrad/s: the game lets nobody spawn at a vehicle that is not exactly at rest
 		{
 			Physics physics = s_Vehicle.GetPhysics();
@@ -177,8 +175,8 @@ class Andx_UnimogTool : NetApiHandler
 			return Setting(Andx_UnimogCanvasEditorAttribute, arg);
 		if (cmd == "camouflage")
 			return Setting(Andx_UnimogCamouflageEditorAttribute, arg);
-		if (cmd == "blue")
-			return Setting(Andx_UnimogBlueEditorAttribute, arg);
+		if (cmd == "beacons")
+			return Setting(Andx_UnimogBeaconEditorAttribute, arg);
 		if (cmd == "room") // 0 off, 1 white, 2 blackout
 		{
 			Andx_UnimogLampsComponent.Get(s_Vehicle).SetRoom(arg.ToInt());
@@ -186,6 +184,8 @@ class Andx_UnimogTool : NetApiHandler
 		}
 		if (cmd == "tape")
 			return Setting(Andx_UnimogTapeEditorAttribute, arg);
+		if (cmd == "station") // 1 command post or workshop set up
+			return Setting(Andx_UnimogStationEditorAttribute, arg);
 		if (cmd == "mark")
 			return Mark(arg);
 		if (cmd == "health")
@@ -240,8 +240,6 @@ class Andx_UnimogTool : NetApiHandler
 			return Gun(arg);
 		if (cmd == "input")
 			return Input(arg);
-		if (cmd == "mine")
-			return Mine(arg);
 		if (cmd == "kit")
 			return Kit();
 		if (cmd == "detach")
@@ -335,14 +333,14 @@ class Andx_UnimogTool : NetApiHandler
 			SCR_BaseEditorAttribute attribute = data.GetAttribute(i);
 			if (!attribute || attribute.Type() != type)
 				continue;
+			if (!attribute.ReadVariable(item, manager))
+				continue; // the same kind for another version of the vehicle
 			if (arg != "")
 				attribute.WriteVariable(item, SCR_BaseEditorAttributeVar.CreateInt(arg.ToInt()), manager, 0);
 			SCR_BaseEditorAttributeVar state = attribute.ReadVariable(item, manager);
-			if (!state)
-				return "setting " + i + " of " + count + ", not offered here";
 			return "setting " + i + " of " + count + ", value " + state.GetInt();
 		}
-		return "setting missing among " + data.GetAttributesCount();
+		return "not offered here, " + data.GetAttributesCount() + " settings";
 	}
 
 	//! "close" closes the Game Master; other text opens it and lists the vehicles it offers whose path contains the text
@@ -436,7 +434,7 @@ class Andx_UnimogTool : NetApiHandler
 		return "spawned at " + position.ToString();
 	}
 
-	//! The Game Master shows the range of a tanker as a white wall, which spoils every picture
+	//! The Game Master shows the range of a support station as a white wall, which spoils every picture
 	protected static bool HideArea(IEntity entity)
 	{
 		if (entity.FindComponent(SCR_SupportStationAreaMeshComponent))
@@ -455,7 +453,6 @@ class Andx_UnimogTool : NetApiHandler
 		return false;
 	}
 
-	//! "litres": sets the tank of the towed vehicle, or of the vehicle itself. Without a number only the state of both
 	//! Store of every vehicle standing here, with its stacks; a number sets that of the current one, "on" switches supplies on in the game mode
 	protected string Supplies(string arg)
 	{
@@ -474,8 +471,8 @@ class Andx_UnimogTool : NetApiHandler
 				continue;
 			SCR_ResourceComponent resources = SCR_ResourceComponent.Cast(vehicle.FindComponent(SCR_ResourceComponent));
 			SlotManagerComponent slots = SlotManagerComponent.Cast(vehicle.FindComponent(SlotManagerComponent));
-			if (!resources && slots && slots.GetSlotByName("Cargo") && slots.GetSlotByName("Cargo").GetAttachedEntity()) // workshop: the unit on the bed has the store
-				resources = SCR_ResourceComponent.Cast(slots.GetSlotByName("Cargo").GetAttachedEntity().FindComponent(SCR_ResourceComponent));
+			if (!resources && slots && slots.GetSlotByName("Body") && slots.GetSlotByName("Body").GetAttachedEntity()) // maintenance: the body has the store
+				resources = SCR_ResourceComponent.Cast(slots.GetSlotByName("Body").GetAttachedEntity().FindComponent(SCR_ResourceComponent));
 			if (!resources)
 				continue;
 			SCR_ResourceEncapsulator store = resources.GetEncapsulator(EResourceType.SUPPLIES);
@@ -513,46 +510,37 @@ class Andx_UnimogTool : NetApiHandler
 		return text;
 	}
 
+	//! "litres": sets the first tank of the vehicle. Without a number only the state
 	protected string Fuel(string arg)
 	{
 		string text;
-		array<IEntity> vehicles = {s_Towed, s_Vehicle};
-		foreach (IEntity vehicle : vehicles)
+		if (!s_Vehicle)
+			return "no vehicle";
+		array<SCR_FuelManagerComponent> managers = {};
+		managers.Insert(SCR_FuelManagerComponent.Cast(s_Vehicle.FindComponent(SCR_FuelManagerComponent)));
+		IEntity child = s_Vehicle.GetChildren();
+		while (child)
 		{
-			if (!vehicle)
+			managers.Insert(SCR_FuelManagerComponent.Cast(child.FindComponent(SCR_FuelManagerComponent)));
+			child = child.GetSibling();
+		}
+		foreach (SCR_FuelManagerComponent fuel : managers)
+		{
+			if (!fuel)
 				continue;
-			array<SCR_FuelManagerComponent> managers = {};
-			managers.Insert(SCR_FuelManagerComponent.Cast(vehicle.FindComponent(SCR_FuelManagerComponent)));
-			IEntity child = vehicle.GetChildren();
-			while (child)
+			array<BaseFuelNode> nodes = {};
+			fuel.GetFuelNodesList(nodes);
+			foreach (BaseFuelNode node : nodes)
 			{
-				managers.Insert(SCR_FuelManagerComponent.Cast(child.FindComponent(SCR_FuelManagerComponent)));
-				child = child.GetSibling();
+				if (!arg.IsEmpty())
+					node.SetFuel(arg.ToFloat());
+				arg = "";
+				text += node.GetFuel().ToString() + "/" + node.GetMaxFuel().ToString() + " ";
 			}
-			foreach (SCR_FuelManagerComponent fuel : managers)
-			{
-				if (!fuel)
-					continue;
-				array<BaseFuelNode> nodes = {};
-				fuel.GetFuelNodesList(nodes);
-				foreach (BaseFuelNode node : nodes)
-				{
-					if (!arg.IsEmpty())
-						node.SetFuel(arg.ToFloat());
-					arg = "";
-					text += node.GetFuel().ToString() + "/" + node.GetMaxFuel().ToString() + " ";
-				}
-			}
-			text += "| ";
 		}
 		return text;
 	}
 
-	protected static IEntity s_Towed;
-	protected static PhysicsJoint s_Joint;
-	protected static vector s_vTow, s_vTowed;
-
-	//! Trailers near the camera's vehicle: what they hang on, the gap at the coupling, the angles, the mines. "x z" looks there instead
 	//! Every spawn point with faction, state and place; with a word: whether the player could appear there now
 	//! "1" or "0" first sets whether the Game Master allows spawning at radio vehicles: off by default there
 	protected string SpawnPoints(string arg)
@@ -581,56 +569,6 @@ class Andx_UnimogTool : NetApiHandler
 		return text;
 	}
 
-
-	//! "prefab y z y2 z2": spawns it behind the current vehicle and couples it with a ball joint: height and place of the coupling on both. "off" uncouples, without values: state
-	protected string Hitch(string arg)
-	{
-		array<string> words = {};
-		arg.Split(" ", words, true);
-		if (!s_Vehicle)
-			return "no vehicle";
-		if (words.Count() == 1 && words[0] == "off")
-		{
-			if (s_Joint)
-				s_Joint.Destroy();
-			s_Joint = null;
-			return "uncoupled";
-		}
-		if (words.Count() == 1 && words[0] == "hold" && s_Towed)
-		{
-			CarControllerComponent parked = CarControllerComponent.Cast(s_Towed.FindComponent(CarControllerComponent));
-			if (parked)
-				parked.SetPersistentHandBrake(true);
-			return "parked";
-		}
-		if (words.Count() > 4)
-		{
-			if (s_Towed)
-				SCR_EntityHelper.DeleteEntityAndChildren(s_Towed);
-			s_vTow = Vector(0, words[1].ToFloat(), words[2].ToFloat());
-			s_vTowed = Vector(0, words[3].ToFloat(), words[4].ToFloat());
-			EntitySpawnParams params = new EntitySpawnParams();
-			params.TransformMode = ETransformMode.WORLD;
-			s_Vehicle.GetWorldTransform(params.Transform);
-			params.Transform[3] = s_Vehicle.CoordToParent(s_vTow - s_vTowed);
-			s_Towed = GetGame().SpawnEntityPrefab(Resource.Load(words[0]), GetGame().GetWorld(), params);
-			if (!s_Towed)
-				return "not spawned";
-			CarControllerComponent controller = CarControllerComponent.Cast(s_Towed.FindComponent(CarControllerComponent));
-			if (controller)
-				controller.SetPersistentHandBrake(false);
-			// the joint counts from the centre of mass
-			s_Joint = PhysicsJoint.CreateBallSocket(s_Vehicle, s_Towed, s_vTow - s_Vehicle.GetPhysics().GetCenterOfMass(), s_vTowed - s_Towed.GetPhysics().GetCenterOfMass(), true);
-			s_Towed.GetPhysics().SetActive(ActiveState.ALWAYS_ACTIVE);
-			return "coupled " + (s_Joint != null).ToString();
-		}
-		if (!s_Towed)
-			return "nothing towed";
-		VehicleWheeledSimulation simulation = VehicleWheeledSimulation.Cast(s_Towed.FindComponent(VehicleWheeledSimulation));
-		if (s_Joint && simulation && simulation.IsValid())
-			simulation.SetBreak(0, false);
-		return "gap " + vector.Distance(s_Vehicle.CoordToParent(s_vTow), s_Towed.CoordToParent(s_vTowed)).ToString() + " angles " + s_Vehicle.GetYawPitchRoll().ToString() + s_Towed.GetYawPitchRoll().ToString() + " km/h " + (s_Vehicle.GetPhysics().GetVelocity().Length() * 3.6).ToString() + " " + (s_Towed.GetPhysics().GetVelocity().Length() * 3.6).ToString() + " at " + s_Towed.GetOrigin().ToString();
-	}
 
 	//! "prefab x z" while editing: a vehicle that belongs to the world, as in a mission. Never save the world afterwards.
 	protected string Place(string arg)
@@ -676,38 +614,6 @@ class Andx_UnimogTool : NetApiHandler
 			return "none";
 		s_Vehicle = best;
 		return "picked " + best.GetPrefabData().GetPrefabName();
-	}
-
-	//! "prefab x z depth": armed mine on the ground; without arguments: how many of the test mines are left
-	protected static ref array<IEntity> s_aMines = {};
-	protected string Mine(string arg)
-	{
-		array<string> words = {};
-		arg.Split(" ", words, true);
-		if (words.Count() < 4)
-		{
-			string text;
-			foreach (IEntity mine : s_aMines)
-			{
-				if (mine)
-					text += "mine " + mine.GetOrigin() + " solid " + mine.GetPhysics().IsDynamic() + " active " + mine.GetPhysics().IsActive() + " layer " + mine.GetPhysics().GetInteractionLayer() + "\n";
-				else
-					text += "gone\n";
-			}
-			return text;
-		}
-
-		EntitySpawnParams params = new EntitySpawnParams();
-		params.TransformMode = ETransformMode.WORLD;
-		vector position = Vector(words[1].ToFloat(), 0, words[2].ToFloat());
-		position[1] = GetGame().GetWorld().GetSurfaceY(position[0], position[2]) - words[3].ToFloat();
-		params.Transform[3] = position;
-		IEntity mine = GetGame().SpawnEntityPrefab(Resource.Load(words[0]), GetGame().GetWorld(), params);
-		if (!mine)
-			return "not spawned";
-		SCR_PressureTriggerComponent.Cast(mine.FindComponent(SCR_PressureTriggerComponent)).ActivateTrigger();
-		s_aMines.Insert(mine);
-		return "laid at " + position;
 	}
 
 	//! "x z": the closest road with its points

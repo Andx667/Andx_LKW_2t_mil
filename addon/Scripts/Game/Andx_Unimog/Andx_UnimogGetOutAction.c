@@ -34,6 +34,10 @@ class Andx_UnimogGetOutAction : SCR_GetOutAction
 		if (ambulance)
 			ambulance.PassDoor(door);
 
+		Andx_UnimogCommandPostComponent post = Andx_UnimogCommandPostComponent.Get(pOwnerEntity);
+		if (post)
+			post.PassDoor();
+
 		access.GetOutVehicle(EGetOutType.TELEPORT, door, ECloseDoorAfterActions.RETURN_TO_PREVIOUS_STATE, false);
 	}
 }

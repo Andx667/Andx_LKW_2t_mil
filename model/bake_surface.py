@@ -1,20 +1,21 @@
 """Gives every part its own place on a sheet (second UV set) and bakes edges, recesses and rounded normals. After the KAT1's script of the same name.
-Seven sheets: Truck (truck and wheel), Cab (its inside), KrKw (medical box, doors, steps), Room (inside of the box), Bed (flatbed) Seats (on the flatbed) and Gun (MG3 with its ring). Painted parts keep the camouflage in the first UV set, plain-colour parts take their colour from the sheet.
-Run after export_unimog.py: blender -b export/unimog_export.blend -P bake_surface.py   -> export/surf_*.png, the .fbx files again, metres per sheet in manifest.json. -- flatbed or -- rest: only the models of the flatbed or only the others, they share no sheet, so both can run side by side. Close Workbench first, it takes the graphics memory"""
+Sheets: Truck (truck and wheel), Cab (its inside), KrKw (medical box, doors, steps), Room (inside of the box), Bed (flatbed) Seats (on the flatbed), Gun (MG3 with its ring), Bat (what only the BAT has), Gear (generator), Fm1 (cabin of the command post) and Post (its inside), Engineer and Workshop (loads of those two). Painted parts keep the camouflage in the first UV set, plain-colour parts take their colour from the sheet.
+Run after export_unimog.py: blender -b export/rest_export.blend -P bake_surface.py -- rest   -> export/surf_*.png, the .fbx files again, metres per sheet in manifest.json. -- flatbed, bat, gear, fm1, kits or rest: only the models of this group, they share no sheet, so two or three can run side by side. Close Workbench first, it takes the graphics memory"""
 import bpy, bmesh, json, math, os, re, subprocess, sys, time
 import numpy as np
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True; import manifest
 if 'anyway' not in sys.argv and 'Workbench' in subprocess.run(['tasklist'], capture_output=True, text=True, errors='replace').stdout: raise SystemExit('a Workbench is running and holds the graphics memory, baking would take 15 minutes instead of 3: close it, or add -- anyway')
 OUT = os.path.dirname(bpy.data.filepath); FBX = os.path.join(OUT, '..', '..', 'addon', 'Assets', 'Vehicles', 'Wheeled', 'Unimog'); SIZE = 4096; O = bpy.data.objects; sc = bpy.context.scene; t0 = time.time()
 say = lambda *a: print('SURF %5.1f s' % (time.time() - t0), *a, flush=True)
-MANIFEST = os.path.join(OUT, 'manifest.json'); SHEETS = ('Truck', 'Cab', 'KrKw', 'Room', 'Bed', 'Seats', 'Gun'); LODS = {}; GROUP = next((g for g in ('flatbed', 'rest') if g in sys.argv), '')
-if GROUP: SHEETS = [s for s in SHEETS if (s in ('Bed', 'Seats')) == (GROUP == 'flatbed')]
+SHEETS = ('Truck', 'Cab', 'KrKw', 'Room', 'Bed', 'Seats', 'Gun', 'Bat', 'Gear', 'Fm1', 'Post', 'Engineer', 'Workshop'); LODS = {}; GROUP = manifest.asked(sys.argv)
+if GROUP: SHEETS = manifest.sheets_of(GROUP, SHEETS)
 for o in O:
-    m = re.match(r'(Unimog_(?:Truck|Wheel|Mount|MG3|Cab_(?:Rear|Rear_Two|Roof|Roof_MG3)|Body_KrKw|KrKw_\w+|Body_Flatbed|Flatbed_(?:\w+_[LR]|Gate|Bows|Seats|Winch)))_LOD(\d)$', o.name)
-    if o.type == 'MESH' and m and (not GROUP or ('Flatbed' in m[1]) == (GROUP == 'flatbed')): LODS.setdefault(m[1], {})[int(m[2])] = o
-BASE = {n: d[0] for n, d in LODS.items()}; LIFT = json.load(open(MANIFEST))['lift']
-PICTURE = ('Glass', 'Dials', 'Emblem', 'Net', 'Number_Plate', 'Plate_Digit', 'Sign_')      # not on the sheets
+    m = re.match(r'(Unimog_(?:Truck|Wheel|Mount|MG3|Cab_(?:Rear|Rear_Two|Roof|Roof_MG3)|Body_KrKw|KrKw_\w+|BAT_\w+|Generator(?:_Cover|_Hose)?|FM1(?:_\w+?)?|Engineer_Kit|Workshop_(?:Kit|Wall|Door|Step)|Body_Flatbed|Flatbed_(?:\w+?_[LR]|Gate|Bows|Seats|Winch)))_LOD(\d)$', o.name)
+    if o.type == 'MESH' and m and (not GROUP or manifest.group_of(m[1]) == GROUP): LODS.setdefault(m[1], {})[int(m[2])] = o
+BASE = {n: d[0] for n, d in LODS.items()}; LIFT = manifest.read()['lift']
+PICTURE = ('Glass', 'Dials', 'Emblem', 'Net', 'Number_Plate', 'Plate_Digit', 'Sign_', 'Radio', 'Stencil')      # not on the sheets
 for o in bpy.context.view_layer.objects: o.hide_set(False); o.select_set(False)
 
 
@@ -34,7 +35,7 @@ rng = np.random.default_rng(1); D = rng.normal(size=(24, 3)); D /= np.linalg.nor
 
 
 def seen(me):
-    v, lv, no, sh = geometry(me); near = np.where(geometry(me, '_Cab')[3], .15, np.where(geometry(me, '_Room')[3], .4, 4)); c = v[lv].mean(1); tree = BVHTree.FromPolygons([tuple(x) for x in v], [tuple(int(k) for k in t) for t in lv[sh]]); vis = np.ones(len(lv), bool)
+    v, lv, no, sh = geometry(me); near = np.where(geometry(me, '_Cab')[3], .15, np.where(geometry(me, '_Room')[3] | geometry(me, '_Bat')[3] | geometry(me, '_Post')[3], .4, 4)); c = v[lv].mean(1); tree = BVHTree.FromPolygons([tuple(x) for x in v], [tuple(int(k) for k in t) for t in lv[sh]]); vis = np.ones(len(lv), bool)
     for i in np.nonzero(sh)[0]:
         n = Vector(no[i]); p = Vector(c[i]) + n * .003
         vis[i] = any(tree.ray_cast(p, d if d.dot(n) > 0 else -d, float(near[i]))[0] is None for d in D)
@@ -65,7 +66,7 @@ area3 = lambda v, lv: np.linalg.norm(np.cross(v[lv[:, 1]] - v[lv[:, 0]], v[lv[:,
 def area2(uv): a, b = uv[:, 1] - uv[:, 0], uv[:, 2] - uv[:, 0]; return np.abs(a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0]) / 2
 
 
-ISL, METRES = {}, {}; BOOST = {'Unimog_Wheel': 1.4, 'Unimog_MG3': 1.5}; LARGE = {19: .5, 21: .5}      # everybody looks at the wheels, and four of them share one place; walls and floor of the box are large and plain and leave room to everything else
+ISL, METRES = {}, {}; BOOST = {'Unimog_Wheel': 1.4, 'Unimog_MG3': 1.5}; LARGE = {19: .5, 21: .5, 46: .5}      # everybody looks at the wheels, and four of them share one place; walls and floor of the box are large and plain and leave room to everything else
 for s in SHEETS:
     G = [(n, o) for n, o in BASE.items() if geometry(o.data, '_' + s)[3].any()]; bpy.ops.object.select_all(action='DESELECT')
     for n, o in G:
@@ -75,7 +76,7 @@ for s in SHEETS:
     for n, o in G:                                             # rescale every piece around its corner
         v, lv, no, sel = geometry(o.data, '_' + s); uv = getuv(o.data, 'UV_Metres'); isl, cnt = islands(lv, uv, sel); f = isl >= 0; ar = area3(v, lv)
         vis = np.bincount(isl[f], (ar * VIS[n])[f], cnt) / np.maximum(np.bincount(isl[f], ar[f], cnt), 1e-12); k = np.where(vis > .02, 1., .2) * BOOST.get(n, 1)
-        if s == 'Room': one = np.zeros(cnt, int); one[isl[f]] = swatches(o.data)[f]; k *= [LARGE.get(int(i), 1) for i in one]      # by colour
+        if s in ('Room', 'Post'): one = np.zeros(cnt, int); one[isl[f]] = swatches(o.data)[f]; k *= [LARGE.get(int(i), 1) for i in one]      # by colour
         lo = np.full((cnt, 2), 1e9); np.minimum.at(lo, np.repeat(isl[f], 3), uv[f].reshape(-1, 2)); uv[f] = lo[isl[f]][:, None] + (uv[f] - lo[isl[f]][:, None]) * k[isl[f]][:, None, None]; setuv(o.data, 'UV_Metres', uv)
     bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT')
     bpy.ops.uv.pack_islands(rotate=True, rotate_method='AXIS_ALIGNED', shape_method='CONCAVE', scale=True, margin_method='FRACTION', margin=.0006); bpy.ops.object.mode_set(mode='OBJECT'); fill = 0
@@ -141,7 +142,7 @@ for m in {m for q in B for m in q.data.materials}:
     a = N('ShaderNodeCombineColor'); L(ao(.05), a.inputs[0]); L(edge, a.inputs[1]); L(ao(.6), a.inputs[2])
     pz = N('ShaderNodeSeparateXYZ'); L(geo.outputs['Position'], pz.inputs[0]); nz = N('ShaderNodeSeparateXYZ'); L(geo.outputs['True Normal'], nz.inputs[0]); w = attr('turns')
     high = calc('ADD', calc('MULTIPLY', pz.outputs[2], calc('SUBTRACT', 1, w)), calc('MULTIPLY', w, .7)); up = calc('MULTIPLY', nz.outputs[2], calc('SUBTRACT', 1, w))
-    b = N('ShaderNodeCombineColor'); L(calc('DIVIDE', calc('ADD', attr('swatch'), .5), 50), b.inputs[0]); L(calc('DIVIDE', high, 3.6, True), b.inputs[1]); L(calc('ADD', calc('MULTIPLY', up, .5), .5), b.inputs[2])
+    b = N('ShaderNodeCombineColor'); L(calc('DIVIDE', calc('ADD', attr('swatch'), .5), 64), b.inputs[0]); L(calc('DIVIDE', high, 3.6, True), b.inputs[1]); L(calc('ADD', calc('MULTIPLY', up, .5), .5), b.inputs[2])
     em = N('ShaderNodeEmission'); pr = N('ShaderNodeBsdfDiffuse'); L(bev.outputs[0], pr.inputs['Normal']); NODE.append((T, t, s, a, b, em, pr, out))
 cp = bpy.context.preferences.addons['cycles'].preferences; sc.render.engine = 'CYCLES'
 for kind in ('OPTIX', 'CUDA', 'HIP', 'ONEAPI'):
@@ -177,5 +178,5 @@ for n in LODS:
         if o.type == 'MESH' and 'swatch' in o.data.attributes: o.data.attributes.remove(o.data.attributes['swatch']); o.data.uv_layers.active = o.data.uv_layers['UVMap']; o.data.uv_layers['UVMap'].active_render = True
     f = os.path.join(FBX, n + '.fbx'); bpy.context.view_layer.update()
     bpy.ops.export_scene.fbx(filepath=f, collection=n, global_scale=1.0, check_existing=False, use_selection=False, object_types={'MESH', 'OTHER', 'EMPTY', 'ARMATURE'}, use_custom_props=True, add_leaf_bones=False, bake_anim=False)
-    u = os.path.basename(os.path.expanduser('~')).encode(); d = open(f, 'rb').read(); open(f, 'wb').write(d.replace(b'Users\\' + u, b'Users\\' + b'x' * len(u)).replace(b'Users/' + u, b'Users/' + b'x' * len(u)))
-f = MANIFEST; M = json.load(open(f)); M['sheets'] = {**M.get('sheets', {}), **METRES}; json.dump(M, open(f, 'w'), indent=1); say('done', METRES)
+    manifest.no_user_name(f)
+manifest.merge({'sheets': METRES}, ('sheets',)); say('done', METRES)

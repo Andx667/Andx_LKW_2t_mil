@@ -1,0 +1,62 @@
+MetaFileClass {
+ Name "{146108CB81E0D7D7}Assets/Vehicles/Wheeled/Unimog/Unimog_Workshop_Door.xob"
+ Configurations {
+  FBXResourceClass PC {
+   SourceFile "Unimog_Workshop_Door.fbx"
+   MergeMeshes 0
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{8D0ED7F9A01DF281}" {
+     SourceMaterial "Glass"
+     AssignedMaterial "{16B556BDCDD8A460}Assets/Vehicles/Wheeled/Unimog/Data/Glass.emat"
+    }
+    MaterialAssignClass "{9AC14119A3DE6B39}" {
+     SourceMaterial "Paint_Workshop"
+     AssignedMaterial "{39C5E7703169B341}Assets/Vehicles/Wheeled/Unimog/Data/Paint_Workshop.emat"
+    }
+    MaterialAssignClass "{F8ABBC3E452BE1AD}" {
+     SourceMaterial "Parts_Workshop"
+     AssignedMaterial "{F40BBBC827525E8F}Assets/Vehicles/Wheeled/Unimog/Data/Parts_Workshop.emat"
+    }
+   }
+   GeometryParams {
+    GeometryParam UCX_FG_Leaf_0 {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Leaf_0 {
+     LayerPreset "Vehicle"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{34F04DC388B11B29}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{C897685C229AEF53}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{18160254A490632E}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{23E3F0D70595B614}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{7B078E36C6E8A6A4}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

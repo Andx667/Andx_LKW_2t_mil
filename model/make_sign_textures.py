@@ -89,4 +89,12 @@ for y0, w, h, strips in ((0, 540, 110, ((20, -.012, -.05), (92, .010, .04), (55,
     gy, gx = np.gradient(up); n = np.stack([-gx * .55 * mm, -gy * .55 * mm, np.ones_like(gx)], -1); n /= np.linalg.norm(n, axis=-1, keepdims=True); r = round(y0 * K)
     col[r:r + HH, :W] = np.dstack([rgb, 172 + 22 * soil + 25 * mud[..., 0]]); nmo[r:r + HH, :W] = np.dstack([n[..., 0] * .5 + .5, n[..., 1] * .5 + .5, np.zeros((HH, W)), shade])
 for name, q in (('BCR', col), ('NMO', nmo * 255)): Image.fromarray(q.round().clip(0, 255).astype('u1'), 'RGBA').resize((1024, 1024), Image.BOX).save(f'{DATA}/Unimog_Plate_Tape_{name}.tif', compression='tiff_lzw')
+# ---- words stencilled on crates: places in stencils.py; worn, thin at the edges
+import stencils
+im = Image.new('L', (stencils.M * 2,) * 2); d = ImageDraw.Draw(im)
+for n, (x, y, w, h) in stencils.layout().items():
+    ls = stencils.LABELS[n][1].split('|'); line = h / len(ls); k = round(line * 2 * .98); g = Image.new('L', (w * 2, h * 2)); e = ImageDraw.Draw(g); wide = max(FONT(k).getlength(t) for t in ls); k = min(k, int(k * (w * 2 - 8) / wide))
+    for i, t in enumerate(ls): e.text((w, (i + .5) * line * 2), t, font=FONT(k), fill=255, anchor='mm')
+    im.paste(g, (x * 2, y * 2))
+N = stencils.M * 2; a = np.asarray(im.filter(ImageFilter.GaussianBlur(.8)), 'f4') / 255; wear = np.clip(.92 + .22 * noise(N, N, 60, 40) + .26 * noise(N, N, 7, 6) - .40 * np.clip(noise(N, N, 3, 3) - .35, 0, 1), 0, 1); save('Stencils', Image.fromarray((a * wear * 255).astype('u1')).resize((stencils.M,) * 2, Image.LANCZOS))
 print('SIGNS', len(os.listdir(OUT)))

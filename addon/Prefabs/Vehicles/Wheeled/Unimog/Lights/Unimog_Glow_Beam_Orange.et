@@ -1,0 +1,28 @@
+GenericEntity {
+ ID "86AB660E79BF0DDB"
+ components {
+  MeshObject "{399A2C67E808CB77}" {
+   Object "{9641AFE3EE0D2B89}Assets/Vehicles/Wheeled/Unimog/Lights/Unimog_Glow_Beam.xob"
+   Materials {
+    MaterialAssignClass "{F9BA43998D5F0371}" {
+     SourceMaterial "Blue_Core"
+     AssignedMaterial "{85CE67962302E025}Assets/Vehicles/Wheeled/Unimog/Lights/Data/Lamp_Orange_Core.emat"
+    }
+    MaterialAssignClass "{0D806829BF6E39CC}" {
+     SourceMaterial "Blue_Mid"
+     AssignedMaterial "{42AA3D5CEC49A9D3}Assets/Vehicles/Wheeled/Unimog/Lights/Data/Lamp_Orange_Mid.emat"
+    }
+    MaterialAssignClass "{86A745D3635E35DC}" {
+     SourceMaterial "Blue_Soft"
+     AssignedMaterial "{C6ED87AD8CE4EE38}Assets/Vehicles/Wheeled/Unimog/Lights/Data/Lamp_Orange_Soft.emat"
+    }
+    MaterialAssignClass "{651F44DD1C069A01}" {
+     SourceMaterial "Blue_Haze"
+     AssignedMaterial "{55DAF1ACEC1C04ED}Assets/Vehicles/Wheeled/Unimog/Lights/Data/Lamp_Orange_Haze.emat"
+    }
+   }
+  }
+  Hierarchy "{E4B84C292B0E1A23}" {
+  }
+ }
+}

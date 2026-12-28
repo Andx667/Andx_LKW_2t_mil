@@ -1,0 +1,12 @@
+GenericEntity {
+ ID "3FA714BB3C6D5B59"
+ components {
+  MeshObject "{BE419FA578C60F58}" {
+   Object "{B475514AD1A4FCFA}Assets/Vehicles/Wheeled/Unimog/Unimog_FM1_Mast_1.xob"
+  }
+  Hierarchy "{77A44B1B3EADC918}" {
+  }
+  Andx_UnimogPartComponent "{525C394332A8BC65}" {
+  }
+ }
+}

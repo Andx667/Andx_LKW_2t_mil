@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{192F696580DFFF72}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_FM1_Door.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

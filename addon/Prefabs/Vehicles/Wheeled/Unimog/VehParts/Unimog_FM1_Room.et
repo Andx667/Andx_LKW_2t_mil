@@ -1,0 +1,15 @@
+GenericEntity {
+ ID "ACC208D1AAE75FA8"
+ components {
+  MeshObject "{C73B0EC4F34913CD}" {
+   Object "{02A2232298F735C3}Assets/Vehicles/Wheeled/Unimog/Unimog_FM1_Room.xob"
+  }
+  Hierarchy "{90DA481C286176F4}" {
+  }
+  Andx_UnimogPartComponent "{340B1B776FF4D6F0}" {
+  }
+  ParametricMaterialInstanceComponent "{BE2DD75C67747847}" {
+   EmissiveMultiplier 0
+  }
+ }
+}

@@ -1,0 +1,17 @@
+GenericEntity : "{D5B80A98D15FA82C}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_body_krkw.et" {
+ ID "DEC8A4B908F479D8"
+ components {
+  SCR_DamageManagerComponent "{3EBB276D48AFFF41}" {
+   "Additional hit zones" {
+    SCR_DestructibleHitzone Cargo {
+     m_pDestructionHandler SCR_DestructionBaseHandler "{5C77025948537C40}" {
+      m_sWreckModel "{2BA0EFF63B6D34F1}Assets/Vehicles/Wheeled/Unimog/Unimog_Body_BAT_Wreck.xob"
+     }
+    }
+   }
+  }
+  Andx_UnimogPartComponent "{08E5698ECAFA0B4D}" {
+   m_sWreckModel "{2BA0EFF63B6D34F1}Assets/Vehicles/Wheeled/Unimog/Unimog_Body_BAT_Wreck.xob"
+  }
+ }
+}

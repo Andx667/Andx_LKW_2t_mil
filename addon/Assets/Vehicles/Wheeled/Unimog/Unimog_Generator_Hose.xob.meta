@@ -1,0 +1,36 @@
+MetaFileClass {
+ Name "{BBAC7C6B7C11B871}Assets/Vehicles/Wheeled/Unimog/Unimog_Generator_Hose.xob"
+ Configurations {
+  FBXResourceClass PC {
+   SourceFile "Unimog_Generator_Hose.fbx"
+   MergeMeshes 0
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{F3EC7B9054A1AA2F}" {
+     SourceMaterial "Parts_Gear"
+     AssignedMaterial "{2D48EBC3B295F18F}Assets/Vehicles/Wheeled/Unimog/Data/Parts_Gear.emat"
+    }
+   }
+   Common TXOCommonClass "{A7D4CC34BA6A211A}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{8FD0E5C064B64004}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{385F0AD92F32C8A4}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{E4DEBDDCCD5C0B5D}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{A49E3DF7DA46F464}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

@@ -1,0 +1,12 @@
+GenericEntity {
+ ID "892D21BAC9CA0677"
+ components {
+  MeshObject "{447740E76E7D86C4}" {
+   Object "{5C0DA9C8D567482C}Assets/Vehicles/Wheeled/Unimog/Lights/Unimog_Glow_Tube.xob"
+  }
+  Hierarchy "{DAF99DBFA5BCBD0A}" {
+  }
+  Andx_UnimogPartComponent "{518A3F66758CA784}" {
+  }
+ }
+}

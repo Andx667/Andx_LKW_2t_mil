@@ -178,3 +178,69 @@ class Andx_UnimogFlagComponentSerializer : ScriptedComponentSerializer
 		return true;
 	}
 }
+
+//! Saved games: command post set up, its door
+class Andx_UnimogCommandPostComponentSerializer : ScriptedComponentSerializer
+{
+	//------------------------------------------------------------------------------------------------
+	override static typename GetTargetType()
+	{
+		return Andx_UnimogCommandPostComponent;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override protected ESerializeResult Serialize(notnull IEntity owner, notnull GenericComponent component, notnull SaveContext context)
+	{
+		Andx_UnimogCommandPostComponent post = Andx_UnimogCommandPostComponent.Cast(component);
+		bool setUp = post.IsSetUp();
+		bool doorOpen = post.IsDoorOpen();
+		context.WriteValue("version", 1);
+		context.WriteValue("setUp", setUp);
+		context.WriteValue("doorOpen", doorOpen);
+		return ESerializeResult.OK;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override protected bool Deserialize(notnull IEntity owner, notnull GenericComponent component, notnull LoadContext context)
+	{
+		int version;
+		context.ReadValue("version", version);
+		bool setUp;
+		bool doorOpen;
+		if (context.ReadValue("setUp", setUp) && context.ReadValue("doorOpen", doorOpen))
+			Andx_UnimogCommandPostComponent.Cast(component).Set(setUp, doorOpen);
+
+		return true;
+	}
+}
+
+//! Saved games: workshop set up
+class Andx_UnimogWorkshopComponentSerializer : ScriptedComponentSerializer
+{
+	//------------------------------------------------------------------------------------------------
+	override static typename GetTargetType()
+	{
+		return Andx_UnimogWorkshopComponent;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override protected ESerializeResult Serialize(notnull IEntity owner, notnull GenericComponent component, notnull SaveContext context)
+	{
+		bool setUp = Andx_UnimogWorkshopComponent.Cast(component).IsSetUp();
+		context.WriteValue("version", 1);
+		context.WriteValue("setUp", setUp);
+		return ESerializeResult.OK;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override protected bool Deserialize(notnull IEntity owner, notnull GenericComponent component, notnull LoadContext context)
+	{
+		int version;
+		context.ReadValue("version", version);
+		bool setUp;
+		if (context.ReadValue("setUp", setUp))
+			Andx_UnimogWorkshopComponent.Cast(component).SetUp(setUp);
+
+		return true;
+	}
+}

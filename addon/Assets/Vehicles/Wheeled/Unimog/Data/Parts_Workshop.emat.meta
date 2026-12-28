@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{F40BBBC827525E8F}Assets/Vehicles/Wheeled/Unimog/Data/Parts_Workshop.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

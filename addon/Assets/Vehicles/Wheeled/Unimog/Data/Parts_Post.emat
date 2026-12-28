@@ -1,0 +1,47 @@
+MatPBRMulti {
+ DisablePriorityProbes 0
+ Color_1 1 1 1 1
+ BCR_1 "{624188269F06DD9E}Assets/Vehicles/Wheeled/Unimog/Data/Unimog_Post_BCR.edds"
+ NMO_1 "{6A27CCAA225F4B71}Assets/Vehicles/Wheeled/Unimog/Data/Unimog_Post_Metal_NMO.edds"
+ Roughness_1 1.1
+ UVSrcGlobalMaps "UV set 2"
+ UVSrcGlobNormal "UV set 2"
+ GlobalNMOMap "{72DB81CE29C24386}Assets/Vehicles/Wheeled/Unimog/Data/Unimog_Post_NMO.edds"
+ VFXMap "{21F0045F2A0E2048}Assets/Vehicles/Wheeled/Unimog/Data/Unimog_Post_VFX.edds"
+ MaskMap "{0D622B27AEBA2F18}Assets/Vehicles/Wheeled/Unimog/Data/Unimog_Post_MASK.edds"
+ DisableInteriorProbes 0
+ Enabled_4 1
+ Color_4 0.045 0.045 0.045 1
+ BCR_4 "{B141E00CC94C086A}Assets/_SharedData/Rubber/ST_Rubber_Aged01_1m_BCR.edds"
+ NMO_4 "{89995B9E103B5AF4}Assets/_SharedData/Rubber/ST_Rubber_Aged01_1m_NMO.edds"
+ UVTransform_4 MatUVTransform "{03DDA58919F6F26B}" {
+  TilingU 18.4
+  TilingV 18.4
+ }
+ Roughness_4 1.2
+ Metalness_4 0
+ DetNormal_4 0.25
+ UVSrcDirt "UV set 2"
+ DirtOpacity 0.02
+ DirtLayerSharpness 0.8
+ DirtColor 0.16 0.135 0.1 1
+ DirtRoughness 1.6
+ DirtBCRMap "{366028E90066FC57}Assets/_SharedData/Dirt/ST_Dirt_Sand_BCR.edds"
+ DirtMaskMap "{B62129F4BA24B2EA}Assets/_SharedData/DetailMask/ST_Concrete_04_Mask1.edds"
+ DirtUVTransform MatUVTransform "{3272C97C526F8BF3}" {
+  TilingU 6.44
+  TilingV 6.44
+ }
+ UVSrcMud "UV set 2"
+ MudOpacity 0
+ MudColor 0.11 0.098 0.08 1
+ MudRoughness 2
+ MudMetalness 0
+ MudBCRMap "{AE37874A11911124}Assets/_SharedData/Dirt/ST_Mud_01_BCR.edds"
+ MudNMOMap "{96EF3CD8C8E643BA}Assets/_SharedData/Dirt/ST_Mud_01_NMO.edds"
+ MudMaskMap "{816ABEBED1A52FF3}Assets/_SharedData/DetailMask/ST_Mud_01_Mask.edds"
+ MudUVTransform MatUVTransform "{1166D0B527CB0366}" {
+  TilingU 7.36
+  TilingV 7.36
+ }
+}

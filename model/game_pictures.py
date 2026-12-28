@@ -1,7 +1,8 @@
 """Take the pictures of the running game for the Game Master, the Workbench launcher, the guide and the Workshop page.
-Before: tools/workbench.py start, tool open worlds/GameMaster/GM_Arland.ent, tool play. Make the World Editor window large.
-Run: python model/game_pictures.py [previews] [thumbnail] [front] [box] [cab] [night] [details] [flatbed] [gun] [canvas] [loads]      without names: all.
+Before: tools/workbench.py start, tool open worlds/GameMaster/GM_Arland.ent, tool play. Make the World Editor window as wide as possible before play, at least 1400 pixels.
+Run: python model/game_pictures.py [previews] [thumbnail] [front] [box] [cab] [night] [details] [flatbed] [gun] [canvas] [loads] [bat] [command] [engineers] [maintenance]      without names: all.
 After previews: tools/build_addon.py and import .edds. Always with the Red Crystal"""
+import math
 import re
 import sys
 import time
@@ -13,7 +14,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import workbench as wb
 
 PREFABS = "Prefabs/Vehicles/Wheeled/Unimog/"
-VEHICLES = ["Unimog_KrKw", "Unimog_Flatbed_Troops", "Unimog_Flatbed_Troops_MG3", "Unimog_Flatbed_Supplies", "Unimog_Flatbed_Supplies_MG3"]
+VEHICLES = ["Unimog_KrKw", "Unimog_Flatbed_Troops", "Unimog_Flatbed_Troops_MG3", "Unimog_Flatbed_Supplies", "Unimog_Flatbed_Supplies_MG3", "Unimog_BAT", "Unimog_Command", "Unimog_Engineers", "Unimog_Maintenance"]
+BAT, COMMAND, ENGINEERS, MAINTENANCE = VEHICLES[5:]
 TROOPS, TROOPS_MG3, SUPPLIES = VEHICLES[1:4]
 
 
@@ -64,9 +66,13 @@ def save(a, path, w, h, y=0.5):
 
 
 def shot(name, cam, w, h):
-    """cam: x y z  tx ty tz  height of the picture in degrees; cut to w x h from the middle"""
+    """cam: x y z  tx ty tz  height of the picture in degrees; cut to w x h from the middle, the same in a window of any shape"""
+    *place, angle = cam.split()
+    a = grab(name)
+    part = min(1, a.width * h / (w * a.height))      # share of the window's height that is left after the cut
+    angle = math.degrees(2 * math.atan(math.tan(math.radians(float(angle) / 2)) / part))
     for wait in (2, 0.3):      # the first picture still shows coarse models
-        t("cam", cam, wait); a = grab(name)
+        t("cam", " ".join(place) + f" {angle:.2f}", wait); a = grab(name)
     return cut(a, w, h)
 
 
@@ -165,7 +171,7 @@ def brightest(name, cam, w, h, tries=9):
 
 def night():
     """At dusk: at night there is nothing to see but the lamps"""
-    truck(VEHICLES[0]); crew(crewman=(0, 1)); t("time", "20.25"); t("blue", "1", 5)
+    truck(VEHICLES[0]); crew(crewman=(0, 1)); t("time", "20.25"); t("beacons", "1", 5)
     a = brightest("blue-lights", "5.0 2.0 7.6 0 1.6 0 30", 1920, 1080)
     save(a, SHOP / "06_blue_lights.jpg", 1920, 1080); save(a, DOCS / "blue-lights.jpg", 1400, 875)
     truck(VEHICLES[0]); t("time", "20.3"); t("lights", "SearchLight", 5)
@@ -206,7 +212,30 @@ def loads():
     truck(TROOPS); t("time", "7.5"); t("canvas", "0", 1); act("Open tailgate"); act("Open side board"); act("Open side board"); guide("boards-open", "4.8 2.9 -6.4 0 1.2 -0.8 38")
 
 
-ALL = (previews, thumbnail, front, box, cab, night, details, flatbed, gun, canvas, loads)
+def bat():
+    truck(BAT); crew(crewman=(0, 1)); guide("bat", "5.6 2.3 7.9 0 1.45 -0.1 27", "14")
+    truck(BAT); t("user", "0 0 -4.4", 1); act("Open rear doors"); t("room", "1"); t("user", "-12 0 -25", 1)
+    guide("bat-inside", INSIDE)
+
+
+def command():
+    truck(COMMAND); guide("command-packed", "5.6 2.6 7.9 0 1.45 -0.1 27")
+    t("time", "9.5"); t("station", "1", 11); guide("command-post", "-7.9 2.4 -12.2 0.8 5.2 -0.8 49", "15")
+    t("room", "1"); guide("command-inside", "-0.9 2.75 -2.3 0 1.95 -0.9 75")
+
+
+def engineers():
+    truck(ENGINEERS); t("time", "9.5"); guide("engineers", "-4.8 2.6 -6.8 0 1.5 -0.6 36", "16")
+
+
+def maintenance():
+    truck(MAINTENANCE); t("time", "9.5"); t("station", "1", 8); t("beacons", "1", 2)
+    a = brightest("maintenance", "-3.6 2.4 -7.8 0 1.5 -0.9 36", 1920, 1080, 4)
+    save(a, SHOP / "17_maintenance.jpg", 1920, 1080); save(a, DOCS / "maintenance.jpg", 1400, 875)
+    guide("maintenance-inside", "-0.1 2.05 -2.9 0 1.7 -1 60")
+
+
+ALL = (previews, thumbnail, front, box, cab, night, details, flatbed, gun, canvas, loads, bat, command, engineers, maintenance)
 if __name__ == "__main__":
     t("stop", "", 1) if "restart" in sys.argv else None
     for f in ALL:

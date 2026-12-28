@@ -1,0 +1,12 @@
+GenericEntity {
+ ID "C447702620D0D826"
+ components {
+  MeshObject "{43E19023BCA61FE5}" {
+   Object "{810485C3291A7D38}Assets/Vehicles/Wheeled/Unimog/Unimog_BAT_Roof.xob"
+  }
+  Hierarchy "{35F70326E5FB419E}" {
+  }
+  Andx_UnimogPartComponent "{EC0FAC7B3BA2D671}" {
+  }
+ }
+}

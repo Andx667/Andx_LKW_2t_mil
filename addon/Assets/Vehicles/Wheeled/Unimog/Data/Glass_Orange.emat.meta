@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{D6C405BE9E9A671C}Assets/Vehicles/Wheeled/Unimog/Data/Glass_Orange.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

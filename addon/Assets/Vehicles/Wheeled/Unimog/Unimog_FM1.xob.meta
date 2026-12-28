@@ -1,0 +1,186 @@
+MetaFileClass {
+ Name "{C73268A9D4DEFF05}Assets/Vehicles/Wheeled/Unimog/Unimog_FM1.xob"
+ Configurations {
+  FBXResourceClass PC {
+   SourceFile "Unimog_FM1.fbx"
+   MergeMeshes 0
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{AB44CCF20270EF5F}" {
+     SourceMaterial "Paint_Fm1"
+     AssignedMaterial "{5DC19D991A47169A}Assets/Vehicles/Wheeled/Unimog/Data/Paint_Fm1.emat"
+    }
+    MaterialAssignClass "{A767188A95C903FA}" {
+     SourceMaterial "Parts_Fm1"
+     AssignedMaterial "{7CA2F2B0A0007725}Assets/Vehicles/Wheeled/Unimog/Data/Parts_Fm1.emat"
+    }
+    MaterialAssignClass "{91DEE17AAA00988C}" {
+     SourceMaterial "Parts_Post"
+     AssignedMaterial "{64A0ED94D16BA773}Assets/Vehicles/Wheeled/Unimog/Data/Parts_Post.emat"
+    }
+    MaterialAssignClass "{3FAD0E1024008A6F}" {
+     SourceMaterial "Sign_Echelon"
+     AssignedMaterial "{1B6149C6C83D01F1}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Echelon_Company.emat"
+    }
+    MaterialAssignClass "{FB04C132B661F90D}" {
+     SourceMaterial "Sign_Left1"
+     AssignedMaterial "{DF50C4D049A6E52B}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Sign_Blank.emat"
+    }
+    MaterialAssignClass "{18DE6632A10EC0AA}" {
+     SourceMaterial "Sign_Left2"
+     AssignedMaterial "{14BC0CA088ABFDC2}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Sign_2.emat"
+    }
+    MaterialAssignClass "{B9435778529932CF}" {
+     SourceMaterial "Sign_Right1"
+     AssignedMaterial "{DF50C4D049A6E52B}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Sign_Blank.emat"
+    }
+    MaterialAssignClass "{B76832FF02E93835}" {
+     SourceMaterial "Sign_Right2"
+     AssignedMaterial "{DF50C4D049A6E52B}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Sign_Blank.emat"
+    }
+    MaterialAssignClass "{B23154B340369D19}" {
+     SourceMaterial "Sign_Right3"
+     AssignedMaterial "{DF50C4D049A6E52B}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Sign_Blank.emat"
+    }
+    MaterialAssignClass "{26E76CE3D87BD5D7}" {
+     SourceMaterial "Sign_Symbol"
+     AssignedMaterial "{44DCCD2AD90F74DB}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Symbol_MedicalCentre.emat"
+    }
+   }
+   GeometryParams {
+    GeometryParam UCX_FG_Leaf_0 {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_FG_Leaf_1 {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_FG_Leaf_2 {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_FG_Leaf_3 {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_FG_Leaf_4 {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_FG_Leaf_5 {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_FG_Leaf_6 {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Leaf_0 {
+     LayerPreset "Vehicle"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Leaf_1 {
+     LayerPreset "Vehicle"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Leaf_2 {
+     LayerPreset "Vehicle"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Leaf_3 {
+     LayerPreset "Vehicle"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Leaf_4 {
+     LayerPreset "Vehicle"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Leaf_5 {
+     LayerPreset "Vehicle"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Leaf_6 {
+     LayerPreset "Vehicle"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{F97C65093EA6502A}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{C23BB97967AFD550}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{89A99935749E31F6}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{E2A225B10AD5256B}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{A8F843FC5EA5A171}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

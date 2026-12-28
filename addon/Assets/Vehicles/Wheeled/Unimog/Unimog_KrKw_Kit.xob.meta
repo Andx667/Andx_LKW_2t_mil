@@ -1,0 +1,98 @@
+MetaFileClass {
+ Name "{9A2E9A6C457A9278}Assets/Vehicles/Wheeled/Unimog/Unimog_KrKw_Kit.xob"
+ Configurations {
+  FBXResourceClass PC {
+   SourceFile "Unimog_KrKw_Kit.fbx"
+   MergeMeshes 0
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{E55144ABEA413D45}" {
+     SourceMaterial "Emblem"
+     AssignedMaterial "{F26D3C1C31704345}Assets/Vehicles/Wheeled/Unimog/Data/Emblem_Crystal.emat"
+    }
+    MaterialAssignClass "{043C408DCC5FD9AB}" {
+     SourceMaterial "Net"
+     AssignedMaterial "{173278D20F39FD51}Assets/Vehicles/Wheeled/Unimog/Data/Net.emat"
+    }
+    MaterialAssignClass "{053803E5E79C9192}" {
+     SourceMaterial "Paint_Room"
+     AssignedMaterial "{6F20C622F99E92E5}Assets/Vehicles/Wheeled/Unimog/Data/Paint_Room.emat"
+    }
+    MaterialAssignClass "{F0E772AABCCF94D2}" {
+     SourceMaterial "Parts_Room"
+     AssignedMaterial "{02B060634D649749}Assets/Vehicles/Wheeled/Unimog/Data/Parts_Room.emat"
+    }
+   }
+   GeometryParams {
+    GeometryParam UCX_FG_Leaf_0 {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_FG_Leaf_1 {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_FG_Leaf_2 {
+     LayerPreset "FireGeo"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Leaf_0 {
+     LayerPreset "Vehicle"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Leaf_1 {
+     LayerPreset "Vehicle"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+    GeometryParam UCX_Leaf_2 {
+     LayerPreset "Vehicle"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
+   }
+   Common TXOCommonClass "{3A1E30A5A92EF19C}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{75ADB7FEB37CC8E0}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{D429F39FC7A35B28}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{C6034DB0440854AA}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{16D3587018FD732B}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

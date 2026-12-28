@@ -1,0 +1,354 @@
+Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
+ ID "BD48EA1E31D44649"
+ components {
+  RigidBody "{51DAA09FECF52BBF}" {
+   Mass 7030
+  }
+  Andx_UnimogMarkingsComponent "{69E30B27FB281238}" {
+   m_eEmblem 2
+   m_eSymbol 14
+  }
+  SCR_BaseCompartmentManagerComponent "{20FB66C5DCB8DF72}" {
+   CompartmentSlots {
+    CargoCompartmentSlot Passenger_r01 : "{9BD4548866DA1807}Prefabs/Vehicles/Core/Configs/CargoCompartment_Base.conf" {
+     CompartmentAction SCR_GetInUserAction "{5086CC2FCCAA457D}" {
+      ParentContextList {
+       "door_r01" "passenger_r_idle"
+      }
+     }
+     GetOutAction SCR_GetOutAction "{509D56665A8C6923}" {
+      ParentContextList {
+       "door_r01_int"
+      }
+     }
+     JumpOutAction SCR_JumpOutAction "{5D0B1D46E1FC958A}" {
+      ParentContextList {
+       "door_r01_int"
+      }
+     }
+     SwitchSeatAction SCR_SwitchSeatAction "{509D56665850650D}" {
+      ParentContextList {
+       "passenger_r_idle"
+      }
+     }
+     AdditionalActions {
+      SCR_RemoveCasualtyUserAction "{5D528255CC646B68}" {
+       ParentContextList {
+       "passenger_r_idle"
+      }
+      }
+      SCR_RemoveCasualtyUserAction "{61089D5E00C44348}" {
+       ParentContextList {
+       "door_r01"
+      }
+      }
+     }
+     PassengerPositionInfo EntitySlotInfo "{699366C6D607AD06}" {
+      PivotID "passenger_r_idle"
+     }
+     SeatType 1
+     DoorInfoList {
+      1
+     }
+     BaseCoverage 0.3
+     m_DefaultOccupantData SCR_DefaultOccupantData "{E2A9C3A4898BF6B0}" {
+      m_sDefaultOccupantPrefab "{F75723B07DC7667B}Prefabs/Characters/Factions/BLUFOR/Bundeswehr/BWAR_Character_Crewman.et"
+     }
+    }
+   }
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    Name "Unimog 435 (maintenance)"
+    Description "#AR-EditableEntity_SupportStationSystem_Repair_Description"
+    Icon "{B2F6F389EB78D030}UI/Textures/Editor/EditableEntities/Vehicles/EditableEntity_Repair_Truck.edds"
+    IconSetName ""
+    m_aAuthoredLabels + {
+     TRAIT_REPAIRING TRAIT_ARSENAL TRAIT_SUPPLYSTORAGE_LARGE TRAIT_VEHICLE_REARMING
+    }
+    m_Image "{09C7B6AD8474C978}UI/Textures/EditorPreviews/Unimog/Unimog_Maintenance.edds"
+    m_EntityBudgetCost {
+     SCR_EntityBudgetValue "{5EDC86E4AF8908B6}" {
+      m_Value 125
+     }
+    }
+   }
+  }
+  SCR_UniversalInventoryStorageComponent "{5916C58171230A92}" {
+   Attributes SCR_ItemAttributeCollection "{5916C58172622508}" {
+    ItemDisplayName SCR_InventoryUIInfo "{5916C5816FDAFC22}" {
+     Name "#AR-Inventory_Trunk"
+    }
+   }
+   UseCapacityCoefficient 0
+   MaxCumulativeVolume 100000
+   m_fMaxWeight 500
+   MultiSlots {
+    MultiSlotConfiguration "{400E0C6159321AFE}" {
+     SlotTemplate InventoryStorageSlot RepairKit {
+      Prefab "{33B2DFDCD0EBA3DB}Prefabs/Items/Equipment/Kits/RepairKit_01/RepairKit_01_wrench.et"
+     }
+     NumSlots 4
+    }
+   }
+  }
+  Andx_UnimogLampsComponent "{1DF8CB52BB77870B}" {
+   m_sName "beacons"
+   m_vColour 255 120 10
+   m_aBeacons {
+    Andx_UnimogBeacon "{59920764020F53E5}" {
+     m_vPlace 1.146 2.872 -2.739
+     m_fPhase 0
+     m_fPace 108
+    }
+    Andx_UnimogBeacon "{B8DA2ECC525B49E1}" {
+     m_vPlace -1.146 2.872 0.279
+     m_fPhase 140
+     m_fPace 113
+    }
+   }
+   m_sDome "{B6858BAA95C94187}Prefabs/Vehicles/Wheeled/Unimog/Lights/Unimog_Glow_Dome_Orange.et"
+   m_sBeam "{86AB660E79BF0DDB}Prefabs/Vehicles/Wheeled/Unimog/Lights/Unimog_Glow_Beam_Orange.et"
+   m_sReflector "{680294E998622748}Prefabs/Vehicles/Wheeled/Unimog/Lights/Unimog_Glow_Reflector.et"
+  }
+  Andx_UnimogWorkshopComponent "{4A67CBB2F9EE2BAF}" {
+   m_vHinge -0.405 1.236 -2.737
+   m_vLadder -0.01 1.236 -2.821
+   m_vLampFront 0 2.506 -1.425
+   m_vGenerator -0.07 1.1 2.6
+  }
+  Andx_UnimogCanvasComponent "{6FBAACDD6BB70519}" {
+   m_sCamouflage "{1B748F9BA399918A}Assets/Vehicles/Wheeled/Unimog/Data/Canvas_Camo.emat"
+   m_sRoof "{D039E0D6A6FFAC40}Assets/Vehicles/Wheeled/Unimog/Unimog_Canvas.xob"
+   m_sLeftDown "{7E760DB1C092BA27}Assets/Vehicles/Wheeled/Unimog/Unimog_Canvas_Side_L.xob"
+   m_sLeftUp "{0353E4E9ECB71121}Assets/Vehicles/Wheeled/Unimog/Unimog_Canvas_Side_L_Up.xob"
+   m_sRightDown "{365E7FEE9761C774}Assets/Vehicles/Wheeled/Unimog/Unimog_Canvas_Side_R.xob"
+   m_sRightUp "{3167AD87AE2C2771}Assets/Vehicles/Wheeled/Unimog/Unimog_Canvas_Side_R_Up.xob"
+   m_sFlapDown "{03DEA48FAA46770A}Assets/Vehicles/Wheeled/Unimog/Unimog_Canvas_Flap_Up.xob"
+   m_sFlapUp "{03DEA48FAA46770A}Assets/Vehicles/Wheeled/Unimog/Unimog_Canvas_Flap_Up.xob"
+  }
+  SlotManagerComponent "{55BCE45E438E4CFF}" {
+   Slots {
+    EntitySlotInfo CabRear {
+     PivotID "v_root"
+     Offset 0 2.3 0.41
+     Prefab "{4FF3EA800D1F12CD}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Cab_Rear_Two.et"
+    }
+    EntitySlotInfo CabRoof {
+     PivotID "v_root"
+     Offset 0 2.562 1
+     Prefab "{7152B55FC7EB8CD1}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Cab_Roof.et"
+    }
+    RegisteringComponentSlotInfo Body {
+     Prefab "{5DECAEBF9015E16A}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_body_workshop.et"
+    }
+    EntitySlotInfo Flatbed_Board_L {
+     PivotID "v_flatbed_board_l"
+     MergePhysics 1
+     Prefab "{2DD0563DCBD5C073}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Flatbed_Board_L.et"
+    }
+    EntitySlotInfo Flatbed_Board_R {
+     PivotID "v_flatbed_board_r"
+     MergePhysics 1
+     Prefab "{59855DE7D6AE3334}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Flatbed_Board_R.et"
+    }
+    EntitySlotInfo Flatbed_Gate {
+     PivotID "v_flatbed_gate"
+     MergePhysics 1
+     Prefab "{2362B9FC94E6F9B2}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Flatbed_Gate.et"
+    }
+    EntitySlotInfo Flatbed_Bows {
+     PivotID "v_flatbed_bows"
+     MergePhysics 0
+     Prefab "{A03FB5EE83C37F36}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Flatbed_Bows.et"
+    }
+    EntitySlotInfo Canvas {
+     PivotID "v_root"
+     Prefab "{223503F8188B4E5F}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Canvas.et"
+    }
+    EntitySlotInfo Canvas_Side_L {
+     PivotID "v_root"
+     Prefab "{49723889E7FBFCA8}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Canvas_Side_L.et"
+    }
+    EntitySlotInfo Canvas_Side_R {
+     PivotID "v_root"
+     Prefab "{24C9E3F06AF6691C}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Canvas_Side_R.et"
+    }
+    EntitySlotInfo Canvas_Flap {
+     PivotID "v_root"
+     Prefab "{7ED411C0A86BAA42}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Canvas_Flap.et"
+    }
+    EntitySlotInfo Workshop_Kit {
+     PivotID "v_root"
+     Offset 0 1.236 0
+     MergePhysics 1
+     Prefab "{AF9C361C9197FA30}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Workshop_Kit.et"
+    }
+    EntitySlotInfo Workshop_Wall {
+     PivotID "v_root"
+     Offset 0 1.236 0
+     MergePhysics 1
+     Prefab "{BCDD7CF67C83F0D3}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Workshop_Wall.et"
+    }
+    EntitySlotInfo Generator {
+     PivotID "v_root"
+     Offset -0.07 1.1 2.6
+     MergePhysics 1
+     Prefab "{AA9966E91B96C972}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Generator.et"
+    }
+    EntitySlotInfo Generator_Cover {
+     PivotID "v_root"
+     Offset -0.07 1.1 2.6
+     MergePhysics 1
+     Prefab "{97051CE19B4E5BF6}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Generator_Cover.et"
+    }
+    EntitySlotInfo Generator_Hose {
+     PivotID "v_root"
+     Offset -0.07 1.1 2.6
+     MergePhysics 1
+     Prefab "{F2C5B729461DF6F2}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Generator_Hose.et"
+    }
+    EntitySlotInfo Workshop_Door {
+     PivotID "v_root"
+     Offset -0.405 1.236 -2.737
+     Prefab "{0D53C8ACBD35D061}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Workshop_Door.et"
+    }
+    EntitySlotInfo Workshop_Step {
+     PivotID "v_root"
+     Offset -0.01 1.236 -2.821
+     Prefab "{D3CE8BC46A27B63F}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Workshop_Step.et"
+    }
+    EntitySlotInfo Workshop_Glow {
+     PivotID "v_root"
+     Prefab "{892D21BAC9CA0677}Prefabs/Vehicles/Wheeled/Unimog/Lights/Unimog_Glow_Tube.et"
+    }
+    RegisteringComponentSlotInfo Arsenal {
+     Prefab "{FC2D5D9BB8DE3EA6}Prefabs/Vehicles/Core/VirtualSlots/Repair_VirtualArsenalSlot.et"
+     DisablePhysicsInteraction 1
+    }
+   }
+  }
+  ActionsManagerComponent "{C97BE5489221AE18}" {
+   ActionContexts {
+    UserActionContext "{0291CCACE9988A92}" {
+     ContextName "workshop"
+     Position PointInfo "{80FFD06D93FF1A1C}" {
+      PivotID "v_root"
+      Offset -0.25 1.6 -2.815
+      Angles 0 180 0
+     }
+     Radius 0.6
+     Omnidirectional 0
+    }
+    UserActionContext "{96EAA117DBA8BCAC}" {
+     ContextName "board_l"
+     Position PointInfo "{4564417E9F561A91}" {
+      PivotID "v_flatbed_board_l"
+      Offset 0 0.25 0
+      Angles 0 -90 0
+     }
+     Radius 0.8
+     Omnidirectional 0
+    }
+    UserActionContext "{4386AFDB33ED774D}" {
+     ContextName "board_r"
+     Position PointInfo "{290354B6E4D1A183}" {
+      PivotID "v_flatbed_board_r"
+      Offset 0 0.25 0
+      Angles 0 90 0
+     }
+     Radius 0.8
+     Omnidirectional 0
+    }
+    UserActionContext "{880389A15F475B11}" {
+     ContextName "canvas"
+     Position PointInfo "{5A764536CC94DA18}" {
+      PivotID "v_root"
+      Offset 0.8 2.3 -2.815
+     }
+     Radius 0.5
+     Omnidirectional 1
+    }
+    UserActionContext "{8AC16AAB2E3F843F}" {
+     ContextName "side_l"
+     Position PointInfo "{32DB5630BD6B7159}" {
+      PivotID "v_root"
+      Offset -1.1 2.15 -1.2
+     }
+     Radius 0.9
+     Omnidirectional 1
+    }
+    UserActionContext "{137BA908F04A2ED4}" {
+     ContextName "side_r"
+     Position PointInfo "{2BC096473C410032}" {
+      PivotID "v_root"
+      Offset 1.1 2.15 -1.2
+     }
+     Radius 0.9
+     Omnidirectional 1
+    }
+   }
+   additionalActions {
+    Andx_UnimogStationAction "{C4BEA24400D800DC}" {
+     ParentContextList {
+      "workshop"
+     }
+     Duration 2
+     "Sort Priority" 25
+    }
+    Andx_UnimogBoardAction "{B7707680E52C5736}" {
+     ParentContextList {
+      "board_l"
+     }
+     Duration 0.3
+     "Sort Priority" 20
+     m_aSignals {
+      "Unimog_Flatbed_Board_L"
+     }
+     m_sTextOn "Open side board"
+     m_sTextOff "Close side board"
+     m_iSide 0
+    }
+    Andx_UnimogBoardAction "{C02C8931453D5FEA}" {
+     ParentContextList {
+      "board_r"
+     }
+     Duration 0.3
+     "Sort Priority" 20
+     m_aSignals {
+      "Unimog_Flatbed_Board_R"
+     }
+     m_sTextOn "Open side board"
+     m_sTextOff "Close side board"
+     m_iSide 1
+    }
+    Andx_UnimogCanvasFitAction "{8D7EAAEB349D3CC0}" {
+     ParentContextList {
+      "canvas"
+     }
+     Duration 10
+    }
+    Andx_UnimogCanvasSideAction "{00650F15D9203E0F}" {
+     ParentContextList {
+      "side_l"
+     }
+     Duration 2
+     m_iSide 0
+    }
+    Andx_UnimogCanvasSideAction "{82551AFC96E53071}" {
+     ParentContextList {
+      "side_r"
+     }
+     Duration 2
+     m_iSide 1
+    }
+    Andx_UnimogBeaconAction "{DDF63D50B1F8625E}" {
+     ParentContextList {
+      "light_switch" "passenger_r_idle"
+     }
+     Duration 0.2
+    }
+   }
+  }
+ }
+}

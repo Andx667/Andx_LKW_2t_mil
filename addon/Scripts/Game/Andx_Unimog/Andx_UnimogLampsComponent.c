@@ -5,7 +5,7 @@ enum Andx_EUnimogRoomLight
 	Blackout
 }
 
-//! One rotating light: a mirror that turns inside a blue dome. Lit dome, lit mirror and light are only there while it is on
+//! One rotating light: a mirror that turns inside a coloured dome. Lit dome, lit mirror and light are only there while it is on
 [BaseContainerProps()]
 class Andx_UnimogBeacon
 {
@@ -24,7 +24,7 @@ class Andx_UnimogBeacon
 	LightEntity m_Light;
 }
 
-[ComponentEditorProps(category: "Andx/Unimog", description: "Rotating blue lights and the lamps in the medical box")]
+[ComponentEditorProps(category: "Andx/Unimog", description: "Rotating lights on the roof and the lamps in the medical box")]
 class Andx_UnimogLampsComponentClass : ScriptComponentClass
 {
 }
@@ -32,19 +32,25 @@ class Andx_UnimogLampsComponentClass : ScriptComponentClass
 //! The server holds the switches. Everything that shines exists only while it is on, and only on computers with a picture.
 class Andx_UnimogLampsComponent : ScriptComponent
 {
-	[Attribute("0", UIWidgets.CheckBox, "Blue lights on", category: "Blue lights"), RplProp(onRplName: "Show")]
-	protected bool m_bBlue;
+	[Attribute("0", UIWidgets.CheckBox, "Beacons on", category: "Beacons"), RplProp(onRplName: "Show")]
+	protected bool m_bBeacons;
 
-	[Attribute("", UIWidgets.Object, category: "Blue lights")]
+	[Attribute("blue lights", UIWidgets.EditBox, "What the action calls them", category: "Beacons")]
+	protected string m_sName;
+
+	[Attribute("25 70 255", UIWidgets.EditBox, "Colour of their light, red green blue up to 255", category: "Beacons")]
+	protected vector m_vColour;
+
+	[Attribute("", UIWidgets.Object, category: "Beacons")]
 	protected ref array<ref Andx_UnimogBeacon> m_aBeacons;
 
-	[Attribute("", UIWidgets.ResourceNamePicker, "Dome", "et", category: "Blue lights")]
+	[Attribute("", UIWidgets.ResourceNamePicker, "Dome", "et", category: "Beacons")]
 	protected ResourceName m_sDome;
 
-	[Attribute("", UIWidgets.ResourceNamePicker, "Bright side", "et", category: "Blue lights")]
+	[Attribute("", UIWidgets.ResourceNamePicker, "Bright side", "et", category: "Beacons")]
 	protected ResourceName m_sBeam;
 
-	[Attribute("", UIWidgets.ResourceNamePicker, "Mirror and bulb, always there", "et", category: "Blue lights")]
+	[Attribute("", UIWidgets.ResourceNamePicker, "Mirror and bulb, always there", "et", category: "Beacons")]
 	protected ResourceName m_sReflector;
 
 	[Attribute("0", UIWidgets.ComboBox, "Lamps in the box", enumType: Andx_EUnimogRoomLight, category: "Room"), RplProp(onRplName: "Show")]
@@ -87,19 +93,25 @@ class Andx_UnimogLampsComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	bool IsBlueOn()
+	string GetBeaconName()
 	{
-		return m_bBlue;
+		return m_sName;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	bool AreBeaconsOn()
+	{
+		return m_bBeacons;
 	}
 
 	//------------------------------------------------------------------------------------------------
 	//! Server only
-	void SetBlue(bool on)
+	void SetBeacons(bool on)
 	{
-		if (on == m_bBlue || !Replication.IsServer())
+		if (on == m_bBeacons || !Replication.IsServer())
 			return;
 
-		m_bBlue = on;
+		m_bBeacons = on;
 		Replication.BumpMe();
 		Show();
 	}
@@ -129,13 +141,13 @@ class Andx_UnimogLampsComponent : ScriptComponent
 			return;
 
 		bool wreck = Andx_UnimogPartComponent.IsWreck(GetOwner());
-		bool blue = m_bBlue && !wreck;
+		bool turning = m_bBeacons && !wreck;
 		if (wreck != m_bNoReflectors)
 			ShowReflectors(!wreck);
 
-		if (blue && !m_bTurning)
+		if (turning && !m_bTurning)
 			StartBeacons();
-		else if (!blue && m_bTurning)
+		else if (!turning && m_bTurning)
 			StopBeacons();
 
 		Andx_EUnimogRoomLight room = m_eRoom;
@@ -197,7 +209,7 @@ class Andx_UnimogLampsComponent : ScriptComponent
 			beacon.m_Dome = Attach(m_sDome, beacon.m_vPlace);
 			beacon.m_Beam = Attach(m_sBeam, beacon.m_vPlace);
 			// with shadows, or it would shine through the roof into cab and box
-			beacon.m_Light = LightEntity.CreateLight(LightType.SPOT, LightFlags.CASTSHADOW, BEAM_RADIUS, Color.FromRGBA(25, 70, 255, 255), BEAM_BRIGHTNESS, GetOwner().CoordToParent(beacon.m_vPlace));
+			beacon.m_Light = LightEntity.CreateLight(LightType.SPOT, LightFlags.CASTSHADOW, BEAM_RADIUS, Color.FromRGBA(m_vColour[0], m_vColour[1], m_vColour[2], 255), BEAM_BRIGHTNESS, GetOwner().CoordToParent(beacon.m_vPlace));
 			if (beacon.m_Light)
 			{
 				beacon.m_Light.SetConeAngle(50);
@@ -340,8 +352,8 @@ class Andx_UnimogLampsComponent : ScriptComponent
 	}
 }
 
-//! Driver and co-driver switch the blue lights
-class Andx_UnimogBlueLightsAction : ScriptedUserAction
+//! Driver and co-driver switch the beacons
+class Andx_UnimogBeaconAction : ScriptedUserAction
 {
 	//------------------------------------------------------------------------------------------------
 	override bool CanBeShownScript(IEntity user)
@@ -359,17 +371,19 @@ class Andx_UnimogBlueLightsAction : ScriptedUserAction
 	{
 		Andx_UnimogLampsComponent lamps = Andx_UnimogLampsComponent.Get(pOwnerEntity);
 		if (lamps)
-			lamps.SetBlue(!lamps.IsBlueOn());
+			lamps.SetBeacons(!lamps.AreBeaconsOn());
 	}
 
 	//------------------------------------------------------------------------------------------------
 	override bool GetActionNameScript(out string outName)
 	{
 		Andx_UnimogLampsComponent lamps = Andx_UnimogLampsComponent.Get(GetOwner());
-		if (lamps && lamps.IsBlueOn())
-			outName = "Switch blue lights off";
-		else
-			outName = "Switch blue lights on";
+		if (!lamps)
+			return false;
+
+		outName = string.Format("Switch %1 on", lamps.GetBeaconName());
+		if (lamps.AreBeaconsOn())
+			outName = string.Format("Switch %1 off", lamps.GetBeaconName());
 
 		return true;
 	}
@@ -415,7 +429,7 @@ class Andx_UnimogRoomLightAction : ScriptedUserAction
 	}
 }
 
-//! Saved games: blue lights and room light
+//! Saved games: beacons and room light
 class Andx_UnimogLampsComponentSerializer : ScriptedComponentSerializer
 {
 	//------------------------------------------------------------------------------------------------
@@ -428,10 +442,10 @@ class Andx_UnimogLampsComponentSerializer : ScriptedComponentSerializer
 	override protected ESerializeResult Serialize(notnull IEntity owner, notnull GenericComponent component, notnull SaveContext context)
 	{
 		Andx_UnimogLampsComponent lamps = Andx_UnimogLampsComponent.Cast(component);
-		bool blue = lamps.IsBlueOn();
+		bool beacons = lamps.AreBeaconsOn();
 		int room = lamps.GetRoom();
 		context.WriteValue("version", 1);
-		context.WriteValue("blue", blue);
+		context.WriteValue("beacons", beacons);
 		context.WriteValue("room", room);
 		return ESerializeResult.OK;
 	}
@@ -442,9 +456,9 @@ class Andx_UnimogLampsComponentSerializer : ScriptedComponentSerializer
 		Andx_UnimogLampsComponent lamps = Andx_UnimogLampsComponent.Cast(component);
 		int version;
 		context.ReadValue("version", version);
-		bool blue;
-		if (context.ReadValue("blue", blue))
-			lamps.SetBlue(blue);
+		bool beacons;
+		if (context.ReadValue("beacons", beacons))
+			lamps.SetBeacons(beacons);
 
 		int room;
 		if (context.ReadValue("room", room))

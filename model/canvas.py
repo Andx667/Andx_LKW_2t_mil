@@ -1,7 +1,7 @@
 """Canvas of the flatbed on its bows: roof with front wall, both sides and the rear flap, each hanging down or rolled up. Models and a sheet of their own, no baking.
 The cloth is unrolled on the sheet, so that the camouflage runs across the roof (make_canvas_textures.py draws it). After refs 009, 015, 061 (camouflage), 145, 405, 411 (rolled up, ropes, inside).
 Run: blender -b --factory-startup -P model/canvas.py      -> addon Unimog_Canvas, _Side_L/_R, _Side_L_Up/_R_Up, _Flap, _Flap_Up, Unimog_Flatbed_Strap and export/manifest_canvas.json. Metres, +Y forward"""
-import json, math, os
+import json, math, os, sys
 import numpy as np
 # half of the cloth from the hem over the eave to the ridge. Point EAVE: there the side is sewn to the roof
 HALF = [(1.126, 1.585), (1.125, 1.64), (1.121, 1.70), (1.116, 1.80), (1.113, 1.92), (1.112, 2.03), (1.109, 2.115), (1.094, 2.19), (1.076, 2.27), (1.062, 2.345), (1.040, 2.445),
@@ -214,7 +214,7 @@ def pieces(level=0):
 
 def main():
     import bpy
-    HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', 'addon', 'Assets', 'Vehicles', 'Wheeled', 'Unimog'); D = bpy.data; MAN = {}; MAT = {n: D.materials.new(n) for n in ('Canvas', 'Canvas_Inside', 'Glass')}; assert MAIN[0] + ARCH < ROPE[0], ARCH
+    HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.dont_write_bytecode = True; import manifest; OUT = os.path.join(HERE, '..', 'addon', 'Assets', 'Vehicles', 'Wheeled', 'Unimog'); D = bpy.data; MAN = {}; MAT = {n: D.materials.new(n) for n in ('Canvas', 'Canvas_Inside', 'Glass')}; assert MAIN[0] + ARCH < ROPE[0], ARCH
     levels = [pieces(k) for k in range(4)]
     for part in levels[0]:
         N = 'Unimog_' + part; c = D.collections.new(N); bpy.context.scene.collection.children.link(c); m = MAN[N] = {'meshes': {}, 'colliders': {}, 'materials': [], 'points': {}, 'bones': {}}
@@ -226,7 +226,7 @@ def main():
             for l in me.loops: lay[l.index].uv = [q / SHEET for q in uv[l.vertex_index]]
             me.polygons.foreach_set('use_smooth', [True] * len(f)); me.update(); me.normals_split_custom_set_from_vertices(n); o = D.objects.new(me.name, me); c.objects.link(o); m['meshes'][me.name] = sum(len(p.vertices) - 2 for p in me.polygons); m['materials'] = sorted({*m['materials'], *used})
         f = os.path.join(OUT, N + '.fbx'); bpy.ops.export_scene.fbx(filepath=f, collection=N, global_scale=1.0, check_existing=False, use_selection=False, object_types={'MESH'}, add_leaf_bones=False, bake_anim=False)
-        u = os.path.basename(os.path.expanduser('~')).encode(); d = open(f, 'rb').read(); open(f, 'wb').write(d.replace(b'Users\\' + u, b'Users\\' + b'x' * len(u)).replace(b'Users/' + u, b'Users/' + b'x' * len(u)))      # no user name in shared files
+        manifest.no_user_name(f)
         print('CANVAS', N, list(m['meshes'].values()))
     json.dump(MAN, open(os.path.join(HERE, 'export', 'manifest_canvas.json'), 'w', newline='\n'), indent=1)
 

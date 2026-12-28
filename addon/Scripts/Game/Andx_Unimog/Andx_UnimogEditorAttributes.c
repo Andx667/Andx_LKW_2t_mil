@@ -7,7 +7,7 @@ class Andx_UnimogEmblemEditorAttribute : SCR_BaseFloatValueHolderEditorAttribute
 	static IEntity GetVehicle(Managed item)
 	{
 		SCR_EditableEntityComponent editable = SCR_EditableEntityComponent.Cast(item);
-		if (!editable || !editable.GetOwner() || Andx_UnimogMarkingsComponent.IsWreck(editable.GetOwner()))
+		if (!editable || !editable.GetOwner() || Andx_UnimogPartComponent.IsWreck(editable.GetOwner()))
 			return null;
 
 		return editable.GetOwner();
@@ -89,26 +89,29 @@ class Andx_UnimogTapeEditorAttribute : SCR_BaseEditorAttribute
 	}
 }
 
-//! Game Master, properties of a Unimog: blue lights
+//! Game Master, properties of a Unimog: blue or orange beacons
 [BaseContainerProps(), SCR_BaseEditorAttributeCustomTitle()]
-class Andx_UnimogBlueEditorAttribute : SCR_BaseEditorAttribute
+class Andx_UnimogBeaconEditorAttribute : SCR_BaseEditorAttribute
 {
+	[Attribute("blue lights", UIWidgets.EditBox, "Only for vehicles whose beacons are called this, the text differs")]
+	protected string m_sBeacons;
+
 	//------------------------------------------------------------------------------------------------
 	override SCR_BaseEditorAttributeVar ReadVariable(Managed item, SCR_AttributesManagerEditorComponent manager)
 	{
 		Andx_UnimogLampsComponent lamps = Andx_UnimogLampsComponent.Get(Andx_UnimogEmblemEditorAttribute.GetVehicle(item));
-		if (!lamps)
+		if (!lamps || lamps.GetBeaconName() != m_sBeacons)
 			return null;
 
-		return SCR_BaseEditorAttributeVar.CreateBool(lamps.IsBlueOn());
+		return SCR_BaseEditorAttributeVar.CreateBool(lamps.AreBeaconsOn());
 	}
 
 	//------------------------------------------------------------------------------------------------
 	override void WriteVariable(Managed item, SCR_BaseEditorAttributeVar var, SCR_AttributesManagerEditorComponent manager, int playerID)
 	{
 		Andx_UnimogLampsComponent lamps = Andx_UnimogLampsComponent.Get(Andx_UnimogEmblemEditorAttribute.GetVehicle(item));
-		if (var && lamps)
-			lamps.SetBlue(var.GetBool());
+		if (var && lamps && lamps.GetBeaconName() == m_sBeacons)
+			lamps.SetBeacons(var.GetBool());
 	}
 }
 
@@ -116,11 +119,14 @@ class Andx_UnimogBlueEditorAttribute : SCR_BaseEditorAttribute
 [BaseContainerProps(), SCR_BaseEditorAttributeCustomTitle()]
 class Andx_UnimogSeatingEditorAttribute : SCR_BaseFloatValueHolderEditorAttribute
 {
+	[Attribute("2", UIWidgets.EditBox, "Only for vehicles with this many patient sides, the choices differ")]
+	protected int m_iSides;
+
 	//------------------------------------------------------------------------------------------------
 	override SCR_BaseEditorAttributeVar ReadVariable(Managed item, SCR_AttributesManagerEditorComponent manager)
 	{
 		Andx_UnimogSeatingComponent seating = Andx_UnimogSeatingComponent.Get(Andx_UnimogEmblemEditorAttribute.GetVehicle(item));
-		if (!seating)
+		if (!seating || seating.GetSides() != m_iSides)
 			return null;
 
 		return SCR_BaseEditorAttributeVar.CreateInt(seating.GetSeated());
@@ -130,7 +136,7 @@ class Andx_UnimogSeatingEditorAttribute : SCR_BaseFloatValueHolderEditorAttribut
 	override void WriteVariable(Managed item, SCR_BaseEditorAttributeVar var, SCR_AttributesManagerEditorComponent manager, int playerID)
 	{
 		Andx_UnimogSeatingComponent seating = Andx_UnimogSeatingComponent.Get(Andx_UnimogEmblemEditorAttribute.GetVehicle(item));
-		if (var && seating)
+		if (var && seating && seating.GetSides() == m_iSides)
 			seating.SetSeated(var.GetInt());
 	}
 }
@@ -200,5 +206,31 @@ class Andx_UnimogCamouflageEditorAttribute : SCR_BaseEditorAttribute
 		Andx_UnimogCanvasComponent canvas = Andx_UnimogCanvasComponent.Get(Andx_UnimogEmblemEditorAttribute.GetVehicle(item));
 		if (var && canvas)
 			canvas.SetCamouflaged(var.GetBool());
+	}
+}
+
+//! Game Master, properties of command post and workshop: set up or packed up
+[BaseContainerProps(), SCR_BaseEditorAttributeCustomTitle()]
+class Andx_UnimogStationEditorAttribute : SCR_BaseEditorAttribute
+{
+	[Attribute("command post", UIWidgets.EditBox, "Only for vehicles whose station is called this, the text differs")]
+	protected string m_sStation;
+
+	//------------------------------------------------------------------------------------------------
+	override SCR_BaseEditorAttributeVar ReadVariable(Managed item, SCR_AttributesManagerEditorComponent manager)
+	{
+		Andx_UnimogStationComponent station = Andx_UnimogStationComponent.GetStation(Andx_UnimogEmblemEditorAttribute.GetVehicle(item));
+		if (!station || station.GetName() != m_sStation)
+			return null;
+
+		return SCR_BaseEditorAttributeVar.CreateBool(station.IsSetUp());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void WriteVariable(Managed item, SCR_BaseEditorAttributeVar var, SCR_AttributesManagerEditorComponent manager, int playerID)
+	{
+		Andx_UnimogStationComponent station = Andx_UnimogStationComponent.GetStation(Andx_UnimogEmblemEditorAttribute.GetVehicle(item));
+		if (var && station && station.GetName() == m_sStation)
+			station.SetUp(var.GetBool());
 	}
 }

@@ -4,7 +4,7 @@ GenericEntity {
   MeshObject "{53937D67FC10C483}" {
    Object "{32262D923212A135}Assets/Vehicles/Wheeled/Unimog/Lights/Unimog_Glow_Room.xob"
    Materials {
-    MaterialAssignClass "{A68D31CD87FD9364}" {
+    MaterialAssignClass "{6975AEEAB675544C}" {
      SourceMaterial "Room_Glow"
      AssignedMaterial "{0916190DA6B36A44}Assets/Vehicles/Wheeled/Unimog/Lights/Data/Lamp_Room_Blackout.emat"
     }

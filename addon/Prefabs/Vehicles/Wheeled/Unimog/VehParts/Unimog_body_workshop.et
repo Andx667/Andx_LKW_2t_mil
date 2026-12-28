@@ -1,0 +1,73 @@
+GenericEntity : "{B7DE6834C8563C93}Prefabs/Vehicles/Core/Vehicle_RepairBox_Base.et" {
+ ID "5DECAEBF9015E16A"
+ components {
+  MeshObject "{4B42E716914465B9}" {
+   Object "{DC6AE5B2B177D93C}Assets/Vehicles/Wheeled/Unimog/Unimog_Body_Flatbed.xob"
+  }
+  SCR_DamageManagerComponent "{3EBB276D48AFFF41}" {
+   "Additional hit zones" {
+    SCR_DestructibleHitzone RepairBox {
+     m_pDestructionHandler SCR_DestructionBaseHandler "{5C77025948537C40}" {
+      m_sWreckModel "{29F8BBAB7A89ACDF}Assets/Vehicles/Wheeled/Unimog/Unimog_Body_Flatbed_Wreck.xob"
+      m_bAllowHideWreck 0
+     }
+    }
+   }
+  }
+  SCR_ResourceComponent "{5D82E3A383BE77A8}" {
+   m_aContainers {
+    SCR_ResourceContainer "{5D82E3A385761B9A}" {
+     m_fResourceValueMax 200
+    }
+   }
+  }
+  ActionsManagerComponent "{5DE2DEF6ECABCF45}" {
+   ActionContexts {
+    UserActionContext "{5DE2DEF6D279E725}" {
+     Position PointInfo "{5DE2DEF6DC4530F5}" {
+      Offset 0.78 1.45 -2.815
+      Angles 0 180 0
+     }
+     Radius 0.5
+    }
+   }
+   additionalActions {
+    SCR_OpenVehicleStorageAction "{5DE2DEF7E309D125}" {
+     ParentContextList {
+      "cargo"
+     }
+     m_bForceInventoryFromSelf 0
+    }
+   }
+  }
+  Andx_UnimogPartComponent "{08E5698ECAFA0B4D}" {
+   m_sWreckModel "{29F8BBAB7A89ACDF}Assets/Vehicles/Wheeled/Unimog/Unimog_Body_Flatbed_Wreck.xob"
+  }
+ }
+ {
+  GenericEntity {
+   ID "E6BEEA39C4B31C59"
+   components {
+    SCR_EditableEntityVehicleCompartmentVisibilityChildComponent "{6E25894CCC07C5B5}" {
+     m_State 96
+    }
+    SCR_EditableEntityVisibilityChildComponent "{7EA3B14C0C6CE0FA}" {
+     Enabled 0
+     m_State 96
+    }
+    SCR_SupportStationAreaMeshComponent "{E9F8788339E2615E}" {
+     m_vResolution 48
+     m_bStretchMaterial 1
+     m_Material "{0A8FAD171DB3DC49}Assets/Editor/VirtualArea/VirtualArea_01_Focused.emat"
+     m_bHideInWorkbench 1
+     m_fRadius 9
+    }
+    RplComponent "{9538FA148155F6DC}" {
+    }
+    Hierarchy "{E1C9DB4A391239E3}" {
+    }
+   }
+   coords 0 0 -2.5
+  }
+ }
+}

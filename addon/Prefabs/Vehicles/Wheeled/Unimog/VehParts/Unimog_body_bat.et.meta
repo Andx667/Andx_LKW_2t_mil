@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{DEC8A4B908F479D8}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_body_bat.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

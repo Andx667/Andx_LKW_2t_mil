@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "Andx/Unimog", description: "Ambulance: each side of the box carries two stretchers or a bench for three")]
+[ComponentEditorProps(category: "Andx/Unimog", description: "Ambulance: each patient side of the box carries two stretchers or a bench for three")]
 class Andx_UnimogSeatingComponentClass : ScriptComponentClass
 {
 }
@@ -9,6 +9,9 @@ class Andx_UnimogSeatingComponent : ScriptComponent
 {
 	[Attribute("0", UIWidgets.ComboBox, "Sides with a bench instead of the stretchers", enums: ParamEnumArray.FromEnum(Andx_EUnimogSeating)), RplProp(onRplName: "Show")]
 	protected Andx_EUnimogSeating m_eSeated;
+
+	[Attribute("2", UIWidgets.EditBox, "Sides of the box that carry patients: 2, or 1 for only the left one", "1 2 1")]
+	protected int m_iSides;
 
 	protected static const ref array<string> CARRIERS = {"Unimog_KrKw_Carrier_L", "Unimog_KrKw_Carrier_R"}; // signals
 	protected static const ref array<string> LYING = {"KrKw_Lying_L", "KrKw_Lying_R"}; // slots
@@ -32,6 +35,12 @@ class Andx_UnimogSeatingComponent : ScriptComponent
 	Andx_EUnimogSeating GetSeated()
 	{
 		return m_eSeated;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	int GetSides()
+	{
+		return m_iSides;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -70,7 +79,7 @@ class Andx_UnimogSeatingComponent : ScriptComponent
 		FindPlaces();
 		int i = m_aStretchers.Find(place);
 		if (i >= 0)
-			return !IsSeated(i % 2);
+			return !IsSeated(i % m_iSides);
 
 		i = m_aBenches.Find(place);
 		return i < 0 || IsSeated(i / PLACES);
@@ -96,7 +105,7 @@ class Andx_UnimogSeatingComponent : ScriptComponent
 		FindPlaces();
 		foreach (int i, BaseCompartmentSlot place : m_aStretchers)
 		{
-			if (i % 2 == side && (place.GetOccupant() || place.IsReserved()))
+			if (i % m_iSides == side && (place.GetOccupant() || place.IsReserved()))
 				return false;
 		}
 
@@ -117,7 +126,7 @@ class Andx_UnimogSeatingComponent : ScriptComponent
 			return;
 
 		int result = m_eSeated;
-		for (int side = 0; side < 2; side++)
+		for (int side = 0; side < m_iSides; side++)
 		{
 			int bit = 1 << side;
 			if ((seated & bit) != (m_eSeated & bit) && IsEmpty(side))
@@ -137,8 +146,8 @@ class Andx_UnimogSeatingComponent : ScriptComponent
 	//! Server: the carriers follow their signals
 	protected void Move()
 	{
-		foreach (int side, string signalName : CARRIERS)
-			Andx_UnimogSignalsComponent.Set(GetOwner(), signalName, IsSeated(side));
+		for (int side = 0; side < m_iSides; side++)
+			Andx_UnimogSignalsComponent.Set(GetOwner(), CARRIERS[side], IsSeated(side));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -166,7 +175,7 @@ class Andx_UnimogSeatingComponent : ScriptComponent
 		if (!slots)
 			return;
 
-		for (int side = 0; side < 2; side++)
+		for (int side = 0; side < m_iSides; side++)
 		{
 			ShowPart(slots, LYING[side], !IsSeated(side));
 			ShowPart(slots, SEATS[side], IsSeated(side));

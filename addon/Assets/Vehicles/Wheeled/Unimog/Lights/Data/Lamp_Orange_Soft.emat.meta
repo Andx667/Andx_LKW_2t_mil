@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{C6ED87AD8CE4EE38}Assets/Vehicles/Wheeled/Unimog/Lights/Data/Lamp_Orange_Soft.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

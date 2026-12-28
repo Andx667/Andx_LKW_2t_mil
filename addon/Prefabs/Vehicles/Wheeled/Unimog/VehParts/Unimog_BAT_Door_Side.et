@@ -1,0 +1,15 @@
+GenericEntity : "{FA354241DAF6E473}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_KrKw_Door_Side.et" {
+ ID "1984436DDA49E0F6"
+ {
+  GenericEntity {
+   ID "E6C3BC32C3C9ABB9"
+   components {
+    MeshObject "{78B660A86322DCEC}" {
+     Object "{8AA6CF339F0B0F40}Assets/Vehicles/Wheeled/Unimog/Unimog_BAT_Door_Side.xob"
+    }
+    Hierarchy "{F51188BF100C47D6}" {
+    }
+   }
+  }
+ }
+}

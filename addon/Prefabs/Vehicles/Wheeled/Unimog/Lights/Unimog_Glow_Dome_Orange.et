@@ -1,0 +1,16 @@
+GenericEntity {
+ ID "B6858BAA95C94187"
+ components {
+  MeshObject "{CE03CC9A4C3485F2}" {
+   Object "{AF4BF3A361215105}Assets/Vehicles/Wheeled/Unimog/Lights/Unimog_Glow_Dome.xob"
+   Materials {
+    MaterialAssignClass "{6FEB7868B57560F1}" {
+     SourceMaterial "Blue_Dim"
+     AssignedMaterial "{838374CD5DDE7419}Assets/Vehicles/Wheeled/Unimog/Lights/Data/Lamp_Orange_Dim.emat"
+    }
+   }
+  }
+  Hierarchy "{D3CEBA736BD86845}" {
+  }
+ }
+}

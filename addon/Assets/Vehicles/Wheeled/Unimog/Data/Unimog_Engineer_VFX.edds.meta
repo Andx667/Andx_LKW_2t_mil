@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{A2AD8F791E4B8A14}Assets/Vehicles/Wheeled/Unimog/Data/Unimog_Engineer_VFX.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Unimog_Engineer_VFX.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

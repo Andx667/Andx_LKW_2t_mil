@@ -1,0 +1,36 @@
+GenericEntity : "{059484D1484C4F3F}Prefabs/Vehicles/Core/Vehicle_Command_Base.et" {
+ ID "9E9867C478E63C1B"
+ components {
+  MeshObject "{4B42E716914465B9}" {
+   Object "{DC6AE5B2B177D93C}Assets/Vehicles/Wheeled/Unimog/Unimog_Body_Flatbed.xob"
+  }
+  SCR_DamageManagerComponent "{3EBB276D48AFFF41}" {
+   "Additional hit zones" {
+    SCR_DestructibleHitzone Cargo {
+     m_pDestructionHandler SCR_DestructionBaseHandler "{5C77025948537C40}" {
+      m_sWreckModel "{2085C3BADA26740D}Assets/Vehicles/Wheeled/Unimog/Unimog_Body_FM1_Wreck.xob"
+      m_bAllowHideWreck 0
+      m_bDeleteAfterParentDestroyed 0
+     }
+    }
+   }
+  }
+  Andx_UnimogPartComponent "{08E5698ECAFA0B4D}" {
+   m_sWreckModel "{2085C3BADA26740D}Assets/Vehicles/Wheeled/Unimog/Unimog_Body_FM1_Wreck.xob"
+  }
+ }
+ {
+  SCR_RadioVehicleSpawnPoint : "{07CBFE3AFABFB760}Prefabs/MP/Spawning/RadioVehicleSpawnPoint.et" {
+   ID "0F7C3378538BFB8A"
+   components {
+    SCR_SpawnPointAreaMeshComponent "{56C25DC99E04349A}" {
+     m_fHeight 0
+    }
+   }
+   coords 0 0 -6.72
+   m_Info SCR_UIInfo "{5E3EA4953A7E903F}" {
+    Name "Unimog 435 (command post)"
+   }
+  }
+ }
+}

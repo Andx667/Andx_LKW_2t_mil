@@ -1,0 +1,36 @@
+MetaFileClass {
+ Name "{8AA6CF339F0B0F40}Assets/Vehicles/Wheeled/Unimog/Unimog_BAT_Door_Side.xob"
+ Configurations {
+  FBXResourceClass PC {
+   SourceFile "Unimog_BAT_Door_Side.fbx"
+   MergeMeshes 0
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{81E3C18F42ED1CAB}" {
+     SourceMaterial "Parts_Bat"
+     AssignedMaterial "{0F963B25BB086C49}Assets/Vehicles/Wheeled/Unimog/Data/Parts_Bat.emat"
+    }
+   }
+   Common TXOCommonClass "{D95D95F4C7D7734B}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{B12A355750A4FB5E}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{493A8652ADCBC254}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{8FC1356AE6AB4153}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{52A06199969BA88A}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

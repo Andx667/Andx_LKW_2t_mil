@@ -222,3 +222,6 @@ for o in col.objects:      # what moves or changes with the seating
         if re.match(rf'Room_(Rails|Bar|Tape)_High\d{n}$|Room_(Release_High|Arm_High){"_"}?{n}$|Room_Rest_High{n}|Room_Cushion_{n}', o.name): o['part'] = 'krkw_carrier_' + n.lower()
         elif re.match(rf'Room_High_{n}_|Room_Tube_{n}', o.name): o['part'] = 'krkw_lying_' + n.lower()
         elif re.match(rf'Room_(Bench_\w+|Hung|Hung_Hook)_{n}', o.name): o['part'] = 'krkw_seats_' + n.lower()
+        elif re.match(rf'Room_(Low|Tube_Foot|Tube_Lock|Link|Base|Backboard|Backrest|Reel|Reel_Belt|Reel_Tongue|Post|Post_\w+)_{n}|Room_(Rails|Bar|Tape)_Low\d{n}$|Room_(Release|Arm|Rest)_Low{n}', o.name) and s > 0: o['part'] = 'krkw_kit'
+    if re.match(r'Room_(Cabinet|Panel|Switch|Seat|Locker|Case|Extinguisher|Cupboard|Shelf|Store|Net)', o.name): o['part'] = 'krkw_kit'      # what the BAT has otherwise: right side and front wall
+KP['krkw_kit'] = (0, 0, BFLOOR)

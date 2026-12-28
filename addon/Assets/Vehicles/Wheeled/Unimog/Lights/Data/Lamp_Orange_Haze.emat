@@ -1,0 +1,12 @@
+MatPBRBasic {
+ Color 1 0.22 0.01 1
+ Emissive 0.25 0.055 0.003 0
+ EmissiveLV 2
+ EmissiveAbsoluteLV 0
+ ZWrite 0
+ Sort translucent
+ CastShadow 0
+ AlphaMul 0.2
+ BlendMode AlphaBlend
+ RoughnessScale 0.2
+}

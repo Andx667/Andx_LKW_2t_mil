@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{D3CE8BC46A27B63F}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Workshop_Step.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

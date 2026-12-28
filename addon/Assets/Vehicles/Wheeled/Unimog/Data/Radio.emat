@@ -1,0 +1,9 @@
+MatPBRBasic {
+ DisableInteriorProbes 0
+ DisablePriorityProbes 0
+ BCRMap "{803778F8DEE5B61E}Assets/Vehicles/Wheeled/Unimog/Data/Unimog_Radio_BCR.edds"
+ EmissiveMap "{600862D8F9ECF3A6}Assets/Vehicles/Wheeled/Unimog/Data/Unimog_Radio_EM.edds"
+ Emissive 1 1 1 0
+ EmissiveLV 2
+ EmissiveAbsoluteLV 0
+}

@@ -1,0 +1,13 @@
+GenericEntity {
+ ID "AA9966E91B96C972"
+ components {
+  MeshObject "{C843D7772729B8EF}" {
+   Object "{1A9527990603B294}Assets/Vehicles/Wheeled/Unimog/Unimog_Generator.xob"
+  }
+  Hierarchy "{485F750207945C95}" {
+  }
+  Andx_UnimogPartComponent "{AC624E63BC04A766}" {
+   m_sWreckModel "{1B34504C39A73E5D}Assets/Vehicles/Wheeled/Unimog/Unimog_Generator_Wreck.xob"
+  }
+ }
+}

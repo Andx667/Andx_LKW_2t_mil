@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{A9CAA6E5B700C514}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_FM1_Mast_Cable.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

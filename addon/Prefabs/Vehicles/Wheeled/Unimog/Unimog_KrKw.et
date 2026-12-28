@@ -677,6 +677,10 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
    }
   }
   Andx_UnimogLampsComponent "{1DF8CB52BB77870B}" {
+   m_sRoomWhite "{1B0A0F8C5E57713F}Prefabs/Vehicles/Wheeled/Unimog/Lights/Unimog_Glow_Room.et"
+   m_sRoomBlackout "{14991CF6F8FE2147}Prefabs/Vehicles/Wheeled/Unimog/Lights/Unimog_Glow_Room_Blackout.et"
+   m_vLampFront 0 2.646 -0.15
+   m_vLampRear 0 2.646 -2.42
    m_aBeacons {
     Andx_UnimogBeacon "{3408E34AE6C5D132}" {
      m_vPlace -0.64 2.684 1.36
@@ -697,10 +701,6 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
    m_sDome "{76DF4A5D11C53700}Prefabs/Vehicles/Wheeled/Unimog/Lights/Unimog_Glow_Dome.et"
    m_sBeam "{86AFA05379A2518E}Prefabs/Vehicles/Wheeled/Unimog/Lights/Unimog_Glow_Beam.et"
    m_sReflector "{680294E998622748}Prefabs/Vehicles/Wheeled/Unimog/Lights/Unimog_Glow_Reflector.et"
-   m_sRoomWhite "{1B0A0F8C5E57713F}Prefabs/Vehicles/Wheeled/Unimog/Lights/Unimog_Glow_Room.et"
-   m_sRoomBlackout "{14991CF6F8FE2147}Prefabs/Vehicles/Wheeled/Unimog/Lights/Unimog_Glow_Room_Blackout.et"
-   m_vLampFront 0 2.646 -0.15
-   m_vLampRear 0 2.646 -2.42
   }
   SlotManagerComponent "{55BCE45E438E4CFF}" {
    Slots {
@@ -768,6 +768,12 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
      PivotID "v_krkw_seats_r"
      Prefab "{71A2EF925EF25C0C}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_KrKw_Seats_R.et"
     }
+    EntitySlotInfo KrKw_Kit {
+     PivotID "v_root"
+     Offset 0 1.172 0
+     MergePhysics 1
+     Prefab "{68777219D05832D5}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_KrKw_Kit.et"
+    }
    }
   }
   ActionsManagerComponent "{C97BE5489221AE18}" {
@@ -825,7 +831,7 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
       PivotID "v_root"
       Offset 0 1.87 -0.15
      }
-     Radius 0.3
+     Radius 0.25
      Omnidirectional 1
     }
     UserActionContext "{A11D9AD85C2E9B2F}" {
@@ -980,7 +986,7 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
      }
      "Sort Priority" 16
     }
-    Andx_UnimogBlueLightsAction "{9113E391F3381D44}" {
+    Andx_UnimogBeaconAction "{DDF63D50B1F8625E}" {
      ParentContextList {
       "light_switch" "passenger_r_idle"
      }

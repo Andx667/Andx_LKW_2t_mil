@@ -1,0 +1,12 @@
+GenericEntity {
+ ID "F2C5B729461DF6F2"
+ components {
+  MeshObject "{93DBD58ED0620E3D}" {
+   Object "{BBAC7C6B7C11B871}Assets/Vehicles/Wheeled/Unimog/Unimog_Generator_Hose.xob"
+  }
+  Hierarchy "{0D00650D5970583E}" {
+  }
+  Andx_UnimogPartComponent "{80ACF7568A4549FD}" {
+  }
+ }
+}

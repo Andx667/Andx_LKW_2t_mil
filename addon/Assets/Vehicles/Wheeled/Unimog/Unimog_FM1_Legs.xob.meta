@@ -1,0 +1,40 @@
+MetaFileClass {
+ Name "{C49D7B5B82E08F4B}Assets/Vehicles/Wheeled/Unimog/Unimog_FM1_Legs.xob"
+ Configurations {
+  FBXResourceClass PC {
+   SourceFile "Unimog_FM1_Legs.fbx"
+   MergeMeshes 0
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{37C684B21099A594}" {
+     SourceMaterial "Paint_Fm1"
+     AssignedMaterial "{5DC19D991A47169A}Assets/Vehicles/Wheeled/Unimog/Data/Paint_Fm1.emat"
+    }
+    MaterialAssignClass "{AE029927D5F8C4C2}" {
+     SourceMaterial "Parts_Fm1"
+     AssignedMaterial "{7CA2F2B0A0007725}Assets/Vehicles/Wheeled/Unimog/Data/Parts_Fm1.emat"
+    }
+   }
+   Common TXOCommonClass "{54F0CBCAEF5DE0EB}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{E40547542A7D1E4D}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{AB751E781D26DF23}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{2BFF9B2505455AEA}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{159685A82B2B2C0F}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

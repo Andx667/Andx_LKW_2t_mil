@@ -74,13 +74,6 @@ class Andx_UnimogMarkingsComponent : ScriptComponent
 	protected static const float MAX_SPEED = 0.5; // m/s
 
 	//------------------------------------------------------------------------------------------------
-	static bool IsWreck(notnull IEntity vehicle)
-	{
-		SCR_DamageManagerComponent damage = SCR_DamageManagerComponent.Cast(vehicle.FindComponent(SCR_DamageManagerComponent));
-		return damage && damage.IsDestroyed();
-	}
-
-	//------------------------------------------------------------------------------------------------
 	static bool IsStanding(notnull IEntity vehicle)
 	{
 		Physics physics = vehicle.GetPhysics();
@@ -310,7 +303,7 @@ class Andx_UnimogPlateTapeAction : ScriptedUserAction
 	override bool CanBeShownScript(IEntity user)
 	{
 		ChimeraCharacter character = ChimeraCharacter.Cast(user);
-		if (!m_Markings || !character || character.IsInVehicle() || Andx_UnimogMarkingsComponent.IsWreck(GetOwner()))
+		if (!m_Markings || !character || character.IsInVehicle() || Andx_UnimogPartComponent.IsWreck(GetOwner()))
 			return false;
 
 		return m_Markings.IsPlateTaped() != m_bTape;

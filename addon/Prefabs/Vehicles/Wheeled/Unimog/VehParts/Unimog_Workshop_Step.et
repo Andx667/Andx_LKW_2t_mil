@@ -1,0 +1,12 @@
+GenericEntity {
+ ID "D3CE8BC46A27B63F"
+ components {
+  MeshObject "{B271D0FE0E4475D7}" {
+   Object "{91D3BA1BF829A2B4}Assets/Vehicles/Wheeled/Unimog/Unimog_Workshop_Step.xob"
+  }
+  Hierarchy "{62C917868121E8ED}" {
+  }
+  Andx_UnimogPartComponent "{DFA1F1B8674F5B31}" {
+  }
+ }
+}

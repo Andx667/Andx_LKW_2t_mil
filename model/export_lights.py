@@ -1,8 +1,8 @@
-"""Export of what only glows: rotating blue lights and the lamps in the medical box. Thin shells over the modelled lamps, no baking.
+"""Export of what only glows: rotating lights, the lamps in the medical box and the one in the workshop. Thin shells over the modelled lamps, no baking.
 Run after build_unimog.py: blender -b --factory-startup unimog.blend -P export_lights.py       writes export/manifest_lights.json for tools/build_addon.py"""
-import bpy, json, math, os
+import bpy, json, math, os, sys
 from mathutils import Vector
-HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', 'addon', 'Assets', 'Vehicles', 'Wheeled', 'Unimog', 'Lights'); os.makedirs(OUT, exist_ok=True)
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.dont_write_bytecode = True; import manifest; OUT = os.path.join(HERE, '..', 'addon', 'Assets', 'Vehicles', 'Wheeled', 'Unimog', 'Lights'); os.makedirs(OUT, exist_ok=True)
 O, MAN = bpy.data.objects, {}; bpy.context.view_layer.update()
 def box_of(n): c = [O[n].matrix_world @ v.co for v in O[n].data.vertices]; return [(min(p[i] for p in c), max(p[i] for p in c)) for i in range(3)]
 
@@ -16,9 +16,7 @@ def save(name, verts, faces, uvs=None):
     me.validate(); me.shade_smooth()
     c = bpy.data.collections.new(name); bpy.context.scene.collection.children.link(c); c.objects.link(O.new(name + '_LOD0', me)); bpy.context.view_layer.update(); f = os.path.join(OUT, name + '.fbx')
     bpy.ops.export_scene.fbx(filepath=f, collection=name, global_scale=1.0, check_existing=False, use_selection=False, object_types={'MESH'}, add_leaf_bones=False, bake_anim=False)
-    u = os.path.basename(os.path.expanduser('~')).encode(); d = open(f, 'rb').read()
-    for s in (b'\\', b'/'): d = d.replace(b'Users' + s + u, b'Users' + s + b'x' * len(u))      # no user name in shared files
-    open(f, 'wb').write(d); MAN[name] = {'meshes': {name + '_LOD0': len(me.polygons)}, 'colliders': {}, 'materials': names, 'points': {}, 'bones': {}}
+    manifest.no_user_name(f); MAN[name] = {'meshes': {name + '_LOD0': len(me.polygons)}, 'colliders': {}, 'materials': names, 'points': {}, 'bones': {}}
 
 
 # ---- blue light: all three domes have the same shape. Origin in the middle of the foot of the dome, the bright side looks along +Y
@@ -66,6 +64,8 @@ for o in sorted((o for o in O if o.name.startswith('Room_Lamp_Glass_')), key=lam
     k = len(v); v += [o.matrix_world @ (q.co + q.normal * .0015) for q in o.data.vertices]; f += [(tuple(k + i for i in p.vertices), 'Room_Glow') for p in o.data.polygons]
     MAN.setdefault('room_lamps', []).append([round(sum(b) / 2, 3) for b in box_of(o.name)[:2]] + [round(box_of(o.name)[2][0] - .06, 3)])
 save('Unimog_Glow_Room', v, f)
+# ---- tube in the workshop of the maintenance truck
+o = O['Shop_Lamp_Glass']; save('Unimog_Glow_Tube', [o.matrix_world @ (q.co + q.normal * .0015) for q in o.data.vertices], [(tuple(p.vertices), 'Room_Glow') for p in o.data.polygons]); b = box_of('Shop_Lamp_Glass'); MAN['tube'] = [round(sum(q) / 2, 3) for q in b[:2]] + [round(b[2][0] - .06, 3)]
 # ---- instruments, warning lamps and convoy cross: thin copies before the unlit parts, switched by the game's light manager or Andx_UnimogWarningLampsComponent
 def lit(name, corners, mat, uvs=None, lift=.0006):
     """corners: list of faces, each a list of points; lifted along the normal"""

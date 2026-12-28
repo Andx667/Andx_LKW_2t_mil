@@ -76,7 +76,7 @@ class Andx_UnimogFlagComponent : ScriptComponent
 	//! The flag burns with the vehicle and returns when it is repaired
 	protected void Check()
 	{
-		bool wanted = !Andx_UnimogMarkingsComponent.IsWreck(GetOwner());
+		bool wanted = !Andx_UnimogPartComponent.IsWreck(GetOwner());
 		if (wanted == (m_Cloth != null))
 			return;
 
@@ -195,7 +195,7 @@ class Andx_UnimogFlagAction : ScriptedUserAction
 	override bool CanBeShownScript(IEntity user)
 	{
 		ChimeraCharacter character = ChimeraCharacter.Cast(user);
-		if (!m_Component || !character || character.IsInVehicle() || Andx_UnimogMarkingsComponent.IsWreck(GetOwner()))
+		if (!m_Component || !character || character.IsInVehicle() || Andx_UnimogPartComponent.IsWreck(GetOwner()))
 			return false;
 
 		return m_Component.GetFlag() != m_eFlag;

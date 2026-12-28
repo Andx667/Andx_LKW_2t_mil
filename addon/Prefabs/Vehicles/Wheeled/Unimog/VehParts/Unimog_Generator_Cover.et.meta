@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{97051CE19B4E5BF6}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Generator_Cover.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

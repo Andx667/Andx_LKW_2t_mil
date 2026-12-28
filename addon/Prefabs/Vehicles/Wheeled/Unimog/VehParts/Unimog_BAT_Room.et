@@ -1,0 +1,12 @@
+GenericEntity {
+ ID "BACBC70DADEE2F8A"
+ components {
+  MeshObject "{2059D81504CB1DA9}" {
+   Object "{F37FE3843473EDC1}Assets/Vehicles/Wheeled/Unimog/Unimog_BAT_Room.xob"
+  }
+  Hierarchy "{C0B44E9F92152996}" {
+  }
+  Andx_UnimogPartComponent "{6B603480DECA02D1}" {
+  }
+ }
+}

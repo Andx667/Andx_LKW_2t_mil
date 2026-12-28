@@ -36,9 +36,10 @@ def write(path, text):
     written.add(path)
 
 
-def meta(path, cls, body="", per_platform=None):
-    """Meta file that registers a resource. body = settings on PC, inherited by the other platforms."""
-    out = ["MetaFileClass {", f" Name {ref(path)}", " Configurations {", f"  {cls} PC{(per_platform or {}).get('PC', '')} {{", body, "  }"]
+def meta(path, cls, body="", per_platform=None, original=None):
+    """Meta file that registers a resource. body = settings on PC, inherited by the other platforms. original = ID of the file of the game that ours changes."""
+    name = f'"{{{original}}}{path}"' if original else ref(path)
+    out = ["MetaFileClass {", f" Name {name}", " Configurations {", f"  {cls} PC{(per_platform or {}).get('PC', '')} {{", body, "  }"]
     for p in PLATFORMS:
         extra = (per_platform or {}).get(p, "")
         out += [f"  {cls} {p}{extra or ' : PC'} {{", body if extra else "", "  }"]

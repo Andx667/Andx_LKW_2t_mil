@@ -1,0 +1,17 @@
+GenericEntity {
+ ID "0D53C8ACBD35D061"
+ components {
+  MeshObject "{685D836E5280D198}" {
+   Object "{146108CB81E0D7D7}Assets/Vehicles/Wheeled/Unimog/Unimog_Workshop_Door.xob"
+  }
+  Hierarchy "{D320082BD5DC9FBC}" {
+  }
+  Andx_UnimogPartComponent "{C746004F4ECEC4FB}" {
+  }
+  RigidBody "{F694409004BFA3A8}" {
+   SimState Collision
+   ModelGeometry 1
+   Kinematic 1
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{BACBC70DADEE2F8A}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_BAT_Room.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

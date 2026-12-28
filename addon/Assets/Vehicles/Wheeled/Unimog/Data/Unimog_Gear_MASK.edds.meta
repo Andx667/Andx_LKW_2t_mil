@@ -1,0 +1,18 @@
+MetaFileClass {
+ Name "{2190F3A5E2B4AE49}Assets/Vehicles/Wheeled/Unimog/Data/Unimog_Gear_MASK.edds"
+ Configurations {
+  TIFFResourceClass PC {
+   SourceFile "Unimog_Gear_MASK.tif"
+  }
+  TIFFResourceClass XBOX_ONE : PC {
+  }
+  TIFFResourceClass XBOX_SERIES : PC {
+  }
+  TIFFResourceClass PS4 : PC {
+  }
+  TIFFResourceClass PS5 : PC {
+  }
+  TIFFResourceClass HEADLESS : PC {
+  }
+ }
+}

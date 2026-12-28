@@ -1,4 +1,4 @@
-"""Surfaces of the Unimog. After the KAT1's script; needs numpy and Pillow. Usage: python model/make_surfaces.py [Paint] [Paint_Bed] [Truck] [Cab] [KrKw] [Room] [Bed] [Seats] [Gun] [Wreck]     (nothing named: all, one after the other; three at a time can run side by side)
+"""Surfaces of the Unimog. After the KAT1's script; needs numpy and Pillow. Usage: python model/make_surfaces.py [Paint] [Paint_Bed] [Truck] [Cab] [KrKw] [Room] [Bed] [Seats] [Gun] [Bat] [Gear] [Paint_Fm1] [Fm1] [Post] [Engineer] [Workshop] [Wreck]     (nothing named: all, one after the other; three at a time can run side by side)
 Paint: Unimog_Paint_Flecktarn_BCR, the traced camouflage for the first UV set (layout in camo_pattern.py), and Unimog_Paint_NMO, its fine grain. Wreck: burnt metal.
 Truck, Cab, KrKw, Room: from the baked maps of bake_surface.py, second UV set: _BCR colour + roughness of the plain-colour parts, _NMO normals, metal, shading, _Metal_NMO only the metal, _MCR tint of painted parts (grey = no change),
 _MASK red = bare metal, blue = rubber, _VFX where dust and mud may lie."""
@@ -6,7 +6,7 @@ import os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); sys.dont_write_bytecode = True; import camo_pattern as CP
-Image.MAX_IMAGE_PIXELS = None; OUT = os.path.join(H, '..', 'addon', 'Assets', 'Vehicles', 'Wheeled', 'Unimog', 'Data'); N, T, F = 4096, 2048, 'float32'; TODO = sys.argv[1:] or ['Paint', 'Paint_Bed', 'Truck', 'Cab', 'KrKw', 'Room', 'Bed', 'Seats', 'Gun', 'Wreck']
+Image.MAX_IMAGE_PIXELS = None; OUT = os.path.join(H, '..', 'addon', 'Assets', 'Vehicles', 'Wheeled', 'Unimog', 'Data'); N, T, F = 4096, 2048, 'float32'; TODO = sys.argv[1:] or ['Paint', 'Paint_Bed', 'Truck', 'Cab', 'KrKw', 'Room', 'Bed', 'Seats', 'Gun', 'Bat', 'Gear', 'Paint_Fm1', 'Fm1', 'Post', 'Engineer', 'Workshop', 'Wreck']
 fx = np.fft.fftfreq(T, 1 / T)[:, None]; fy = np.fft.rfftfreq(T, 1 / T)[None]; R = np.hypot(fx, fy)
 
 
@@ -22,6 +22,7 @@ def srgb(c): return np.where(c <= .0031308, c * 12.92, 1.055 * np.clip(c, 1e-6, 
 
 def save(name, *ch, size=N):
     a = (np.dstack(ch) * 255).round().clip(0, 255).astype('uint8'); im = Image.fromarray(a, 'RGBA' if a.shape[2] == 4 else 'RGB')
+    if name.startswith('Gear'): size //= 2      # small parts, half the pixels are enough
     if size != N: im = im.resize((size, size), Image.BOX)
     im.save(os.path.join(OUT, f'Unimog_{name}.tif'), compression='tiff_lzw')
 
@@ -50,17 +51,19 @@ WHAT = [((.017, .017, .0175), .90, 0, 'rubber'), ((.024, .025, .024), .62, .25, 
         ((.120, .100, .078), .58, 0, 'leather'), ((.018, .018, .019), .60, 0, 'pad'), ((.085, .040, .034), .75, 0, 'leather'), ((.075, .058, .046), .85, 0, 'mat'), ((.030, .031, .032), .88, 0, 'mat'), ((.010, .160, .420), .40, 0, 'plastic'), ((.75, .62, .02), .40, 0, 'plastic'), ((.150, .130, .085), .95, 0, 'cloth'), ((.30, .29, .25), .90, 0, 'cloth'), ((.17, .13, .06), .45, .8, 'metal'),
         ((.60, .555, .435), .55, 0, 'wall'), ((.68, .66, .585), .45, 0, 'enamel'), ((.150, .158, .158), .80, 0, 'mat'), ((.055, .045, .036), .50, 0, 'leather'), ((.050, .052, .036), .88, 0, 'cloth'), ((.115, .078, .045), .97, 0, 'cloth'), ((.010, .160, .500), .45, 0, 'plastic'), ((.70, .20, .02), .45, 0, 'plastic'), ((.45, .012, .010), .30, 0, 'enamel'), ((.70, .74, .74), .40, 0, 'wall'), ((.70, .70, .68), .55, 0, 'plastic'), ((.72, .73, .74), .06, 1, 'gloss'), ((.42, .32, .17), .70, 0, 'plastic'),
         ((.075, .055, .042), .80, 0, 'wood'), ((.040, .041, .043), .78, 0, 'foam'), ((.105, .110, .070), .92, 0, 'cloth'), ((.70, .70, .68), .55, 0, 'plastic'), ((.62, .20, .02), .35, 0, 'plastic'),
-        ((.021, .0215, .023), .50, .5, 'gun'), ((.160, .160, .155), .35, 1, 'metal'), ((.420, .260, .090), .35, 1, 'metal')]
-KIND = {'foam': ((.075, .076, .078), .70, 0, .45, .60, .6), 'alu': ((.46, .47, .47), .42, .8, .15, .03, .4), 'pad': ((.040, .040, .039), .50, 0, .35, .10, .5), 'enamel': ((.16, .155, .145), .45, .6, .35, .03, .45), 'wall': ((.50, .46, .36), .55, 0, .10, .015, .45), 'gun': ((.20, .197, .19), .33, .95, 1., .12, .6), 'coat': ((.20, .19, .18), .45, .5, .7, .16, .75), 'plastic': ((.40, .40, .39), .55, 0, .3, .1, .5), 'rubber': ((.040, .040, .040), .85, 0, .5, .45, .8), 'cloth': ((.085, .088, .06), .95, 0, .35, .55, .55), 'gloss': ((.5, .5, .5), .3, 0, 0, 0, .1), 'leather': ((.13, .125, .10), .42, 0, .35, .55, .6), 'panel': ((.19, .185, .15), .45, .3, .55, .14, .6), 'metal': ((.35, .35, .34), .35, 1, .4, .1, .6), 'mat': ((.050, .047, .040), .9, 0, .7, .3, 1.), 'wood': ((.185, .175, .150), .9, 0, .9, .5, .8)}
+        ((.021, .0215, .023), .50, .5, 'gun'), ((.160, .160, .155), .35, 1, 'metal'), ((.420, .260, .090), .35, 1, 'metal'),
+        ((0, 0, 0), 1, 0, 'mat'), ((.20, .22, .23), .55, 0, 'plastic'), ((.012, .035, .15), .90, 0, 'cloth'), ((.10, .045, .022), .22, 0, 'gloss'), ((.36, .295, .20), .45, .35, 'alu'), ((.052, .062, .038), .82, 0, 'cloth'), ((.33, .47, .33), .50, 0, 'wall'), ((.080, .078, .052), .55, 0, 'leather'), ((.075, .080, .044), .60, 0, 'kit'), ((.50, .47, .39), .45, 0, 'enamel'),
+        ((.062, .092, .038), .62, 0, 'crate'), ((.075, .066, .042), .62, 0, 'crate'), ((.30, .235, .15), .95, 0, 'sack'), ((.55, .050, .014), .40, 0, 'enamel'), ((.42, .26, .12), .55, 0, 'ply')]      # the first of these stands for the painted parts
+KIND = {'crate': ((.27, .225, .155), .80, 0, .75, .10, .60), 'sack': ((.36, .30, .21), .95, 0, .3, .85, .5), 'ply': ((.52, .37, .21), .75, 0, .5, .14, .5), 'kit': ((.22, .215, .20), .42, .6, .45, .12, .55), 'foam': ((.075, .076, .078), .70, 0, .45, .60, .6), 'alu': ((.46, .47, .47), .42, .8, .15, .03, .4), 'pad': ((.040, .040, .039), .50, 0, .35, .10, .5), 'enamel': ((.16, .155, .145), .45, .6, .35, .03, .45), 'wall': ((.50, .46, .36), .55, 0, .10, .015, .45), 'gun': ((.20, .197, .19), .33, .95, 1., .12, .6), 'coat': ((.20, .19, .18), .45, .5, .7, .16, .75), 'plastic': ((.40, .40, .39), .55, 0, .3, .1, .5), 'rubber': ((.040, .040, .040), .85, 0, .5, .45, .8), 'cloth': ((.085, .088, .06), .95, 0, .35, .55, .55), 'gloss': ((.5, .5, .5), .3, 0, 0, 0, .1), 'leather': ((.13, .125, .10), .42, 0, .35, .55, .6), 'panel': ((.19, .185, .15), .45, .3, .55, .14, .6), 'metal': ((.35, .35, .34), .35, 1, .4, .1, .6), 'mat': ((.050, .047, .040), .9, 0, .7, .3, 1.), 'wood': ((.185, .175, .150), .9, 0, .9, .5, .8)}
 PAINTED = 40
 
 
 def surface(s):
-    near = s in ('Cab', 'Room'); clean = .2 if s == 'Room' else .6 if s == 'Cab' else 1.      # the room is kept clean
-    cloud, blot, grit, fine = noise(1, 2, 14, 1.), noise(2, 12, 90, .8), noise(3, 90, 420, .4), noise(4, *((420, 900) if s in ('Cab', 'Room') else (200, 560)), 0.)
+    near = s in ('Cab', 'Room', 'Bat', 'Post'); clean = .2 if s in ('Room', 'Bat', 'Post') else .6 if s == 'Cab' else 1.      # the room is kept clean
+    cloud, blot, grit, fine = noise(1, 2, 14, 1.), noise(2, 12, 90, .8), noise(3, 90, 420, .4), noise(4, *((420, 900) if near else (200, 560)), 0.)
     A, B, Q = (Image.open(os.path.join(H, 'export', f'surf_{s}_{k}.png')).convert('RGB') for k in 'ABN'); blur = lambda im, r: im.filter(ImageFilter.GaussianBlur(r)); ch = lambda im, i: np.asarray(im.getchannel(i), F) / 255
     As = blur(A, .8); dent, edge, wide, soft = ch(As, 0), ch(As, 1), ch(blur(A, 2.5), 2), ch(blur(A, 4), 1)
-    ident = np.floor(np.asarray(B.getchannel(0).filter(ImageFilter.ModeFilter(5)), F) / 255 * 50).astype(int); hgt, up = ch(B, 1) * 3.6, ch(B, 2) * 2 - 1
+    ident = np.floor(np.asarray(B.getchannel(0).filter(ImageFilter.ModeFilter(5)), F) / 255 * 64).astype(int); hgt, up = ch(B, 1) * 3.6, ch(B, 2) * 2 - 1
     paint = ident == PAINTED; ident = np.where(ident < len(WHAT), ident, 0); tab = np.array([[*c, r, m, *KIND[k][0], *KIND[k][1:]] for c, r, m, k in WHAT], F); L = lambda i: tab[:, i][ident]; K = lambda n: np.array([w[3] == n for w in WHAT])[ident] & ~paint
     amount = np.where(paint, .7, L(10)); recess = np.clip(dent * .8 + wide * .5, 0, 1)
     worn = np.clip(step(edge, .12, .55) * step(grit * .5 + blot * .7, -.1, 1.2) + step(soft, .10, .45) * step(blot, .7, 1.7) * .4, 0, 1) * (1 - step(dent, .5, .85)) * amount
@@ -93,4 +96,4 @@ def wreck():
 
 
 os.makedirs(OUT, exist_ok=True)
-for t in TODO: paint() if t == 'Paint' else paint(CP.Bed, 'Paint_Flecktarn_Bed_BCR') if t == 'Paint_Bed' else wreck() if t == 'Wreck' else surface(t)
+for t in TODO: paint() if t == 'Paint' else paint(CP.Bed, 'Paint_Flecktarn_Bed_BCR') if t == 'Paint_Bed' else paint(CP.Fm1, 'Paint_Flecktarn_Fm1_BCR') if t == 'Paint_Fm1' else wreck() if t == 'Wreck' else surface(t)
