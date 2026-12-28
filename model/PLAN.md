@@ -16,7 +16,7 @@ State 2026-12-28: all six versions are built: ambulance, flatbed, BAT, command p
 | Conflict | depots offer ambulance, BAT, troops, supplies and command post. MG3 versions, engineers and maintenance only from the Game Master and in missions |
 | Siren | none |
 | Engineers | the 16 objects of the trial, no foreign machine guns or mortars, no headquarters |
-| GitHub repository | public: https://github.com/Andx667/Andx_Unimog. The guide goes online with the release |
+| GitHub repository | public: https://github.com/Andx667/Andx_Unimog. The guide is online: https://andx667.github.io/Andx_Unimog/. On release day take the note "Not on the Workshop yet" out of `docs/getting-started.md` and the status out of the README |
 | Name | `Andx_Unimog`, title "Andx' Unimog" (suggested, not objected) |
 
 **BWmod:** whether the team plans a Unimog of its own was answered with no (Andx, 2026-12-28). Nobody needs to be asked.

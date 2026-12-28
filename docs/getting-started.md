@@ -2,6 +2,10 @@
 
 ## Install
 
+!!! note "Not on the Workshop yet"
+
+    Version 1.0.0 is not released yet. These steps work once it is.
+
 1. Open the **Workshop** in the main menu of Arma Reforger and search for **Andx Unimog**.
 2. Download the mod. It needs the **Bundeswehr Mod** (about 4 GB), which the game downloads together with it.
 3. Enable the mod, or join a server that uses it.
