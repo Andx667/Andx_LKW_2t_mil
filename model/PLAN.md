@@ -102,6 +102,7 @@ Order, winch, BAT and command post decided by Andx on 2026-12-27, the rest is su
 - FM I cabin, clearly shorter than the FM2 of the KAT1 (4.25 m): it stands on the 3.15 m bed between lowered rails, the tailgate is stowed between cabin and cab. Two operators
 - **Set up** in 9 s while the truck stands: cover off the generator, supports down, ladder to the ground, two masts up. Only then the spawn point works and the cabin can be entered. Packs up by itself when the truck drives off. While packed up there are no antennas (Andx)
 - Both trucks have a command post (Andx). **Difference to the KAT1's:** faster, shorter, fits under trees; no store. Price like the game's command trucks (420, sergeant)
+- **LOST** on a modern flat monitor, 40 x 30 cm, wanted by Andx instead of a tube of the time (size and place are guesses). Both operators, also while driving
 
 ### Engineers and maintenance
 

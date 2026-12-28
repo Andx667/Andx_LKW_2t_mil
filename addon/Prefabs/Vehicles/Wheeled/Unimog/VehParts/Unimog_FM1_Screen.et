@@ -1,0 +1,27 @@
+GenericEntity {
+ ID "E4D349366A1D4619"
+ components {
+  BWAR_BMSScreenComponent "{6EDB45B172FF140A}" {
+   m_sLayout "{7E2A5C93D14B6F08}UI/layouts/BMS/BWAR_BMS_Screen_RODA.layout"
+   m_aViewerCompartments {
+    "Operator_1" "Operator_2"
+   }
+   m_fMapPhysicalWidth 0.38
+   m_iDayEmissive 200
+   m_iNightEmissive 8
+  }
+  MeshObject "{81ED55EB513AEC5E}" {
+   Object "{DAAEB4CFA2201502}Assets/Vehicles/Wheeled/Unimog/Unimog_FM1_Screen.xob"
+   Materials {
+    MaterialAssignClass "{BC81362D9D45CA97}" {
+     SourceMaterial "Screen_LOST"
+     AssignedMaterial "{3C7A9E15B2D84F60}Assets/Vehicles/Wheeled/Boxer/Modules/ModuleParts/Data/BWAR_Boxer_BMS_Screen.emat"
+    }
+   }
+  }
+  Hierarchy "{53FB8D9819FF7364}" {
+  }
+  ParametricMaterialInstanceComponent "{EA654232DDB4E7A9}" {
+  }
+ }
+}

@@ -67,6 +67,66 @@ POST_PARTS = {"FM1": part("FM1"), "FM1_Room": part("FM1_Room", more=f'''  Parame
 POST_BOARDS = {f"Flatbed_Board_Bare_{s}": part(f"Flatbed_Board_Bare_{s}", more=kinematic("bare" + s)) for s in "LR"}      # without the rails for the canvas; the wreck has them
 POST_SEATS = [("Operator_1", "op1", POST["op1"][0], POST["op1"][1] - 0.045, 0), ("Operator_2", "op2", POST["op2"][0] + 0.045, POST["op2"][1], -90)]      # before the front desk and at the computer. The pose of the medic, as on the seats of the flatbed: 0.17 m before the back
 
+# LOST, the battle management system of the Bundeswehr Mod (dependency), on the computer of the second operator. Only its components, layout and material are linked, no files copied. It runs from the battery, so also while driving.
+# Its component hides the whole entity while LOST is off, so the glass is a model of its own (model/desk_screen.py)
+LOST_USERS = '"Operator_1" "Operator_2"'
+LOST_AT = MAN["Unimog_FM1_Screen"]["place"]
+LOST_SCREEN = prefab("Unimog_FM1_Screen", "VehParts", f'''GenericEntity {{
+ ID "@ID@"
+ components {{
+  BWAR_BMSScreenComponent {I("lostscreen")} {{
+   m_sLayout "{{7E2A5C93D14B6F08}}UI/layouts/BMS/BWAR_BMS_Screen_RODA.layout"
+   m_aViewerCompartments {{
+    {LOST_USERS}
+   }}
+   m_fMapPhysicalWidth {MAN["Unimog_FM1_Screen"]["live"] * 0.95:.2f}
+   m_iDayEmissive 200
+   m_iNightEmissive 8
+  }}
+  MeshObject {I("lostmesh")} {{
+   Object {ref(XOB["Unimog_FM1_Screen"])}
+   Materials {{
+    MaterialAssignClass {I("lostassign")} {{
+     SourceMaterial "Screen_LOST"
+     AssignedMaterial "{{3C7A9E15B2D84F60}}Assets/Vehicles/Wheeled/Boxer/Modules/ModuleParts/Data/BWAR_Boxer_BMS_Screen.emat"
+    }}
+   }}
+  }}
+  Hierarchy {I("losthierarchy")} {{
+  }}
+  ParametricMaterialInstanceComponent {I("lostmaterial")} {{
+  }}
+ }}
+}}''')
+LOST = f'''  BWAR_BMSComponent {I("lost")} {{
+   m_aUserCompartments {{
+    {LOST_USERS}
+   }}
+   m_OwnSymbol SCR_MilitarySymbol {I("lostsymbol")} {{
+    m_Identity BLUFOR
+    m_Dimension LAND
+    m_Icons 65536
+   }}
+   m_aBootCredits {{
+    "Loading map data" "Checking position" "Starting data link"
+   }}
+  }}
+'''      # icon: 65536 mobile headquarters
+LOST_PLACES = [context("bms", "v_root", spot(LOST_AT), 0.13), context("bms_power", "v_root", spot((LOST_AT[0] + 0.02, LOST_AT[1] + 0.14, LOST_AT[2] - 0.165)), 0.05)]      # picture; the keys below it
+LOST_ACTIONS = [f'''BWAR_BMS{k}UserAction {I("actlost" + k)} {{
+ ParentContextList {{
+  "{c}"
+ }}
+ UIInfo SCR_ActionUIInfo {I("actlostinfo" + k)} {{
+  Name "#BWAR-BMS-{name}"
+ }}{more}
+}}''' for k, c, name, more in (("Open", "bms", "Open", ""), ("Zoom", "bms", "Zoom", "\n Duration -1\n PerformPerFrame 1"), ("Follow", "bms", "FollowOn", ""), ("Power", "bms_power", "PowerOn", ""))]
+LOST_SLOT = f'''EntitySlotInfo LOST_Screen {{
+ PivotID "v_root"
+ Offset {spot(LOST_AT)}
+ Prefab {ref(LOST_SCREEN)}
+}}'''
+
 
 def operator(name, key, x, y, turn):
     get_in, _, _, switch, over, door_out = CARGO_IDS
@@ -123,8 +183,8 @@ def command_post():
  PivotID "v_flatbed_board_{n[-1].lower()}"
  MergePhysics 1
  Prefab {ref(p)}
-}}''' for n, p in POST_BOARDS.items()]
-    places = [context("door_rear", "v_root", f"0 1.9 {rear - 0.1:.2f}", 0.8, "0 180 0"), context("door_rear_int", "v_root", f"-0.02 2.2 {rear + 0.1:.2f}", 0.5), context("post", "v_root", f"-0.75 1.6 {rear - 0.1:.2f}", 0.7, "0 180 0"), *(context(f"board_{s}", f"v_flatbed_board_{s}", "0 0.25 0", 0.8, f"0 {a} 0") for s, a in (("l", -90), ("r", 90))), *(context(k, "v_root", f"{x:.2f} {POST['floor'] + 0.75:.2f} {y:.2f}", 0.35) for _, k, x, y, _ in POST_SEATS)]
+}}''' for n, p in POST_BOARDS.items()] + [LOST_SLOT]
+    places = [context("door_rear", "v_root", f"0 1.9 {rear - 0.1:.2f}", 0.8, "0 180 0"), context("door_rear_int", "v_root", f"-0.02 2.2 {rear + 0.1:.2f}", 0.5), context("post", "v_root", f"-0.75 1.6 {rear - 0.1:.2f}", 0.7, "0 180 0"), *(context(f"board_{s}", f"v_flatbed_board_{s}", "0 0.25 0", 0.8, f"0 {a} 0") for s, a in (("l", -90), ("r", 90))), *(context(k, "v_root", f"{x:.2f} {POST['floor'] + 0.75:.2f} {y:.2f}", 0.35) for _, k, x, y, _ in POST_SEATS), *LOST_PLACES]
     acts = [f'''Andx_UnimogStationAction {I("actpost")} {{
  ParentContextList {{
   "post" "door_rear"
@@ -137,7 +197,7 @@ def command_post():
  }}
  Duration 0.5
  "Sort Priority" 20
-}}''', *(flap("bare" + s, ("Flatbed_Board_" + s,), ["board_" + s.lower()], "Open side board", "Close side board") for s in "LR"), game_action("SCR_OpenVehicleStorageAction", "storage", f'"{{4758882BA3638A5D}}{CORE}Configs/Actions/OpenVehicleStorageAction.conf"', ["post"], chr(10) + ' "Sort Priority" 16')]
+}}''', *(flap("bare" + s, ("Flatbed_Board_" + s,), ["board_" + s.lower()], "Open side board", "Close side board") for s in "LR"), game_action("SCR_OpenVehicleStorageAction", "storage", f'"{{4758882BA3638A5D}}{CORE}Configs/Actions/OpenVehicleStorageAction.conf"', ["post"], chr(10) + ' "Sort Priority" 16'), *LOST_ACTIONS]
     return prefab(name, "", f'''Vehicle : {ref(BASE)} {{
  ID "@ID@"
  components {{
@@ -159,7 +219,7 @@ def command_post():
    m_vLampRear {spot(POST["lamp_1"])}
    m_vGenerator {spot(MAN["places"]["Unimog_Generator"])}
   }}
-  BaseRadioComponent "{{51EAE034CD7B7A2C}}" {{
+{LOST}  BaseRadioComponent "{{51EAE034CD7B7A2C}}" {{
    "Turned on" 1
    Transceivers {{
     RelayTransceiver "{{5A9ABE5DB2EE7018}}" {{

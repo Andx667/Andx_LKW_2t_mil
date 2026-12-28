@@ -46,7 +46,7 @@ Arma Reforger mod: the Bundeswehr's Unimog 435 in six versions (KrKw, BAT, flatb
 
 **BAT:** box of the KrKw with another right half, air conditioner and generator. `Andx_UnimogSeatingComponent` works with one side.
 
-**Command post and workshop:** both derive from `Andx_UnimogStationComponent`: state on the server, movement by timer on each machine, lamps and generator sound, packs up above 1 m/s. `Andx_UnimogCommandPostComponent` adds door, masts and the spawn point, `Andx_UnimogWorkshopComponent` tailgate, door and ladder. `tool station 0|1`, `tool beacons 0|1` (blue lights and orange beacons are the same component).
+**Command post and workshop:** both derive from `Andx_UnimogStationComponent`: state on the server, movement by timer on each machine, lamps and generator sound, packs up above 1 m/s. `Andx_UnimogCommandPostComponent` adds door, masts and the spawn point, `Andx_UnimogWorkshopComponent` tailgate, door and ladder. LOST (Bundeswehr Mod) runs on the monitor of the desk: `Room_Monitor` in `cabin_fm1_room.py`, its glass `model/desk_screen.py` (`manifest_screen.json`, no baking, after the build), prefab parts `LOST...` in `command_post.py`. `tool station 0|1`, `tool beacons 0|1` (blue lights and orange beacons are the same component).
 
 **Engineers and maintenance:** the flatbed with a fixed load. Building and repairing are the game's own. `tools/engineer_objects.json` lists the 16 objects that get the label of the Bundeswehr. The repair box brings its supply actions, so its slot has no `RegisterActions`, or they are listed twice.
 
@@ -116,5 +116,7 @@ The property `part` of an object (truck, wheel, krkw) decides which model it goe
 - A gun made from `MG_M240_coax_base` has no recoil on a mount: the game's mounted guns have `SCR_RecoilForceAimModifier`.
 - `DoReloadWeaponWith` reloads at once, without the state `RELOADING`. To test a reload be the gunner and use `tool input "TurretReload 1 0.3"`. The magazine counts 1 as soon as it starts.
 - Models from Sketchfab have every face on its own: weld them first, or they look faceted and fall into thousands of pieces on the sheet.
+- Tests of prompts on a client: turn the view with `GetInputContext().SetLookAtAngles` (radians), mouse actions like `CharacterAimDown` do nothing in a window without focus. `InteractionHandlerComponent.GetCurrentContext()` names the prompt, `PerformAction` is the key.
+- LOST draws only for a local player in one of its seats, so other cameras need that player first. The room's emissive sheet is multiplied strongly: a background of 3 of 255 already shines blue.
 - One computer can join the test server only once, a second client with the same account is thrown out.
 - Removing static variables while Workbench runs crashed it at `reload`: restart it instead.

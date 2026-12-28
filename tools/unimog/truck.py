@@ -127,6 +127,8 @@ for n, c in (("Blue", "0.01 0.06 0.75"), ("Orange", "0.85 0.17 0.005")):
     MATERIAL["Glass_" + n] = emat("Glass_" + n, "MatPBRBasicGlass", Color=c + " 1", ZWrite=0, Sort="translucent", CastShadow=0, Cull="none", AlphaMul=0.55, BlendMode="AlphaBlend", RoughnessScale=0.1, DielectricReflectance=0.05, FresnelPower=1.7, FresnelBias=0.1)
 GLOWS = json.loads((ROOT.parent / "model/export/manifest_lights.json").read_text())
 MAN.update(json.loads((ROOT.parent / "model/export/manifest_flag.json").read_text()))
+MAN.update(json.loads((ROOT.parent / "model/export/manifest_screen.json").read_text()))      # model/desk_screen.py
+MATERIAL["Screen_LOST"] = emat("Screen_Off", Color="0.004 0.004 0.004 1", RoughnessScale=0.2, MetalnessScale=0)      # the prefab puts the live picture of the Bundeswehr Mod on it
 MATERIAL["Flag_Pole"] = emat("Flag_Pole", Color="0.035 0.045 0.03 1", RoughnessScale=0.7, MetalnessScale=0)
 MAN.update({n: m for n, m in GLOWS.items() if n.startswith("Unimog_")})
 LIGHTS = {n[len("Unimog_Light_"):]: model(n, "Lights") for n in MAN if "_Light_" in n}

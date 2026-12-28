@@ -27,6 +27,7 @@ FIGHT
 
 COMMAND, BUILD, REPAIR
 - Command post: ladder, supports and two masts set up in 9 seconds, then your side can spawn there. Packs up by itself when the truck drives off
+- Its two operators use LOST, the digital map of the Bundeswehr Mod, also while driving
 - Engineers: build 16 kinds of obstacles, sandbags and positions from 300 supplies
 - Maintenance: repairs, rearms and salvages, with a workshop on the bed, repair kits and orange beacons
 
