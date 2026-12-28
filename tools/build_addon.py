@@ -19,7 +19,7 @@ SUPPLY_MAX = 100      # as the game's M997, starts empty like that
 SPRING, DAMPER = 118, (5200, 7600)      # kN/m per wheel: load without the wheel / MaxTravelDown, as on the KAT1; dampers estimated the same way
 
 PREVIEWS = "UI/Textures/EditorPreviews/Unimog"
-PREVIEW_KRKW = f"{PREVIEWS}/Unimog_KrKw.edds"      # taken by model/game_pictures.py, 4:3
+PREVIEW_KRKW = f"{PREVIEWS}/Unimog_KrKw.edds"      # one per vehicle, taken by model/game_pictures.py, 4:3
 PREVIEW = {"PC": "865CD89AB649BDB4", "XBOX_ONE": "695C2F012C2F4577", "XBOX_SERIES": "95AF36FCAEB55435", "PS4": "6A6C8AB20CB27BA5", "PS5": "59E8F4BEF772ED8F", "HEADLESS": "EFB15B79EE1CA4D1"}      # the game's settings for these pictures: sRGB, otherwise the menu shows them too bright
 for tif in sorted((ROOT / PREVIEWS).glob("*.tif")):
     meta(f"{PREVIEWS}/{tif.stem}.edds", "TIFFResourceClass", f'   SourceFile "{tif.name}"', {p: f' : "{{{g}}}Configs/System/ResourceTypes/{p}/TextureEntityPreview.conf"' for p, g in PREVIEW.items()})
@@ -1639,6 +1639,7 @@ def flatbed(troops, gun=False):
     m_aAuthoredLabels + {{
      {"TRAIT_PASSENGERS_LARGE" if troops else "TRAIT_SUPPLYSTORAGE_LARGE"}{" TRAIT_ARMED" * gun}
     }}
+    m_Image {ref(f"{PREVIEWS}/{name}.edds")}
 {GUN_CREW * gun}    m_EntityBudgetCost {{
      SCR_EntityBudgetValue "{{5EDC86E4AF8908B6}}" {{
       m_Value {(150 if troops else 130) + 100 * gun}

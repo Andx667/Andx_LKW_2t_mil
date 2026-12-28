@@ -1,6 +1,6 @@
 """Take the pictures of the running game for the Game Master, the Workbench launcher, the guide and the Workshop page.
 Before: tools/workbench.py start, tool open worlds/GameMaster/GM_Arland.ent, tool play. Make the World Editor window large.
-Run: python model/game_pictures.py [previews] [thumbnail] [front] [box] [cab] [night] [details]      without names: all.
+Run: python model/game_pictures.py [previews] [thumbnail] [front] [box] [cab] [night] [details] [flatbed] [gun] [canvas] [loads]      without names: all.
 After previews: tools/build_addon.py and import .edds. Always with the Red Crystal"""
 import re
 import sys
@@ -13,7 +13,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import workbench as wb
 
 PREFABS = "Prefabs/Vehicles/Wheeled/Unimog/"
-VEHICLES = ["Unimog_KrKw"]
+VEHICLES = ["Unimog_KrKw", "Unimog_Flatbed_Troops", "Unimog_Flatbed_Troops_MG3", "Unimog_Flatbed_Supplies", "Unimog_Flatbed_Supplies_MG3"]
+TROOPS, TROOPS_MG3, SUPPLIES = VEHICLES[1:4]
 
 
 def t(cmd, arg="", wait=0.0):
@@ -108,7 +109,9 @@ MIRROR = "-0.45 2.1 0.95 -1.23 2.2 1.56 28"      # from the driver's eyes to the
 def previews():
     for name in VEHICLES:
         truck(name)
-        shot(name, "5.4 2.4 7.6 0 1.4 -0.1 29", 800, 600).save(make(wb.ROOT / "UI/Textures/EditorPreviews/Unimog") / f"{name}.tif", compression="tiff_lzw")
+        if "Supplies" in name:      # canvas down, so that the load shows
+            t("canvas", "0", 1); t("supplies", "on", 1); t("supplies", "400", 2)
+        shot(name, "5.4 2.4 7.6 0 1.4 -0.1 29", 800, 600).save((wb.ROOT / "UI/Textures/EditorPreviews/Unimog") / f"{name}.tif", compression="tiff_lzw")
 
 
 def thumbnail():
@@ -175,7 +178,35 @@ def details():
     t("tape", "1", 1); guide("plate-tape", "1.5 1.8 5.0 0.45 1.45 2.4 30")
 
 
-ALL = (previews, thumbnail, front, box, cab, night, details)
+def flatbed():
+    """The troop truck from outside"""
+    truck(TROOPS); crew(crewman=(0, 1), rifleman=range(2, 10)); t("canvas", "0", 2)
+    guide("flatbed-troops", "5.6 2.6 7.9 0 1.45 -0.1 27", "09")
+    truck(TROOPS_MG3); act("Put up blue flag"); guide("convoy-flag", "-2.3 1.75 6.4 -0.7 1.4 2.0 28", "13")
+
+
+def gun():
+    truck(TROOPS_MG3); crew(crewman=(0, 9))
+    guide("mg3", "2.4 3.6 3.7 0.35 2.95 1.15 27", "10")
+    truck(TROOPS_MG3); soldier("crewman"); first_person(9)
+    save(grab("mg3-gunner"), DOCS / "mg3-gunner.jpg", 1400, 875, 0.8)
+    t("gm", "Unimog", 3)
+
+
+def canvas():
+    """Rear views in the morning, when the sun lights the rear"""
+    truck(TROOPS); t("time", "7.5"); t("canvas", "1", 2); guide("canvas-up", "4.6 2.6 -7.4 0 1.6 -0.6 34")
+    t("canvas", "3", 2); guide("canvas-sides", "4.6 2.6 -7.4 0 1.6 -0.6 34", "11")
+    t("canvas", "0", 1); t("canvas", "1", 1); t("camouflage", "1", 2); guide("canvas-camouflage", "4.6 2.6 -7.4 0 1.6 -0.6 34")
+
+
+def loads():
+    truck(SUPPLIES); t("time", "7.5"); t("canvas", "0", 1); t("supplies", "on", 1); t("supplies", "400", 2)
+    guide("flatbed-supplies", "4.4 2.9 -6.6 0 1.5 -0.7 34", "12")
+    truck(TROOPS); t("time", "7.5"); t("canvas", "0", 1); act("Open tailgate"); act("Open side board"); act("Open side board"); guide("boards-open", "4.8 2.9 -6.4 0 1.2 -0.8 38")
+
+
+ALL = (previews, thumbnail, front, box, cab, night, details, flatbed, gun, canvas, loads)
 if __name__ == "__main__":
     t("stop", "", 1) if "restart" in sys.argv else None
     for f in ALL:

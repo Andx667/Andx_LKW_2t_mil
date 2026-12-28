@@ -6,22 +6,33 @@
 2. Download the mod. It needs the **Bundeswehr Mod** (about 4 GB), which the game downloads together with it.
 3. Enable the mod, or join a server that uses it.
 
-## Get an ambulance
+## Get a Unimog
 
-You do not have to do anything for it: the ambulance stands where the mission or the Game Master puts it. In **Conflict** you order it at a vehicle depot, if the Bundeswehr is a side in the scenario.
+You do not have to do anything for it: the truck stands where the mission or the Game Master puts it. In **Conflict** you order it at a vehicle depot, if the Bundeswehr is a side in the scenario.
 
 ## Who sits where
 
 | Seat | Get in at |
 | --- | --- |
 | Driver | Left cab door |
-| Co-driver | Right cab door |
-| Medic | Rear or right side door of the box |
-| Benches, only while [set up](seating.md) | Rear |
+| Co-driver, or [gunner](weapons.md) on the MG3 versions | Right cab door |
+| Ambulance: medic | Rear or right side door of the box |
+| Ambulance: benches, only while [set up](seating.md) | Rear |
+| Troop truck: [eight seats](flatbed.md#seats-on-the-bed) | Rear, or a side board that is down |
 
 ## Where you find what
 
 All functions work like doors: look at the part and use the action that appears.
+
+**On every Unimog**
+
+| Where | What you can do |
+| --- | --- |
+| Dashboard | Lights, [blackout lights](crew.md#blackout-lights), high beam, hazard lights |
+| Number plates | [Tape them over](crew.md#tape-over-the-number-plates), remove the tape |
+| Front left corner | Put up a [convoy flag](crew.md#convoy-flag) |
+
+**Ambulance**
 
 | Where | What you can do |
 | --- | --- |
@@ -30,10 +41,17 @@ All functions work like doors: look at the part and use the action that appears.
 | Rear of the box, doors open | [Set up bench or stretchers](seating.md) on each side, switch the room light |
 | Right side of the box | Open and close the side door, get in as medic |
 | Medic's seat | Treat, take casualties out, set up bench or stretchers, switch the room light |
-| Dashboard | Lights, [blue lights](crew.md#blue-lights), [blackout lights](crew.md#blackout-lights), high beam, hazard lights |
-| Number plates | [Tape them over](crew.md#tape-over-the-number-plates), remove the tape |
+| Dashboard | [Blue lights](crew.md#blue-lights) |
 
-## Doors of the box
+**Flatbed**
+
+| Where | What you can do |
+| --- | --- |
+| Tailgate and side boards | [Open and close](flatbed.md#tailgate-and-side-boards) |
+| Rear | [Put up or take down the canvas](flatbed.md#canvas), move the flap, open the storage. On the supply truck load and unload [supplies](flatbed.md#supplies) |
+| Sides of the canvas | Roll up and down |
+
+## Doors of the ambulance
 
 ![Rear doors open, with the ladder down](images/rear-open.jpg)
 

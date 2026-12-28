@@ -63,6 +63,7 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
     m_aAuthoredLabels + {
      TRAIT_SUPPLYSTORAGE_LARGE
     }
+    m_Image "{378CBDC1C3DFD591}UI/Textures/EditorPreviews/Unimog/Unimog_Flatbed_Supplies.edds"
     m_EntityBudgetCost {
      SCR_EntityBudgetValue "{5EDC86E4AF8908B6}" {
       m_Value 130

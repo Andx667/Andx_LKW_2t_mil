@@ -31,7 +31,7 @@ Arma Reforger mod: the Bundeswehr's Unimog 435, the ambulance (KrKw) and the fla
 
 `python tools/workbench.py start`, then `import`, `tool <command>` (`Andx_UnimogNetApi.c`). Never bake while a Workbench runs.
 
-**Pictures:** `python model/game_pictures.py [previews] [thumbnail] [front] [box] [cab] [night] [details]`, with a running game and a large World Editor window. `tool soldier <prefab>` chooses the soldiers for `crew`. Look at each picture before it goes in.
+**Pictures:** `python model/game_pictures.py [previews] [thumbnail] [front] [box] [cab] [night] [details] [flatbed] [gun] [canvas] [loads]`, with a running game and a large World Editor window. `tool soldier <prefab>` chooses the soldiers for `crew`. Look at each picture before it goes in.
 
 ## How it fits together
 `build_unimog.py` also runs `cab_interior.py`. Names decide the bone: `Steering_` turns with the wheel, `Needle_` has a bone each, `Door_In_..._L` moves with the door, `In_` is fixed.

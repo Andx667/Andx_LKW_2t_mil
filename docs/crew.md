@@ -26,7 +26,7 @@ Both side mirrors show a **live picture** of what is behind the truck. Only peop
 
 ![Blue lights at dusk](images/blue-lights.jpg)
 
-Driver and co-driver can choose **Switch blue lights on** at the dashboard. The lights turn on the roof and light up the surroundings. There is no siren.
+The ambulance has blue lights. Driver and co-driver can choose **Switch blue lights on** at the dashboard. The lights turn on the roof and light up the surroundings. There is no siren.
 
 ## Blackout lights
 
@@ -40,10 +40,21 @@ As driver, look at the light switch and choose **Switch blackout lights on**. Th
 
 ## Room light
 
-The lamps in the medical box have three settings: **white**, **blackout** and **off**. Switch them from the medic's seat or at the rear on the right.
+The lamps in the medical box of the ambulance have three settings: **white**, **blackout** and **off**. Switch them from the medic's seat or at the rear on the right.
 
 ## Tape over the number plates
 
 ![Number plate covered with olive tape](images/plate-tape.jpg)
 
 The white plates are easy to see from far away. Go to the front or rear plate while the truck stands still, choose **Tape over number plate** and hold the action key for five seconds. This always covers both. **Remove tape** takes it off again.
+
+## Convoy flag
+
+![Blue flag on the front left corner](images/convoy-flag.jpg)
+
+A small flag at the front left marks trucks in a convoy. Stand next to it while the truck stands still and choose a flag:
+
+- **Blue:** part of a convoy
+- **Green:** last vehicle of the convoy
+
+**Take convoy flag down** removes it.

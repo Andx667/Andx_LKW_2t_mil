@@ -81,7 +81,7 @@ Why the flatbed comes before the BAT: two later releases stand on it, it is by f
 - **Canvas:** put up and taken down at the rear in 10 s while the truck stands; each side and the flap roll up and down in 2 s, from outside or from the seats. Olive by default, Flecktarn in the Workbench or by the Game Master. Estimates: camouflage of the roof and of the front wall, seams, the folds
 - **Cab:** the flatbed has two large rear windows and a round hatch in the roof, the KrKw one small window and none: exchangeable parts
 - **Also here:** convoy flag, coupling at the rear (looks only: the trailer belongs to the KAT1 mod, and this mod must work without it)
-- **Order:** bed, seats, supplies and canvas are done and tested on a server with one client. Gun, cab, winch and flag are built. Next: preview pictures, guide
+- **Order:** bed, seats, supplies and canvas are done and tested on a server with one client. Gun, cab, winch, flag, preview pictures, guide and Workshop texts are done. Left: the evening with several players
 
 ### 1.2 BAT
 

@@ -1,4 +1,4 @@
-The Unimog 435 carried the Bundeswehr's wounded for decades. This mod brings its ambulance, the KrKw, to Arma Reforger.
+The Unimog 435 carried the Bundeswehr's soldiers, supplies and wounded for decades. This mod brings it to Arma Reforger as an ambulance, the KrKw, and as a flatbed with or without an MG3.
 
 USER GUIDE: https://andx667.github.io/Andx_Unimog/
 How to use it, with separate parts for players, Game Masters and mission makers.
@@ -16,25 +16,38 @@ TREAT
 - Medical equipment and room for 100 supplies
 - Works with ACE Medical, but does not need it (tried with ACE Dev). CPR and airway care are not possible inside the vehicle
 
+CARRY
+- Eight soldiers on the bed, back to back, or 400 supplies
+- Canvas that players put up, take down and roll up at the sides and the rear, olive or Flecktarn
+- Side boards and tailgate that fold down
+
+FIGHT
+- MG3 on a ring over the cab that turns all the way round, with five belts of 200 rounds
+
 BE SEEN, OR NOT
-- Rotating blue lights
+- Rotating blue lights on the ambulance
 - Blackout lights with a lit cross at the rear for night convoys
-- Room light: white, blackout or off
+- Room light in the ambulance: white, blackout or off
+- Convoy flags: blue, and green for the last vehicle
 - Number plates that can be taped over
 
 A CAB THAT WORKS
 - Live picture in the mirrors
 - Speedometer, rev counter, fuel gauge and warning lamps that follow the truck
 
-VERSIONS
-- Unimog 435 KrKw, ambulance, in Flecktarn
+VERSIONS (all in Flecktarn)
+- Unimog 435 KrKw, ambulance
+- Unimog 435, troops
+- Unimog 435 (MG3), troops
+- Unimog 435 (supplies)
+- Unimog 435 (supplies, MG3)
 
 FOR GAME MASTERS
-The ambulance is in the vehicle list of the Bundeswehr. In its properties you change emblem (Red Crystal, red cross or none), healing, seating, blue lights and tape.
+All five are in the vehicle list of the Bundeswehr. In their properties you change emblem (Red Crystal, red cross or none) and tape, on the ambulance also healing, seating and blue lights, on the flatbed the canvas and its camouflage.
 
 FOR MISSION MAKERS
-Prefab: Prefabs/Vehicles/Wheeled/Unimog/Unimog_KrKw.et. Number plate, tactical sign and all settings of the Game Master can be set for each vehicle.
-Conflict: vehicle depots offer the ambulance when the Bundeswehr is a side in the scenario. This mod brings no Conflict scenario of its own.
+Prefabs: folder Prefabs/Vehicles/Wheeled/Unimog. Number plate, tactical sign and all settings of the Game Master can be set for each vehicle.
+Conflict: vehicle depots offer the Unimogs when the Bundeswehr is a side in the scenario. This mod brings no Conflict scenario of its own.
 
 KNOWN LIMITS
 - Early version. Tested on a local server with one player, not yet with several players
@@ -49,7 +62,7 @@ MADE WITH AI
 Most of this mod was made by an AI, Claude by Anthropic: the 3D models, the textures, the scripts and the texts. It built the models from scratch, following reference photos of the real truck. No existing 3D model was used. Andx directed the work, made the decisions and tested it in the game.
 
 THANKS TO THE BUNDESWEHR MOD
-Many thanks to the BWmod team for their work. Their Bundeswehr Mod gives the ambulance its faction and crew. The Unimog uses these parts from their mod and contains none of its files.
+Many thanks to the BWmod team for their work. Their Bundeswehr Mod gives the Unimog its faction and crew. The Unimog uses these parts from their mod and contains none of its files.
 
 CREDITS
 Project by Andx. Vehicle setup adapted from Bohemia Interactive's sample mod SampleMod_NewCar. Medical functions, crew movements, sounds and effects come from Arma Reforger.

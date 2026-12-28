@@ -1,6 +1,6 @@
 # Known limits
 
-So far the ambulance was tested in the Workbench and on a local server with one connected player. This list will change with every version.
+So far the Unimogs were tested in the Workbench and on a local server with one connected player. This list will change with every version.
 
 ## Not tested
 
@@ -10,6 +10,7 @@ So far the ambulance was tested in the Workbench and on a local server with one 
 - A whole match of Conflict
 - Consoles (Xbox, PlayStation)
 - Damage by real weapons, shot-out wheels
+- AI soldiers as gunners
 
 ## Good to know
 
@@ -18,6 +19,7 @@ So far the ambulance was tested in the Workbench and on a local server with one 
 - **Stretchers:** the upper stretcher disappears while the bench is set up.
 - **ACE Medical:** no CPR and no airway care inside the vehicle, see [With ACE](ambulance.md#with-ace).
 - **Siren:** there is none.
+- **Winch and trailer coupling:** they are only for show.
 - **Air pressure needles:** they stand still, because the game has no value for them.
 - **Engine sound:** it is that of a truck from the game.
 - **Lockers and equipment in the box:** they are only for show.

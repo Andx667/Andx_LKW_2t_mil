@@ -14,6 +14,7 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
     m_aAuthoredLabels + {
      TRAIT_SUPPLYSTORAGE_LARGE TRAIT_ARMED
     }
+    m_Image "{73C6DF322A26B3D9}UI/Textures/EditorPreviews/Unimog/Unimog_Flatbed_Supplies_MG3.edds"
     m_aOccupantFillCompartmentTypes {
      PILOT TURRET CARGO
     }

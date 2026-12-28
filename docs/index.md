@@ -2,16 +2,16 @@
 
 ![Unimog 435 ambulance on a meadow](images/hero.jpg)
 
-The Unimog 435 carried the Bundeswehr's wounded for decades, on roads and far away from them. This mod brings its ambulance, the **KrKw** (Krankenkraftwagen), to **Arma Reforger**: a medical box with four stretchers, a medic who treats on the way, and blue lights.
+The Unimog 435 carried the Bundeswehr's soldiers, supplies and wounded for decades, on roads and far away from them. This mod brings it to **Arma Reforger** as an ambulance, the **KrKw** (Krankenkraftwagen), with four stretchers and a medic who treats on the way, and as a **flatbed** for troops or supplies, with or without an MG3.
 
-[See the vehicle](vehicles.md){ .md-button .md-button--primary } [Getting started](getting-started.md){ .md-button }
+[See the vehicles](vehicles.md){ .md-button .md-button--primary } [Getting started](getting-started.md){ .md-button }
 
 ## Find your part of the guide
 
 | You want to | Read |
 | --- | --- |
-| Drive, treat, transport the wounded | [For players](getting-started.md) |
-| Place the ambulance in a running game and change it there | [For Game Masters](game-master.md) |
+| Drive, treat, transport, man the MG3 | [For players](getting-started.md) |
+| Place a Unimog in a running game and change it there | [For Game Masters](game-master.md) |
 | Build a mission in the Workbench | [For mission makers](mission-makers.md) |
 | Know what is missing or untested | [Known limits](known-limits.md) |
 
@@ -23,6 +23,14 @@ The Unimog 435 carried the Bundeswehr's wounded for decades, on roads and far aw
 - **Carry people who can sit:** swap stretchers for [benches](seating.md), up to six seated
 - **Bring supplies:** [100 supplies and medical equipment](ambulance.md#supplies-and-equipment)
 - **Be seen, or not:** [blue lights](crew.md#blue-lights), [blackout lights](crew.md#blackout-lights), a [room light](crew.md#room-light) with blackout setting, tape for the [number plates](crew.md#tape-over-the-number-plates)
+
+## What the flatbed can do
+
+- **Carry a squad:** [eight seats](flatbed.md#seats-on-the-bed) back to back
+- **Carry supplies:** [400](flatbed.md#supplies) on the supply trucks
+- **Change with the weather:** [canvas](flatbed.md#canvas) with sides and flap that roll up, [boards](flatbed.md#tailgate-and-side-boards) that fold down
+- **Defend itself:** [MG3](weapons.md) on a ring that turns all the way round
+- **Drive in a convoy:** [flags](crew.md#convoy-flag) and [blackout lights](crew.md#blackout-lights)
 
 !!! note "Early version"
 
