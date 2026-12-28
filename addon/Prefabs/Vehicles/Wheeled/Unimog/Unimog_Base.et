@@ -137,7 +137,7 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
     SCR_LightSlot "{D0DB240E507FF3BD}" : "{50D459CD2CEC9DAD}Prefabs/Vehicles/Core/Lights/Light_Dashboard.conf" {
      LightType SearchLight
      LightPositionInfo EntitySlotInfo "{C8ED01D0E30AC995}" {
-      Offset -0.06 0.755 -2.981
+      Offset 0.0 0.715 -2.957
      }
      LightPrefab "{47E7444C0693878E}Prefabs/Vehicles/Core/Lights/VehicleLight_Dashboard_small.et"
      LightRadiusOverride 0.1

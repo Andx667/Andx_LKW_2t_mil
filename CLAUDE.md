@@ -54,6 +54,8 @@ Arma Reforger mod: the Bundeswehr's LKW 2t mil in six versions (KrKw, BAT, flatb
 
 **Convoy flag:** `flag_pole.py` makes pole and brackets (`manifest_flag.json`), the cloth is the game's animated flag. `Andx_UnimogFlagComponent` holds the state on the server: none, blue, green.
 
+**Guide cross:** `guide_cross.py`, the part of the KAT1 at 0.885 of its size. `export_lights.py` makes the lit copy from the faces of `Convoy_Cross`.
+
 **Canvas:** `blender -b --factory-startup -P model/canvas.py` and `python model/make_canvas_textures.py`, no baking, a sheet of its own (4.85 m, 2048 pixels) on which the cloth lies unrolled. Seven models in four slots (roof with front wall, left side, right side, flap), sides and flap each hanging or rolled up, without colliders, and the strap across the rear. `Andx_UnimogCanvasComponent` on the truck holds the state on the server, every computer changes the models. A side board opens only while the side above it is rolled up or the canvas is down, a side comes down only over a closed board. The strap is unhooked while the flap is down.
 
 **Surfaces:** seven sheets of 4096 pixels, 300 to 500 pixels per metre, the gun more: Truck (with wheel), Cab, KrKw (box, doors, steps), Room (inside of the box), Bed (flatbed with winch), Seats (its seats) and Gun (MG3 and its ring). A new version of the family brings only its own sheets. The camouflage lies in the first UV set and is traced in metres (`camo_pattern.py`), five views, checked by drawing it over the straightened photos. Plain colours are swatches: `SWATCH` in the export and `WHAT` in `make_surfaces.py` must have the same order. Steel parts that are painted in the photos are in `STEEL_PAINTED`, painted parts without camouflage in `GREEN`.
