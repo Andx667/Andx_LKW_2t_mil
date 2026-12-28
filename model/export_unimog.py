@@ -1,7 +1,7 @@
 """Export for the game: truck with skeleton, wheel, medical box, lamps, wrecks; detail levels, colliders, points. Writes export/manifest.json for tools/build_addon.py.
 Run after build_unimog.py: blender -b --factory-startup unimog.blend -P export_unimog.py
 A part goes to the model named by its property 'part', to the bone given by its name (bone()). Surfaces: sheets, each with painted parts (camouflage or plain green in the first UV set) and plain-colour parts, whose colour is baked into the sheet: Truck (truck and wheel), Cab (its inside), KrKw (medical box, doors, steps), Room (inside of the box), Bed (flatbed with boards, gate, bows), Seats (those on the flatbed), Gun (MG3 and its ring), Bat, Gear (generator), Fm1 (cabin of the command post), Post (its inside), Engineer (load of the engineers truck), Workshop (wall and load of the maintenance truck).
-With -- rest, flatbed, bat, gear, fm1 or kits (manifest.py) only the models of this group are written, into export/<group>_export.blend, and the rest of the manifest stays. The groups can run side by side.
+With -- rest, gun, flatbed, bat, gear, fm1 or kits (manifest.py) only the models of this group are written, into export/<group>_export.blend, and the rest of the manifest stays. The groups can run side by side.
 bake_surface.py comes next, it reads the same file."""
 import bpy, bmesh, json, math, os, re, sys
 from mathutils import Matrix, Vector
@@ -266,13 +266,18 @@ for k, name in LEAVES.items():      # origin = hinge
     save(C, lift=P[k].z)
 # ---- ring and gun: the ring turns on its own bone, everything that swings and pitches belongs to the gun, as on the game's HMMWV
 at = lambda n, o: T(P[n] - P[o]); inv = T(-P['mount']); C = coll('Unimog_Mount'); A = armature('Unimog_Mount', C, [('v_root', None, Matrix()), ('v_turret_01', 'v_root', Matrix()), ('gunner_idle', 'v_root', at('gunner', 'mount'))])
-def mounted(n): return {'Base': 'v_root', 'Ring': 'v_turret_01', 'Jaw': 'w_root', 'Pitch': 'w_turret_vertical'}[n.split('_')[1]] if n.startswith('Mount_') else 'w_turret_vertical'
+GUN_BONES = re.compile(r'MG3_(Cover|Handle|Bolt|Barrel|Trigger|Box|Lid)(_|$)')
+def mounted(n):
+    if n.startswith('Mount_'): return {'Base': 'v_root', 'Ring': 'v_turret_01', 'Jaw': 'w_root'}[n.split('_')[1]]
+    m = re.match(r'MG3_(?:Round|Link)_(\d+)$', n); g = GUN_BONES.match(n); return 'w_belt_' + m[1] if m else 'w_' + g[1].lower() if g else 'w_gun' if n.startswith('MG3_') and not n.startswith('MG3_Cradle') else 'w_turret_vertical'
 def spot(n, p, b): e = O.new(n, None); e.empty_display_size = .1; e.matrix_world = p; link(e, C, A, b)
 for k in range(LEVELS): lod('Unimog_Mount', by['mount'], k, C, A, inv, of=mounted)
 spot('gun_slot', at('jaw', 'mount'), 'v_turret_01'); spot('hatch_top', Matrix(), 'v_root'); collider('UCX_FG_Ring', hull(raw(['Mount_Ring_Race'], inv)), C, 'FireGeo', arm=A, b='v_turret_01'); save(C, lift=P['mount'].z)
-inv = T(-P['jaw']); C = coll('Unimog_MG3'); A = armature('Unimog_MG3', C, [('w_root', None, Matrix()), ('w_turret_vertical', 'w_root', Matrix())])
+inv = T(-P['jaw']); C = coll('Unimog_MG3'); GB = [n[4:] for n in P if n.startswith('gun_')]
+# box, lid and belt hang on the post, not on the gun: the script bends the belt between the two (Andx_UnimogGunComponent)
+A = armature('Unimog_MG3', C, [('w_root', None, Matrix()), ('w_turret_vertical', 'w_root', at('pitch', 'jaw')), ('w_gun', 'w_turret_vertical', at('pitch', 'jaw'))] + [('w_' + n, 'w_root' if n.startswith(('belt', 'box', 'lid')) else 'w_gun', at('gun_' + n, 'jaw')) for n in GB])
 for k in range(LEVELS): lod('Unimog_MG3', by['mg3'], k, C, A, inv, of=mounted)
-spot('mount_bore', at('gun', 'jaw'), 'w_turret_vertical'); spot('mount_muzzle', at('muzzle', 'jaw'), 'w_turret_vertical'); collider('UCX_FG_MG3', hull(raw(['MG3_Receiver', 'MG3_Stock', 'MG3_Barrel'], inv)), C, 'FireGeo', arm=A, b='w_turret_vertical'); save(C, lift=P['jaw'].z)
+spot('mount_bore', at('port', 'jaw'), 'w_gun'); spot('mount_muzzle', at('muzzle', 'jaw'), 'w_gun'); collider('UCX_FG_MG3', hull(raw(['MG3_Receiver', 'MG3_Stock', 'MG3_Barrel'], inv)), C, 'FireGeo', arm=A, b='w_turret_vertical'); save(C, lift=P['jaw'].z)
 # ---- lamps: a thin shell over each lens that glows, with hit box and repair point, as the game's lamp prefab needs them
 for side in 'LR':
     for n, src in (('Head', 'Headlamp_'), ('Indicator_F', 'Indicator_'), ('Indicator_R', 'Rear_Indicator_'), ('Rear', 'Rear_Tail_'), ('Brake', 'Rear_Brake_')):

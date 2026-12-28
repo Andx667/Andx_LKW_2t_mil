@@ -1,7 +1,7 @@
 """export/manifest.json, shared by several exports and bakes that run side by side, and the groups of models they split into."""
 import contextlib, json, os, re, time
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'export', 'manifest.json')
-GROUPS = {'flatbed': (('Bed', 'Seats'), r'Flatbed'), 'bat': (('Bat',), r'BAT'), 'gear': (('Gear',), r'Generator'), 'fm1': (('Fm1', 'Post'), r'FM1'), 'kits': (('Engineer', 'Workshop'), r'Engineer|Workshop')}      # sheets of the group, names of its models; everything else is 'rest'
+GROUPS = {'gun': (('Gun',), r'^Unimog_(MG3|Mount)'), 'flatbed': (('Bed', 'Seats'), r'Flatbed'), 'bat': (('Bat',), r'BAT'), 'gear': (('Gear',), r'Generator'), 'fm1': (('Fm1', 'Post'), r'FM1'), 'kits': (('Engineer', 'Workshop'), r'Engineer|Workshop')}      # sheets of the group, names of its models; everything else is 'rest'
 
 
 def group_of(name): return next((g for g, (_, x) in GROUPS.items() if re.search(x, name)), 'rest')

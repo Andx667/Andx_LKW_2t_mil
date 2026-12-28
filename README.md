@@ -48,4 +48,6 @@ The ambulance's emblem is the Red Crystal; red cross or none can be chosen.
 
 [Arma Public License](LICENSE): non-commercial use in Arma games only, with attribution.
 
+Exception: the MG3 is based on [Mg3 Machine Gun](https://sketchfab.com/3d-models/mg3-machine-gun-50075494a92b4400a18a5217dae822d2) by kingstonlee96 and stays under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), see [its license note](model/third_party/mg3_kingstonlee96/LICENSE.md).
+
 A fan project, not affiliated with or endorsed by Bohemia Interactive, Mercedes-Benz, Daimler Truck, the Bundeswehr or the International Red Cross and Red Crescent Movement.

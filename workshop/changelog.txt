@@ -1,3 +1,6 @@
+1.1.0
+New MG3 on the flatbeds, based on the model by kingstonlee96: the belt runs through the gun, bolt, cover and cocking handle move, and the gunner reloads step by step. Noticeably more recoil.
+
 1.0.0
 First version, nine vehicles in Flecktarn.
 

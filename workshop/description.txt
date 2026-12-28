@@ -23,7 +23,7 @@ CARRY
 - Side boards and tailgate that fold down
 
 FIGHT
-- MG3 on a ring over the cab that turns all the way round, with five belts of 200 rounds
+- MG3 on a ring over the cab that turns all the way round, with five belts of 200 rounds, a moving belt, recoil and a reload you can watch step by step
 
 COMMAND, BUILD, REPAIR
 - Command post: ladder, supports and two masts set up in 9 seconds, then your side can spawn there. Packs up by itself when the truck drives off
@@ -69,12 +69,12 @@ REQUIRED MOD
 Bundeswehr Mod (about 4 GB).
 
 MADE WITH AI
-Most of this mod was made by an AI, Claude by Anthropic: the 3D models, the textures, the scripts and the texts. It built the models from scratch, following reference photos of the real truck. No existing 3D model was used. Andx directed the work, made the decisions and tested it in the game.
+Most of this mod was made by an AI, Claude by Anthropic: the 3D models, the textures, the scripts and the texts. It built the models from scratch, following reference photos of the real truck. The only existing 3D model in it is the MG3, see Credits. Andx directed the work, made the decisions and tested it in the game.
 
 THANKS TO THE BUNDESWEHR MOD
 Many thanks to the BWmod team for their work. Their Bundeswehr Mod gives the Unimog its faction and crew. The Unimog uses these parts from their mod and contains none of its files.
 
 CREDITS
-Project by Andx. Vehicle setup adapted from Bohemia Interactive's sample mod SampleMod_NewCar. Medical functions, crew movements, sounds and effects come from Arma Reforger.
+Project by Andx. MG3 based on "Mg3 Machine Gun" by kingstonlee96 (https://sketchfab.com/3d-models/mg3-machine-gun-50075494a92b4400a18a5217dae822d2), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed. Vehicle setup adapted from Bohemia Interactive's sample mod SampleMod_NewCar. Medical functions, crew movements, sounds and effects come from Arma Reforger.
 
 Fan project, not affiliated with or endorsed by the BWmod team, Bohemia Interactive, Mercedes-Benz, Daimler Truck, the Bundeswehr or the International Red Cross and Red Crescent Movement.
