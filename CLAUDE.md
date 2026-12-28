@@ -1,6 +1,6 @@
 # Andx' Unimog (Andx_Unimog)
 
-Arma Reforger mod: the Bundeswehr's Unimog 435, the ambulance (KrKw) and the flatbed, made by scripts like the Fennek and the KAT1. Own project of Andx.
+Arma Reforger mod: the Bundeswehr's Unimog 435 in six versions (KrKw, BAT, flatbed, command post, engineers, maintenance; nine vehicles), made by scripts like the Fennek and the KAT1. Own project of Andx.
 
 - **Prefix** `Andx_Unimog`, also the seed for resource IDs. Never change either after the first release
 - **Hard dependency**: Bundeswehr Mod (`59673B087BFF710C`). Refer to its files, never copy them
@@ -22,16 +22,16 @@ Arma Reforger mod: the Bundeswehr's Unimog 435, the ambulance (KrKw) and the fla
 
 ## Build
 1. `python model/measure.py`: solves the cameras of five photos together with the marked points, scale is the wheelbase. `at(photo, pixel, axis, value)` gives the place of any pixel on a plane. Left and right agree within 1 to 3 cm, the box comes out 3.22 m long (data 3.24)
-2. `blender -b --factory-startup -P model/build_unimog.py [-- fast]`: truck, wheels, `body_krkw.py` and `body_flatbed.py`, writes `unimog.blend` and with `pictures.py` the views through the same cameras (`renders/match_*.png`)
+2. `blender -b --factory-startup -P model/build_unimog.py [-- fast]`: truck, wheels, the bodies (`body_krkw.py`, `body_flatbed.py`, `cabin_fm1.py`) and kits (`generator.py`, `kit_engineers.py` ...), writes `unimog.blend` and with `pictures.py` the views through the same cameras (`renders/match_*.png`)
 3. `python model/make_textures.py`: instruments and labels, places in `model/atlas.py`. Only after a change to them
 4. `blender -b --factory-startup model/unimog.blend -P model/export_lights.py` (can run beside the next one) and `blender -b --factory-startup model/unimog.blend -P model/export_unimog.py`: detail levels, skeleton, colliders, lamps, live mirrors, wrecks, `export/manifest.json`
-5. `blender -b --factory-startup model/export/unimog_export.blend -P model/bake_surface.py`: always after 4, second UV set and baked maps, FBX files again. 3 to 4 minutes, close Workbench first (it stops by itself if one runs). `-- flatbed` and `-- rest` bake only one half each and can run side by side; `-- flatbed` also exists for the export. An export of everything needs both halves of the bake afterwards
-6. `python model/make_surfaces.py [Paint] [Truck] [Cab] [KrKw] [Room] [Bed] [Seats] [Gun] [Wreck]`: textures, three can run side by side. `python model/make_sign_textures.py` only after a change to plates, signs, emblems or nets
-7. `python tools/build_addon.py`, `python tools/workbench.py import`
+5. `blender -b --factory-startup model/export/unimog_export.blend -P model/bake_surface.py`: always after 4, second UV set and baked maps, FBX files again. 3 to 4 minutes, close Workbench first (it stops by itself if one runs). The groups `rest`, `flatbed`, `bat`, `gear`, `fm1` and `kits` exist for export and bake; a group is exported to `export/<group>_export.blend` and has to be baked from there. Two groups can bake side by side
+6. `python model/make_surfaces.py [Paint] [Truck] [Cab] [KrKw] [Room] [Bed] [Seats] [Gun] [Bat] [Gear] [Fm1] [Post] [Engineer] [Workshop] [Wreck]`: textures, three can run side by side. `python model/make_sign_textures.py` only after a change to plates, signs, emblems or nets
+7. `python tools/build_addon.py` (its parts are in `tools/unimog/`, each builds on the one before: truck, medical, ambulances, gun, flatbeds, command_post, load_trucks, game), `python tools/workbench.py import`
 
 `python tools/workbench.py start`, then `import`, `tool <command>` (`Andx_UnimogNetApi.c`). Never bake while a Workbench runs.
 
-**Pictures:** `python model/game_pictures.py [previews] [thumbnail] [front] [box] [cab] [night] [details] [flatbed] [gun] [canvas] [loads]`, with a running game and a large World Editor window. `tool soldier <prefab>` chooses the soldiers for `crew`. Look at each picture before it goes in.
+**Pictures:** `python model/game_pictures.py [previews] [thumbnail] [front] [box] [cab] [night] [details] [flatbed] [gun] [canvas] [loads] [bat] [command] [engineers] [maintenance]`, with a running game and a large World Editor window. `tool soldier <prefab>` chooses the soldiers for `crew`. Look at each picture before it goes in.
 
 ## How it fits together
 `build_unimog.py` also runs `cab_interior.py`. Names decide the bone: `Steering_` turns with the wheel, `Needle_` has a bone each, `Door_In_..._L` moves with the door, `In_` is fixed.
@@ -43,6 +43,12 @@ Arma Reforger mod: the Bundeswehr's Unimog 435, the ambulance (KrKw) and the fla
 **Cab parts:** `cab_variants.py` cuts roof and rear panel out of the cab and makes them parts of their own in slots: rear panel with one window (KrKw) or two (flatbed), closed roof or the one with hatch, hood, frame and the gunner's stand. Places of the ring were measured with `measure_roof.py`.
 
 **MG3:** `roof_gun.py`, from the KAT1, but with new cradle, belt box, jacket, flash hider, butt, gun rest and back rest after the close-ups of the ring. Two models: `Unimog_Mount` (ring) and `Unimog_MG3`. In the MG3 versions the gunner replaces the co-driver, so `CODRIVER` is a seat of the other trucks and not of the base. The gunner gets in by the right door (door 3 of the animation graph) and stands 2 cm behind the middle of the ring: the butt meets the shoulder and the pouches stay inside the back rest. Belts lie in the store of the truck.
+
+**BAT:** box of the KrKw with another right half, air conditioner and generator. `Andx_UnimogSeatingComponent` works with one side.
+
+**Command post and workshop:** both derive from `Andx_UnimogStationComponent`: state on the server, movement by timer on each machine, lamps and generator sound, packs up above 1 m/s. `Andx_UnimogCommandPostComponent` adds door, masts and the spawn point, `Andx_UnimogWorkshopComponent` tailgate, door and ladder. `tool station 0|1`, `tool beacons 0|1` (blue lights and orange beacons are the same component).
+
+**Engineers and maintenance:** the flatbed with a fixed load. Building and repairing are the game's own. `tools/engineer_objects.json` lists the 16 objects that get the label of the Bundeswehr. The repair box brings its supply actions, so its slot has no `RegisterActions`, or they are listed twice.
 
 **Winch:** `winch.py`, only to look at: every photo shows it under its tarpaulin. Slot `Flatbed_Winch` on every flatbed, can be emptied in the World Editor.
 
@@ -100,3 +106,9 @@ The property `part` of an object (truck, wheel, krkw) decides which model it goe
 - ACE Medical raises the limit of carried kits to 1 (`m_fMedicalKitMaxHealScaled`), 10 instead of 100 health per step, and leaves stations on vehicles alone.
 - Saved games need a real mission (header): a server started with only a world stores nothing.
 - Pictures of lamps: at dusk (20.2 to 20.3 on Arland), at night only the lamps show. The blue lights turn, so take several and keep the brightest.
+- Moving parts with a collider must stay clear of bed, frame and wall: the door of the workshop touched the floor of the bed and the truck jumped. To find such a part, detach one after the other (`tool detach <slot>`) and measure the rest.
+- FBX files carry the Windows user name in their paths: every export ends with `manifest.no_user_name(file)`.
+- The Workbench keeps files open: close it before an export.
+- Test scripts: teleporting a seated player moves the whole vehicle and leaves it hanging in the air until something wakes it. `GetInUserAction` needs the door index first (`SetCompartmentDoorInfoIndex`), or it reports an obstructed seat.
+- Spawning at radio vehicles is off at the start of a Game Master scenario (`tool spawnpoints 1` allows it).
+- Pictures: a World Editor window under 1400 pixels makes them soft. Widen it before `tool play`, resizing during the game stops the screenshots.

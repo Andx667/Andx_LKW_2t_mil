@@ -2,7 +2,7 @@
 
 ![Troop truck with a full squad](images/flatbed-troops.jpg)
 
-The flatbed comes as a **troop truck** and as a **supply truck**, each with or without an [MG3](weapons.md) on the roof. Bed, boards and canvas work the same on all four.
+The flatbed comes as a **troop truck** and as a **supply truck**, each with or without an [MG3](weapons.md) on the roof. Bed, boards and canvas work the same on all four, and on the trucks of the [engineers](engineers.md) and of the [maintenance](maintenance.md) troops as far as their load allows.
 
 ## Seats on the bed
 

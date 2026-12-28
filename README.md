@@ -1,21 +1,27 @@
 # Andx' Unimog
 
-Bundeswehr Unimog 435, ambulance and flatbed, for Arma Reforger, by [Andx](https://github.com/Andx667).
+Bundeswehr Unimog 435 in nine versions for Arma Reforger, by [Andx](https://github.com/Andx667).
 
 ![Unimog 435 KrKw](workshop/preview.jpg)
 
 | Version | Carries |
 | --- | --- |
 | **KrKw**, ambulance | Driver, co-driver, medic, and 4 lying, 2 lying and 3 seated, or 6 seated |
+| **BAT**, mobile treatment | Driver, co-driver, doctor, medic, and 2 lying or 3 seated |
 | **Flatbed, troops** | Driver, co-driver, 8 on the bed |
 | **Flatbed, supplies** | Driver, co-driver, 400 supplies |
 | **Flatbed with MG3**, troops or supplies | A gunner instead of the co-driver |
+| **Command post** | Driver, co-driver, 2 operators, spawn point |
+| **Engineers** | Driver, co-driver, 300 supplies, builds fortifications |
+| **Maintenance** | Driver, co-driver, 200 supplies, repairs and rearms |
 
 **All:** Flecktarn paint, blackout lights, convoy flags, live mirrors, and changeable plates and signs.
 
-**Ambulance:** a medical box with doors, stretchers and benches that work, a medic seat that reaches every patient, a healing station and blue lights.
+**KrKw and BAT:** a medical box with doors, stretchers and benches that work, a medic seat that reaches every patient, a healing station and blue lights.
 
 **Flatbed:** canvas with sides and flap to roll up, side boards and tailgate to fold down, and an MG3 on a turning ring.
+
+**Command post:** a cabin with ladder, supports and masts that set up in seconds. **Engineers** and **maintenance** use the building and repairing of the game.
 
 The ambulance's emblem is the Red Crystal; red cross or none can be chosen.
 

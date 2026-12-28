@@ -26,7 +26,11 @@ Both side mirrors show a **live picture** of what is behind the truck. Only peop
 
 ![Blue lights at dusk](images/blue-lights.jpg)
 
-The ambulance has blue lights. Driver and co-driver can choose **Switch blue lights on** at the dashboard. The lights turn on the roof and light up the surroundings. There is no siren.
+KrKw and BAT have blue lights. Driver and co-driver can choose **Switch blue lights on** at the dashboard. The lights turn on the roof and light up the surroundings. There is no siren.
+
+## Beacons
+
+The [maintenance truck](maintenance.md) has two orange beacons on poles at the canvas. They are switched like the blue lights: **Switch beacons on** at the dashboard.
 
 ## Blackout lights
 
@@ -36,11 +40,11 @@ As driver, look at the light switch and choose **Switch blackout lights on**. Th
 
 !!! warning "Before you go dark"
 
-    Blue lights and room light have their own switches. Turn them off or set the room light to **blackout**.
+    Blue lights, beacons and room light have their own switches. Turn them off or set the room light to **blackout**.
 
 ## Room light
 
-The lamps in the medical box of the ambulance have three settings: **white**, **blackout** and **off**. Switch them from the medic's seat or at the rear on the right.
+The lamps in the medical box of KrKw and BAT have three settings: **white**, **blackout** and **off**. Switch them from the medic's seat or at the rear on the right.
 
 ## Tape over the number plates
 

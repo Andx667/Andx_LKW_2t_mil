@@ -16,9 +16,10 @@ You do not have to do anything for it: the truck stands where the mission or the
 | --- | --- |
 | Driver | Left cab door |
 | Co-driver, or [gunner](weapons.md) on the MG3 versions | Right cab door |
-| Ambulance: medic | Rear or right side door of the box |
+| Ambulance: medic, on the BAT also doctor | Rear or right side door of the box |
 | Ambulance: benches, only while [set up](seating.md) | Rear |
 | Troop truck: [eight seats](flatbed.md#seats-on-the-bed) | Rear, or a side board that is down |
+| Command post: two operators | Ladder at the rear, only while [set up](command-post.md) |
 
 ## Where you find what
 
@@ -50,6 +51,15 @@ All functions work like doors: look at the part and use the action that appears.
 | Tailgate and side boards | [Open and close](flatbed.md#tailgate-and-side-boards) |
 | Rear | [Put up or take down the canvas](flatbed.md#canvas), move the flap, open the storage. On the supply truck load and unload [supplies](flatbed.md#supplies) |
 | Sides of the canvas | Roll up and down |
+
+**Special vehicles**
+
+| Where | What you can do |
+| --- | --- |
+| Rear of the command post | [Set up or pack up](command-post.md), open and close the door, get in |
+| Rear and sides of the engineers truck | [Build](engineers.md), open the storage, load and unload supplies, move canvas and boards |
+| Rear of the maintenance truck | [Set up the workshop](maintenance.md), open the storage, get equipment, load and unload supplies |
+| Dashboard of the maintenance truck | [Orange beacons](crew.md#beacons) |
 
 ## Doors of the ambulance
 

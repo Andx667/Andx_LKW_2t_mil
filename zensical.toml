@@ -2,7 +2,7 @@
 [project]
 site_url = "https://andx667.github.io/Andx_Unimog/"
 site_name = "Andx' Unimog"
-site_description = "User guide for the Unimog ambulance and flatbed in Arma Reforger"
+site_description = "User guide for the Unimog 435 in Arma Reforger: ambulances, flatbeds, command post, engineers, maintenance"
 copyright = "Andx. Not affiliated with or endorsed by Bohemia Interactive, Mercedes-Benz, Daimler Truck or the Bundeswehr."
 repo_url = "https://github.com/Andx667/Andx_Unimog"
 repo_name = "Andx667/Andx_Unimog"
@@ -16,6 +16,9 @@ nav = [
     { "Stretchers and benches" = "seating.md" },
     { "Flatbed and canvas" = "flatbed.md" },
     { "MG3" = "weapons.md" },
+    { "Command post" = "command-post.md" },
+    { "Engineers" = "engineers.md" },
+    { "Maintenance" = "maintenance.md" },
     { "Cab, lights and mirrors" = "crew.md" },
   ] },
   { "For Game Masters" = "game-master.md" },

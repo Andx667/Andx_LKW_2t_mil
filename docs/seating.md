@@ -1,6 +1,6 @@
 # Stretchers and benches
 
-Each side of the box carries either **two stretchers** or a **bench for three**. Both sides change on their own, so there are three loads:
+Each side of the box carries either **two stretchers** or a **bench for three**. Both sides change on their own, so the KrKw has three loads. On the [BAT](ambulance.md#the-bat) only the left side changes, the right side holds the cupboards.
 
 <div class="shots" markdown>
 
@@ -23,7 +23,7 @@ Each side of the box carries either **two stretchers** or a **bench for three**.
 
 ## Change a side
 
-1. Open the **rear doors**, or sit in the **medic's seat**.
+1. Open the **rear doors**, or sit in a seat for treating.
 2. Look at the side and choose **Set up bench** or **Set up stretchers**. It takes 2 seconds.
 
 A side changes only while nobody sits or lies on it. Otherwise the action says **Side is occupied**.

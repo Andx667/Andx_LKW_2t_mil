@@ -11,6 +11,7 @@ So far the Unimogs were tested in the Workbench and on a local server with one c
 - Consoles (Xbox, PlayStation)
 - Damage by real weapons, shot-out wheels
 - AI soldiers as gunners
+- Building with the engineers truck in Conflict with the Bundeswehr as a side
 
 ## Good to know
 
@@ -19,9 +20,10 @@ So far the Unimogs were tested in the Workbench and on a local server with one c
 - **Stretchers:** the upper stretcher disappears while the bench is set up.
 - **ACE Medical:** no CPR and no airway care inside the vehicle, see [With ACE](ambulance.md#with-ace).
 - **Siren:** there is none.
-- **Winch and trailer coupling:** they are only for show.
+- **Winch, trailer coupling and loads of the special vehicles:** they are only for show.
 - **Air pressure needles:** they stand still, because the game has no value for them.
 - **Engine sound:** it is that of a truck from the game.
+- **Generator:** nothing depends on it.
 - **Lockers and equipment in the box:** they are only for show.
 
 ## Report a problem

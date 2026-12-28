@@ -10,7 +10,7 @@ Say what you did, what happened, and whether it was Workbench, single player or 
 
 1. Set up the project as described in the [README](README.md#quick-start).
 2. Work on a branch and keep each pull request to one topic.
-3. **Do not edit generated files.** `tools/build_addon.py` overwrites materials, prefabs, animations and import settings. Change the script instead.
+3. **Do not edit generated files.** `tools/build_addon.py` with its parts in `tools/unimog/` overwrites materials, prefabs, animations and import settings. Change the script instead.
 4. Test in Workbench: `python tools/workbench.py import` must finish without errors, then drive the truck and try what you changed.
 5. Update the guide in `docs` if players will notice the change.
 
@@ -24,10 +24,11 @@ Only contribute work you made yourself or may pass on. List material from others
 | --- | --- |
 | `addon` | The mod itself, the only part that gets published |
 | `addon/Assets/Vehicles/Wheeled/Unimog` | Models, materials and textures |
-| `addon/Prefabs/Vehicles/Wheeled/Unimog` | Truck and ambulance, `VehParts` and `Lights` |
-| `addon/Scripts/Game/Andx_Unimog` | Ambulance, seating, doors, lights, mirrors, plates and signs. `Andx_UnimogSignTable.c` is generated |
+| `addon/Prefabs/Vehicles/Wheeled/Unimog` | The nine vehicles, `VehParts` and `Lights` |
+| `addon/PrefabsEditable` | Objects of the game that the engineers truck may build, with one label more |
+| `addon/Scripts/Game/Andx_Unimog` | Ambulance, seating, canvas, command post, workshop, doors, lights, mirrors, plates and signs. `Andx_UnimogSignTable.c` is generated |
 | `model` | Blender scripts, texture scripts, [plan and data](model/PLAN.md), sources of the reference pictures |
-| `tools` | Generator and Workbench tools. They need only Python 3.9 or newer |
+| `tools` | Generator (`build_addon.py`, `unimog/`) and Workbench tools. They need only Python 3.9 or newer |
 | `docs` | User guide. `model/game_pictures.py` takes its pictures in the game |
 | `workshop` | Texts and pictures for the Workshop page |
 
@@ -43,7 +44,8 @@ While Workbench runs, `tools/workbench.py tool <command>` controls it. `addon/Sc
 | `crew N` | Put a soldier in seat N |
 | `actions`, `act N` | List all actions of the truck, run one |
 | `cam "x y z tx ty tz fov"`, `shot name` | Set the camera, save a picture |
-| `seating 0` to `3`, `room 0` to `2`, `blue 1`, `mark "emblem 1"` | Seating, room light, blue lights, emblem |
+| `seating 0` to `3`, `room 0` to `2`, `beacons 1`, `mark "emblem 1"` | Seating, room light, blue or orange lights, emblem |
+| `station 1`, `canvas 0` to `3` | Set up command post or workshop, canvas |
 
 ## User guide
 

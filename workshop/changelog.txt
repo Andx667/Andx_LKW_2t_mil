@@ -1,8 +1,14 @@
 1.0.0
-First version, five vehicles in Flecktarn.
+First version, nine vehicles in Flecktarn.
 
 Unimog 435 KrKw, ambulance: four stretchers or benches for up to six, medic seat, healing station, medical equipment and supplies, doors that open by themselves, blue lights and room light.
 
+Unimog 435 BAT, mobile treatment: two patients, seats for doctor and medic, 200 supplies.
+
 Unimog 435 flatbed: for eight soldiers or 400 supplies, each with or without an MG3 on a turning ring. Canvas with sides and flap to roll up, side boards and tailgate to fold down.
+
+Unimog 435 command post: cabin that sets up in 9 seconds and then lets your side spawn there.
+
+Unimog 435 engineers: builds obstacles, sandbags and positions. Unimog 435 maintenance: repairs, rearms and salvages, with a workshop to set up and orange beacons.
 
 All: blackout lights, convoy flags, live mirrors, and emblem, number plate and tactical sign to choose.

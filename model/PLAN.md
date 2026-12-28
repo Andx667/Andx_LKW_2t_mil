@@ -2,7 +2,7 @@
 
 Lkw 2 t tmil gl, Unimog 435 (U1300L). First release: the whole family on the same truck, see Decisions.
 
-State 2026-12-28: the ambulance is built and documented, the flatbed with canvas, MG3, winch and convoy flag is built. An evening with several players and the releases are left. How the scripts fit together and the lessons are in `../CLAUDE.md`. Points marked **test** are read from files or photos and not tried yet.
+State 2026-12-28: all six versions are built: ambulance, flatbed, BAT, command post, engineers, maintenance. The whole mod was reviewed, guide, Workshop texts and pictures cover all nine vehicles. Tested in the Workbench and on a local server with one client: setting up, joining later, getting in and out, beacons, canvas, driving off, building, MG3, saved games; repairing only in the Workbench. An evening with several players and the release are left. How the scripts fit together and the lessons are in `../CLAUDE.md`. Points marked **test** are read from files or photos and not tried yet.
 
 ## Decisions
 
@@ -11,11 +11,11 @@ State 2026-12-28: the ambulance is built and documented, the flatbed with canvas
 | Emblem | Red Crystal is the default and the only one on public pictures. The red cross is an option in the Workbench and in the Game Master |
 | ACE | development version (ACE Dev) |
 | Paint | Flecktarn only |
-| Winch | not on ambulance and BAT, only on the flatbed. No source names or shows one on them: none on the fronts in the overview of about 80 photos of the KrKw, and the data list winch weights apart from KrKw and BAT. This rests on missing evidence, not on a statement |
+| Winch | only on the flatbed and the engineers truck. BAT, command post and maintenance truck have the generator in its place, the KrKw has neither. No source names or shows one on them: none on the fronts in the overview of about 80 photos of the KrKw, and the data list winch weights apart from KrKw and BAT. This rests on missing evidence, not on a statement |
 | First release | 1.0.0 has everything: ambulance, flatbed, BAT, command post, engineers and maintenance (Andx, 2026-12-28) |
-| Conflict | depots offer ambulance, troops and supplies, later also BAT and command post. MG3 versions only from the Game Master and in missions |
+| Conflict | depots offer ambulance, BAT, troops, supplies and command post. MG3 versions, engineers and maintenance only from the Game Master and in missions |
 | Siren | none |
-| Engineers | get built. The trial of the building mode succeeded, see Engineers and maintenance |
+| Engineers | the 16 objects of the trial, no foreign machine guns or mortars, no headquarters |
 | GitHub repository | private for now, public on the day of the release, or the links in guide and Workshop texts lead nowhere |
 | Name | `Andx_Unimog`, title "Andx' Unimog" (suggested, not objected) |
 
@@ -35,6 +35,12 @@ State 2026-12-28: the ambulance is built and documented, the flatbed with canvas
 **Estimates of the lights:** inside of the blue domes, switch for the room light at the rear right. Real blue lights turn about 170 times a minute, ours 110 (Andx finds that better to look at).
 
 **Estimates in the box:** depth of cupboard, shelf and cabinet, what lies on the shelves, middle of the roof hatches, place of the lamps, side locker doors, size of the bench. The upper stretcher vanishes while the bench is up.
+
+**Estimates of the BAT:** weight with driver's kit, what stands behind the doors of the cupboard wall, rear of the air conditioner.
+
+**Estimates of the command post:** weight of the equipped cabin (1.45 t), camouflage of its front and roof, arrangement of the room and its radios. The cabin is 7 cm narrower than the real one (2.05 m): the bed of the model leaves less room beside it than the photos show.
+
+**Estimates of engineers and maintenance:** weight of the load (1.3 t), supply numbers printed on some crates, what the canvas hides in the photos, inside of the tool boxes on the wreck, engine of the generator under its cover.
 
 **Known flaws:** radiator guard is provisional. Closed doors of the box stop bullets but not people. AI soldiers leave the box with the game's animation and may end inside it. Air pressure needles stand still, the game has no signal for it.
 
@@ -61,16 +67,14 @@ Order, winch, BAT and command post decided by Andx on 2026-12-27, the rest is su
 
 **What the photos show:** maintenance, engineer and cable trucks are the same flatbed with canvas and other equipment. The generator (SEA) under its grey cover on the front bumper is on BAT, cabin and maintenance trucks. So the flatbed and the generator are built once and used by all.
 
-| Order | Version | What only it can do | New work | From the KAT1 |
-| --- | --- | --- | --- | --- |
-| done | **Flatbed** | carries a squad or supplies, MG3, winch | bed, bows, canvas, benches, ring on the roof, front winch | canvas, supplies, winch, gun, flag: scripts ready, models new |
-| 3 | **BAT**, emergency doctor | two medics on two patients, more supplies | generator, air conditioner, other half of the room | |
-| 4 | **Command post**, FM I cabin | small respawn point | cabin and room | script of the command post, equipment of the room |
-| 5 | **Engineers** and **maintenance** | builds fortifications; repairs | equipment for the bed, beacons | script of the repair truck |
-
-Before them: 1. trial of the building mode for the engineers (done), 2. the better MG3 for the KAT1 (built, not merged).
-
-Why the flatbed came before the BAT: two later releases stand on it, it is by far the most common Unimog (about 18,000 flatbeds), and the BAT adds the least new gameplay beside the KrKw.
+| Version | What only it can do |
+| --- | --- |
+| **KrKw** | carries four patients lying or six seated |
+| **BAT** | two medics on two patients, 200 supplies |
+| **Flatbed** | carries a squad or supplies, MG3, winch |
+| **Command post** | small respawn point |
+| **Engineers** | builds fortifications |
+| **Maintenance** | repairs, salvages, hands out repair kits |
 
 ### Flatbed
 
@@ -85,32 +89,30 @@ Why the flatbed came before the BAT: two later releases stand on it, it is by fa
 - **Canvas:** put up and taken down at the rear in 10 s while the truck stands; each side and the flap roll up and down in 2 s, from outside or from the seats. Olive by default, Flecktarn in the Workbench or by the Game Master. Estimates: camouflage of the roof and of the front wall, seams, the folds
 - **Cab:** the flatbed has two large rear windows and a round hatch in the roof, the KrKw one small window and none: exchangeable parts
 - **Also here:** convoy flag, coupling at the rear (looks only: the trailer belongs to the KAT1 mod, and this mod must work without it)
-- **Order:** bed, seats, supplies and canvas are done and tested on a server with one client. Gun, cab, winch, flag, preview pictures, guide and Workshop texts are done. Left: the evening with several players
 
 ### BAT
 
 - The box is that of the KrKw. New are the generator (1.9 kW) in front of the grille, the number plate below it, the air conditioner at the rear edge of the roof with a guard rail, and the right half of the room: cupboard wall with drawers, monitor, ventilator, oxygen
-- **Seats:** driver, co-driver, medic, doctor; left side 2 lying or 3 seated. `Andx_UnimogSeatingComponent` works with one side (**test**: it counts places by their order)
+- **Seats:** driver, co-driver, medic, doctor; left side 2 lying or 3 seated. `Andx_UnimogSeatingComponent` works with one side
 - **More than the KrKw:** a second treating seat beside the patients, 200 instead of 100 supplies. The healing area stays as on the KrKw and the generator is only for show: a larger area was turned down (Andx)
 - **Limits:** two patients less. So it is a treatment place, the KrKw the transporter
 
 ### Command post
 
-- FM I cabin, clearly shorter than the FM2 of the KAT1 (4.25 m): it stands on the 3.15 m bed. Shell, frames, castings, chains, ladder and door are the same style, so `shelter.py` can be taken as a base, all sizes measured again. The tailgate is stowed between cabin and cab, four legs under the bed while it is set up
-- **Seats:** one operator, maybe two. Set up as on the KAT1: ladder, door, antennas, then respawn. Generator model from the BAT
+- FM I cabin, clearly shorter than the FM2 of the KAT1 (4.25 m): it stands on the 3.15 m bed between lowered rails, the tailgate is stowed between cabin and cab. Two operators
+- **Set up** in 9 s while the truck stands: cover off the generator, supports down, ladder to the ground, two masts up. Only then the spawn point works and the cabin can be entered. Packs up by itself when the truck drives off. While packed up there are no antennas (Andx)
 - Both trucks have a command post (Andx). **Difference to the KAT1's:** faster, shorter, fits under trees; no store. Price like the game's command trucks (420, sergeant)
-- Needs a cabin room on a sheet of its own. Not more than the KAT1's radio panels, or it takes longer than the flatbed
 
 ### Engineers and maintenance
 
-- Both are the flatbed with canvas and a fixed set of equipment, no benches. **Maintenance (WTG):** two orange beacons, generator, rear wall with two doors, shelves with tools; repairs vehicles like the KAT1's repair truck, smaller store. **Engineers (Pioniergerätesatz 2):** winch, chain saws, generator, pump, lights
-- **Building works.** Tried on 2026-12-28 with a test copy of the supply flatbed, server and one client: the menu opens at the tailgate, objects become building sites, digging finishes them, both sides see them. How:
-  - `SCR_CampaignBuildingProviderComponent` and `SCR_CampaignBuildingStartUserAction` on the truck, values as in the game's `Vehicle_EngineerBox_Base.et`. No script of ours
-  - the menu only offers objects with the faction's label and the Bundeswehr has none. Its label `FACTION_BWAR` is added to neutral objects of the game (`change()` with the game's path and ID, `m_aAuthoredLabels +`). No objects of our own, so the game's list, numbers and building sites stay as they are. All 16 tried ones appeared: hedgehog, dragon's tooth, two wire barriers, six burlap sandbags, small camouflage net, two sandbag positions, bunker, two roadblocks
+- Both are the flatbed with canvas and a fixed load after the photos of one truck each, no seats on the bed
+- **Maintenance (GSI-Trupp):** two orange beacons on poles, generator, rear wall with a door, benches with tools. Repairs, salvages and arsenal are the game's own (`Vehicle_RepairBox_Base.et`), store 200 instead of 350. "Set up workshop" folds the gate down, opens the door, slides the ladder out and runs light and generator: only for the eye, the truck repairs in either state (playability)
+- **Engineers (Pioniergerätesatz 2):** winch, chain saws, generator, pump, lights, barriers. Sides of the canvas rolled up at the start, so that the load shows. Store 300, four spades
+- **Building** is the game's own, no script of ours: `SCR_CampaignBuildingProviderComponent` and `SCR_CampaignBuildingStartUserAction` on the truck, values as in the game's `Vehicle_EngineerBox_Base.et`
+  - the menu only offers objects with the faction's label and the Bundeswehr has none. Its label `FACTION_BWAR` is added to neutral objects of the game (`tools/engineer_objects.json`, `change()`). No objects of our own, so the game's list, numbers and building sites stay as they are
   - supplies come out of the truck only in Conflict (seen with the truck set to US: 300, minus 10, 15 and 100). In Game Master the game only checks that there are enough
-  - needs the game's folding spade `ETool_ALICE_FreeRoamBuilding_Gadget`, four in the truck as on the M923A1
 - Not tried: digging with the spade itself (the test called its function), taking down and the refund, two players, the Bundeswehr as a side in Conflict, too few supplies
-- **Decided (Andx, 2026-12-28):** these 16, no foreign machine guns or mortars, no headquarters. The labels also reach bases and the Game Master's Bundeswehr filter
+- The labels also reach bases and the Game Master's Bundeswehr filter
 
 ### Not planned
 
@@ -123,7 +125,7 @@ Why the flatbed came before the BAT: two later releases stand on it, it is by fa
 
 ### Places in Conflict
 
-A light depot has 20 for all mods, the KAT1 uses 15. At most four are left with the KrKw, one stays free: flatbed (canvas), command post, and engineers or BAT. Count the entries of the Bundeswehr Mod first.
+A light depot has 20 for all mods, the KAT1 uses 15. Ours are five: KrKw, BAT, troops, supplies, command post. Count the entries of the Bundeswehr Mod first (**test**).
 
 ## Main decision: truck and body are separate
 
@@ -233,9 +235,9 @@ Each step ends with a test and pictures, then Andx decides.
 
 1. to 6. Done: trial, truck, cab inside, medical box, surfaces, functions. Suggested: leave out lockers that open (the storage opens at the rear), convoy flag together with the flatbed.
 7. **ACE add-on:** put off, comes later (Andx). The ambulance works without it.
-8. **The other versions**, see The family. All of them come before the release.
+8. Done: the other versions, see The family.
 9. **An evening with several players:** one drives, one treats, others get wounded. Before that the healing station once with ACE.
-10. **1.0.0:** guide and Workshop texts are written for ambulance and flatbed. Left: the other versions in them, GitHub repository with Pages (the texts already link to `Andx667/Andx_Unimog`), GitHub release, Workshop, then its link in README, guide (`index.md`, `getting-started.md`).
+10. **1.0.0:** Left: GitHub repository with Pages (the texts already link to `Andx667/Andx_Unimog`), GitHub release, Workshop, then its link in README, guide (`index.md`, `getting-started.md`).
 
 ## Risks
 

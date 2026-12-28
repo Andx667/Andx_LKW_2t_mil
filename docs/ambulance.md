@@ -1,5 +1,7 @@
 # Treat and transport
 
+This page is about the ambulance **KrKw**. The [BAT](#the-bat) works the same way, with two patients less and one more seat for treating.
+
 ![Four casualties and the medic, seen from the rear](images/four-lying.jpg)
 
 ## Load a casualty
@@ -15,6 +17,20 @@ The lower stretchers are filled first, then the upper ones. If the action report
 ![The medic between the stretchers](images/medic.jpg)
 
 The medic sits at the front of the box and reaches **all four patients** from there, also while driving. Look at a patient and treat them as on the ground, with the items you carry.
+
+## The BAT
+
+![Inside the BAT](images/bat-inside.jpg)
+
+The BAT is a **mobile treatment place**, the KrKw the transporter. Differences:
+
+| | KrKw | BAT |
+| --- | --- | --- |
+| Patients | 4 lying or 6 seated | 2 lying or 3 seated, all on the left |
+| Seats for treating | 1, medic | 2, doctor and medic, both reach every patient |
+| Supplies | 100 | 200 |
+
+Healing station, doors, storage and lights are the same.
 
 ## Healing station
 
@@ -40,7 +56,7 @@ Use the action at the **rear**, at the **stretcher**, or from the **medic's seat
 
 ## Supplies and equipment
 
-- The ambulance holds **100 supplies**. It starts empty: load and unload it at the rear.
+- The ambulance holds **100 supplies**, the BAT 200. It starts empty: load and unload it at the rear.
 - Medical equipment is available at the rear for supplies.
 - **Open storage** at the rear shows what lies in the vehicle.
 

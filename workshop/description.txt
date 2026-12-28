@@ -1,4 +1,4 @@
-The Unimog 435 carried the Bundeswehr's soldiers, supplies and wounded for decades. This mod brings it to Arma Reforger as an ambulance, the KrKw, and as a flatbed with or without an MG3.
+The Unimog 435 carried the Bundeswehr's soldiers, supplies and wounded for decades. This mod brings it to Arma Reforger in nine versions: two ambulances, flatbeds for troops and supplies with or without an MG3, a command post, and trucks for engineers and maintenance.
 
 USER GUIDE: https://andx667.github.io/Andx_Unimog/
 How to use it, with separate parts for players, Game Masters and mission makers.
@@ -12,6 +12,7 @@ EVACUATE
 
 TREAT
 - Medic seat that reaches all four patients, also while driving
+- BAT: two patients, doctor and medic, twice the supplies
 - Healing station around the vehicle, as strong as the M997: full, stabilise only, or off
 - Medical equipment and room for 100 supplies
 - Works with ACE Medical, but does not need it (tried with ACE Dev). CPR and airway care are not possible inside the vehicle
@@ -24,10 +25,15 @@ CARRY
 FIGHT
 - MG3 on a ring over the cab that turns all the way round, with five belts of 200 rounds
 
+COMMAND, BUILD, REPAIR
+- Command post: ladder, supports and two masts set up in 9 seconds, then your side can spawn there. Packs up by itself when the truck drives off
+- Engineers: build 16 kinds of obstacles, sandbags and positions from 300 supplies
+- Maintenance: repairs, rearms and salvages, with a workshop on the bed, repair kits and orange beacons
+
 BE SEEN, OR NOT
-- Rotating blue lights on the ambulance
+- Rotating blue lights on the ambulances
 - Blackout lights with a lit cross at the rear for night convoys
-- Room light in the ambulance: white, blackout or off
+- Room light in the ambulances: white, blackout or off
 - Convoy flags: blue, and green for the last vehicle
 - Number plates that can be taped over
 
@@ -37,17 +43,21 @@ A CAB THAT WORKS
 
 VERSIONS (all in Flecktarn)
 - Unimog 435 KrKw, ambulance
+- Unimog 435 BAT, mobile treatment
 - Unimog 435, troops
 - Unimog 435 (MG3), troops
 - Unimog 435 (supplies)
 - Unimog 435 (supplies, MG3)
+- Unimog 435 (command post)
+- Unimog 435 (engineers)
+- Unimog 435 (maintenance)
 
 FOR GAME MASTERS
-All five are in the vehicle list of the Bundeswehr. In their properties you change emblem (Red Crystal, red cross or none) and tape, on the ambulance also healing, seating and blue lights, on the flatbed the canvas and its camouflage.
+All nine are in the vehicle list of the Bundeswehr. In their properties you change emblem (Red Crystal, red cross or none) and tape, on the ambulances also healing, seating and blue lights, on the flatbeds the canvas and its camouflage. Command post and workshop can be set up there as well.
 
 FOR MISSION MAKERS
 Prefabs: folder Prefabs/Vehicles/Wheeled/Unimog. Number plate, tactical sign and all settings of the Game Master can be set for each vehicle.
-Conflict: vehicle depots offer the Unimogs without MG3 when the Bundeswehr is a side in the scenario. This mod brings no Conflict scenario of its own.
+Conflict: vehicle depots offer KrKw, BAT, troops, supplies and command post when the Bundeswehr is a side in the scenario. This mod brings no Conflict scenario of its own.
 
 KNOWN LIMITS
 - Early version. Tested on a local server with one player, not yet with several players

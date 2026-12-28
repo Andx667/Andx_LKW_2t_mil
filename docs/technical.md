@@ -8,7 +8,7 @@ Sizes, sources and test results are in the [plan](https://github.com/Andx667/And
 
 ## Truck and body
 
-The truck (`Unimog_Base`) and its body, the medical box or the flatbed, are separate models. The body sits in the slot `Body` with its own baked textures, colliders and wreck. Cab roof and rear wall are parts too: the flatbed has two rear windows, the MG3 versions a hatch. Another version of the Unimog needs only another body and one prefab. Seats and doors belong to the vehicle, not to the body.
+The truck (`Unimog_Base`) and its body, the medical box, the flatbed or the cabin, are separate models. The body sits in the slot `Body` with its own baked textures, colliders and wreck. Cab roof and rear wall are parts too: the flatbed has two rear windows, the MG3 versions a hatch. Another version of the Unimog needs only another body and one prefab. Seats and doors belong to the vehicle, not to the body.
 
 `tools/build_addon.py` writes materials, prefabs, animations and import settings. Resource IDs come from the file path and never change.
 
@@ -23,7 +23,10 @@ The truck (`Unimog_Base`) and its body, the medical box or the flatbed, are sepa
 | `Andx_UnimogCanvasComponent` | Canvas with sides and flap |
 | `Andx_UnimogFlagComponent` | Convoy flag |
 | `Andx_UnimogSuppliesComponent` | Burns the supplies on the bed with the truck |
-| `Andx_UnimogLampsComponent` | Blue lights and room light |
+| `Andx_UnimogStationComponent` | Base for what is set up while the truck stands: lamps, generator, packing up |
+| `Andx_UnimogCommandPostComponent` | Command post: supports, ladder, door, masts, spawn point |
+| `Andx_UnimogWorkshopComponent` | Workshop: tailgate, door, ladder |
+| `Andx_UnimogLampsComponent` | Blue lights or orange beacons, room light |
 | `Andx_UnimogMarkingsComponent` | Emblem, number plate, tape and tactical sign |
 | `Andx_UnimogWarningLampsComponent` | Warning lamps on the dashboard |
 | `Andx_UnimogMirrorsComponent` | Live pictures in the mirrors |
@@ -35,11 +38,11 @@ The game's own classes for patient seats, medic seat, loading and taking out are
 
 ## Who decides
 
-The server decides on doors, seating, canvas, flag, lamps, emblem, tape and healing setting. Each machine shows the movement by itself. The blue lights turn by the clock of the world, so all players see them in the same position.
+The server decides on doors, seating, canvas, flag, lamps, command post, workshop, emblem, tape and healing setting. Each machine shows the movement by itself. The blue lights turn by the clock of the world, so all players see them in the same position.
 
 ## Saved games
 
-Emblem, tape, healing setting, seating, lamps, canvas and flag are stored with the vehicle.
+Emblem, tape, healing setting, seating, lamps, canvas, flag, command post and workshop are stored with the vehicle.
 
 ## Differences from the real truck
 
@@ -48,6 +51,9 @@ Emblem, tape, healing setting, seating, lamps, canvas and flag are stored with t
 - The winch has no function. No photo shows it without its cover, so what is below is a guess.
 - The MG3 versions carry five belts of 200 rounds, the real truck 500 rounds in two boxes.
 - Engine and gearbox sounds come from the game's M923A1, which also has an inline six diesel.
+
+- Building, repairing, rearming and salvaging are those of the game, with its rules and prices. The engineers truck only marks 16 objects of the game as available for the Bundeswehr.
+- The maintenance truck repairs whether the workshop is set up or not.
 
 ## Estimates
 
@@ -58,4 +64,6 @@ No reliable public figures were available for these, so they may change:
 - Depth and content of cupboards and shelves, size of the benches, place of the lamps in the box
 - Direction and field of view of the mirrors
 - Camouflage of the canvas roof, its seams and folds, and the place where the gunner stands
-- Number and tactical sign are invented
+- Loads of the engineers and maintenance trucks: chosen after photos of one truck each
+- Inside of the BAT behind the doors of its cupboards
+- Numbers and tactical signs are invented

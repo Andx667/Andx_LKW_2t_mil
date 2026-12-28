@@ -9,23 +9,27 @@ Drag one of these from `Prefabs/Vehicles/Wheeled/Unimog/` into the world:
 | Prefab | Vehicle |
 | --- | --- |
 | `Unimog_KrKw.et` | Ambulance |
+| `Unimog_BAT.et` | Mobile treatment |
 | `Unimog_Flatbed_Troops.et` | Troops |
 | `Unimog_Flatbed_Troops_MG3.et` | Troops, MG3 |
 | `Unimog_Flatbed_Supplies.et` | Supplies |
 | `Unimog_Flatbed_Supplies_MG3.et` | Supplies, MG3 |
+| `Unimog_Command.et` | Command post |
+| `Unimog_Engineers.et` | Engineers |
+| `Unimog_Maintenance.et` | Maintenance |
 
 `Unimog_Base.et` in the same folder is only the bare truck. Do not place it.
 
 ## How an ambulance starts
 
-Select it in the **World Editor** and open the component in its object properties.
+For KrKw and BAT. Select it in the **World Editor** and open the component in its object properties.
 
 | Component | Setting | Effect at the start |
 | --- | --- | --- |
 | **Andx_UnimogMarkingsComponent** | **Emblem** | Red Crystal, red cross or none |
 | | see below | Number plate and tactical sign |
 | **Andx_UnimogSeatingComponent** | **Seated** | Which sides carry a bench instead of stretchers |
-| **Andx_UnimogLampsComponent** | **Blue** | Blue lights on |
+| **Andx_UnimogLampsComponent** | **Beacons** | Blue lights on |
 | | **Room** | Room light: off, white or blackout |
 | **Andx_UnimogAmbulanceComponent** | **Healing** | Healing station: full, stabilise or off |
 
@@ -41,6 +45,17 @@ Select it in the **World Editor** and open the component in its object propertie
 
 To leave out the winch, open **SlotManagerComponent** and empty the **Prefab** of the slot `Flatbed_Winch`.
 
+## How the special vehicles start
+
+| Vehicle | Component | Setting | Effect at the start |
+| --- | --- | --- | --- |
+| Command post | **Andx_UnimogCommandPostComponent** | **Set Up** | Set up, players can spawn |
+| | | **Door Open** | Door open, only while set up |
+| Maintenance | **Andx_UnimogWorkshopComponent** | **Set Up** | Workshop set up |
+| | **Andx_UnimogLampsComponent** | **Beacons** | Orange beacons on |
+
+The engineers truck starts with the sides of its canvas rolled up, so that the load shows.
+
 ## Convoy flag
 
 **Andx_UnimogFlagComponent**, setting **Flag**: none, blue or green. It is on every Unimog.
@@ -53,7 +68,7 @@ All of it is in **Andx_UnimogMarkingsComponent**. The truck updates front and re
 | --- | --- | --- |
 | **Plate Number** | Six digits after `Y-` | `435207` |
 | **Plate Taped** | Both plates are covered with olive tape | off |
-| **Symbol** | Sign in the frame | `MedicalCentre`, on flatbeds `Transport` or `Supply` |
+| **Symbol** | Sign in the frame | `MedicalCentre`, another one on each other version |
 | **Echelon** | Unit size above the frame | `Company` |
 | **Left** | Up to 2 characters left of the frame | `2` |
 | **Right** | Up to 3 characters right of the frame | empty |
@@ -67,11 +82,11 @@ Letters A-Z and digits work. Any other character leaves an empty space.
 
 ## Conflict
 
-Neither this mod nor the Bundeswehr Mod brings a Conflict scenario with the Bundeswehr as a side. In your own scenario vehicle depots offer ambulance, troop truck and supply truck by themselves, but not the MG3 versions, if your faction
+Neither this mod nor the Bundeswehr Mod brings a Conflict scenario with the Bundeswehr as a side. In your own scenario vehicle depots offer KrKw, BAT, troop truck, supply truck and command post by themselves, but not the MG3 versions, the engineers and the maintenance truck, if your faction
 
 1. is a `SCR_CampaignFaction`, and
 2. uses the vehicle catalogue of the Bundeswehr Mod, `Configs/EntityCatalog/BWAR/BWAR_Vehicles_EntityCatalog.conf`.
 
-The prices are in the [list of vehicles](vehicles.md). The ambulance costs the same as the game's M997.
+The prices are in the [list of vehicles](vehicles.md). The KrKw costs the same as the game's M997, the command post as much as its command trucks.
 
 A depot has room for 20 vehicles of all mods together. With several vehicle mods some may not show up.
