@@ -2,7 +2,7 @@
 
 This page is for people who build missions in the **Arma Reforger Workbench**. Players and Game Masters need nothing from here.
 
-## Place a Unimog
+## Place a truck
 
 Drag one of these from `Prefabs/Vehicles/Wheeled/Unimog/` into the world:
 
@@ -58,7 +58,7 @@ The engineers truck starts with the sides of its canvas rolled up, so that the l
 
 ## Convoy flag
 
-**Andx_UnimogFlagComponent**, setting **Flag**: none, blue or green. It is on every Unimog.
+**Andx_UnimogFlagComponent**, setting **Flag**: none, blue or green. It is on every truck.
 
 ## Number plate and tactical sign
 

@@ -1,8 +1,8 @@
-# Andx' Unimog
+# Andx' LKW 2t mil
 
-Bundeswehr Unimog 435 in nine versions for Arma Reforger, by [Andx](https://github.com/Andx667).
+Bundeswehr LKW 2t mil in nine versions for Arma Reforger, by [Andx](https://github.com/Andx667).
 
-![Unimog 435 KrKw](workshop/preview.jpg)
+![LKW 2t mil KrKw](workshop/preview.jpg)
 
 | Version | Carries |
 | --- | --- |
@@ -34,7 +34,7 @@ The ambulance's emblem is the Red Crystal; red cross or none can be chosen.
 1. Install Arma Reforger and Arma Reforger Tools. Subscribe to the Bundeswehr Mod in the game's Workshop.
 2. In the Workbench launcher, add the existing project `addon/addon.gproj` and open it.
 3. Run `python tools/workbench.py import` to build the resources.
-4. Place a Unimog from `Prefabs/Vehicles/Wheeled/Unimog/`, for example `Unimog_KrKw.et`, in the World Editor.
+4. Place a truck from `Prefabs/Vehicles/Wheeled/Unimog/`, for example `Unimog_KrKw.et`, in the World Editor.
 
 ## More
 

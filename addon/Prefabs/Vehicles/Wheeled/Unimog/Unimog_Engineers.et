@@ -59,7 +59,7 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
   }
   SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
    m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
-    Name "Unimog 435 (engineers)"
+    Name "LKW 2t mil (engineers)"
     m_aAuthoredLabels + {
      TRAIT_SUPPLYSTORAGE_LARGE
     }
@@ -120,7 +120,7 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
    }
   }
   SCR_CampaignBuildingProviderComponent "{4E50911AD896B56E}" {
-   m_sProviderDisplayName "Unimog"
+   m_sProviderDisplayName "LKW 2t mil"
    m_bUserActionActivationOnly 1
    m_bAnyFactionCanUse 1
    m_fBuildingRadius 35

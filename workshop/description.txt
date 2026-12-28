@@ -1,4 +1,4 @@
-The Unimog 435 carried the Bundeswehr's soldiers, supplies and wounded for decades. This mod brings it to Arma Reforger in nine versions: two ambulances, flatbeds for troops and supplies with or without an MG3, a command post, and trucks for engineers and maintenance.
+The LKW 2t mil carried the Bundeswehr's soldiers, supplies and wounded for decades. This mod brings it to Arma Reforger in nine versions: two ambulances, flatbeds for troops and supplies with or without an MG3, a command post, and trucks for engineers and maintenance.
 
 USER GUIDE: https://andx667.github.io/Andx_Unimog/
 How to use it, with separate parts for players, Game Masters and mission makers.
@@ -42,15 +42,15 @@ A CAB THAT WORKS
 - Speedometer, rev counter, fuel gauge and warning lamps that follow the truck
 
 VERSIONS (all in Flecktarn)
-- Unimog 435 KrKw, ambulance
-- Unimog 435 BAT, mobile treatment
-- Unimog 435, troops
-- Unimog 435 (MG3), troops
-- Unimog 435 (supplies)
-- Unimog 435 (supplies, MG3)
-- Unimog 435 (command post)
-- Unimog 435 (engineers)
-- Unimog 435 (maintenance)
+- LKW 2t mil KrKw, ambulance
+- LKW 2t mil BAT, mobile treatment
+- LKW 2t mil, troops
+- LKW 2t mil (MG3), troops
+- LKW 2t mil (supplies)
+- LKW 2t mil (supplies, MG3)
+- LKW 2t mil (command post)
+- LKW 2t mil (engineers)
+- LKW 2t mil (maintenance)
 
 FOR GAME MASTERS
 All nine are in the vehicle list of the Bundeswehr. In their properties you change emblem (Red Crystal, red cross or none) and tape, on the ambulances also healing, seating and blue lights, on the flatbeds the canvas and its camouflage. Command post and workshop can be set up there as well.
@@ -72,7 +72,7 @@ MADE WITH AI
 Most of this mod was made by an AI, Claude by Anthropic: the 3D models, the textures, the scripts and the texts. It built the models from scratch, following reference photos of the real truck. The only existing 3D model in it is the MG3, see Credits. Andx directed the work, made the decisions and tested it in the game.
 
 THANKS TO THE BUNDESWEHR MOD
-Many thanks to the BWmod team for their work. Their Bundeswehr Mod gives the Unimog its faction and crew. The Unimog uses these parts from their mod and contains none of its files.
+Many thanks to the BWmod team for their work. Their Bundeswehr Mod gives the trucks their faction and crew. The trucks use these parts from their mod and contains none of its files.
 
 CREDITS
 Project by Andx. MG3 based on "Mg3 Machine Gun" by kingstonlee96 (https://sketchfab.com/3d-models/mg3-machine-gun-50075494a92b4400a18a5217dae822d2), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed. Vehicle setup adapted from Bohemia Interactive's sample mod SampleMod_NewCar. Medical functions, crew movements, sounds and effects come from Arma Reforger.

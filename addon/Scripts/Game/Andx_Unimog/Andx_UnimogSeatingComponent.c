@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "Andx/Unimog", description: "Ambulance: each patient side of the box carries two stretchers or a bench for three")]
+[ComponentEditorProps(category: "Andx/LKW 2t mil", description: "Ambulance: each patient side of the box carries two stretchers or a bench for three")]
 class Andx_UnimogSeatingComponentClass : ScriptComponentClass
 {
 }
@@ -305,7 +305,7 @@ class Andx_UnimogSwitchSeatAction : SCR_SwitchSeatAction
 	}
 }
 
-[ComponentEditorProps(category: "Andx/Unimog", description: "The game's station for loading casualties, uses only stretchers that are set up")]
+[ComponentEditorProps(category: "Andx/LKW 2t mil", description: "The game's station for loading casualties, uses only stretchers that are set up")]
 class Andx_UnimogLoadStationComponentClass : SCR_LoadCasualtySupportStationComponentClass
 {
 }

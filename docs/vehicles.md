@@ -6,60 +6,60 @@ There are **nine vehicles**. All wear Flecktarn and belong to the Bundeswehr.
 
 | Name in the game | Use | Crew | Patients | In Conflict |
 | --- | --- | --- | --- | --- |
-| **Unimog 435 KrKw** | [Ambulance](ambulance.md), carries many | Driver, co-driver, medic | 4 lying, or 2 lying and 3 seated, or 6 seated | 185 supplies |
-| **Unimog 435 BAT** | [Mobile treatment](ambulance.md#the-bat), treats few well | Driver, co-driver, doctor, medic | 2 lying, or 3 seated | 200 supplies |
+| **LKW 2t mil KrKw** | [Ambulance](ambulance.md), carries many | Driver, co-driver, medic | 4 lying, or 2 lying and 3 seated, or 6 seated | 185 supplies |
+| **LKW 2t mil BAT** | [Mobile treatment](ambulance.md#the-bat), treats few well | Driver, co-driver, doctor, medic | 2 lying, or 3 seated | 200 supplies |
 
 ## Flatbeds
 
 | Name in the game | Use | Crew | Load | In Conflict |
 | --- | --- | --- | --- | --- |
-| **Unimog 435** | [Troops](flatbed.md) | Driver, co-driver | 8 passengers | 150 supplies |
-| **Unimog 435 (MG3)** | Troops, [MG3](weapons.md) | Driver, gunner | 8 passengers | not offered |
-| **Unimog 435 (supplies)** | [Supplies](flatbed.md#supplies) | Driver, co-driver | 400 supplies | 130 supplies |
-| **Unimog 435 (supplies, MG3)** | Supplies, MG3 | Driver, gunner | 400 supplies | not offered |
+| **LKW 2t mil** | [Troops](flatbed.md) | Driver, co-driver | 8 passengers | 150 supplies |
+| **LKW 2t mil (MG3)** | Troops, [MG3](weapons.md) | Driver, gunner | 8 passengers | not offered |
+| **LKW 2t mil (supplies)** | [Supplies](flatbed.md#supplies) | Driver, co-driver | 400 supplies | 130 supplies |
+| **LKW 2t mil (supplies, MG3)** | Supplies, MG3 | Driver, gunner | 400 supplies | not offered |
 
 ## Special vehicles
 
 | Name in the game | Use | Crew | Load | In Conflict |
 | --- | --- | --- | --- | --- |
-| **Unimog 435 (command post)** | [Command post](command-post.md), your side can spawn there | Driver, co-driver, 2 operators | none | 420 supplies, from sergeant |
-| **Unimog 435 (engineers)** | [Builds fortifications](engineers.md) | Driver, co-driver | 300 supplies | not offered |
-| **Unimog 435 (maintenance)** | [Repairs and rearms](maintenance.md) | Driver, co-driver | 200 supplies | not offered |
+| **LKW 2t mil (command post)** | [Command post](command-post.md), your side can spawn there | Driver, co-driver, 2 operators | none | 420 supplies, from sergeant |
+| **LKW 2t mil (engineers)** | [Builds fortifications](engineers.md) | Driver, co-driver | 300 supplies | not offered |
+| **LKW 2t mil (maintenance)** | [Repairs and rearms](maintenance.md) | Driver, co-driver | 200 supplies | not offered |
 
 <div class="shots" markdown>
 
 <figure markdown="span">
-  ![Unimog 435 KrKw](images/krkw.jpg)
+  ![LKW 2t mil KrKw](images/krkw.jpg)
   <figcaption>KrKw, ambulance</figcaption>
 </figure>
 
 <figure markdown="span">
-  ![Unimog 435 BAT](images/bat.jpg)
+  ![LKW 2t mil BAT](images/bat.jpg)
   <figcaption>BAT, mobile treatment</figcaption>
 </figure>
 
 <figure markdown="span">
-  ![Unimog 435 with troops](images/flatbed-troops.jpg)
+  ![LKW 2t mil with troops](images/flatbed-troops.jpg)
   <figcaption>Troops</figcaption>
 </figure>
 
 <figure markdown="span">
-  ![Unimog 435 with supplies](images/flatbed-supplies.jpg)
+  ![LKW 2t mil with supplies](images/flatbed-supplies.jpg)
   <figcaption>Supplies</figcaption>
 </figure>
 
 <figure markdown="span">
-  ![Unimog 435 command post](images/command-packed.jpg)
+  ![LKW 2t mil command post](images/command-packed.jpg)
   <figcaption>Command post, packed up</figcaption>
 </figure>
 
 <figure markdown="span">
-  ![Unimog 435 of the engineers](images/engineers.jpg)
+  ![LKW 2t mil of the engineers](images/engineers.jpg)
   <figcaption>Engineers</figcaption>
 </figure>
 
 <figure markdown="span">
-  ![Unimog 435 of the maintenance troops](images/maintenance.jpg)
+  ![LKW 2t mil of the maintenance troops](images/maintenance.jpg)
   <figcaption>Maintenance</figcaption>
 </figure>
 
@@ -69,7 +69,7 @@ The canvas of the flatbeds goes up and down in the game, so there are no separat
 
 !!! info "In Conflict"
 
-    Vehicle depots offer the Unimog only in scenarios in which the Bundeswehr is a side. The vehicles marked "not offered" come only from the Game Master or the mission.
+    Vehicle depots offer the trucks only in scenarios in which the Bundeswehr is a side. The vehicles marked "not offered" come only from the Game Master or the mission.
 
 ## Key data
 

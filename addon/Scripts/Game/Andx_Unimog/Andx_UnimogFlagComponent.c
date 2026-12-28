@@ -5,7 +5,7 @@ enum Andx_EUnimogFlag
 	Green
 }
 
-[ComponentEditorProps(category: "Andx/Unimog", description: "Convoy flag on the driver's side: blue, or green on the last vehicle")]
+[ComponentEditorProps(category: "Andx/LKW 2t mil", description: "Convoy flag on the driver's side: blue, or green on the last vehicle")]
 class Andx_UnimogFlagComponentClass : ScriptComponentClass
 {
 }

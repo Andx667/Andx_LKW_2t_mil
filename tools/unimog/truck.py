@@ -525,7 +525,7 @@ BASE = prefab("Unimog_Base", "", f'''Vehicle : "{{E03D5609EEA6E03D}}{CORE}Wheele
   }}
   SCR_EditableVehicleComponent "{{50DEB7C26B5EB312}}" {{
    m_UIInfo SCR_EditableVehicleUIInfo "{{5298E609432D192D}}" {{
-    Name "Unimog 435"
+    Name "LKW 2t mil"
     Icon "{{9EBE212C91B36BBE}}UI/Textures/Editor/EditableEntities/Vehicles/EditableEntity_Vehicle_Truck.edds"
     m_sFaction "{FACTION}"
     m_aAuthoredLabels + {{

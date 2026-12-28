@@ -1,8 +1,8 @@
 # User guide, built with Zensical (https://zensical.org): pip install zensical, then "zensical serve"
 [project]
 site_url = "https://andx667.github.io/Andx_Unimog/"
-site_name = "Andx' Unimog"
-site_description = "User guide for the Unimog 435 in Arma Reforger: ambulances, flatbeds, command post, engineers, maintenance"
+site_name = "Andx' LKW 2t mil"
+site_description = "User guide for the LKW 2t mil in Arma Reforger: ambulances, flatbeds, command post, engineers, maintenance"
 copyright = "Andx. Not affiliated with or endorsed by Bohemia Interactive, Mercedes-Benz, Daimler Truck or the Bundeswehr."
 repo_url = "https://github.com/Andx667/Andx_Unimog"
 repo_name = "Andx667/Andx_Unimog"

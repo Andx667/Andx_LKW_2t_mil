@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "Andx/Unimog", description: "Warning lamps on the instrument panel")]
+[ComponentEditorProps(category: "Andx/LKW 2t mil", description: "Warning lamps on the instrument panel")]
 class Andx_UnimogWarningLampsComponentClass : ScriptComponentClass
 {
 }

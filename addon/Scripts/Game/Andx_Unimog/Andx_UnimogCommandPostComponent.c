@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "Andx/Unimog", description: "Cabin as command post: ladder, supports, masts, door, lamps, generator and spawn point")]
+[ComponentEditorProps(category: "Andx/LKW 2t mil", description: "Cabin as command post: ladder, supports, masts, door, lamps, generator and spawn point")]
 class Andx_UnimogCommandPostComponentClass : Andx_UnimogStationComponentClass
 {
 }

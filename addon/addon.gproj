@@ -1,7 +1,7 @@
 GameProject {
  ID "Andx_Unimog"
  GUID "79EE646829B0E1A5"
- TITLE "Andx' Unimog"
+ TITLE "Andx' LKW 2t mil"
  Dependencies {
   "58D0FB3206B6F859" "59673B087BFF710C"
  }

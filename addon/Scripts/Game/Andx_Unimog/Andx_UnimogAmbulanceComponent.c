@@ -6,7 +6,7 @@ enum Andx_EUnimogHealing
 	Off
 }
 
-[ComponentEditorProps(category: "Andx/Unimog", description: "Ambulance: how far it heals, and doors that open by themselves for whoever gets in, is loaded or leaves")]
+[ComponentEditorProps(category: "Andx/LKW 2t mil", description: "Ambulance: how far it heals, and doors that open by themselves for whoever gets in, is loaded or leaves")]
 class Andx_UnimogAmbulanceComponentClass : ScriptComponentClass
 {
 }
@@ -205,7 +205,7 @@ class Andx_UnimogAmbulanceComponent : ScriptComponent
 	}
 }
 
-[ComponentEditorProps(category: "Andx/Unimog", description: "The game's healing station, limited by the setting of the ambulance")]
+[ComponentEditorProps(category: "Andx/LKW 2t mil", description: "The game's healing station, limited by the setting of the ambulance")]
 class Andx_UnimogHealStationComponentClass : SCR_HealSupportStationComponentClass
 {
 }

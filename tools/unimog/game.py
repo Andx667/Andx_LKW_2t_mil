@@ -54,7 +54,7 @@ def setting(key, title, text, options=(), cls=None, more=""):
 
 
 change("Configs/Editor/AttributeLists/Edit.conf", "CONFResourceClass", "SCR_EditorAttributeList {\n m_aAttributes {\n" + indent(nl.join([
-    setting("Emblem", "Emblem", "Sign on the white discs of this Unimog.", ("Red Crystal", "Red Cross", "None")),
+    setting("Emblem", "Emblem", "Sign on the white discs of this truck.", ("Red Crystal", "Red Cross", "None")),
     setting("Healing", "Healing station", "Full heals like the game's ambulances. Stabilise heals only up to half, the rest is up to the medic. Off leaves everything to the medic.", ("Full", "Stabilise", "Off")),
     setting("Seating", "Seating", "Each side of the box carries two stretchers or a bench for three. A side with somebody on it does not change.", ("4 lying", "Bench left, 2 lying", "Bench right, 2 lying", "6 seated")),
     setting("SeatingLeft", "Seating", "The left side of the box carries two stretchers or a bench for three. With somebody on it it does not change.", ("2 lying", "3 seated"), "Seating", " m_iSides 1" + nl),

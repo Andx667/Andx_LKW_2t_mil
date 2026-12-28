@@ -1,4 +1,4 @@
-[ComponentEditorProps(category: "Andx/Unimog", description: "Moves the door bones with the state of the crew doors")]
+[ComponentEditorProps(category: "Andx/LKW 2t mil", description: "Moves the door bones with the state of the crew doors")]
 class Andx_UnimogDoorComponentClass : ScriptComponentClass
 {
 }

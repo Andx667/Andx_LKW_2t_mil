@@ -35,7 +35,7 @@ enum Andx_EUnimogEmblem
 	None
 }
 
-[ComponentEditorProps(category: "Andx/Unimog", description: "Emblem, number plate and tactical sign, editable per vehicle in the World Editor")]
+[ComponentEditorProps(category: "Andx/LKW 2t mil", description: "Emblem, number plate and tactical sign, editable per vehicle in the World Editor")]
 class Andx_UnimogMarkingsComponentClass : ScriptComponentClass
 {
 }
