@@ -1,5 +1,5 @@
 """MG3 of the co-driver: gun with cradle and belt box, ring with what turns on it. Run by build_unimog.py with its variables, after cab_variants.py (hatch, hood and frame below the ring).
-The gun with cradle, bracket and box is the model of kingstonlee96; ring, gun rest and back rest follow the close-ups in refs/ulrich_flatbed [133-139, 189-197].
+The gun with cradle, bracket and box is the model of kingstonlee96; ring and back rest follow the close-ups in refs/ulrich_flatbed [133-139, 189-197].
 Names: Mount_Base_ stays, Mount_Ring_ turns, Mount_Jaw_, MG3_Box and MG3_Lid swing with the post, all other MG3_ go up and down with the gun. Cover, handle, bolt, barrel, trigger and every round have a bone of their own."""
 from mathutils import Euler
 GUNB = mat('Gun_Black', (.021, .0215, .023), .5); GUNS = mat('Gun_Steel', (.16, .16, .155), .35); BRASS = mat('Gun_Brass', (.42, .26, .09), .35); COPPER = mat('Gun_Copper', (.36, .15, .07), .35)
@@ -73,7 +73,7 @@ for o in col.objects:
 part('mg3', since); since = names()
 # ---- what stays: plate on the clamps of the frame
 lathe('Mount_Base_Plate', [(.368, 0), (.452, 0), (.452, .010), (.368, .010), (.368, 0)], (HX, HY, RINGZ - .006), GREEN, 56, 'z', False); studs('Mount_Base_Bolts', [((HX + .438 * math.cos(a), HY + .438 * math.sin(a), RINGZ + .003), (0, 0, 1)) for a in (math.pi * (k + .5) / 8 for k in range(16))], .008, .008)
-# ---- what turns: race, foot of the post, brake, roller, gun rest, back rest
+# ---- what turns: race, foot of the post, brake, roller, back rest
 polar = lambda deg, rad=.408: Vector((HX + rad * math.sin(math.radians(deg)), HY + rad * math.cos(math.radians(deg)), RT))      # 0 = at the gun, negative = left of it
 lathe('Mount_Ring_Race', [(.378, .006), (.424, .006), (.432, .014), (.432, .047), (.424, .055), (.378, .055), (.372, .049), (.372, .012), (.378, .006)], (HX, HY, RINGZ), GREEN, 64, 'z', False); lathe('Mount_Ring_Groove', [(.4325, .026), (.4345, .028), (.4345, .034), (.4325, .036)], (HX, HY, RINGZ), DARK, 64, 'z', False)
 studs('Mount_Ring_Bolts', [((*polar(d)[:2], RT - .001), (0, 0, 1)) for d in (-150, -128, -28, 40, 64, 88, 112, 136, 160)], .0085, .008)
@@ -96,11 +96,6 @@ def chain(name, pts, link=.0105, r=.0021):
 
 hang = lambda a, b, drop, n=9: [Vector(a).lerp(Vector(b), k / n) - Vector((0, 0, drop * 4 * k / n * (1 - k / n))) for k in range(n + 1)]
 chain('Mount_Ring_Chain_0', hang((HX - .058, HY + .462, RT + .014), (JAW.x - .054, JAW.y - .002, RT + .046), .016)); chain('Mount_Ring_Chain_1', hang((JAW.x + .054, JAW.y + .002, RT + .046), (HX + .108, HY + .398, RT + .022), .014))
-# gun rest, folded down behind the post on the right: two bars, spring, black jaws [191, 193, 133]
-c = polar(31); d = Vector((.006, .046, .110)); e = Vector((c.x, c.y, RT + .018)); boxes('Mount_Ring_Rest_Foot', [((c.x - .032, c.x + .032), (c.y - .034, c.y + .030), (RT - .002, RT + .008))] + [((c.x + s * .020 - .0025, c.x + s * .020 + .0025), (c.y - .020, c.y + .020), (RT + .006, RT + .036)) for s in (-1, 1)], GREEN, .3); lathe('Mount_Ring_Rest_Axle', [(.006, -.028), (.006, .028)], (c.x, c.y, RT + .024), GUNS, 10, 'x')
-tube('Mount_Ring_Rest_Rod', [e, e + d], .0055, DARK, res=1); q = d.normalized(); u = q.orthogonal().normalized(); w = q.cross(u); tube('Mount_Ring_Rest_Spring', [e + d * (.14 + .60 * i / 100) + (u * math.cos(i * 2 * math.pi / 10) + w * math.sin(i * 2 * math.pi / 10)) * .0115 for i in range(101)], .0021, GUNS, res=0)['size'] = .1
-for i, s in enumerate((-1, 1)): o = prism(f'Mount_Ring_Rest_Jaw_{i}', fillet([(-.020, -.022), (.020, -.022), (.026, .006), (.016, .034), (.006, .034), (.008, .010), (-.010, .008), (-.014, .030), (-.024, .030), (-.028, .004)], .004), 'x', s * .018 - .003, s * .018 + .003, GUNB, .001); o.data.transform(Matrix.Translation(e + d + q * .012) @ Matrix.Rotation(math.radians(-22), 4, 'X'))
-o = box('Mount_Ring_Rest_Block', (-.016, .016), (-.017, .017), (-.018, .004), GUNB, .003); o.data.transform(Matrix.Translation(e + d + q * .012) @ Matrix.Rotation(math.radians(-22), 4, 'X'))
 # roller with two discs, brake with ball knob, clamp: left of the gun [139, 193]
 c = polar(-58); box('Mount_Ring_Roller_Foot', (c.x - .055, c.x + .055), (c.y - .030, c.y + .030), (RT - .002, RT + .010), GREEN, .003); boxes('Mount_Ring_Roller_Ears', [((c.x + s * .030 - .003, c.x + s * .030 + .003), (c.y - .016, c.y + .016), (RT + .008, RT + .060)) for s in (-1, 1)], GREEN, .3); lathe('Mount_Ring_Roller', [(.001, -.052), (.030, -.052), (.034, -.049), (.034, -.043), (.030, -.040), (.012, -.038), (.012, -.024), (.020, -.022), (.020, .022), (.012, .024), (.012, .038), (.030, .040), (.034, .043), (.034, .049), (.030, .052), (.001, .052)], (c.x, c.y, RT + .046), GREEN, 28, 'x')
 c = polar(-84); box('Mount_Ring_Brake', (c.x - .040, c.x + .034), (c.y - .050, c.y + .050), (RT - .002, RT + .018), GREEN, .005); lathe('Mount_Ring_Brake_Hub', [(.017, 0), (.017, .010), (.012, .014), (.001, .014)], (c.x, c.y, RT + .018), GREEN, 18, 'z'); tube('Mount_Ring_Brake_Lever', bend([(c.x, c.y, RT + .026), (c.x + .004, c.y + .012, RT + .050), (c.x + .002, c.y + .020, RT + .098)], .02), .0055, GREEN, res=1); lathe('Mount_Ring_Brake_Knob', [(.005, -.016), (.012, -.011), (.0155, -.002), (.0145, .006), (.009, .013), (.001, .0155)], (c.x + .002, c.y + .021, RT + .110), DARK, 16, 'z')
