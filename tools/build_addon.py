@@ -1391,7 +1391,7 @@ MOUNT = prefab("Unimog_MG3_mount", "Weapons", f'''Turret : "{{4AD877DEA242E512}}
 
 
 # ---------------------------------------------------------------- flatbed: floor, front wall and posts as the body, side boards, gate, bows and seats as parts of their own on bones of the truck
-FLAT_MASS = 5250 + 200      # 5.25 t with driver's kit and fuel (data), crew
+FLAT_MASS = 5530 + 200      # 5.53 t with winch, driver's kit and fuel (data), crew
 FLAT_SUPPLIES = 400      # two of the game's stacks
 FLATBED_BODY = prefab("Unimog_body_flatbed", "VehParts", f'''GenericEntity : "{{278E487E19D82680}}{CORE}Vehicle_Cargo_Base.et" {{
  ID "@ID@"
@@ -1750,7 +1750,7 @@ change("Configs/EntityCatalog/BWAR/BWAR_Vehicles_EntityCatalog.conf", "CONFResou
      m_fSpawnWeight 0
     }}
    }}
-  }}''' for v in VEHICLES) + "\n }\n}", "4C76B16758D08561")
+  }}''' for v in VEHICLES if "MG3" not in v) + "\n }\n}", "4C76B16758D08561")      # the MG3 versions only in the Game Master and in missions (Andx)
 
 # ---------------------------------------------------------------- saved games: two more lines in the game's list for cars
 change("Configs/Systems/Persistence/Configuration/Vehicle/Car.conf", "CONFResourceClass", f'''EntityPersistenceConfig : "{{C676762C801B4B31}}Configs/Systems/Persistence/Configuration/Vehicle/Vehicle.conf" {{

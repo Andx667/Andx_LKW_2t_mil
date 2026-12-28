@@ -67,7 +67,7 @@ Letters A-Z and digits work. Any other character leaves an empty space.
 
 ## Conflict
 
-Neither this mod nor the Bundeswehr Mod brings a Conflict scenario with the Bundeswehr as a side. In your own scenario vehicle depots offer all five by themselves if your faction
+Neither this mod nor the Bundeswehr Mod brings a Conflict scenario with the Bundeswehr as a side. In your own scenario vehicle depots offer ambulance, troop truck and supply truck by themselves, but not the MG3 versions, if your faction
 
 1. is a `SCR_CampaignFaction`, and
 2. uses the vehicle catalogue of the Bundeswehr Mod, `Configs/EntityCatalog/BWAR/BWAR_Vehicles_EntityCatalog.conf`.

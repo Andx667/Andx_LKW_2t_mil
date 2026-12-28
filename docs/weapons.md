@@ -2,7 +2,7 @@
 
 ![Gunner behind the MG3](images/mg3.jpg)
 
-The MG3 versions of the flatbed have a ring over a hatch in the cab roof. The gunner stands where the co-driver sits in the other versions, so there is no co-driver.
+The MG3 versions of the flatbed have a ring over a hatch in the cab roof. The gunner stands where the co-driver sits in the other versions, so there is no co-driver. Vehicle depots in Conflict do not offer these versions.
 
 - **Get in** at the right cab door, or switch over from the driver's seat.
 - **Aim:** the gun swings 20 degrees to each side. Aim further and the ring turns with you, all the way round.

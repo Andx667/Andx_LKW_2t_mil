@@ -47,7 +47,7 @@ All five are in the vehicle list of the Bundeswehr. In their properties you chan
 
 FOR MISSION MAKERS
 Prefabs: folder Prefabs/Vehicles/Wheeled/Unimog. Number plate, tactical sign and all settings of the Game Master can be set for each vehicle.
-Conflict: vehicle depots offer the Unimogs when the Bundeswehr is a side in the scenario. This mod brings no Conflict scenario of its own.
+Conflict: vehicle depots offer the Unimogs without MG3 when the Bundeswehr is a side in the scenario. This mod brings no Conflict scenario of its own.
 
 KNOWN LIMITS
 - Early version. Tested on a local server with one player, not yet with several players

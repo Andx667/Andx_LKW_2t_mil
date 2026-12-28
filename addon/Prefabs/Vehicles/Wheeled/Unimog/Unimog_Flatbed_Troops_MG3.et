@@ -2,7 +2,7 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
  ID "30CB98CF5102CEA1"
  components {
   RigidBody "{51DAA09FECF52BBF}" {
-   Mass 5450
+   Mass 5730
   }
   Andx_UnimogMarkingsComponent "{69E30B27FB281238}" {
    m_eEmblem 2
