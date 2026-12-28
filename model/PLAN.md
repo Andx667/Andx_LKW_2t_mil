@@ -15,7 +15,7 @@ State 2026-12-28: the ambulance is built and documented, the flatbed with canvas
 | First release | 1.0.0 has everything: ambulance, flatbed, BAT, command post, engineers and maintenance (Andx, 2026-12-28) |
 | Conflict | depots offer ambulance, troops and supplies, later also BAT and command post. MG3 versions only from the Game Master and in missions |
 | Siren | none |
-| Engineers | get built even if building in the game does not work for them. The trial of the building mode comes early |
+| Engineers | get built. The trial of the building mode succeeded, see Engineers and maintenance |
 | GitHub repository | private for now, public on the day of the release, or the links in guide and Workshop texts lead nowhere |
 | Name | `Andx_Unimog`, title "Andx' Unimog" (suggested, not objected) |
 
@@ -68,7 +68,7 @@ Order, winch, BAT and command post decided by Andx on 2026-12-27, the rest is su
 | 4 | **Command post**, FM I cabin | small respawn point | cabin and room | script of the command post, equipment of the room |
 | 5 | **Engineers** and **maintenance** | builds fortifications; repairs | equipment for the bed, beacons | script of the repair truck |
 
-Before them: 1. trial of the building mode for the engineers, 2. the better MG3 for the KAT1.
+Before them: 1. trial of the building mode for the engineers (done), 2. the better MG3 for the KAT1.
 
 Why the flatbed came before the BAT: two later releases stand on it, it is by far the most common Unimog (about 18,000 flatbeds), and the BAT adds the least new gameplay beside the KrKw.
 
@@ -103,7 +103,13 @@ Why the flatbed came before the BAT: two later releases stand on it, it is by fa
 ### Engineers and maintenance
 
 - Both are the flatbed with canvas and a fixed set of equipment, no benches. **Maintenance (WTG):** two orange beacons, generator, rear wall with two doors, shelves with tools; repairs vehicles like the KAT1's repair truck, smaller store. **Engineers (Pioniergerätesatz 2):** winch, chain saws, generator, pump, lights
-- **Engineers could build**, as the game's M923A1 and Ural 4320 engineer trucks do. Neither KAT1 nor Fennek does that. **Trial first:** the building mode only offers buildings with the label of the vehicle's faction (`SCR_CampaignBuildingPlacingEditorComponent`), and no buildings were found in the Bundeswehr Mod. Possible way around it: a list of its own with neutral sandbags, wire, tents. If nothing works, the version is still built (Andx), with its equipment to look at and building left for later
+- **Building works.** Tried on 2026-12-28 with a test copy of the supply flatbed, server and one client: the menu opens at the tailgate, objects become building sites, digging finishes them, both sides see them. How:
+  - `SCR_CampaignBuildingProviderComponent` and `SCR_CampaignBuildingStartUserAction` on the truck, values as in the game's `Vehicle_EngineerBox_Base.et`. No script of ours
+  - the menu only offers objects with the faction's label and the Bundeswehr has none. Its label `FACTION_BWAR` is added to neutral objects of the game (`change()` with the game's path and ID, `m_aAuthoredLabels +`). No objects of our own, so the game's list, numbers and building sites stay as they are. All 16 tried ones appeared: hedgehog, dragon's tooth, two wire barriers, six burlap sandbags, small camouflage net, two sandbag positions, bunker, two roadblocks
+  - supplies come out of the truck only in Conflict (seen with the truck set to US: 300, minus 10, 15 and 100). In Game Master the game only checks that there are enough
+  - needs the game's folding spade `ETool_ALICE_FreeRoamBuilding_Gadget`, four in the truck as on the M923A1
+- Not tried: digging with the spade itself (the test called its function), taking down and the refund, two players, the Bundeswehr as a side in Conflict, too few supplies
+- **Decided (Andx, 2026-12-28):** these 16, no foreign machine guns or mortars, no headquarters. The labels also reach bases and the Game Master's Bundeswehr filter
 
 ### Not planned
 
