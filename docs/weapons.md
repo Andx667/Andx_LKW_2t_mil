@@ -5,7 +5,8 @@
 The MG3 versions of the flatbed have a ring over a hatch in the cab roof. The gunner stands where the co-driver sits in the other versions, so there is no co-driver. Vehicle depots in Conflict do not offer these versions.
 
 - **Get in** at the right cab door, or switch over from the driver's seat.
-- **Aim:** the gun swings 20 degrees to each side. Aim further and the ring turns with you, all the way round.
+- **Aim:** on its mount the gun swings 20 degrees to the left and 5 to the right.
+- **Turn the ring:** A and D, or the left stick of a gamepad. It goes all the way round.
 - **Up and down:** from 12 degrees below to 45 degrees above the horizon.
 - **Ammunition:** belts of 200 rounds, one loaded and four spare in the truck.
 - **Reload:** takes about 10 seconds.

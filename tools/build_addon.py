@@ -1325,7 +1325,7 @@ MOUNT = prefab("Unimog_MG3_mount", "Weapons", f'''Turret : "{{4AD877DEA242E512}}
      }}
      PassengerPositionInfo EntitySlotInfo "{{B1CB25848A3D93A8}}" {{
       PivotID "gunner_idle"
-      Offset 0 0 -0.02
+      Offset 0.05 0 0.01
      }}
      ForcedFreeLook 0
      SkipCharacterDoorAnimationsFromSeat 1
@@ -1358,7 +1358,7 @@ MOUNT = prefab("Unimog_MG3_mount", "Weapons", f'''Turret : "{{4AD877DEA242E512}}
   }}
   SCR_TurretControllerComponent "{{51ACD09C61C183E4}}" {{
    HasMoveableBase 1
-   LimitsHoriz -20 20
+   LimitsHoriz -20 5
    LimitsVert -12 45
    TurretReloadPosition 500 5
    TurretUnconsciousPosition 500 40

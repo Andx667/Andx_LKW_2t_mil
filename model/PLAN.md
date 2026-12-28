@@ -68,7 +68,7 @@ Order, winch, BAT and command post decided by Andx on 2026-12-27, the rest is su
 | 4 | **Command post**, FM I cabin | small respawn point | cabin and room | script of the command post, equipment of the room |
 | 5 | **Engineers** and **maintenance** | builds fortifications; repairs | equipment for the bed, beacons | script of the repair truck |
 
-Before them: 1. trial of the building mode for the engineers (done), 2. the better MG3 for the KAT1.
+Before them: 1. trial of the building mode for the engineers (done), 2. the better MG3 for the KAT1 (built, not merged).
 
 Why the flatbed came before the BAT: two later releases stand on it, it is by far the most common Unimog (about 18,000 flatbeds), and the BAT adds the least new gameplay beside the KrKw.
 
@@ -78,7 +78,8 @@ Why the flatbed came before the BAT: two later releases stand on it, it is by fa
 - **Seats:** driver, co-driver (gunner in the MG3 versions) and 8 on the bed, 10 together. Not benches: padded seats with belts, back to back along the middle, looking outwards, on two frames of square tube (photos 389 to 423). The label on the front wall allows 8 people
 - **Supplies:** 400, two of the game's stacks side by side. The KAT1 has 1000 at 5 t, the Unimog carries 2 t
 - **MG3:** ring over the hatch at the rear of the cab roof, gun, ring and hood after photos 133 to 139 and 187 to 197. Five belts of 200 rounds as on the KAT1 (the real truck: 500 rounds in two boxes). Estimates: stand of the gunner, inside of the hood
-- **KAT1:** its MG3 gets the better gun, cradle, box and back rest from here, and the gunner's place further forward (Andx agreed), on a branch of its own
+- **Gunner:** swings round the mount with the gun. More than 5 degrees to the right the hips go through the ring, so `LimitsHoriz` is -20 5; seat `Offset 0.05 0 0.01`. Aiming does not turn the ring, A and D do.
+- **KAT1:** has the same gun, cradle, box and gunner's place on its branch `better-mg3`, not merged. Its own ring, lid and stand stay
 - **Winch:** Werner F 64 under its tarpaulin, only to look at (Andx): no photo shows it uncovered. On every flatbed, can be left out in the Workbench. Photos show it on some only. Estimate: everything below the tarpaulin, seen only on the wreck
 - **Bed:** 3.15 x 2.20 m, side boards with their rails and the gate fold down (a model of its own each), two bows with five poles, canvas olive or Flecktarn, two windows in its front wall. Measured with five photos (`measure_flatbed.py`)
 - **Canvas:** put up and taken down at the rear in 10 s while the truck stands; each side and the flap roll up and down in 2 s, from outside or from the seats. Olive by default, Flecktarn in the Workbench or by the Game Master. Estimates: camouflage of the roof and of the front wall, seams, the folds
