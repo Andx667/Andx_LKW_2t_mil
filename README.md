@@ -27,7 +27,7 @@ The ambulance's emblem is the Red Crystal; red cross or none can be chosen.
 
 **Requires** the [Bundeswehr Mod](https://reforger.armaplatform.com/workshop/59673B087BFF710C) (about 4 GB). ACE Medical is supported, but not needed.
 
-**Status:** not released yet. Works in Workbench and on a local dedicated server with one connected player. Not tested with several players. See the [known limits](docs/known-limits.md).
+**Status:** version 1.0.0, the Workshop follows. Works in Workbench and on a local dedicated server with one connected player. Not tested with several players. See the [known limits](docs/known-limits.md).
 
 ## Quick start
 
