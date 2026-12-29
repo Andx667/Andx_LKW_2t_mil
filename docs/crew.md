@@ -62,3 +62,15 @@ A small flag at the front left marks trucks in a convoy. Stand next to it while 
 - **Green:** last vehicle of the convoy
 
 **Take convoy flag down** removes it.
+
+## Window covers
+
+![Parked truck with olive covers on windscreen, door window and headlamps](images/window-covers.jpg)
+
+Glass flashes in the sun and gives a parked truck away. The covers go over the windscreen, both door windows and both headlamps.
+
+1. Stop the truck and get out.
+2. Go to a front corner of the cab, look at the **lower corner of the windscreen** and choose **Attach window covers**. Hold the action key for six seconds.
+3. **Remove window covers** removes them all, at the same place or from the seats in the cab.
+
+Nobody can look out while the covers are on, and headlights and high beam stay off. Blackout lights, indicators and hazard lights still work. The doors open as usual.

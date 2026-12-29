@@ -90,6 +90,7 @@ Order, winch, BAT and command post decided by Andx on 2026-12-27, the rest is su
 - **Bed:** 3.15 x 2.20 m, side boards with their rails and the gate fold down (a model of its own each), two bows with five poles, canvas olive or Flecktarn, two windows in its front wall. Measured with five photos (`measure_flatbed.py`)
 - **Canvas:** put up and taken down at the rear in 10 s while the truck stands; each side and the flap roll up and down in 2 s, from outside or from the seats. Olive by default, Flecktarn in the Workbench or by the Game Master. Estimates: camouflage of the roof and of the front wall, seams, the folds
 - **Cab:** the flatbed has two large rear windows and a round hatch in the roof, the KrKw one small window and none: exchangeable parts
+- **Window covers:** windscreen, door windows and headlamps, on every truck. Estimates: places of straps and hooks, colours, the rectangular caps (only round ones are documented). No covers for windows of box and cabins
 - **Also here:** convoy flag, coupling at the rear (looks only: the trailer belongs to the KAT1 mod, and this mod must work without it)
 
 ### BAT

@@ -54,6 +54,8 @@ Arma Reforger mod: the Bundeswehr's LKW 2t mil in six versions (KrKw, BAT, flatb
 
 **Convoy flag:** `flag_pole.py` makes pole and brackets (`manifest_flag.json`), the cloth is the game's animated flag. `Andx_UnimogFlagComponent` holds the state on the server: none, blue, green.
 
+**Window covers:** covers of windscreen, door windows and headlamps, `blender -b --factory-startup model/unimog.blend -P model/window_covers.py` (`-- pictures` for views) and `python model/make_window_cover_textures.py`, own manifest, no baking. Rays find what lies below and a taut skin is stretched over it. What the crew sees is a second surface on the panes, facing inwards: through the glass the reflection of the sky hides the cloth. `Andx_UnimogWindowCoversComponent` spawns three local entities while they are fitted, the door covers on the bones of the doors, and keeps the headlamps off on the server. `tool covers 0|1`. After a change to the front of the cab run it again.
+
 **Guide cross:** `guide_cross.py`, the part of the KAT1 at 0.885 of its size. `export_lights.py` makes the lit copy from the faces of `Convoy_Cross`.
 
 **Canvas:** `blender -b --factory-startup -P model/canvas.py` and `python model/make_canvas_textures.py`, no baking, a sheet of its own (4.85 m, 2048 pixels) on which the cloth lies unrolled. Seven models in four slots (roof with front wall, left side, right side, flap), sides and flap each hanging or rolled up, without colliders, and the strap across the rear. `Andx_UnimogCanvasComponent` on the truck holds the state on the server, every computer changes the models. A side board opens only while the side above it is rolled up or the canvas is down, a side comes down only over a closed board. The strap is unhooked while the flap is down.

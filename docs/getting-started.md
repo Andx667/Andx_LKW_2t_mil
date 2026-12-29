@@ -36,6 +36,7 @@ All functions work like doors: look at the part and use the action that appears.
 | Dashboard | Lights, [blackout lights](crew.md#blackout-lights), high beam, hazard lights |
 | Number plates | [Tape them over](crew.md#tape-over-the-number-plates), remove the tape |
 | Front left corner | Put up a [convoy flag](crew.md#convoy-flag) |
+| Lower corners of the windscreen, from outside | Attach [window covers](crew.md#window-covers), remove them |
 
 **Ambulance**
 

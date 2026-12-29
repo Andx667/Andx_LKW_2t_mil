@@ -33,6 +33,7 @@ COMMAND, BUILD, REPAIR
 BE SEEN, OR NOT
 - Rotating blue lights on the ambulances
 - Blackout lights with a lit cross at the rear for night convoys
+- Covers for windows and headlamps, so that a parked truck does not flash in the sun
 - Room light in the ambulances: white, blackout or off
 - Convoy flags: blue, and green for the last vehicle
 - Number plates that can be taped over

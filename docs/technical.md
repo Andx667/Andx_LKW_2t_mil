@@ -22,6 +22,7 @@ The truck (`Unimog_Base`) and its body, the medical box, the flatbed or the cabi
 | `Andx_UnimogLoadStationComponent` | The game's station for loading casualties, uses only stretchers that are set up |
 | `Andx_UnimogCanvasComponent` | Canvas with sides and flap |
 | `Andx_UnimogFlagComponent` | Convoy flag |
+| `Andx_UnimogWindowCoversComponent` | Covers on windows and headlamps, keeps the headlamps off |
 | `Andx_UnimogGunComponent` | Moving parts, belt and reload of the MG3 with the gunner's hands |
 | `Andx_UnimogSuppliesComponent` | Burns the supplies on the bed with the truck |
 | `Andx_UnimogStationComponent` | Base for what is set up while the truck stands: lamps, generator, packing up |
@@ -39,11 +40,11 @@ The game's own classes for patient seats, medic seat, loading and taking out are
 
 ## Who decides
 
-The server decides on doors, seating, canvas, flag, lamps, command post, workshop, emblem, tape and healing setting. Each machine shows the movement by itself. The blue lights turn by the clock of the world, so all players see them in the same position.
+The server decides on doors, seating, canvas, flag, window covers, lamps, command post, workshop, emblem, tape and healing setting. Each machine shows the movement by itself. The blue lights turn by the clock of the world, so all players see them in the same position.
 
 ## Saved games
 
-Emblem, tape, healing setting, seating, lamps, canvas, flag, command post and workshop are stored with the vehicle.
+Emblem, tape, healing setting, seating, lamps, canvas, flag, window covers, command post and workshop are stored with the vehicle.
 
 ## Differences from the real truck
 
@@ -67,5 +68,6 @@ No reliable public figures were available for these, so they may change:
 - Direction and field of view of the mirrors
 - Camouflage of the canvas roof, its seams and folds, and the place where the gunner stands
 - Loads of the engineers and maintenance trucks: chosen after photos of one truck each
+- Cut and straps of the window covers. Caps for headlamps are documented for round lamps only, ours are a guess
 - Inside of the BAT behind the doors of its cupboards
 - Numbers and tactical signs are invented

@@ -280,6 +280,11 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
    m_vCloth -1.225 1.660 2.375
    m_fScale 0.28
   }
+  Andx_UnimogWindowCoversComponent "{76EFDEB8AF3DB512}" {
+   m_sFront "{E6B4F74BB4E9CEF0}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Window_Cover_Front.et"
+   m_sLeft "{FA74C660189E680F}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Window_Cover_L.et"
+   m_sRight "{4E41F0B6EE7F6DC9}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Window_Cover_R.et"
+  }
   Andx_UnimogWarningLampsComponent "{14D616F0BB068966}" {
    m_iBrightness 1
   }
@@ -946,6 +951,33 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
      Radius 0.4
      Omnidirectional 1
     }
+    UserActionContext "{83B5A4FF383C4693}" {
+     ContextName "covers_l"
+     Position PointInfo "{A5B078661F50C83B}" {
+      PivotID "v_root"
+      Offset -0.8 2.0 1.75
+     }
+     Radius 0.35
+     Omnidirectional 1
+    }
+    UserActionContext "{F811CB86E2DD6CF8}" {
+     ContextName "covers_r"
+     Position PointInfo "{4154B737FD0C6844}" {
+      PivotID "v_root"
+      Offset 0.8 2.0 1.75
+     }
+     Radius 0.35
+     Omnidirectional 1
+    }
+    UserActionContext "{5BE634BEC3FED568}" {
+     ContextName "covers_cab"
+     Position PointInfo "{1B9832A67995D9CE}" {
+      PivotID "v_root"
+      Offset 0 2.2 1.6
+     }
+     Radius 0.35
+     Omnidirectional 1
+    }
    }
    additionalActions {
     Andx_UnimogPlateTapeAction "{ADBC59047661F2C7}" {
@@ -982,6 +1014,20 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
      }
      Duration 2
      m_eFlag None
+    }
+    Andx_UnimogWindowCoversAction "{13CF251398014A45}" {
+     ParentContextList {
+      "covers_l" "covers_r"
+     }
+     Duration 6
+     m_bFit 1
+    }
+    Andx_UnimogWindowCoversAction "{9A6711E09CBA3CA6}" {
+     ParentContextList {
+      "covers_l" "covers_r" "covers_cab"
+     }
+     Duration 4
+     m_bFit 0
     }
     Andx_UnimogBlackoutAction "{828E17612376E514}" {
      ParentContextList {

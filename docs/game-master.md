@@ -23,6 +23,7 @@ Open the **properties** of a placed KrKw or BAT. Besides the usual settings of a
 | **Seating** | **4 lying**, Bench left, Bench right, 6 seated | [Stretchers or benches](seating.md). A side with somebody on it does not change. The BAT offers **2 lying** or 3 seated |
 | **Blue lights** | on, **off** | Switches them from outside |
 | **Number plates taped** | on, **off** | Covers both number plates |
+| **Window covers** | on, **off** | [Covers](crew.md#window-covers) on windows and headlamps |
 
 The setting in bold is the one a new ambulance starts with. Changes take effect at once for all players.
 
@@ -35,6 +36,7 @@ Also for the engineers and maintenance trucks:
 | **Canvas** | Taken down, **Up**, Up and closed all round, Up with sides rolled up | [Canvas](flatbed.md#canvas) of the bed. Side boards close below a side that hangs down |
 | **Camouflaged canvas** | on, **off** | Flecktarn instead of olive |
 | **Number plates taped** | on, **off** | Covers both number plates |
+| **Window covers** | on, **off** | [Covers](crew.md#window-covers) on windows and headlamps |
 
 ## Settings of the special vehicles
 
@@ -44,7 +46,7 @@ Also for the engineers and maintenance trucks:
 | Maintenance | **Workshop set up** | on, **off** | Ladder, door, light and generator, only for the eye |
 | Maintenance | **Orange beacons** | on, **off** | Switches them from outside |
 
-All have **Number plates taped**, too. A vehicle that drives off packs up by itself.
+All have **Number plates taped** and **Window covers**, too. A vehicle that drives off packs up by itself.
 
 ## Spawning at the command post
 

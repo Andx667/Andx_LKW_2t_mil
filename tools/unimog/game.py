@@ -64,6 +64,7 @@ change("Configs/Editor/AttributeLists/Edit.conf", "CONFResourceClass", "SCR_Edit
     setting("Camouflage", "Camouflaged canvas", "Canvas in flecktarn colours instead of plain olive."),
     setting("Station", "Command post set up", "Ladder down, masts up, the cabin can be entered. Players can only spawn there while it is set up."),
     setting("StationShop", "Workshop set up", "Tailgate and ladder down, door open, light and generator on. The truck repairs in either state.", cls="Station", more=' m_sStation "workshop"' + nl),
+    setting("WindowCovers", "Window covers", "Cloth covers against reflections on the windows and headlamps of a parked truck. The headlamps stay off while they are fitted."),
     setting("Tape", "Number plates taped", "Covers both number plates with olive tape."),
 ]), 2) + "\n }\n}", "F3D6C6D25642352C")
 
@@ -109,6 +110,8 @@ change("Configs/Systems/Persistence/Configuration/Vehicle/Car.conf", "CONFResour
   Andx_UnimogCanvasComponentSerializer {I("savecanvas")} {{
   }}
   Andx_UnimogFlagComponentSerializer {I("saveflag")} {{
+  }}
+  Andx_UnimogWindowCoversComponentSerializer {I("savecovers")} {{
   }}
   Andx_UnimogCommandPostComponentSerializer {I("savepost")} {{
   }}

@@ -1,0 +1,40 @@
+MetaFileClass {
+ Name "{7CA364FF6D2E048B}Assets/Vehicles/Wheeled/Unimog/Unimog_Window_Cover_Front.xob"
+ Configurations {
+  FBXResourceClass PC {
+   SourceFile "Unimog_Window_Cover_Front.fbx"
+   MergeMeshes 0
+   ExportSceneHierarchy 1
+   MaterialAssigns {
+    MaterialAssignClass "{FEBD1BD9198EBF19}" {
+     SourceMaterial "Window_Cover"
+     AssignedMaterial "{DAFA6597F53E3618}Assets/Vehicles/Wheeled/Unimog/Data/Window_Cover.emat"
+    }
+    MaterialAssignClass "{871151C787328BFE}" {
+     SourceMaterial "Window_Cover_Inside"
+     AssignedMaterial "{6198E6FBABB0C770}Assets/Vehicles/Wheeled/Unimog/Data/Window_Cover_Inside.emat"
+    }
+   }
+   Common TXOCommonClass "{77E2BF054DBD8BB3}" : "{0877E7C4BB2B2C9A}Configs/System/ResourceTypes/PC/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_ONE : PC {
+   Common TXOCommonClass "{39254EE6D6313A9E}" : "{9D5B6207F7628CE2}Configs/System/ResourceTypes/XBOX_ONE/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass XBOX_SERIES : PC {
+   Common TXOCommonClass "{5B294CCD90534EF9}" : "{DD9F02115C764647}Configs/System/ResourceTypes/XBOX_SERIES/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS4 : PC {
+   Common TXOCommonClass "{7F49861DE2AA443E}" : "{53EC476BC921D99A}Configs/System/ResourceTypes/PS4/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass HEADLESS : PC {
+   Common TXOCommonClass "{4ECF39A5BC68D174}" : "{3A5B3356978039E8}Configs/System/ResourceTypes/HEADLESS/MeshObjectCommon.conf" {
+   }
+  }
+  FBXResourceClass PS5 : PC {
+  }
+ }
+}

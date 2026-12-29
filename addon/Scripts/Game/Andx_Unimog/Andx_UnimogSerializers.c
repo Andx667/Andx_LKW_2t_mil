@@ -244,3 +244,34 @@ class Andx_UnimogWorkshopComponentSerializer : ScriptedComponentSerializer
 		return true;
 	}
 }
+
+//! Saved games: covers on windows and headlamps
+class Andx_UnimogWindowCoversComponentSerializer : ScriptedComponentSerializer
+{
+	//------------------------------------------------------------------------------------------------
+	override static typename GetTargetType()
+	{
+		return Andx_UnimogWindowCoversComponent;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override protected ESerializeResult Serialize(notnull IEntity owner, notnull GenericComponent component, notnull SaveContext context)
+	{
+		bool fitted = Andx_UnimogWindowCoversComponent.Cast(component).IsFitted();
+		context.WriteValue("version", 1);
+		context.WriteValue("fitted", fitted);
+		return ESerializeResult.OK;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override protected bool Deserialize(notnull IEntity owner, notnull GenericComponent component, notnull LoadContext context)
+	{
+		int version;
+		context.ReadValue("version", version);
+		bool fitted;
+		if (context.ReadValue("fitted", fitted))
+			Andx_UnimogWindowCoversComponent.Cast(component).SetFitted(fitted);
+
+		return true;
+	}
+}
