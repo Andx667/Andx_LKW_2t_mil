@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{DEF6F4E19CB0C61B}Assets/Vehicles/Wheeled/Unimog/Data/Paint_Front.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

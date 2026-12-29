@@ -1,12 +1,12 @@
-"""Surfaces of the Unimog. After the KAT1's script; needs numpy and Pillow. Usage: python model/make_surfaces.py [Paint] [Paint_Bed] [Truck] [Cab] [KrKw] [Room] [Bed] [Seats] [Gun] [Bat] [Gear] [Paint_Fm1] [Fm1] [Post] [Engineer] [Workshop] [Wreck]     (nothing named: all, one after the other; three at a time can run side by side)
+"""Surfaces of the Unimog. After the KAT1's script; needs numpy and Pillow. Usage: python model/make_surfaces.py [Paint] [Paint_Bed] [Truck] [Front] [Cab] [KrKw] [Room] [Bed] [Seats] [Gun] [Bat] [Gear] [Paint_Fm1] [Fm1] [Post] [Engineer] [Workshop] [Wreck]     (nothing named: all, one after the other; three at a time can run side by side)
 Paint: Unimog_Paint_Flecktarn_BCR, the traced camouflage for the first UV set (layout in camo_pattern.py), and Unimog_Paint_NMO, its fine grain. Wreck: burnt metal.
-Truck, Cab, KrKw, Room: from the baked maps of bake_surface.py, second UV set: _BCR colour + roughness of the plain-colour parts, _NMO normals, metal, shading, _Metal_NMO only the metal, _MCR tint of painted parts (grey = no change),
+Truck, Front, Cab, KrKw, Room: from the baked maps of bake_surface.py, second UV set: _BCR colour + roughness of the plain-colour parts, _NMO normals, metal, shading, _Metal_NMO only the metal, _MCR tint of painted parts (grey = no change),
 _MASK red = bare metal, blue = rubber, _VFX where dust and mud may lie."""
 import os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); sys.dont_write_bytecode = True; import camo_pattern as CP
-Image.MAX_IMAGE_PIXELS = None; OUT = os.path.join(H, '..', 'addon', 'Assets', 'Vehicles', 'Wheeled', 'Unimog', 'Data'); N, T, F = 4096, 2048, 'float32'; TODO = sys.argv[1:] or ['Paint', 'Paint_Bed', 'Truck', 'Cab', 'KrKw', 'Room', 'Bed', 'Seats', 'Gun', 'Bat', 'Gear', 'Paint_Fm1', 'Fm1', 'Post', 'Engineer', 'Workshop', 'Wreck']
+Image.MAX_IMAGE_PIXELS = None; OUT = os.path.join(H, '..', 'addon', 'Assets', 'Vehicles', 'Wheeled', 'Unimog', 'Data'); N, T, F = 4096, 2048, 'float32'; TODO = sys.argv[1:] or ['Paint', 'Paint_Bed', 'Truck', 'Front', 'Cab', 'KrKw', 'Room', 'Bed', 'Seats', 'Gun', 'Bat', 'Gear', 'Paint_Fm1', 'Fm1', 'Post', 'Engineer', 'Workshop', 'Wreck']
 fx = np.fft.fftfreq(T, 1 / T)[:, None]; fy = np.fft.rfftfreq(T, 1 / T)[None]; R = np.hypot(fx, fy)
 
 

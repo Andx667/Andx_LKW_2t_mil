@@ -1,5 +1,5 @@
 """Gives every part its own place on a sheet (second UV set) and bakes edges, recesses and rounded normals. After the KAT1's script of the same name.
-Sheets: Truck (truck and wheel), Cab (its inside), KrKw (medical box, doors, steps), Room (inside of the box), Bed (flatbed) Seats (on the flatbed), Gun (MG3 with its ring), Bat (what only the BAT has), Gear (generator), Fm1 (cabin of the command post) and Post (its inside), Engineer and Workshop (loads of those two). Painted parts keep the camouflage in the first UV set, plain-colour parts take their colour from the sheet.
+Sheets: Truck (chassis and wheel), Front (outside of the cab), Cab (its inside), KrKw (medical box, doors, steps), Room (inside of the box), Bed (flatbed) Seats (on the flatbed), Gun (MG3 with its ring), Bat (what only the BAT has), Gear (generator), Fm1 (cabin of the command post) and Post (its inside), Engineer and Workshop (loads of those two). Painted parts keep the camouflage in the first UV set, plain-colour parts take their colour from the sheet.
 Run after export_unimog.py: blender -b export/rest_export.blend -P bake_surface.py -- rest   -> export/surf_*.png, the .fbx files again, metres per sheet in manifest.json. -- gun, flatbed, bat, gear, fm1, kits or rest: only the models of this group, they share no sheet, so two or three can run side by side. Close Workbench first, it takes the graphics memory"""
 import bpy, bmesh, json, math, os, re, subprocess, sys, time
 import numpy as np
@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_b
 if 'anyway' not in sys.argv and 'Workbench' in subprocess.run(['tasklist'], capture_output=True, text=True, errors='replace').stdout: raise SystemExit('a Workbench is running and holds the graphics memory, baking would take 15 minutes instead of 3: close it, or add -- anyway')
 OUT = os.path.dirname(bpy.data.filepath); FBX = os.path.join(OUT, '..', '..', 'addon', 'Assets', 'Vehicles', 'Wheeled', 'Unimog'); SIZE = 4096; O = bpy.data.objects; sc = bpy.context.scene; t0 = time.time()
 say = lambda *a: print('SURF %5.1f s' % (time.time() - t0), *a, flush=True)
-SHEETS = ('Truck', 'Cab', 'KrKw', 'Room', 'Bed', 'Seats', 'Gun', 'Bat', 'Gear', 'Fm1', 'Post', 'Engineer', 'Workshop'); LODS = {}; GROUP = manifest.asked(sys.argv)
+SHEETS = ('Truck', 'Front', 'Cab', 'KrKw', 'Room', 'Bed', 'Seats', 'Gun', 'Bat', 'Gear', 'Fm1', 'Post', 'Engineer', 'Workshop'); LODS = {}; GROUP = manifest.asked(sys.argv)
 if GROUP: SHEETS = manifest.sheets_of(GROUP, SHEETS)
 for o in O:
     m = re.match(r'(Unimog_(?:Truck|Wheel|Mount|MG3|Cab_(?:Rear|Rear_Two|Roof|Roof_MG3)|Body_KrKw|KrKw_\w+|BAT_\w+|Generator(?:_Cover|_Hose)?|FM1(?:_\w+?)?|Engineer_Kit|Workshop_(?:Kit|Wall|Door|Step)|Body_Flatbed|Flatbed_(?:\w+?_[LR]|Gate|Bows|Seats|Winch)))_LOD(\d)$', o.name)
@@ -76,6 +76,7 @@ for s in SHEETS:
     for n, o in G:                                             # rescale every piece around its corner
         v, lv, no, sel = geometry(o.data, '_' + s); uv = getuv(o.data, 'UV_Metres'); isl, cnt = islands(lv, uv, sel); f = isl >= 0; ar = area3(v, lv)
         vis = np.bincount(isl[f], (ar * VIS[n])[f], cnt) / np.maximum(np.bincount(isl[f], ar[f], cnt), 1e-12); k = np.where(vis > .02, 1., .2) * BOOST.get(n, 1)
+        if s == 'Front': down = np.bincount(isl[f], (ar * no[:, 2])[f], cnt) / np.maximum(np.bincount(isl[f], ar[f], cnt), 1e-12); k *= np.where((down < -.7) & (np.bincount(isl[f], ar[f], cnt) > .3), .35, 1)      # underside of the cab
         if s in ('Room', 'Post'): one = np.zeros(cnt, int); one[isl[f]] = swatches(o.data)[f]; k *= [LARGE.get(int(i), 1) for i in one]      # by colour
         lo = np.full((cnt, 2), 1e9); np.minimum.at(lo, np.repeat(isl[f], 3), uv[f].reshape(-1, 2)); uv[f] = lo[isl[f]][:, None] + (uv[f] - lo[isl[f]][:, None]) * k[isl[f]][:, None, None]; setuv(o.data, 'UV_Metres', uv)
     bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT')

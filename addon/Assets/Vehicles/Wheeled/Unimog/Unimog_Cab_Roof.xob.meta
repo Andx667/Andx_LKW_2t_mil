@@ -10,9 +10,9 @@ MetaFileClass {
      SourceMaterial "Paint_Cab"
      AssignedMaterial "{12026C95EB49E9D6}Assets/Vehicles/Wheeled/Unimog/Data/Paint_Cab.emat"
     }
-    MaterialAssignClass "{EEBB202C15EB5629}" {
-     SourceMaterial "Paint_Truck"
-     AssignedMaterial "{342F5A3ABB7F3D17}Assets/Vehicles/Wheeled/Unimog/Data/Paint_Truck.emat"
+    MaterialAssignClass "{17152191853638F3}" {
+     SourceMaterial "Paint_Front"
+     AssignedMaterial "{DEF6F4E19CB0C61B}Assets/Vehicles/Wheeled/Unimog/Data/Paint_Front.emat"
     }
     MaterialAssignClass "{8269D1521152C4FF}" {
      SourceMaterial "Parts_Cab"

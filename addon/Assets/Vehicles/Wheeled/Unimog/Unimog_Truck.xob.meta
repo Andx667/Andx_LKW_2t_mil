@@ -26,6 +26,10 @@ MetaFileClass {
      SourceMaterial "Paint_Cab"
      AssignedMaterial "{12026C95EB49E9D6}Assets/Vehicles/Wheeled/Unimog/Data/Paint_Cab.emat"
     }
+    MaterialAssignClass "{A5A73D0F2F5C18B6}" {
+     SourceMaterial "Paint_Front"
+     AssignedMaterial "{DEF6F4E19CB0C61B}Assets/Vehicles/Wheeled/Unimog/Data/Paint_Front.emat"
+    }
     MaterialAssignClass "{1937BB6E5CE8CD7A}" {
      SourceMaterial "Paint_Truck"
      AssignedMaterial "{342F5A3ABB7F3D17}Assets/Vehicles/Wheeled/Unimog/Data/Paint_Truck.emat"
@@ -33,6 +37,10 @@ MetaFileClass {
     MaterialAssignClass "{66CD2F4DFDBEAA1A}" {
      SourceMaterial "Parts_Cab"
      AssignedMaterial "{3E21926E1ED271B2}Assets/Vehicles/Wheeled/Unimog/Data/Parts_Cab.emat"
+    }
+    MaterialAssignClass "{402D34F941404FB2}" {
+     SourceMaterial "Parts_Front"
+     AssignedMaterial "{C56FB0B3AB3C0625}Assets/Vehicles/Wheeled/Unimog/Data/Parts_Front.emat"
     }
     MaterialAssignClass "{488FBCA5E4A53367}" {
      SourceMaterial "Parts_Truck"

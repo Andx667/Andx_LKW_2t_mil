@@ -91,6 +91,7 @@ def crew(**seats):
         soldier(kind)
         for seat in places:
             t("crew", str(seat), 1.2)
+            t("rest", "park")      # a driver releases the brake, the truck would roll down the meadow
 
 
 def act(name):
