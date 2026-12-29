@@ -152,7 +152,9 @@ def check(package=False):
     print(f"{count - sum(f.startswith('not') for f in faults)} of {count} models and textures built, {size / 1e6:.0f} MB")
     if not count:
         faults.append("no models or textures found")
+    todo = "Run: python tools/workbench.py start, then import"
     if package and not faults:
+        todo = "Publish again, so that Workbench makes a new package"
         guid = re.search(r'GUID "([0-9A-F]{16})"', (ROOT / "addon.gproj").read_text(encoding="utf-8")).group(1)
         pak = Path(os.environ["LOCALAPPDATA"]) / "Temp" / "Arma Reforger Workbench" / "Publishing" / guid / "data.pak"
         if not pak.exists():
@@ -165,7 +167,7 @@ def check(package=False):
             if any(f.stat().st_mtime > made.st_mtime for k in ("*.xob", "*.edds") for f in ROOT.rglob(k)):
                 faults.append("the package is older than the models and textures")
     print("\n".join(faults[:10] + [f"... and {len(faults) - 10} more"] * (len(faults) > 10)))
-    print("DO NOT PUBLISH. Run: python tools/workbench.py start, then import" if faults else "ready to publish")
+    print(f"DO NOT PUBLISH. {todo}" if faults and not (package and todo.startswith("Publish")) else f"WRONG PACKAGE. {todo}" if faults else "package complete" if package else "ready to publish")
     return not faults
 
 
