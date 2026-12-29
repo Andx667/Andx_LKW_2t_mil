@@ -1,3 +1,6 @@
+1.1.1
+- Fixed: the last Workshop version was uploaded without models and textures
+
 1.1.0
 - The mod is now called Andx' LKW 2t mil, and the trucks are listed as LKW 2t mil in the game
 - No maker's marks any more: plain grille, plain steering wheel, type plate with the military designation only
