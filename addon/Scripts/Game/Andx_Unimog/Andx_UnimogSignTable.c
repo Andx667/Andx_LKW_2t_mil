@@ -111,6 +111,8 @@ class Andx_UnimogSignTable
 		s_mMaterials.Insert("Symbol_Artillery_Dark", "{6091EAB5CC685425}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Symbol_Artillery_Dark.emat");
 		s_mMaterials.Insert("Symbol_Engineers", "{8A946BBD766A9C94}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Symbol_Engineers.emat");
 		s_mMaterials.Insert("Symbol_Engineers_Dark", "{36A9888752B7753F}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Symbol_Engineers_Dark.emat");
+		s_mMaterials.Insert("Symbol_FDGOUltras", "{BA40474CCEA6217A}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Symbol_FDGOUltras.emat");
+		s_mMaterials.Insert("Symbol_FDGOUltras_Dark", "{DC35CFC42D2AC3E0}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Symbol_FDGOUltras_Dark.emat");
 		s_mMaterials.Insert("Symbol_Frame", "{283818F5FFAB7449}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Symbol_Frame.emat");
 		s_mMaterials.Insert("Symbol_Frame_Dark", "{889547F75398DF62}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Symbol_Frame_Dark.emat");
 		s_mMaterials.Insert("Symbol_Headquarters", "{9B4538417760A5F3}Assets/Vehicles/Wheeled/Unimog/Data/Signs/Symbol_Headquarters.emat");

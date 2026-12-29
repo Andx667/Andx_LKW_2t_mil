@@ -14,7 +14,8 @@ enum Andx_EUnimogSymbol
 	Recon,
 	Artillery,
 	Headquarters,
-	Maintenance
+	Maintenance,
+	FDGOUltras
 }
 
 enum Andx_EUnimogEchelon
