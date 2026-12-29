@@ -4,4 +4,8 @@ MatPBRBasic {
  EmissiveLV 2.5
  EmissiveAbsoluteLV 0
  RoughnessScale 0.2
+ Sort translucent
+ BlendMode AlphaBlend
+ AlphaMul 0.12
+ CastShadow 0
 }

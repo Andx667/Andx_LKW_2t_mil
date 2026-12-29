@@ -1,13 +1,15 @@
 """Export for the game: truck with skeleton, wheel, medical box, lamps, wrecks; detail levels, colliders, points. Writes export/manifest.json for tools/build_addon.py.
 Run after build_unimog.py: blender -b --factory-startup unimog.blend -P export_unimog.py
-A part goes to the model named by its property 'part', to the bone given by its name (bone()). Surfaces: sheets, each with painted parts (camouflage or plain green in the first UV set) and plain-colour parts, whose colour is baked into the sheet: Truck (truck and wheel), Cab (its inside), KrKw (medical box, doors, steps), Room (inside of the box), Bed (flatbed with boards, gate, bows), Seats (those on the flatbed), Gun (MG3 and its ring), Bat, Gear (generator), Fm1 (cabin of the command post), Post (its inside), Engineer (load of the engineers truck), Workshop (wall and load of the maintenance truck).
+A part goes to the model named by its property 'part', to the bone given by its name (bone()). Surfaces: sheets, each with painted parts (camouflage or plain green in the first UV set) and plain-colour parts, whose colour is baked into the sheet: Truck (chassis and wheel), Front (outside of the cab with bumper and fenders), Cab (its inside), KrKw (medical box, doors, steps), Room (inside of the box), Bed (flatbed with boards, gate, bows), Seats (those on the flatbed), Gun (MG3 and its ring), Bat, Gear (generator), Fm1 (cabin of the command post), Post (its inside), Engineer (load of the engineers truck), Workshop (wall and load of the maintenance truck).
 With -- rest, gun, flatbed, bat, gear, fm1 or kits (manifest.py) only the models of this group are written, into export/<group>_export.blend, and the rest of the manifest stays. The groups can run side by side.
 bake_surface.py comes next, it reads the same file."""
 import bpy, bmesh, json, math, os, re, sys
 from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.dont_write_bytecode = True; import camo_pattern as CP, manifest
 OUT = os.path.join(HERE, '..', 'addon', 'Assets', 'Vehicles', 'Wheeled', 'Unimog'); os.makedirs(os.path.join(HERE, 'export'), exist_ok=True)
-O, sc, T = bpy.data.objects, bpy.context.scene, Matrix.Translation; SRC = list(bpy.data.collections['Unimog'].objects); bpy.context.view_layer.update()
+O, sc, T = bpy.data.objects, bpy.context.scene, Matrix.Translation; SRC = list(bpy.data.collections['Unimog'].objects); FINE = [o.name for o in SRC if 'fine' in o]; COARSE = {o.name for o in SRC if 'coarse' in o};      # cab_closeup.py: only for the nearest level of the truck, in place of the coarse ones
+if [n for n in FINE if O[n].get('part', 'truck') != 'truck']: raise SystemExit('close-up parts that do not belong to the truck')
+bpy.context.view_layer.update()
 P = {o.name[2:]: o.matrix_world.translation.copy() for o in O if o.type == 'EMPTY' and o.name.startswith('P_')}; LEVELS = 4; GROUP = manifest.asked(sys.argv); MAN = {}
 wanted = lambda n: not GROUP or manifest.group_of(n) == GROUP
 METAL, TYRE, LENS = 'metal_1mm_BF7032579F3C450F', 'rubber_tire_4mm_min_C2BF4F9689827271', 'glass_4mm_979682359EDD197C'
@@ -46,6 +48,8 @@ PICTURE = re.compile(r'(Glass(_Blue|_Orange)?|Dials|Emblem|Net|Number_Plate|Plat
 STEEL_PAINTED = re.compile(r'(Snorkel_(?!Bolts|Clamp)|Hinges|Body_(Hinge|Knuckle|Catch|Hook|Bracket)|KDoor_(Strap|Knuckle)|KDoor_Side_Strap|Tank|Bumper_Arm|Rear_Fender_Stay|Radiator_Guard|Door_Lock|Hitch_Plate|Rear_(Plate|Socket)_|Emblem_Plate)')      # modelled as steel, painted like what they sit on (036, 070, 162)
 GREEN = re.compile(r'(MG3_|Mount_|Frame_|Hatch_|Edge_Protector|Rim|Hub|Battery_|Step_|KStep_|KSide_|Body_(Step|Can)|Room_|KDoor_(Boards|Overlap|Lip)|Hitch_|Convoy_|Board_[LR]_(Rail|Post)|Fm1_Board_[LR]_(Rail|Post)|Ladder_|Rail_|Leg_|Mast_|Fm1_(Stand|Clamp|Socket|Antenna|Post|Holder|Flap_\w_Lock)|Bow_|BSeat_|Shop_Pole_|Gate_Grab|Gen_|Bed_(Beams|Bearers|Under|Lash|Plate|Mount|Rack|Bow))')      # painted, but never in camouflage
 ROOMY = ('Inside', 'Floor_Grey')      # inside of the shell of the box
+DRIVE = re.compile(r'(Frame|Cross|Engine|Oil_Pan|Gearbox|Radiator|Exhaust|Silencer|Tank|Battery|Portal|Brake|Caliper|Spring|Damper|Brace|Axle|Diff|Torque|Track_Rod|Drag|Panhard|Stabiliser|Spare|Rear_|Hitch)')
+def in_front(n): return not DRIVE.match(n) and bb(n)[1][0] > .37      # outside of the cab, with bumper, fenders and steps
 def sheet(n, m):
     q = O[n].get('part', 'truck')
     if q in ('mg3', 'mount'): return 'Gun'
@@ -55,9 +59,9 @@ def sheet(n, m):
     if q.startswith('fm1'): return 'Post' if n.startswith(('Room_', 'Fm1_Door_In_')) or m == 'Mint' else 'Fm1'
     if q == 'kit_engineers': return 'Engineer'
     if q.startswith(('shop_', 'kit_')): return 'Workshop'
-    if q.startswith('cab_'): return 'Cab' if INSIDE.match(n) or m == 'Paint_Cab' else 'Truck'
+    if q.startswith('cab_'): return 'Cab' if INSIDE.match(n) or m == 'Paint_Cab' else 'Front'
     if q.startswith('flatbed'): return 'Seats' if q == 'flatbed_seats' else 'Bed'
-    return 'Truck' if O[n].get('part', 'truck') == 'wheel' else ('Cab' if INSIDE.match(n) or m == 'Paint_Cab' or n.startswith('Grab_') else 'Truck') if O[n].get('part', 'truck') == 'truck' else 'Room' if n.startswith('Room_') or m in ROOMY else 'KrKw'
+    return 'Truck' if O[n].get('part', 'truck') == 'wheel' else ('Cab' if INSIDE.match(n) or m == 'Paint_Cab' or n.startswith('Grab_') else 'Front' if in_front(n) else 'Truck') if O[n].get('part', 'truck') == 'truck' else 'Room' if n.startswith('Room_') or m in ROOMY else 'KrKw'
 
 
 INSIDE = re.compile(r'(In_|Room_|Door_In_|Steering_|Needle_)')      # seen only from near by: falls away earlier
@@ -90,7 +94,7 @@ def tag():
 
 
 for n, me in MESH.items():
-    if O[n].get('part', 'truck') not in ('truck', 'cab_rear', 'cab_rear_two', 'cab_roof', 'cab_roof_mg3') or not (INSIDE.match(n) or n in ('Cab', 'Door_L', 'Door_R', 'Cab_Rear', 'Cab_Rear_Two', 'Cab_Roof', 'Cab_Roof_Open') or n.startswith('Grab_')): continue
+    if O[n].get('part', 'truck') not in ('truck', 'cab_rear', 'cab_rear_two', 'cab_roof', 'cab_roof_mg3') or not (INSIDE.match(n) or n in ('Cab', 'Door_L', 'Door_R', 'Cab_Fine', 'Door_Fine_L', 'Door_Fine_R', 'Cab_Rear', 'Cab_Rear_Two', 'Cab_Roof', 'Cab_Roof_Open') or n.startswith('Grab_')): continue
     names = [m.name for m in me.materials]
     if 'Paint_Green' not in names: continue
     old, new = names.index('Paint_Green'), len(names); me.materials.append(material('Paint_Cab'))
@@ -121,14 +125,15 @@ def join(objs):
     bpy.context.view_layer.objects.active = objs[0]; bpy.ops.object.join(); return bpy.context.view_layer.objects.active
 
 
-def lod(name, parts, k, col, arm=None, inv=Matrix(), only=None, of=None):
-    """one mesh per detail level: small parts fall away, the rest is thinned out; every part weighted 100 % to its bone. Pictures (Mark_) and wires (_Basket) join after the thinning, which would tear them"""
+def lod(name, parts, k, col, arm=None, inv=Matrix(), only=None, of=None, as_=None):
+    """one mesh per detail level: small parts fall away, the rest is thinned out; every part weighted 100 % to its bone. Pictures (Mark_) and wires (_Basket) join after the thinning, which would tear them. as_: thinned out like this level"""
     if not wanted(name): return
+    level, k = k, k if as_ is None else as_
     tmp, marks = [], []; size = lambda n: O[n].get('size', Vector(b - a for a, b in bb(n)).length) * (.6 if k > 1 and INSIDE.match(n) else 1); parts = [n for n in parts if MESH[n].polygons]
     for n in [n for n in parts if size(n) >= (0, .12, .5, 1)[k]] or [max(parts, key=size)]:
         me = MESH[n].copy(); me.transform(inv); o = O.new('tmp', me); col.objects.link(o); (marks if n.startswith('Mark_') or n.endswith('_Basket') else tmp).append(o)
         if arm: o.vertex_groups.new(name=(of or bone)(n)).add(range(len(me.vertices)), 1, 'REPLACE')
-    o = join(tmp); o.name = f'{name}_LOD{k}'; me = o.data; me.name = o.name
+    o = join(tmp); o.name = f'{name}_LOD{level}'; me = o.data; me.name = o.name
     b = bmesh.new(); b.from_mesh(me); bmesh.ops.dissolve_degenerate(b, dist=.0002, edges=b.edges); bmesh.ops.triangulate(b, faces=b.faces, ngon_method='EAR_CLIP'); b.to_mesh(me); b.free()
     if k: q = o.modifiers.new('d', 'DECIMATE'); q.ratio = (1, .6, .35, .2)[k]; bpy.ops.object.modifier_apply(modifier='d')
     if marks: o = join([o, *marks]); me = o.data; b = bmesh.new(); b.from_mesh(me); bmesh.ops.triangulate(b, faces=b.faces); b.to_mesh(me); b.free()
@@ -200,10 +205,11 @@ def save(col, folder='', lift=0):
     print('FBX', col.name, round(os.path.getsize(f) / 1e6, 2), 'MB', len(m['colliders']), 'colliders')
 
 
-by = {k: [n for n in MESH if O[n].get('part', 'truck') == k] for k in ('truck', 'wheel', 'krkw', 'flatbed', 'mount', 'mg3', *LEAVES)}; by['wheel'] = [n for n in by['wheel'] if n.endswith('R1')]
+by = {k: [n for n in MESH if O[n].get('part', 'truck') == k and n not in FINE] for k in ('truck', 'wheel', 'krkw', 'flatbed', 'mount', 'mg3', *LEAVES)}; by['wheel'] = [n for n in by['wheel'] if n.endswith('R1')]
 # ---- truck
 C = coll('Unimog_Truck'); A = armature('Unimog_Truck', C)
-for k in range(LEVELS): lod('Unimog_Truck', by['truck'], k, C, A)
+lod('Unimog_Truck', [n for n in by['truck'] if n not in COARSE] + FINE, 0, C, A)
+for k in range(LEVELS): lod('Unimog_Truck', by['truck'], k + 1, C, A, as_=k)      # behind the close-up level the four levels of the other models
 SHAPES = {'Cab_Upper': ((-9, 1.72), (1.40, 9)), 'Cab_Lower': ((-9, 1.02), (.9, 1.45)), 'Bonnet': ((1.55, 9), (1.36, 9)), 'Nose': ((2.36, 9), (.9, 1.45))}
 for n, (y, z) in SHAPES.items(): collider('UCX_' + n, hull(raw(['Cab', 'Cab_Roof']), y, z), C, 'Vehicle', arm=A)
 bump = bb('Bumper_Mid'); PARTS = {'Frame': ((-.41, .41), (-2.88, 2.40), (.86, 1.10)), 'Bumper': ((-1.17, 1.17), (2.36, 2.60), bump[2]), 'Tank': ((.50, 1.03), (-.66, .78), (.82, 1.06)), 'Boxes_L': ((-1.05, -.45), (-.28, .75), (.82, 1.05))}

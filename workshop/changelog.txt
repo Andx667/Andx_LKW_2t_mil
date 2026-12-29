@@ -1,3 +1,8 @@
+1.2.0
+- The cab looks better up close on all trucks: new headlamps, wipers, mirrors, door handles, hinges, window rubber and side vent, pressed lines in doors and sides
+- Sharper paint on the outside of all trucks, most of all on the cab
+- Up close the trucks need a little more graphics power. From about 25 m away nothing changes
+
 1.1.1
 - Fixed: the last Workshop version was uploaded without models and textures
 

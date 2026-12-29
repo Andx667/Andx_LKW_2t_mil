@@ -32,6 +32,8 @@ State 2026-12-28: all six versions are built: ambulance, flatbed, BAT, command p
 
 **Estimates of the surfaces:** camouflage of both roofs (no photo shows them), number Y-435 207 and the 2 on the sign are invented.
 
+**Estimates of the close-up parts** (`cab_closeup.py`): depth of the lamp bowls, bulb and its shade, depth of the bowl behind the door handle, height of the pressed lines (2 to 3 mm), number of slats in the vent. Shapes come from trucks that are no longer or never were in the Bundeswehr, colours from those that are.
+
 **Estimates of the lights:** inside of the blue domes, switch for the room light at the rear right. Real blue lights turn about 170 times a minute, ours 110 (Andx finds that better to look at).
 
 **Estimates in the box:** depth of cupboard, shelf and cabinet, what lies on the shelves, middle of the roof hatches, place of the lamps, side locker doors, size of the bench. The upper stretcher vanishes while the bench is up.

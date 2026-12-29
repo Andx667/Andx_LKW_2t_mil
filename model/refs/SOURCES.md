@@ -12,4 +12,19 @@ For measuring only: not in git, not published.
 | `ulrich_wtg` | https://www.ulrichwrede.de/rundgang-um-fahrzeuge/lkw-2t-tmil-gl-unimog-435-u1300l/lkw-2t-tmil-gl-wartungstrupp-gsi/ | Maintenance truck, 151 files |
 | `ulrich_pio` | https://www.ulrichwrede.de/rundgang-um-fahrzeuge/lkw-2t-tmil-gl-unimog-435-u1300l/lkw-2t-tmil-glw-pioniergerätesatz-2/ | Engineers, 113 files |
 
+Large photos from Wikimedia Commons for the close-up parts of the cab, folder `commons`:
+
+| File | Source | Licence |
+| --- | --- | --- |
+| `u435` | [Unimog 435](https://commons.wikimedia.org/wiki/File:Unimog_435.jpg), Joost J. Bakker, ambulance of the same type, repainted | CC BY 2.0 |
+| `u435_1` | [Unimog 435 (1)](https://commons.wikimedia.org/wiki/File:Unimog_435_(1).jpg), Joost J. Bakker, the same from behind | CC BY 2.0 |
+| `u1300`, `u1300_1` | [Unimog U 1300 L](https://commons.wikimedia.org/wiki/File:Unimog_U_1300_L.jpg), [(1)](https://commons.wikimedia.org/wiki/File:Unimog_U_1300_L_(1).jpg), Joost J. Bakker | CC BY 2.0 |
+| `sanitet` | [Granit 2023 - 133](https://commons.wikimedia.org/wiki/File:Granit_2023_-_133_-_MB_Unimog_sanitet.jpg), Srđan Popović, Serbian ambulance | CC BY-SA 4.0 |
+| `truck` | [Unimog truck](https://commons.wikimedia.org/wiki/File:Unimog_truck_(36354645664).jpg), Neil, camper | CC BY 2.0 |
+| `funk` | [Lkw 2t tmil gl, Sprech-Funk-Trupp](https://commons.wikimedia.org/wiki/File:Lkw_2t_tmil_gl_(Unimog_U1300L),_Sprech-Funk-Trupp.jpg), Christian | CC BY-SA 2.0 |
+| `y540` | [2021-05-27 - Unimog Y540282](https://commons.wikimedia.org/wiki/File:2021-05-27_-_Unimog_Y540282.jpg), Zufallspotter | CC BY-SA 4.0 |
+| `amb_front`, `amb_two` | [Cobra strike 17](https://commons.wikimedia.org/wiki/File:Cobra_strike_17_-_German_military_ambulance_-_Unimog_U1300L.webp), [the other](https://commons.wikimedia.org/wiki/File:Cobra_strike_17_-_German_military_ambulance_-_Duro_3-YAK_and_Unimog_U1300L.webp), Volker Ramspott | public domain |
+| `cr54` | [Combined Resolved X (54)](https://commons.wikimedia.org/wiki/File:Combined_Resolved_X_(54)_(28141632398).jpg), Ministry of Defense of Ukraine | CC BY-SA 2.0 |
+| `mb46` | [Mb unimog (46)](https://commons.wikimedia.org/wiki/File:Mb_unimog_(46)_(39021411551).jpg), GoMinU Unimog | CC BY-SA 2.0 |
+
 Sizes of the FM I cabin (2.99 x 2.05 x 1.825 m): https://www.rheinmetall.com/de/produkte/mobile-funktionsraeume-und-shelter/aluminium-shelter

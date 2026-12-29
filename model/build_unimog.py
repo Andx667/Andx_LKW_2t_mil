@@ -285,6 +285,7 @@ exec(compile(open(os.path.join(HERE, 'body_bat.py'), encoding='utf8').read(), 'b
 exec(compile(open(os.path.join(HERE, 'cabin_fm1.py'), encoding='utf8').read(), 'cabin_fm1.py', 'exec'), dict(globals()))      # a copy: its short names stay its own
 exec(compile(open(os.path.join(HERE, 'markings.py'), encoding='utf8').read(), 'markings.py', 'exec'))
 KIT = dict(globals()); [exec(compile(open(os.path.join(HERE, n), encoding='utf8').read(), n, 'exec'), KIT) for n in ('kit_shapes.py', 'kit_engineers.py', 'kit_workshop.py')]      # loads of the flatbed, names of their own as well
+exec(compile(open(os.path.join(HERE, 'cab_closeup.py'), encoding='utf8').read(), 'cab_closeup.py', 'exec'), dict(globals()))      # last: it takes the place of finished parts
 bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); tri = {}
 P = dict(door_l=(-1.03, 1.68, 1.5), door_r=(1.03, 1.68, 1.5), driver_idle=(SX, SY, SZ), passenger_r_idle=(-SX, SY, SZ), driver_getin=(-1.75, .85, 0), passenger_getin=(1.75, .85, 0), fuel=(1.02, .045, 1.08), exhaust=(-1.03, -.60, .60), com=(0, .15, 1.0), **KP, **GUNP)
 for n, p in P.items(): o = bpy.data.objects.new('P_' + n, None); o.location = p; o.empty_display_size = .1; sc.collection.objects.link(o)
