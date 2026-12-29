@@ -1,5 +1,6 @@
 1.3.0
 - New: covers against reflections for windscreen, door windows and headlamps of a parked truck. Attach them at the corner of the windscreen, remove them there or from the seats
+- New tactical sign to choose in the World Editor: FDGO Ultras
 
 1.2.0
 - The cab looks better up close on all trucks: new headlamps, wipers, mirrors, door handles, hinges, window rubber and side vent, pressed lines in doors and sides
