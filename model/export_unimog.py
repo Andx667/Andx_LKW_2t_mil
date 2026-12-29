@@ -8,7 +8,7 @@ from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.dont_write_bytecode = True; import camo_pattern as CP, manifest
 OUT = os.path.join(HERE, '..', 'addon', 'Assets', 'Vehicles', 'Wheeled', 'Unimog'); os.makedirs(os.path.join(HERE, 'export'), exist_ok=True)
 O, sc, T = bpy.data.objects, bpy.context.scene, Matrix.Translation; SRC = list(bpy.data.collections['Unimog'].objects); FINE = [o.name for o in SRC if 'fine' in o]; COARSE = {o.name for o in SRC if 'coarse' in o};      # cab_closeup.py: only for the nearest level of the truck, in place of the coarse ones
-if [n for n in FINE if O[n].get('part', 'truck') != 'truck']: raise SystemExit('close-up parts that do not belong to the truck')
+if [n for n in FINE if O[n].get('part', 'truck') not in ('truck', 'wheel')]: raise SystemExit('close-up parts that belong neither to the truck nor to the wheel')
 bpy.context.view_layer.update()
 P = {o.name[2:]: o.matrix_world.translation.copy() for o in O if o.type == 'EMPTY' and o.name.startswith('P_')}; LEVELS = 4; GROUP = manifest.asked(sys.argv); MAN = {}
 wanted = lambda n: not GROUP or manifest.group_of(n) == GROUP
@@ -208,7 +208,7 @@ def save(col, folder='', lift=0):
 by = {k: [n for n in MESH if O[n].get('part', 'truck') == k and n not in FINE] for k in ('truck', 'wheel', 'krkw', 'flatbed', 'mount', 'mg3', *LEAVES)}; by['wheel'] = [n for n in by['wheel'] if n.endswith('R1')]
 # ---- truck
 C = coll('Unimog_Truck'); A = armature('Unimog_Truck', C)
-lod('Unimog_Truck', [n for n in by['truck'] if n not in COARSE] + FINE, 0, C, A)
+lod('Unimog_Truck', [n for n in by['truck'] if n not in COARSE] + [n for n in FINE if O[n].get('part', 'truck') == 'truck'], 0, C, A)
 for k in range(LEVELS): lod('Unimog_Truck', by['truck'], k + 1, C, A, as_=k)      # behind the close-up level the four levels of the other models
 SHAPES = {'Cab_Upper': ((-9, 1.72), (1.40, 9)), 'Cab_Lower': ((-9, 1.02), (.9, 1.45)), 'Bonnet': ((1.55, 9), (1.36, 9)), 'Nose': ((2.36, 9), (.9, 1.45))}
 for n, (y, z) in SHAPES.items(): collider('UCX_' + n, hull(raw(['Cab', 'Cab_Roof']), y, z), C, 'Vehicle', arm=A)
@@ -224,7 +224,8 @@ cube('BOXVOL_Cabin', (-1.04, 1.04), (.41, 1.98), (1.13, 2.67), C, 'none', arm=A)
 save(C)
 # ---- wheel
 C = coll('Unimog_Wheel'); inv = T((-TX, -AXLE, -RADIUS))
-for k in range(LEVELS): lod('Unimog_Wheel', by['wheel'], k, C, inv=inv)
+lod('Unimog_Wheel', [n for n in by['wheel'] if n not in COARSE] + [n for n in FINE if O[n].get('part') == 'wheel'], 0, C, inv=inv)      # wheel_closeup.py
+for k in range(LEVELS): lod('Unimog_Wheel', by['wheel'], k + 1, C, inv=inv, as_=k)
 for n, u in (('VC', 'VehicleComplex'), ('FG', 'FireGeo')): collider(f'UCX_{n}_Wheel', hull(raw(['Tyre_R1'], inv)), C, u, TYRE)
 save(C)
 # ---- medical box: walls, stretcher frames and cabinet as colliders, openings free
