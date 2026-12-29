@@ -76,6 +76,8 @@ All of it is in **Andx_UnimogMarkingsComponent**. The truck updates front and re
 
 Letters A-Z and digits work. Any other character leaves an empty space.
 
+`FDGOUltras` is the sign of the FDGO Ultras. The mark on top of it is the unit size `Company`. With both texts empty it looks like the original.
+
 !!! tip "One prefab per unit"
 
     To use the same settings in several missions, create your own prefab that inherits from `Unimog_KrKw.et` and set the values there.

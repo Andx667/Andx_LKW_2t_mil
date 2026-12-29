@@ -25,11 +25,17 @@ def slash(d): line(d, (-87, -62), (87, 62))
 def back(d): line(d, (-87, 62), (87, -62))
 def oval(d): d.rounded_rectangle((*p(-58, 32), *p(58, -32)), 32 * P, outline=255, width=L)
 cross = (lambda d: line(d, (-87, 0), (87, 0)), lambda d: line(d, (0, 62), (0, -62)))
+def fdgo(d):
+    """'FDGO Ultras': bar on the left, double lines, two lines of text. Its mark on top is the unit size Company"""
+    d.rectangle((*p(-100, 75), *p(100, -75)), fill=0); d.rectangle((*p(-90, 65), *p(90, -65)), outline=255, width=5 * P); d.rectangle((*p(-90, 65), *p(-75, -65)), fill=255)
+    for y in (52, -47): d.rectangle((*p(-75, y), *p(90, y - 5)), fill=255)
+    f = ImageFont.truetype('bahnschrift.ttf', 40 * P); f.set_variation_by_name('Bold')
+    for t, y in (('FDGO', 20), ('Ultras', -20)): d.text(p(7.5, y), t, font=f, fill=255, anchor='mm')
 SYMBOL = {'None': None, 'Frame': (), 'Medical': cross, 'MedicalCentre': (*cross, lambda d: d.text(p(46, -36), 'SanZ', font=FONT(30 * P), fill=255, anchor='mm')),
           'Transport': (lambda d: d.ellipse((*p(-34, 34), *p(34, -34)), outline=255, width=L), lambda d: [line(d, (34 * math.cos(a), 34 * math.sin(a)), (-34 * math.cos(a), -34 * math.sin(a))) for a in (0, math.pi / 4, math.pi / 2, 3 * math.pi / 4)]),
           'Supply': (lambda d: line(d, (-87, -38), (87, -38)),), 'Signals': (lambda d: line(d, (-87, 62), (0, -20), (0, 20), (87, -62)),), 'Engineers': (lambda d: line(d, (-45, 22), (45, 22)), lambda d: [line(d, (x, 25), (x, -25)) for x in (-45, 0, 45)]),
           'Infantry': (slash, back), 'MechInfantry': (slash, back, oval), 'Armour': (oval,), 'Recon': (slash,), 'Artillery': (lambda d: d.ellipse((*p(-17, 17), *p(17, -17)), fill=255),), 'Headquarters': (lambda d: line(d, (-87, 38), (87, 38)),),
-          'Maintenance': (lambda d: line(d, (-32, 0), (32, 0)), lambda d: d.arc((*p(-74, 24), *p(-26, -24)), 270, 90, fill=255, width=L), lambda d: d.arc((*p(26, 24), *p(74, -24)), 90, 270, fill=255, width=L))}
+          'Maintenance': (lambda d: line(d, (-32, 0), (32, 0)), lambda d: d.arc((*p(-74, 24), *p(-26, -24)), 270, 90, fill=255, width=L), lambda d: d.arc((*p(26, 24), *p(74, -24)), 90, 270, fill=255, width=L)), 'FDGOUltras': (fdgo,)}
 for n, fs in SYMBOL.items():
     im = Image.new('L', (200 * P, 150 * P)); d = ImageDraw.Draw(im)
     if fs is not None: d.rectangle((*p(-90, 65), *p(90, -65)), outline=255, width=L); [f(d) for f in fs]
