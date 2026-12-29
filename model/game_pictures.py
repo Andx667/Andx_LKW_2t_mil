@@ -1,6 +1,6 @@
 """Take the pictures of the running game for the Game Master, the Workbench launcher, the guide and the Workshop page.
 Before: tools/workbench.py start, tool open worlds/GameMaster/GM_Arland.ent, tool play. Make the World Editor window as wide as possible before play, at least 1400 pixels.
-Run: python model/game_pictures.py [previews] [thumbnail] [front] [box] [cab] [night] [details] [flatbed] [gun] [canvas] [loads] [bat] [command] [engineers] [maintenance]      without names: all.
+Run: python model/game_pictures.py [previews] [thumbnail] [front] [box] [cab] [night] [details] [flatbed] [covers] [gun] [canvas] [loads] [bat] [command] [engineers] [maintenance]      without names: all.
 After previews: tools/build_addon.py and import .edds. Always with the Red Crystal"""
 import math
 import re
@@ -192,6 +192,10 @@ def flatbed():
     truck(TROOPS_MG3); act("Put up blue flag"); guide("convoy-flag", "-2.3 1.75 6.4 -0.7 1.4 2.0 28", "13")
 
 
+def covers():
+    truck(TROOPS); t("covers", "1", 2); guide("window-covers", "-3.6 2.2 6.3 -0.2 1.55 1.2 28")
+
+
 def gun():
     truck(TROOPS_MG3); crew(crewman=(0, 9))
     guide("mg3", "2.4 3.6 3.7 0.35 2.95 1.15 27", "10")
@@ -238,7 +242,7 @@ def maintenance():
     guide("maintenance-inside", "-0.1 2.05 -2.9 0 1.7 -1 60")
 
 
-ALL = (previews, thumbnail, front, box, cab, night, details, flatbed, gun, canvas, loads, bat, command, engineers, maintenance)
+ALL = (previews, thumbnail, front, box, cab, night, details, flatbed, covers, gun, canvas, loads, bat, command, engineers, maintenance)
 if __name__ == "__main__":
     t("stop", "", 1) if "restart" in sys.argv else None
     for f in ALL:

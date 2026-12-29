@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{FA74C660189E680F}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Window_Cover_L.et"
+ Configurations {
+  EntityTemplateResourceClass PC {
+  }
+  EntityTemplateResourceClass XBOX_ONE : PC {
+  }
+  EntityTemplateResourceClass XBOX_SERIES : PC {
+  }
+  EntityTemplateResourceClass PS4 : PC {
+  }
+  EntityTemplateResourceClass PS5 : PC {
+  }
+  EntityTemplateResourceClass HEADLESS : PC {
+  }
+ }
+}

@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{DAFA6597F53E3618}Assets/Vehicles/Wheeled/Unimog/Data/Window_Cover.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

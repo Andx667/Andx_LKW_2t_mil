@@ -1,0 +1,14 @@
+MatPBRBasic {
+ Color 0.6 0.6 0.6 1
+ DielectricReflectance 0.01
+ DisableInteriorProbes 0
+ DisablePriorityProbes 0
+ BCRMap "{B4B96B85856D4BA9}Assets/Vehicles/Wheeled/Unimog/Data/Unimog_Window_Cover_BCR.edds"
+ NMOMap "{96E5F95147A7DB68}Assets/Vehicles/Wheeled/Unimog/Data/Unimog_Window_Cover_NMO.edds"
+ DetailNormalPower 0.3
+ DetailNormalMap "{61DE3875B9DBD343}Assets/_SharedData/Fabric/ST_FabricWrinkles_1m_01_NMO.edds"
+ DetailNormalMapUVTransform MatUVTransform "{D4EF8B281B1DCF51}" {
+  TilingU 3
+  TilingV 3
+ }
+}

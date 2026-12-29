@@ -22,6 +22,17 @@ class Andx_UnimogDriver
 class Andx_UnimogLightsAction : SCR_LightsPresenceUserAction
 {
 	//------------------------------------------------------------------------------------------------
+	//! The headlamps are under their caps while the window covers are fitted
+	override bool CanBePerformedScript(IEntity user)
+	{
+		if (!Andx_UnimogWindowCoversComponent.AreFitted(GetOwner()))
+			return super.CanBePerformedScript(user);
+
+		SetCannotPerformReason("Remove the window covers first");
+		return false;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	//! The switch has one position for blackout and one for normal lights
 	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
 	{
@@ -41,6 +52,17 @@ class Andx_UnimogLightsAction : SCR_LightsPresenceUserAction
 
 class Andx_UnimogHighBeamAction : SCR_LightsHiBeamsUserAction
 {
+	//------------------------------------------------------------------------------------------------
+	//! The headlamps are under their caps while the window covers are fitted
+	override bool CanBePerformedScript(IEntity user)
+	{
+		if (!Andx_UnimogWindowCoversComponent.AreFitted(GetOwner()))
+			return super.CanBePerformedScript(user);
+
+		SetCannotPerformReason("Remove the window covers first");
+		return false;
+	}
+
 	//------------------------------------------------------------------------------------------------
 	override bool CanBeShownScript(IEntity user)
 	{

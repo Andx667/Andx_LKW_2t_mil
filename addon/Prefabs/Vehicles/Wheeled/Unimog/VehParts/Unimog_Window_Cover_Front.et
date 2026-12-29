@@ -1,0 +1,10 @@
+GenericEntity {
+ ID "E6B4F74BB4E9CEF0"
+ components {
+  MeshObject "{43AAD45CE8406B5A}" {
+   Object "{7CA364FF6D2E048B}Assets/Vehicles/Wheeled/Unimog/Unimog_Window_Cover_Front.xob"
+  }
+  Hierarchy "{19583C7D5F8990FD}" {
+  }
+ }
+}

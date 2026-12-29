@@ -127,6 +127,8 @@ for n, c in (("Blue", "0.01 0.06 0.75"), ("Orange", "0.85 0.17 0.005")):
     MATERIAL["Glass_" + n] = emat("Glass_" + n, "MatPBRBasicGlass", Color=c + " 1", ZWrite=0, Sort="translucent", CastShadow=0, Cull="none", AlphaMul=0.55, BlendMode="AlphaBlend", RoughnessScale=0.1, DielectricReflectance=0.05, FresnelPower=1.7, FresnelBias=0.1)
 GLOWS = json.loads((ROOT.parent / "model/export/manifest_lights.json").read_text())
 MAN.update(json.loads((ROOT.parent / "model/export/manifest_flag.json").read_text()))
+for n, c in (("Window_Cover", {}), ("Window_Cover_Inside", dict(Color="0.6 0.6 0.6 1", DielectricReflectance=0.01, **CABIN))):      # sheet of 2.5 m, see model/window_covers.py. The inside lies on the panes and is lit by the cab
+    MATERIAL[n] = emat(n, **c, BCRMap=tex("Unimog_Window_Cover_BCR"), NMOMap=tex("Unimog_Window_Cover_NMO"), DetailNormalPower=0.3, DetailNormalMap='"{61DE3875B9DBD343}Assets/_SharedData/Fabric/ST_FabricWrinkles_1m_01_NMO.edds"', DetailNormalMapUVTransform=f'MatUVTransform {I("weave" + n)} {{\n  TilingU 3\n  TilingV 3\n }}')
 MATERIAL["Flag_Pole"] = emat("Flag_Pole", Color="0.035 0.045 0.03 1", RoughnessScale=0.7, MetalnessScale=0)
 MAN.update({n: m for n, m in GLOWS.items() if n.startswith("Unimog_")})
 LIGHTS = {n[len("Unimog_Light_"):]: model(n, "Lights") for n in MAN if "_Light_" in n}
@@ -416,6 +418,25 @@ FLAG_ACTIONS = [f'''Andx_UnimogFlagAction {I(f"actflag{i}")} {{
  Duration 2
  m_eFlag {f}
 }}''' for i, f in enumerate(("Blue", "Green", "None"))]
+# ---------------------------------------------------------------- covers on windows and headlamps of a parked truck (model/window_covers.py). They exist only while they are fitted
+COVERS = {c: prefab(f"Unimog_Window_Cover_{c}", "VehParts", f'''GenericEntity {{
+ ID "@ID@"
+ components {{
+  MeshObject {I("covermesh")} {{
+   Object {ref(XOB["Unimog_Window_Cover_" + c])}
+  }}
+  Hierarchy {I("coverhierarchy")} {{
+  }}
+ }}
+}}''') for c in ("Front", "L", "R")}
+COVER_ACTIONS = [f'''Andx_UnimogWindowCoversAction {I(f"actcovers{fit}")} {{
+ ParentContextList {{
+  "covers_l" "covers_r"{'' if fit else ' "covers_cab"'}
+ }}
+ Duration {6 if fit else 4}
+ m_bFit {fit}
+}}''' for fit in (1, 0)]
+CONTEXTS += [context("covers_l", "v_root", "-0.8 2.0 1.75", 0.35), context("covers_r", "v_root", "0.8 2.0 1.75", 0.35), context("covers_cab", "v_root", "0 2.2 1.6", 0.35)]
 CODRIVER = f'''CargoCompartmentSlot Passenger_r01 : "{{9BD4548866DA1807}}{CORE}Configs/CargoCompartment_Base.conf" {{
 {indent(seat_actions(CARGO_IDS, "door_r01", "door_r01_int", "passenger_r_idle"), 1)}
  PassengerPositionInfo EntitySlotInfo "{{699366C6D607AD06}}" {{
@@ -473,6 +494,11 @@ BASE = prefab("Unimog_Base", "", f'''Vehicle : "{{E03D5609EEA6E03D}}{CORE}Wheele
    m_vPole {FLAG_AT[0]} 0 {FLAG_AT[1]}
    m_vCloth {FLAG_AT[0]} {FLAG["top"] - 0.14:.3f} {FLAG_AT[1]}
    m_fScale {FLAG_SIZE}
+  }}
+  Andx_UnimogWindowCoversComponent {I("covers")} {{
+   m_sFront {ref(COVERS["Front"])}
+   m_sLeft {ref(COVERS["L"])}
+   m_sRight {ref(COVERS["R"])}
   }}
   Andx_UnimogWarningLampsComponent {I("warninglamps")} {{
    m_iBrightness 1
@@ -645,7 +671,7 @@ BASE = prefab("Unimog_Base", "", f'''Vehicle : "{{E03D5609EEA6E03D}}{CORE}Wheele
 {indent(nl.join(CONTEXTS), 4)}
    }}
    additionalActions {{
-{indent(nl.join(TAPE + FLAG_ACTIONS), 4)}
+{indent(nl.join(TAPE + FLAG_ACTIONS + COVER_ACTIONS), 4)}
     Andx_UnimogBlackoutAction {I("actblackout")} {{
      ParentContextList {{
       "light_switch"
