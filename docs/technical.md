@@ -4,7 +4,7 @@
 
     It is for people who want to change the mod or build on it, and for those who want to know how close it is to the real truck.
 
-Sizes, sources and test results are in the [plan](https://github.com/Andx667/Andx_Unimog/blob/main/model/PLAN.md).
+Sizes, sources and test results are in the [plan](https://github.com/Andx667/Andx_LKW_2t_mil/blob/main/model/PLAN.md).
 
 ## Truck and body
 

@@ -38,7 +38,7 @@ The ambulance's emblem is the Red Crystal; red cross or none can be chosen.
 
 ## More
 
-- [User guide](https://andx667.github.io/Andx_Unimog/): separate parts for players, Game Masters and mission makers
+- [User guide](https://andx667.github.io/Andx_LKW_2t_mil/): separate parts for players, Game Masters and mission makers
 - [Contributing](CONTRIBUTING.md): tools, folders and rules
 - [Origin](ORIGIN.md): how the model was made by an AI, and its sources
 - [Technical notes](docs/technical.md): truck and body, components

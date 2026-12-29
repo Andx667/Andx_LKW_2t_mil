@@ -28,4 +28,4 @@ So far the trucks were tested in the Workbench and on a local server with one co
 
 ## Report a problem
 
-Open an [issue on GitHub](https://github.com/Andx667/Andx_Unimog/issues) with what you did, what happened and whether you played alone or on a server.
+Open an [issue on GitHub](https://github.com/Andx667/Andx_LKW_2t_mil/issues) with what you did, what happened and whether you played alone or on a server.
