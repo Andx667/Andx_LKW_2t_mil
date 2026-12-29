@@ -62,6 +62,7 @@ A GitHub release is mandatory and comes first. The Workshop then gets the same r
 
 1. Put the version and its changes at the top of `workshop/changelog.txt`, merge into `main` and push.
 2. Create the GitHub release on that commit: tag `v1.2.3`, title `1.2.3`, text from the changelog.
-3. Check out the tag, run `python tools/build_addon.py`, open `addon/addon.gproj` in Workbench and let it import.
-4. Publish on the Workshop under the same version number, with the texts from `workshop/`.
-5. Compare the version on the Workshop page with the GitHub release. If the upload failed, repeat it from the same tag. If something had to change, make a new version.
+3. Check out the tag in the folder the release is uploaded from. Run `python tools/workbench.py start`, then `python tools/workbench.py import`. Opening the project is not enough: git holds no built models and textures, and Workbench publishes an empty mod without a warning.
+4. Run `python tools/workbench.py check`. Go on only if it says `ready to publish`.
+5. Publish on the Workshop under the same version number, with the texts from `workshop/`. As soon as Workbench has made the package, `python tools/workbench.py check package` compares its size with the models and textures.
+6. Compare version and size on the Workshop page with the GitHub release and with the size from step 4. A page that shows only a few MB is an empty mod. If the upload failed, repeat it from the same tag. If something had to change, make a new version.
