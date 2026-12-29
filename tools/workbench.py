@@ -4,6 +4,7 @@
   python tools/workbench.py status           is it running, do the scripts compile
   python tools/workbench.py validate         list script errors and warnings
   python tools/workbench.py import           register and build textures, materials, models, animations, prefabs; or only: import .xob .et
+  python tools/workbench.py check            before publishing: is every model and texture built; check package: is it all in the package Workbench has made
   python tools/workbench.py reload           compile the scripts again after a change
   python tools/workbench.py tool <cmd> [arg] call a function of Andx_UnimogNetApi.c
   python tools/workbench.py log              errors and warnings of the newest Workbench log
@@ -135,6 +136,39 @@ def import_all(kinds=ORDER):
     return bad
 
 
+def check(package=False):
+    """Git holds no built models and textures, and Workbench publishes without them and reports success. Returns False if something is missing, empty or older than its source."""
+    size, count, faults = 0, 0, []
+    for m in sorted(f for f in ROOT.rglob("*.meta") if f.with_suffix("").suffix in (".xob", ".edds")):
+        built, source = m.with_suffix(""), re.search(r'SourceFile "([^"]+)"', m.read_text(encoding="utf-8"))
+        source = m.parent / source.group(1) if source else None
+        count += 1
+        if not built.exists() or not built.stat().st_size:
+            faults.append(f"not built: {built.relative_to(ROOT).as_posix()}")
+            continue
+        size += built.stat().st_size
+        if source and source.exists() and source.stat().st_mtime > built.stat().st_mtime:
+            faults.append(f"older than its source: {built.relative_to(ROOT).as_posix()}")
+    print(f"{count - sum(f.startswith('not') for f in faults)} of {count} models and textures built, {size / 1e6:.0f} MB")
+    if not count:
+        faults.append("no models or textures found")
+    if package and not faults:
+        guid = re.search(r'GUID "([0-9A-F]{16})"', (ROOT / "addon.gproj").read_text(encoding="utf-8")).group(1)
+        pak = Path(os.environ["LOCALAPPDATA"]) / "Temp" / "Arma Reforger Workbench" / "Publishing" / guid / "data.pak"
+        if not pak.exists():
+            faults.append("no package yet: Workbench makes it when publishing")
+        else:
+            made = pak.stat()
+            print(f"package {made.st_size / 1e6:.0f} MB, made {time.strftime('%Y-%m-%d %H:%M', time.localtime(made.st_mtime))}")
+            if made.st_size < size / 2:
+                faults.append("the package is far smaller than the models and textures")
+            if any(f.stat().st_mtime > made.st_mtime for k in ("*.xob", "*.edds") for f in ROOT.rglob(k)):
+                faults.append("the package is older than the models and textures")
+    print("\n".join(faults[:10] + [f"... and {len(faults) - 10} more"] * (len(faults) > 10)))
+    print("DO NOT PUBLISH. Run: python tools/workbench.py start, then import" if faults else "ready to publish")
+    return not faults
+
+
 if __name__ == "__main__":
     sys.excepthook = lambda kind, e, trace: print(f"{kind.__name__}: {e}") if isinstance(e, OSError) else sys.__excepthook__(kind, e, trace)
     cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
@@ -152,6 +186,8 @@ if __name__ == "__main__":
         sys.exit(not r.get("Success"))
     elif cmd == "import":
         sys.exit(import_all(sys.argv[2:] or ORDER) > 0)
+    elif cmd == "check":
+        sys.exit(not check("package" in sys.argv[2:]))
     elif cmd == "reload":
         print(*call("ReloadScripts"))
     elif cmd == "tool":
