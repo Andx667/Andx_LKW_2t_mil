@@ -16,7 +16,7 @@ State 2026-12-28: all six versions are built: ambulance, flatbed, BAT, command p
 | Conflict | depots offer ambulance, BAT, troops, supplies and command post. MG3 versions, engineers and maintenance only from the Game Master and in missions |
 | Siren | none |
 | Engineers | the 16 objects of the trial, no foreign machine guns or mortars, no headquarters |
-| GitHub repository | public: https://github.com/Andx667/Andx_Unimog. The guide is online: https://andx667.github.io/Andx_Unimog/. Once the mod is on the Workshop, take the note "Not on the Workshop yet" out of `docs/getting-started.md` and "the Workshop follows" out of the README, and link the Workshop page |
+| GitHub repository | public: https://github.com/Andx667/Andx_LKW_2t_mil. The guide is online: https://andx667.github.io/Andx_LKW_2t_mil/. Once the mod is on the Workshop, take the note "Not on the Workshop yet" out of `docs/getting-started.md` and "the Workshop follows" out of the README, and link the Workshop page |
 | Name | `Andx_Unimog`, title "Andx' Unimog" (suggested, not objected) |
 
 **BWmod:** whether the team plans a Unimog of its own was answered with no (Andx, 2026-12-28). Nobody needs to be asked.
@@ -237,7 +237,7 @@ Each step ends with a test and pictures, then Andx decides.
 7. **ACE add-on:** put off, comes later (Andx). The ambulance works without it.
 8. Done: the other versions, see The family.
 9. **An evening with several players:** one drives, one treats, others get wounded. Before that the healing station once with ACE.
-10. **1.0.0:** Left: GitHub repository with Pages (the texts already link to `Andx667/Andx_Unimog`), GitHub release, Workshop, then its link in README, guide (`index.md`, `getting-started.md`).
+10. **1.0.0:** Left: GitHub repository with Pages (the texts already link to `Andx667/Andx_LKW_2t_mil`), GitHub release, Workshop, then its link in README, guide (`index.md`, `getting-started.md`).
 
 ## Risks
 
