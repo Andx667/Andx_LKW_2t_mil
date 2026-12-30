@@ -13,7 +13,7 @@ class Andx_UnimogBlackoutAction : ScriptedUserAction
 	//------------------------------------------------------------------------------------------------
 	override bool CanBeShownScript(IEntity user)
 	{
-		return m_Lights && Andx_UnimogDriver.IsDriver(user, GetOwner());
+		return m_Lights && Andx_CoreVehicle.IsDriver(user, GetOwner());
 	}
 
 	//------------------------------------------------------------------------------------------------

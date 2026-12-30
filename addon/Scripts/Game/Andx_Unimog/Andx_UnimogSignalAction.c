@@ -28,11 +28,11 @@ class Andx_UnimogSignalAction : ScriptedUserAction
 	//! Nothing moves on a wreck
 	override bool CanBeShownScript(IEntity user)
 	{
-		return !Andx_UnimogPartComponent.IsWreck(GetOwner());
+		return !Andx_CoreVehicle.IsWreck(GetOwner());
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! The server decides, Andx_UnimogSignalsComponent shows it to all players
+	//! The server decides, Andx_CoreSignalsComponent shows it to all players
 	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
 	{
 		if (RplSession.Mode() == RplMode.Client)
@@ -44,7 +44,7 @@ class Andx_UnimogSignalAction : ScriptedUserAction
 			ambulance.KeepDoor(m_aSignals[0]);
 
 		foreach (string signalName : m_aSignals)
-			Andx_UnimogSignalsComponent.Set(pOwnerEntity.GetRootParent(), signalName, open);
+			Andx_CoreSignalsComponent.Set(pOwnerEntity.GetRootParent(), signalName, open);
 	}
 
 	//------------------------------------------------------------------------------------------------

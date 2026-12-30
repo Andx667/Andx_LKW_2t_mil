@@ -288,12 +288,12 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
   Andx_UnimogWarningLampsComponent "{14D616F0BB068966}" {
    m_iBrightness 1
   }
-  Andx_UnimogSignalsComponent "{A933B2BBFA642BF0}" {
+  Andx_CoreSignalsComponent "{A933B2BBFA642BF0}" {
   }
-  Andx_UnimogMirrorsComponent "{1A0A068D963E5E48}" {
+  Andx_CoreMirrorsComponent "{1A0A068D963E5E48}" {
    m_sExposure "{F2C1B88689668C24}Assets/Vehicles/Wheeled/Unimog/Data/Mirror_View.emat"
    m_aMirrors {
-    Andx_UnimogMirror "{A3F2D54A5767CF9C}" {
+    Andx_CoreMirror "{A3F2D54A5767CF9C}" {
      m_sPane "{7E8012DB2B8AF40A}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_mirror_L.et"
      m_sBone "v_door_l01"
      m_vPosition -0.0803 0.685 -0.2232
@@ -305,7 +305,7 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
      m_iFps 30
      m_fView 600
     }
-    Andx_UnimogMirror "{69F7EEE240287FED}" {
+    Andx_CoreMirror "{69F7EEE240287FED}" {
      m_sPane "{8ED0A9A30D9F41C9}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_mirror_R.et"
      m_sBone "v_door_r01"
      m_vPosition 0.0803 0.685 -0.2232
@@ -319,7 +319,7 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
     }
    }
   }
-  Andx_UnimogDoorComponent "{7CF4FD1BF5257763}" {
+  Andx_CoreDoorComponent "{7CF4FD1BF5257763}" {
    m_aSignals {
     "Unimog_Door_L" "Unimog_Door_R"
    }

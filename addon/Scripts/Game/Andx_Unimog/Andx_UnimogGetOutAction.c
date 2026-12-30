@@ -26,7 +26,7 @@ class Andx_UnimogGetOutAction : SCR_GetOutAction
 		if (!m_sBoard.IsEmpty())
 		{
 			door = DOOR_REAR;
-			if (Andx_UnimogSignalsComponent.IsOn(pOwnerEntity, m_sBoard))
+			if (Andx_CoreSignalsComponent.IsOn(pOwnerEntity, m_sBoard))
 				door = m_iBoardDoor;
 		}
 
@@ -55,7 +55,7 @@ class Andx_UnimogBoardGetInAction : SCR_GetInUserAction
 	override bool CanBeShownScript(IEntity user)
 	{
 		UserActionContext context = GetActiveContext();
-		if (context && context.GetContextName() == m_sBoardContext && !Andx_UnimogSignalsComponent.IsOn(GetOwner(), m_sBoard))
+		if (context && context.GetContextName() == m_sBoardContext && !Andx_CoreSignalsComponent.IsOn(GetOwner(), m_sBoard))
 			return false;
 
 		return super.CanBeShownScript(user);

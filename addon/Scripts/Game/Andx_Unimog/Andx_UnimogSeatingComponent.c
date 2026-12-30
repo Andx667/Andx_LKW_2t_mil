@@ -122,7 +122,7 @@ class Andx_UnimogSeatingComponent : ScriptComponent
 	//! Server only. Sides with somebody on them stay as they are
 	void SetSeated(Andx_EUnimogSeating seated)
 	{
-		if (!Replication.IsServer() || Andx_UnimogPartComponent.IsWreck(GetOwner()))
+		if (!Replication.IsServer() || Andx_CoreVehicle.IsWreck(GetOwner()))
 			return;
 
 		int result = m_eSeated;
@@ -147,7 +147,7 @@ class Andx_UnimogSeatingComponent : ScriptComponent
 	protected void Move()
 	{
 		for (int side = 0; side < m_iSides; side++)
-			Andx_UnimogSignalsComponent.Set(GetOwner(), CARRIERS[side], IsSeated(side));
+			Andx_CoreSignalsComponent.Set(GetOwner(), CARRIERS[side], IsSeated(side));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -168,7 +168,7 @@ class Andx_UnimogSeatingComponent : ScriptComponent
 	protected void Show()
 	{
 		IEntity owner = GetOwner();
-		if (!owner || Andx_UnimogPartComponent.IsWreck(owner))
+		if (!owner || Andx_CoreVehicle.IsWreck(owner))
 			return;
 
 		SlotManagerComponent slots = SlotManagerComponent.Cast(owner.FindComponent(SlotManagerComponent));
@@ -258,7 +258,7 @@ class Andx_UnimogSeatingAction : ScriptedUserAction
 	{
 		Andx_UnimogAmbulanceComponent ambulance = Andx_UnimogAmbulanceComponent.Get(GetOwner());
 		ChimeraCharacter character = ChimeraCharacter.Cast(user);
-		if (!ambulance || !character || !Andx_UnimogSeatingComponent.Get(GetOwner()) || Andx_UnimogPartComponent.IsWreck(GetOwner()))
+		if (!ambulance || !character || !Andx_UnimogSeatingComponent.Get(GetOwner()) || Andx_CoreVehicle.IsWreck(GetOwner()))
 			return false;
 
 		return character.IsInVehicle() || ambulance.IsRearOpen();

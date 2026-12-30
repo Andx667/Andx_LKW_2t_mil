@@ -66,7 +66,7 @@ class Andx_UnimogAmbulanceComponent : ScriptComponent
 	//! Server: somebody passes a door. A closed one opens and closes again on its own, an open one stays as it is
 	void PassDoor(int door)
 	{
-		if (!Replication.IsServer() || !m_Signals || Andx_UnimogPartComponent.IsWreck(GetOwner()))
+		if (!Replication.IsServer() || !m_Signals || Andx_CoreVehicle.IsWreck(GetOwner()))
 			return;
 
 		m_fAsked = GetGame().GetWorld().GetWorldTime();
@@ -120,7 +120,7 @@ class Andx_UnimogAmbulanceComponent : ScriptComponent
 	protected void Move(notnull array<string> signals, bool open)
 	{
 		foreach (string signalName : signals)
-			Andx_UnimogSignalsComponent.Set(GetOwner(), signalName, open);
+			Andx_CoreSignalsComponent.Set(GetOwner(), signalName, open);
 	}
 
 	//------------------------------------------------------------------------------------------------

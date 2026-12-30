@@ -31,9 +31,9 @@ The truck (`Unimog_Base`) and its body, the medical box, the flatbed or the cabi
 | `Andx_UnimogLampsComponent` | Blue lights or orange beacons, siren, room light |
 | `Andx_UnimogMarkingsComponent` | Emblem, number plate, tape and tactical sign |
 | `Andx_UnimogWarningLampsComponent` | Warning lamps on the dashboard |
-| `Andx_UnimogMirrorsComponent` | Live pictures in the mirrors |
-| `Andx_UnimogSignalsComponent` | Position of doors, steps and other moving parts |
-| `Andx_UnimogDoorComponent` | Cab doors |
+| `Andx_CoreMirrorsComponent` | Live pictures in the mirrors |
+| `Andx_CoreSignalsComponent` | Position of doors, steps and other moving parts |
+| `Andx_CoreDoorComponent` | Cab doors |
 | `Andx_UnimogPartComponent` | Parts that disappear or burn out on a wreck |
 
 The game's own classes for patient seats, medic seat, loading and taking out are used unchanged or extended, never replaced. Other mods that build on them keep working.

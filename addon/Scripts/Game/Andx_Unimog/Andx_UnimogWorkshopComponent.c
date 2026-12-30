@@ -39,7 +39,7 @@ class Andx_UnimogWorkshopComponent : Andx_UnimogStationComponent
 			return false;
 
 		bool shown = m_fSet > 0;
-		Andx_UnimogSignalsComponent.Set(GetOwner(), GATE, shown);
+		Andx_CoreSignalsComponent.Set(GetOwner(), GATE, shown);
 		Show("Workshop_Glow", shown);
 
 		vector door[4];

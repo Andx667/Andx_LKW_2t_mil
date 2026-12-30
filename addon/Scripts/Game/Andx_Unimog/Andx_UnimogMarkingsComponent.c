@@ -304,7 +304,7 @@ class Andx_UnimogPlateTapeAction : ScriptedUserAction
 	override bool CanBeShownScript(IEntity user)
 	{
 		ChimeraCharacter character = ChimeraCharacter.Cast(user);
-		if (!m_Markings || !character || character.IsInVehicle() || Andx_UnimogPartComponent.IsWreck(GetOwner()))
+		if (!m_Markings || !character || character.IsInVehicle() || Andx_CoreVehicle.IsWreck(GetOwner()))
 			return false;
 
 		return m_Markings.IsPlateTaped() != m_bTape;

@@ -104,7 +104,7 @@ class Andx_UnimogSignTable
 	{{
 		s_mMaterials = new map<string, ResourceName>();
 """ + "".join(f"\t\ts_mMaterials.Insert(\"{k}\", {ref(p)});\n" for k, p in SIGN.items()) + "\t}\n}")
-MATERIAL["Mirror"] = emat("Mirror", "MatCommon", Color="0.9 0.9 0.9 1", CastShadow=0, ReceiveShadow=0, NoDecals=1, CrossFade=0, AlbedoMap='"$rendertarget"', DisablePrexposure=0, DisableEmptyRTRender=1)      # live picture, see Andx_UnimogMirrorsComponent
+MATERIAL["Mirror"] = emat("Mirror", "MatCommon", Color="0.9 0.9 0.9 1", CastShadow=0, ReceiveShadow=0, NoDecals=1, CrossFade=0, AlbedoMap='"$rendertarget"', DisablePrexposure=0, DisableEmptyRTRender=1)      # live picture, see Andx_CoreMirrorsComponent
 MIRROR_VIEW = emat("Mirror_View", "HDREffect", TargetBrightness=0.18, SpeedDarkToBright=20, SpeedBrightToDark=20, ToneMapping="Linear", HDR=0, BloomIntensity=0, Vignette=0)      # leaves the picture unexposed, the player's eye exposes it with everything else
 MATERIAL["Glass"] = emat("Glass", "MatPBRBasicGlass", Color="0.13 0.17 0.165 1", ZWrite=0, Sort="translucent", CastShadow=0, Cull="none", AlphaMul=0.3, BlendMode="AlphaBlend", RoughnessScale=0.12, DielectricReflectance=0.05, FresnelPower=1.7, FresnelBias=0.1)
 for n, k, c in (("Lamp", "White", "1 0.95 0.86"), ("Light_Red", "Red", "1 0.05 0.04"), ("Light_Orange", "Amber", "1 0.35 0.04")):      # the shells before them that the game lights up
@@ -376,7 +376,7 @@ def mirror(n):
   }}
  }}
 }}''')
-    return f'''Andx_UnimogMirror {I("mirror" + n)} {{
+    return f'''Andx_CoreMirror {I("mirror" + n)} {{
  m_sPane {ref(pane)}
  m_sBone "v_door_{n.lower()}01"
  m_vPosition {xyz(m["centre"])}
@@ -503,15 +503,15 @@ BASE = prefab("Unimog_Base", "", f'''Vehicle : "{{E03D5609EEA6E03D}}{CORE}Wheele
   Andx_UnimogWarningLampsComponent {I("warninglamps")} {{
    m_iBrightness 1
   }}
-  Andx_UnimogSignalsComponent {I("signalvalues")} {{
+  Andx_CoreSignalsComponent {I("signalvalues")} {{
   }}
-  Andx_UnimogMirrorsComponent {I("mirrors")} {{
+  Andx_CoreMirrorsComponent {I("mirrors")} {{
    m_sExposure {ref(MIRROR_VIEW)}
    m_aMirrors {{
 {indent(nl.join(mirror(n) for n in MIRRORS), 4)}
    }}
   }}
-  Andx_UnimogDoorComponent {I("doors")} {{
+  Andx_CoreDoorComponent {I("doors")} {{
    m_aSignals {{
     "Unimog_Door_L" "Unimog_Door_R"
    }}

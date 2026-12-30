@@ -84,7 +84,7 @@ class Andx_UnimogWindowCoversComponent : ScriptComponent
 		if (System.IsConsoleApp()) // nobody looks at them on a server
 			return;
 
-		bool wanted = m_bFitted && !Andx_UnimogPartComponent.IsWreck(GetOwner());
+		bool wanted = m_bFitted && !Andx_CoreVehicle.IsWreck(GetOwner());
 		if (wanted == !m_aCovers.IsEmpty())
 			return;
 
@@ -217,7 +217,7 @@ class Andx_UnimogWindowCoversAction : ScriptedUserAction
 	override bool CanBeShownScript(IEntity user)
 	{
 		ChimeraCharacter character = ChimeraCharacter.Cast(user);
-		if (!m_Component || !character || Andx_UnimogPartComponent.IsWreck(GetOwner()))
+		if (!m_Component || !character || Andx_CoreVehicle.IsWreck(GetOwner()))
 			return false;
 
 		if (m_bFit && character.IsInVehicle())
@@ -264,7 +264,7 @@ class Andx_UnimogWindowCoversEditorAttribute : SCR_BaseEditorAttribute
 	protected Andx_UnimogWindowCoversComponent Get(Managed item)
 	{
 		SCR_EditableEntityComponent editable = SCR_EditableEntityComponent.Cast(item);
-		if (!editable || !editable.GetOwner() || Andx_UnimogPartComponent.IsWreck(editable.GetOwner()))
+		if (!editable || !editable.GetOwner() || Andx_CoreVehicle.IsWreck(editable.GetOwner()))
 			return null;
 
 		return Andx_UnimogWindowCoversComponent.Cast(editable.GetOwner().FindComponent(Andx_UnimogWindowCoversComponent));

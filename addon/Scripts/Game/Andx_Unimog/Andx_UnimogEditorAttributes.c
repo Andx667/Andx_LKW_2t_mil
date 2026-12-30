@@ -7,7 +7,7 @@ class Andx_UnimogEmblemEditorAttribute : SCR_BaseFloatValueHolderEditorAttribute
 	static IEntity GetVehicle(Managed item)
 	{
 		SCR_EditableEntityComponent editable = SCR_EditableEntityComponent.Cast(item);
-		if (!editable || !editable.GetOwner() || Andx_UnimogPartComponent.IsWreck(editable.GetOwner()))
+		if (!editable || !editable.GetOwner() || Andx_CoreVehicle.IsWreck(editable.GetOwner()))
 			return null;
 
 		return editable.GetOwner();
