@@ -11,8 +11,9 @@ The Blender scripts are in [`model`](model/PLAN.md). The reference images are no
 | Material | Source | License |
 | --- | --- | --- |
 | Vehicle layout and animation files, modified | Bohemia Interactive, [SampleMod_NewCar](https://github.com/BohemiaInteractive/Arma-Reforger-Samples/tree/main/SampleMod_NewCar), by way of [Andx' Fennek](https://github.com/Andx667/Andx_Fennek) | [Arma Public License](https://www.bohemia.net/community/licenses/arma-public-license) |
+| Siren, cut to a loop | Work With Sounds / Konrad Gutkowski, [WWS Policecarsiren](https://commons.wikimedia.org/wiki/File:WWS_Policecarsiren.ogg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
-Medical functions, crew movements, sounds and effects belong to Arma Reforger. The addon refers to them and contains no files from the game.
+Medical functions, crew movements, other sounds and effects belong to Arma Reforger. The addon refers to them and contains no files from the game.
 
 Faction and crew belong to the [Bundeswehr Mod](https://reforger.armaplatform.com/workshop/59673B087BFF710C). The addon depends on that mod and contains none of its files.
 

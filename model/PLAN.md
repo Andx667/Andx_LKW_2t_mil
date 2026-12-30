@@ -38,6 +38,8 @@ State 2026-12-28: all six versions are built: ambulance, flatbed, BAT, command p
 
 **Estimates of the lights:** inside of the blue domes, switch for the room light at the rear right. Real blue lights turn about 170 times a minute, ours 110 (Andx finds that better to look at).
 
+**Siren:** recording of a German police car (CC BY 4.0, `third_party/siren_workwithsounds`), 457 and 606 Hz, a round of low and high lasts 1.46 s. [DIN 14610](https://de.wikipedia.org/wiki/Folgetonhorn) asks for a perfect fourth between 360 and 630 Hz. Estimates: that the KrKw sounds like this, heard up to 900 m, place at the two round horns on the bumper.
+
 **Estimates in the box:** depth of cupboard, shelf and cabinet, what lies on the shelves, middle of the roof hatches, place of the lamps, side locker doors, size of the bench. The upper stretcher vanishes while the bench is up.
 
 **Estimates of the BAT:** weight with driver's kit, what stands behind the doors of the cupboard wall, rear of the air conditioner.

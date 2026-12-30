@@ -59,6 +59,7 @@ change("Configs/Editor/AttributeLists/Edit.conf", "CONFResourceClass", "SCR_Edit
     setting("Seating", "Seating", "Each side of the box carries two stretchers or a bench for three. A side with somebody on it does not change.", ("4 lying", "Bench left, 2 lying", "Bench right, 2 lying", "6 seated")),
     setting("SeatingLeft", "Seating", "The left side of the box carries two stretchers or a bench for three. With somebody on it it does not change.", ("2 lying", "3 seated"), "Seating", " m_iSides 1" + nl),
     setting("Beacon", "Blue lights", "Rotating blue lights on the roof."),
+    setting("Siren", "Siren", "Two-tone horn. Works with and without the blue lights."),
     setting("BeaconOrange", "Orange beacons", "Rotating orange beacons at the canvas.", cls="Beacon", more=' m_sBeacons "beacons"' + nl),
     setting("Canvas", "Canvas", "Canvas of the flatbed. Side boards close below a side that hangs down.", ("Taken down", "Up", "Up, closed all round", "Up, sides rolled up")),
     setting("Camouflage", "Camouflaged canvas", "Canvas in flecktarn colours instead of plain olive."),

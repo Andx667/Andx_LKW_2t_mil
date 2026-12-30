@@ -47,7 +47,7 @@ All functions work like doors: look at the part and use the action that appears.
 | Rear of the box, doors open | [Set up bench or stretchers](seating.md) on each side, switch the room light |
 | Right side of the box | Open and close the side door, get in as medic |
 | Medic's seat | Treat, take casualties out, set up bench or stretchers, switch the room light |
-| Dashboard | [Blue lights](crew.md#blue-lights) |
+| Dashboard | [Blue lights](crew.md#blue-lights), [siren](crew.md#siren) |
 
 **Flatbed**
 

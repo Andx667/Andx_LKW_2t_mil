@@ -1,4 +1,5 @@
 1.3.0
+- New: KrKw and BAT have the German two-tone horn. Driver and co-driver switch it at the dashboard, with or without the blue lights
 - New: covers against reflections for windscreen, door windows and headlamps of a parked truck. Attach them at the corner of the windscreen, remove them there or from the seats
 - New tactical sign to choose in the World Editor: FDGO Ultras
 - Wheels and chassis look better up close on all trucks: tyre profile with size lettering, rims with bolts, axles, disc brakes with hoses, silencer, fuel tank with straps, battery box, coupling, sockets and rear lamps
