@@ -82,6 +82,7 @@ The property `part` of an object (truck, wheel, krkw) decides which model it goe
 
 ## Lessons
 - Parts with colliders of their own that move with the truck need `SimState Collision`, `ModelGeometry 1`, `Kinematic 1` and `MergePhysics 1` in their slot, like the doors of the UAZ-469. With `Static 1` the parked truck trembles at 0.2 m/s for good and shoots off as soon as a part is removed.
+- Nobody can stand in the medical box, it is 1.6 m high: a soldier spawned there is pushed about. Test its doors from outside with `tool walk "x y z dx dz seconds crouch"` from a supply stack behind the truck; `tool trace` also finds colliders that stop only bullets.
 - A truck just spawned sleeps in the air and reads 0 mm/s. Wake it (`tool drive "1 0 0 1"`, then `tool rest park`) before measuring whether it is at rest.
 - The burnt truck has none of the truck's bones: parts that stay on the wreck need `v_root` with an offset in their slot (`placed()`), on a missing bone they fall to the middle of the truck.
 - The game deletes a body in a slot together with its truck unless its handler has `m_bDeleteAfterParentDestroyed 0`.

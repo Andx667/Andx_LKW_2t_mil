@@ -159,7 +159,7 @@ def ambulance(bat):
      DisablePhysicsInteraction 1
     }}
 {indent(nl.join(f"""EntitySlotInfo {n} [[
- PivotID "{CHANGING.get(n) or MOVES[n][0]}"
+ PivotID "{CHANGING.get(n) or MOVES[n][0]}"{nl + " MergePhysics 1" if n.startswith("KrKw_Door") else ""}
  Prefab {ref(p)}
 ]]""".replace("[[", "{").replace("]]", "}") for n, p in (BAT_LEAVES if bat else LEAVES).items()), 4)}
 {indent(nl.join(fixed(n, p) for n, p in ({**BAT_KIT, **GENERATOR} if bat else KIT).items()), 4)}

@@ -726,14 +726,17 @@ Vehicle : "{65B35B99687F07D7}Prefabs/Vehicles/Wheeled/Unimog/Unimog_Base.et" {
     }
     EntitySlotInfo KrKw_Door_L {
      PivotID "v_krkw_door_l"
+     MergePhysics 1
      Prefab "{D50B0EDF49E4B97D}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_KrKw_Door_L.et"
     }
     EntitySlotInfo KrKw_Door_R {
      PivotID "v_krkw_door_r"
+     MergePhysics 1
      Prefab "{8511FC7CE165FACC}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_KrKw_Door_R.et"
     }
     EntitySlotInfo KrKw_Door_Side {
      PivotID "v_krkw_door_side"
+     MergePhysics 1
      Prefab "{FA354241DAF6E473}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_KrKw_Door_Side.et"
     }
     EntitySlotInfo KrKw_Step_Rear {

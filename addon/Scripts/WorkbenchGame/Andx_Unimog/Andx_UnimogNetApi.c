@@ -252,6 +252,8 @@ class Andx_UnimogTool : NetApiHandler
 			return Actions(-1);
 		if (cmd == "act")
 			return Actions(arg.ToInt());
+		if (cmd == "walk")
+			return Walk(arg);
 		if (cmd == "trace")
 			return Trace(arg);
 		if (cmd == "fps")
@@ -1081,6 +1083,51 @@ class Andx_UnimogTool : NetApiHandler
 		s_fActionTime = words[2].ToFloat() + System.GetTickCount() * 0.001;
 		GetGame().GetCallqueue().CallLater(InputStep, 0, true);
 		return "ok";
+	}
+
+	protected static vector s_vWalk;
+	protected static float s_fWalkStart;
+	protected static float s_fWalkEnd;
+
+	//! "x y z dx dz seconds [crouch]" in vehicle space: puts the soldier there and lets him walk in this direction, to see what stops him. "seat" prints where he is
+	protected string Walk(string arg)
+	{
+		array<string> words = {};
+		arg.Split(" ", words, true);
+		if (!s_Vehicle || words.Count() < 6)
+			return "no vehicle or too few values";
+
+		vector position = s_Vehicle.CoordToParent(Vector(words[0].ToFloat(), words[1].ToFloat(), words[2].ToFloat()));
+		if (s_User) // a new one each time: whoever stands on the truck is its child and cannot be moved with SetOrigin
+			SCR_EntityHelper.DeleteEntityAndChildren(s_User);
+		s_User = SpawnSoldier(position);
+		CharacterControllerComponent controller = CharacterControllerComponent.Cast(s_User.FindComponent(CharacterControllerComponent));
+		if (controller && words.Count() > 6)
+			controller.SetStanceChange(ECharacterStanceChange.STANCECHANGE_TOCROUCH);
+
+		s_vWalk = s_Vehicle.VectorToParent(Vector(words[3].ToFloat(), 0, words[4].ToFloat())).Normalized();
+		s_fWalkStart = System.GetTickCount() * 0.001 + 1; // first he has to stand
+		s_fWalkEnd = s_fWalkStart + words[5].ToFloat();
+		GetGame().GetCallqueue().Remove(WalkStep);
+		GetGame().GetCallqueue().CallLater(WalkStep, 0, true);
+		return "ok";
+	}
+
+	protected static void WalkStep()
+	{
+		if (System.GetTickCount() * 0.001 < s_fWalkStart)
+			return;
+
+		CharacterControllerComponent controller;
+		if (s_User)
+			controller = CharacterControllerComponent.Cast(s_User.FindComponent(CharacterControllerComponent));
+		bool ends = System.GetTickCount() * 0.001 > s_fWalkEnd;
+		if (controller && ends)
+			controller.SetMovement(0, vector.Zero);
+		else if (controller)
+			controller.SetMovement(1, s_vWalk);
+		if (ends || !controller)
+			GetGame().GetCallqueue().Remove(WalkStep);
 	}
 
 	protected static void InputStep()

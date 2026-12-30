@@ -41,12 +41,6 @@ POST_BODY = prefab("Unimog_body_command_post", "VehParts", f'''GenericEntity : "
   }}
  }}
 }}''')      # hit zone and spawn point as on the game's command truck. Height 0: otherwise the Game Master draws the area for spawning as a white wall
-kinematic = lambda n: f'''  RigidBody {I(n + "body")} {{
-   SimState Collision
-   ModelGeometry 1
-   Kinematic 1
-  }}
-'''
 POST_PARTS = {"FM1": part("FM1"), "FM1_Room": part("FM1_Room", more=f'''  ParametricMaterialInstanceComponent {I("roomglow")} {{
    EmissiveMultiplier 0
   }}

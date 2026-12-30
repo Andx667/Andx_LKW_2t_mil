@@ -15,8 +15,7 @@ So far the trucks were tested in the Workbench and on a local server with one co
 
 ## Good to know
 
-- **Doors of the box:** closed doors stop bullets, but people may be able to walk through them.
-- **AI soldiers:** they may end up inside the box when they get out of it.
+- **AI soldiers:** they may end up inside the box when they get out of it. Open a door to let them out.
 - **Stretchers:** the upper stretcher disappears while the bench is set up.
 - **ACE Medical:** no CPR and no airway care inside the vehicle, see [With ACE](ambulance.md#with-ace).
 - **Siren:** there is none.

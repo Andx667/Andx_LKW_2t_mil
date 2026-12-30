@@ -24,6 +24,14 @@ MetaFileClass {
     }
    }
    GeometryParams {
+    GeometryParam UCX_Leaf {
+     LayerPreset "Vehicle"
+     SurfaceProperties {
+      "{BF7032579F3C450F}Common/Materials/Game/Metal/metal_1mm.gamemat"
+     }
+     Mass 0
+     Margin 0
+    }
     GeometryParam UTM_FG_Leaf {
      LayerPreset "FireGeo"
      SurfaceProperties {
