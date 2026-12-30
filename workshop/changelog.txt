@@ -4,6 +4,7 @@
 - New tactical sign to choose in the World Editor: FDGO Ultras
 - Wheels and chassis look better up close on all trucks: tyre profile with size lettering, rims with bolts, axles, disc brakes with hoses, silencer, fuel tank with straps, battery box, coupling, sockets and rear lamps
 - The flatbed looks better up close: chains with round links, latches, rope hooks, rivets, weld seams
+- Medical box and command post cabin look better up close: rivets and bolts, hinges, hollow corner castings, ladder, chains
 - Fixed: people could walk through the closed doors of the box on the KrKw and the BAT
 
 1.2.0

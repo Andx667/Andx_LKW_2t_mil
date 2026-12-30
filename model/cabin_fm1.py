@@ -32,6 +32,9 @@ def wires(name, lines, r, m=DARK, s=.1, n=4):
     return o
 
 
+wires = noted(wires)
+
+
 def flat(name, v, f, m, s):
     """faces as given: mesh() would turn single faces at will"""
     me = bpy.data.meshes.new(name); me.from_pydata([tuple(p) for p in v], [], f); me.materials.append(m); o = bpy.data.objects.new(name, me); col.objects.link(o); o['size'] = s; return o
