@@ -1,5 +1,5 @@
 """Take the pictures of the running game for the Game Master, the Workbench launcher, the guide and the Workshop page.
-Before: tools/workbench.py start, tool open worlds/GameMaster/GM_Arland.ent, tool play. Make the World Editor window as wide as possible before play, at least 1400 pixels.
+Before: close every other Workbench (with the graphics memory full, textures stay coarse and dark), tools/workbench.py start, tool open worlds/GameMaster/GM_Arland.ent, tool play. Make the World Editor window as wide as possible before play, at least 1400 pixels.
 Run: python model/game_pictures.py [previews] [thumbnail] [front] [box] [cab] [night] [details] [flatbed] [covers] [gun] [canvas] [loads] [bat] [command] [engineers] [maintenance]      without names: all.
 After previews: tools/build_addon.py and import .edds. Always with the Red Crystal"""
 import math
