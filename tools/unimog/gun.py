@@ -39,7 +39,7 @@ KICK, KICK_BIAS = "0.1 0.22 0", "0 0.17 0"
 
 
 def hand(side, angles):
-    """the hands follow bones of the gun (HINGES in model/roof_gun.py): at grip and stock while aiming, Andx_UnimogGunComponent moves them for the reload. Angles measured on the UAZ-469"""
+    """the hands follow bones of the gun (HINGES in model/roof_gun.py): at grip and stock while aiming, Andx_CoreMG3Component moves them for the reload. Angles measured on the UAZ-469"""
     return f'''AnimationIKTargetInfo {I("ik" + side)} {{
  BindingName "{side}HandIKTarget"
  PositionInfo PointInfo {I("ikpos" + side)} {{
@@ -54,7 +54,7 @@ MG3 = prefab("Unimog_MG3", "Weapons", f'''GenericEntity : "{{D557477145C304EC}}P
  components {{
   Andx_UnimogPartComponent {I("part")} {{
   }}
-  Andx_UnimogGunComponent {I("gunparts")} {{
+  Andx_CoreMG3Component {I("gunparts")} {{
    m_sBeltPath "{BELT_PATH}"
    m_fRoundPitch {ROUND_PITCH}
    m_vTiltAxis {TILT}

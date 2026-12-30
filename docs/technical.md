@@ -25,7 +25,7 @@ Whatever is called `Andx_Core...` comes from **Andx Core**, the shared base of o
 | `Andx_UnimogCanvasComponent` | Canvas with sides and flap |
 | `Andx_CoreFlagComponent` | Convoy flag |
 | `Andx_CoreWindowCoversComponent` | Covers on windows and headlamps, keeps the headlamps off |
-| `Andx_UnimogGunComponent` | Moving parts, belt and reload of the MG3 with the gunner's hands |
+| `Andx_CoreMG3Component` | Moving parts, belt and reload of the MG3 with the gunner's hands |
 | `Andx_UnimogSuppliesComponent` | Burns the supplies on the bed with the truck |
 | `Andx_UnimogStationComponent` | Base for what is set up while the truck stands: lamps, generator, packing up |
 | `Andx_UnimogCommandPostComponent` | Command post: supports, ladder, door, masts, spawn point |
