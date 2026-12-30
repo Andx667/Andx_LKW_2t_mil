@@ -34,6 +34,8 @@ State 2026-12-28: all six versions are built: ambulance, flatbed, BAT, command p
 
 **Estimates of the close-up parts** (`cab_closeup.py`): depth of the lamp bowls, bulb and its shade, depth of the bowl behind the door handle, height of the pressed lines (2 to 3 mm), number of slats in the vent. Shapes come from trucks that are no longer or never were in the Bundeswehr, colours from those that are. Wheels and chassis (`wheel_closeup.py`, `chassis_closeup.py`): ball joints, brake discs and calipers with their hoses, straps and end of the silencer, tensioners and cap of the tank, inside of the rear lamps, all weld seams, depth of the tyre profile.
 
+**Estimates of the flatbed's close-up parts** (`flatbed_closeup.py`): places and sizes from the coarse parts, the photos of the flatbed were not at hand. Guessed: section of the chain links, heads of rivets and bolts, course of the weld seams. Sheet `Bed` 358 pixels per metre, not the 400 aimed at: thousands of small pieces, almost half of the sheet is margin, other packing settings gain 2 to 4 %.
+
 **Estimates of the lights:** inside of the blue domes, switch for the room light at the rear right. Real blue lights turn about 170 times a minute, ours 110 (Andx finds that better to look at).
 
 **Estimates in the box:** depth of cupboard, shelf and cabinet, what lies on the shelves, middle of the roof hatches, place of the lamps, side locker doors, size of the bench. The upper stretcher vanishes while the bench is up.

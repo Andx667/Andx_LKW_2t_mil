@@ -8,7 +8,8 @@ from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.dont_write_bytecode = True; import camo_pattern as CP, manifest
 OUT = os.path.join(HERE, '..', 'addon', 'Assets', 'Vehicles', 'Wheeled', 'Unimog'); os.makedirs(os.path.join(HERE, 'export'), exist_ok=True)
 O, sc, T = bpy.data.objects, bpy.context.scene, Matrix.Translation; SRC = list(bpy.data.collections['Unimog'].objects); FINE = [o.name for o in SRC if 'fine' in o]; COARSE = {o.name for o in SRC if 'coarse' in o};      # cab_closeup.py: only for the nearest level of the truck, in place of the coarse ones
-if [n for n in FINE if O[n].get('part', 'truck') not in ('truck', 'wheel')]: raise SystemExit('close-up parts that belong neither to the truck nor to the wheel')
+CLOSE = ('flatbed', 'flatbed_board_l', 'flatbed_board_r', 'flatbed_gate', 'flatbed_bows', 'fm1_board_l', 'fm1_board_r')      # flatbed_closeup.py: these have one level more, as truck and wheel do
+if [n for n in FINE if O[n].get('part', 'truck') not in ('truck', 'wheel', *CLOSE)]: raise SystemExit('close-up parts of a model without a level for them')
 bpy.context.view_layer.update()
 P = {o.name[2:]: o.matrix_world.translation.copy() for o in O if o.type == 'EMPTY' and o.name.startswith('P_')}; LEVELS = 4; GROUP = manifest.asked(sys.argv); MAN = {}
 wanted = lambda n: not GROUP or manifest.group_of(n) == GROUP
@@ -205,6 +206,12 @@ def save(col, folder='', lift=0):
     print('FBX', col.name, round(os.path.getsize(f) / 1e6, 2), 'MB', len(m['colliders']), 'colliders')
 
 
+def levels(name, part, col, **more):
+    """all detail levels of a model; with close-up parts one more in front, behind it the four of the other models"""
+    if part in CLOSE: lod(name, [n for n in by[part] if n not in COARSE] + [n for n in FINE if O[n].get('part') == part], 0, col, **more)
+    for k in range(LEVELS): lod(name, by[part], k + (part in CLOSE), col, **more, as_=k)
+
+
 by = {k: [n for n in MESH if O[n].get('part', 'truck') == k and n not in FINE] for k in ('truck', 'wheel', 'krkw', 'flatbed', 'mount', 'mg3', *LEAVES)}; by['wheel'] = [n for n in by['wheel'] if n.endswith('R1')]
 # ---- truck
 C = coll('Unimog_Truck'); A = armature('Unimog_Truck', C)
@@ -262,11 +269,11 @@ def flat_colliders(C, d=0, more=()):
 
 
 C = coll('Unimog_Body_Flatbed')
-for k in range(LEVELS): lod('Unimog_Body_Flatbed', by['flatbed'], k, C)
+levels('Unimog_Body_Flatbed', 'flatbed', C)
 flat_colliders(C); save(C)
 for k, name in LEAVES.items():      # origin = hinge
     C = coll(name); inv = T(-P[k])
-    for i in range(LEVELS): lod(name, by[k], i, C, inv=inv)
+    levels(name, k, C, inv=inv)
     for i, r in enumerate(LEAF.get(name, ())): r = [tuple(a - P[k][j] for a in q) for j, q in enumerate(r)]; cube(f'UCX_Leaf_{i}', *r, C, 'Vehicle'); cube(f'UCX_FG_Leaf_{i}', *r, C, 'FireGeo')
     if name.startswith('Unimog_Cab_'): collider('UTM_FG_Leaf', tri(raw([{'cab_rear': 'Cab_Rear', 'cab_rear_two': 'Cab_Rear_Two', 'cab_roof': 'Cab_Roof', 'cab_roof_mg3': 'Cab_Roof_Open'}[k]] + ['Hood_Front', 'Hood_Rear'] * (k == 'cab_roof_mg3'), inv)), C, 'FireGeo')
     elif name == 'Unimog_FM1': cube('BOXVOL_Cabin_FM1', *[tuple(a - P[k][j] for a in q) for j, q in enumerate(((cx0 + .02, cx1 - .02), (cy0 + .03, cy1 - .02), (cz0 + .03, cz1 - .02)))], C, 'none'); O['BOXVOL_Cabin_FM1'].data.materials.clear(); del O['BOXVOL_Cabin_FM1']['usage']
@@ -308,7 +315,7 @@ for n in MESH:
     if O[n].get('part') == 'fm1_door': MESH[n].transform(T(P['fm1_door']) @ Matrix.Rotation(math.radians(64), 4, 'Z') @ T(-P['fm1_door']))
     if O[n].get('part') == 'krkw_door_l': MESH[n].transform(T(P['krkw_door_l']) @ Matrix.Rotation(math.radians(-115), 4, 'Z') @ T(-P['krkw_door_l']))
 WRECKED = {'truck': ('truck', 'wheel'), 'krkw': ('krkw', *(k for k in LEAVES if k.startswith('krkw'))), 'bat': ('krkw', 'bat_room', 'bat_roof', *(k for k in LEAVES if k.startswith('krkw') and not re.match(r'krkw_(kit|(carrier|lying|seats)_r)', k))), 'generator': ('generator',), 'flatbed': ('flatbed', 'flatbed_board_l', 'flatbed_board_r', 'flatbed_gate', 'flatbed_bows'), 'flatbed_seats': ('flatbed_seats',), 'fm1': ('flatbed', 'fm1', 'fm1_door', 'fm1_room', 'fm1_board_l', 'fm1_board_r')}
-burnt = lambda k: [n for n in MESH if O[n].get('part', 'truck') in WRECKED[k] and not GONE.search(n) and Vector(b - a for a, b in bb(n)).length > .12]
+burnt = lambda k: [n for n in MESH if n not in FINE and O[n].get('part', 'truck') in WRECKED[k] and not GONE.search(n) and Vector(b - a for a, b in bb(n)).length > .12]
 C = coll('Unimog_Wreck')
 for k in range(LEVELS): lod('Unimog_Wreck', burnt('truck'), k, C, inv=DN, only='Wreck_Burnt')
 for n, (y, z) in SHAPES.items(): collider('UCX_' + n, hull(raw(['Cab'], DN), y, (z[0] + d, z[1] + d)), C, 'Vehicle')
