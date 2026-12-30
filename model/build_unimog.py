@@ -5,6 +5,15 @@ Run: blender -b --factory-startup -P build_unimog.py [-- fast]   -> unimog.blend
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from shapes import *
+CALLS = {}      # for bodies_closeup.py, which makes turned parts, bolts and thin bars again with more sides
+
+
+def noted(f):
+    def g(name, *a, **k): CALLS[name] = (f, a, k); return f(name, *a, **k)
+    return g
+
+
+lathe, studs = noted(lathe), noted(studs)
 FAST = 'fast' in sys.argv
 AXLE, TX, WR = 1.625, .93, .51      # half the wheelbase, half the track, loaded radius (12.5 R 20)
 F = AXLE
@@ -282,12 +291,13 @@ exec(compile(open(os.path.join(HERE, 'body_flatbed.py'), encoding='utf8').read()
 exec(compile(open(os.path.join(HERE, 'winch.py'), encoding='utf8').read(), 'winch.py', 'exec'))
 exec(compile(open(os.path.join(HERE, 'generator.py'), encoding='utf8').read(), 'generator.py', 'exec'))
 exec(compile(open(os.path.join(HERE, 'body_bat.py'), encoding='utf8').read(), 'body_bat.py', 'exec'))
-exec(compile(open(os.path.join(HERE, 'cabin_fm1.py'), encoding='utf8').read(), 'cabin_fm1.py', 'exec'), dict(globals()))      # a copy: its short names stay its own
+exec(compile(open(os.path.join(HERE, 'cabin_fm1.py'), encoding='utf8').read(), 'cabin_fm1.py', 'exec'), FM1 := dict(globals()))      # a copy: its short names stay its own
 exec(compile(open(os.path.join(HERE, 'markings.py'), encoding='utf8').read(), 'markings.py', 'exec'))
 KIT = dict(globals()); [exec(compile(open(os.path.join(HERE, n), encoding='utf8').read(), n, 'exec'), KIT) for n in ('kit_shapes.py', 'kit_engineers.py', 'kit_workshop.py')]      # loads of the flatbed, names of their own as well
 exec(compile(open(os.path.join(HERE, 'cab_closeup.py'), encoding='utf8').read(), 'cab_closeup.py', 'exec'), CLOSE := dict(globals()))      # last: it takes the place of finished parts
 exec(compile(open(os.path.join(HERE, 'chassis_closeup.py'), encoding='utf-8').read(), 'chassis_closeup.py', 'exec'), CHASSIS := {**globals(), **{k: CLOSE[k] for k in ('new_name', 'fine', 'smooth', 'join', 'turned')}})
 exec(compile(open(os.path.join(HERE, 'flatbed_closeup.py'), encoding='utf-8').read(), 'flatbed_closeup.py', 'exec'), {**globals(), **{k: CHASSIS[k] for k in ('new_name', 'fine', 'smooth', 'join', 'turned', 'pipe', 'bead')}})
+exec(compile(open(os.path.join(HERE, 'bodies_closeup.py'), encoding='utf-8').read(), 'bodies_closeup.py', 'exec'), {**globals(), **{k: CHASSIS[k] for k in ('new_name', 'fine', 'smooth', 'join', 'turned')}})
 exec(compile(open(os.path.join(HERE, 'wheel_closeup.py'), encoding='utf-8').read(), 'wheel_closeup.py', 'exec'), dict(globals()))
 bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); tri = {}
 P = dict(door_l=(-1.03, 1.68, 1.5), door_r=(1.03, 1.68, 1.5), driver_idle=(SX, SY, SZ), passenger_r_idle=(-SX, SY, SZ), driver_getin=(-1.75, .85, 0), passenger_getin=(1.75, .85, 0), fuel=(1.02, .045, 1.08), exhaust=(-1.03, -.60, .60), com=(0, .15, 1.0), **KP, **GUNP)

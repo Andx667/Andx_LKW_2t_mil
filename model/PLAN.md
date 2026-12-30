@@ -36,6 +36,8 @@ State 2026-12-28: all six versions are built: ambulance, flatbed, BAT, command p
 
 **Estimates of the flatbed's close-up parts** (`flatbed_closeup.py`): places and sizes from the coarse parts, the photos of the flatbed were not at hand. Guessed: section of the chain links, heads of rivets and bolts, course of the weld seams. Sheet `Bed` 358 pixels per metre, not the 400 aimed at: thousands of small pieces, almost half of the sheet is margin, other packing settings gain 2 to 4 %.
 
+**Estimates of the close-up parts of medical box and command post cabin** (`bodies_closeup.py`): places and sizes from the coarse parts. Guessed: heads of rivets and bolts, depth of the openings in the cabin's castings (36 mm). The treads' teeth stay coarse, finer ones cost 17,000 triangles and do not show. Sheets: `KrKw` 447 pixels per metre, `Fm1` 389.
+
 **Estimates of the lights:** inside of the blue domes, switch for the room light at the rear right. Real blue lights turn about 170 times a minute, ours 110 (Andx finds that better to look at).
 
 **Estimates in the box:** depth of cupboard, shelf and cabinet, what lies on the shelves, middle of the roof hatches, place of the lamps, side locker doors, size of the bench. The upper stretcher vanishes while the bench is up.

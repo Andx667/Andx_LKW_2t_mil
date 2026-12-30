@@ -8,7 +8,7 @@ from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.dont_write_bytecode = True; import camo_pattern as CP, manifest
 OUT = os.path.join(HERE, '..', 'addon', 'Assets', 'Vehicles', 'Wheeled', 'Unimog'); os.makedirs(os.path.join(HERE, 'export'), exist_ok=True)
 O, sc, T = bpy.data.objects, bpy.context.scene, Matrix.Translation; SRC = list(bpy.data.collections['Unimog'].objects); FINE = [o.name for o in SRC if 'fine' in o]; COARSE = {o.name for o in SRC if 'coarse' in o};      # cab_closeup.py: only for the nearest level of the truck, in place of the coarse ones
-CLOSE = ('flatbed', 'flatbed_board_l', 'flatbed_board_r', 'flatbed_gate', 'flatbed_bows', 'fm1_board_l', 'fm1_board_r')      # flatbed_closeup.py: these have one level more, as truck and wheel do
+CLOSE = ('flatbed', 'flatbed_board_l', 'flatbed_board_r', 'flatbed_gate', 'flatbed_bows', 'fm1_board_l', 'fm1_board_r', 'krkw', 'krkw_door_l', 'krkw_door_r', 'krkw_door_side', 'krkw_step_rear', 'krkw_step_side', 'fm1', 'fm1_door', 'fm1_ladder', 'fm1_rail')      # flatbed_closeup.py, bodies_closeup.py: these have one level more, as truck and wheel do
 if [n for n in FINE if O[n].get('part', 'truck') not in ('truck', 'wheel', *CLOSE)]: raise SystemExit('close-up parts of a model without a level for them')
 bpy.context.view_layer.update()
 P = {o.name[2:]: o.matrix_world.translation.copy() for o in O if o.type == 'EMPTY' and o.name.startswith('P_')}; LEVELS = 4; GROUP = manifest.asked(sys.argv); MAN = {}
@@ -244,7 +244,7 @@ def box_colliders(C, d=0):
 
 
 C = coll('Unimog_Body_KrKw'); BEDS = [((s * .42, s * 1.03), (-2.72, -.60), z) for s in (-1, 1) for z in ((floor, floor + .28), (floor + .68, floor + .84))]
-for k in range(LEVELS): lod('Unimog_Body_KrKw', by['krkw'], k, C)
+levels('Unimog_Body_KrKw', 'krkw', C)
 box_colliders(C)
 for i, r in enumerate(BEDS[:2]): cube(f'UCX_Inside_{i}', *r, C, 'Vehicle')
 cube('BOXVOL_Box', (bx[0] + .03, bx[1] - .03), (by_[0] + .04, by_[1] - .03), (floor - .02, 2.80), C, 'none'); O['BOXVOL_Box'].data.materials.clear(); del O['BOXVOL_Box']['usage']; save(C)
