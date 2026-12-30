@@ -189,7 +189,7 @@ def flatbed():
     """The troop truck from outside"""
     truck(TROOPS); crew(crewman=(0, 1), rifleman=range(2, 10)); t("canvas", "0", 2)
     guide("flatbed-troops", "5.6 2.6 7.9 0 1.45 -0.1 27", "09")
-    truck(TROOPS_MG3); act("Put up blue flag"); guide("convoy-flag", "-2.3 1.75 6.4 -0.7 1.4 2.0 28", "13")
+    truck(TROOPS_MG3); act("Put up blue flag"); guide("convoy-flag", "-4.5 1.9 4.2 -0.75 1.45 1.8 28", "13")      # from the side the wind blows the flag open
 
 
 def covers():
