@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{947A37AAA6612C8E}Sounds/Unimog_Siren.acp"
+ Configurations {
+  ACPResourceClass PC {
+  }
+  ACPResourceClass XBOX_ONE : PC {
+  }
+  ACPResourceClass XBOX_SERIES : PC {
+  }
+  ACPResourceClass PS4 : PC {
+  }
+  ACPResourceClass PS5 : PC {
+  }
+  ACPResourceClass HEADLESS : PC {
+  }
+ }
+}

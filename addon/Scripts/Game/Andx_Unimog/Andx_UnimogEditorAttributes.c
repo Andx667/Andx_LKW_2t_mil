@@ -115,6 +115,29 @@ class Andx_UnimogBeaconEditorAttribute : SCR_BaseEditorAttribute
 	}
 }
 
+//! Game Master, properties of a Unimog with a siren
+[BaseContainerProps(), SCR_BaseEditorAttributeCustomTitle()]
+class Andx_UnimogSirenEditorAttribute : SCR_BaseEditorAttribute
+{
+	//------------------------------------------------------------------------------------------------
+	override SCR_BaseEditorAttributeVar ReadVariable(Managed item, SCR_AttributesManagerEditorComponent manager)
+	{
+		Andx_UnimogLampsComponent lamps = Andx_UnimogLampsComponent.Get(Andx_UnimogEmblemEditorAttribute.GetVehicle(item));
+		if (!lamps || !lamps.HasSiren())
+			return null;
+
+		return SCR_BaseEditorAttributeVar.CreateBool(lamps.IsSirenOn());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void WriteVariable(Managed item, SCR_BaseEditorAttributeVar var, SCR_AttributesManagerEditorComponent manager, int playerID)
+	{
+		Andx_UnimogLampsComponent lamps = Andx_UnimogLampsComponent.Get(Andx_UnimogEmblemEditorAttribute.GetVehicle(item));
+		if (var && lamps)
+			lamps.SetSiren(var.GetBool());
+	}
+}
+
 //! Game Master, properties of a Unimog ambulance: benches or stretchers
 [BaseContainerProps(), SCR_BaseEditorAttributeCustomTitle()]
 class Andx_UnimogSeatingEditorAttribute : SCR_BaseFloatValueHolderEditorAttribute

@@ -76,6 +76,8 @@ Arma Reforger mod: the Bundeswehr's LKW 2t mil in six versions (KrKw, BAT, flatb
 
 **Ambulance:** `Andx_UnimogAmbulanceComponent` has the healing setting (full, stabilise, off) and lets doors open by themselves for whoever gets in, is loaded or leaves; they close after 4 s unless somebody opened them by hand. The healing station on the box asks it. Supplies: 100, starts empty like the game's M997. The game counts only stores in slots, never one on the vehicle itself, so `Unimog_supplies` is the game's supply box without a model.
 
+**Siren:** `python tools/make_siren.py` (needs numpy and soundfile) cuts the loop `addon/Sounds/Unimog_Siren.wav` out of the recording of Work With Sounds / Konrad Gutkowski (`model/third_party`, CC BY 4.0: name them wherever the mod is published), `tools/unimog/siren.py` the sound project (`.acp`) that plays them in a loop. The switch sits in `Andx_UnimogLampsComponent`, apart from the blue lights; every computer plays the sound itself and asks twice a second whether it still runs. A vehicle has a siren if `m_sSirenSound` names a sound. `tool siren 0|1`. `AudioSystem.IsSoundPlayed` is true once a sound is over, not while it plays.
+
 **Game Master, saves, Conflict:** settings for emblem, healing, seating, blue lights and tape; tape, emblem, healing, seating and lamps are saved; the KrKw stands in the depot catalogue of the Bundeswehr for 185 supplies like the M997. Pictures: `python model/game_pictures.py`.
 
 **Crew poses:** `tools/crew_anims.py` joins two sets of the game: driver and co-driver from the Ural, patients and medic from the M997. Wheel, pedals, gear knob and handbrake stand where the Ural driver's hands and feet go.

@@ -31,7 +31,7 @@ COMMAND, BUILD, REPAIR
 - Maintenance: repairs, rearms and salvages, with a workshop on the bed, repair kits and orange beacons
 
 BE SEEN, OR NOT
-- Rotating blue lights on the ambulances
+- Rotating blue lights and a German two-tone horn on the ambulances, each with its own switch
 - Blackout lights with a lit cross at the rear for night convoys
 - Covers for windows and headlamps, so that a parked truck does not flash in the sun
 - Room light in the ambulances: white, blackout or off
@@ -76,6 +76,6 @@ THANKS TO THE BUNDESWEHR MOD
 Many thanks to the BWmod team for their work. Their Bundeswehr Mod gives the trucks their faction and crew. The trucks use these parts from their mod and contains none of its files.
 
 CREDITS
-Project by Andx. MG3 based on "Mg3 Machine Gun" by kingstonlee96 (https://sketchfab.com/3d-models/mg3-machine-gun-50075494a92b4400a18a5217dae822d2), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed. Vehicle setup adapted from Bohemia Interactive's sample mod SampleMod_NewCar. Medical functions, crew movements, sounds and effects come from Arma Reforger.
+Project by Andx. MG3 based on "Mg3 Machine Gun" by kingstonlee96 (https://sketchfab.com/3d-models/mg3-machine-gun-50075494a92b4400a18a5217dae822d2), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed. Siren based on "WWS Policecarsiren" by Work With Sounds / Konrad Gutkowski (https://commons.wikimedia.org/wiki/File:WWS_Policecarsiren.ogg), same licence, changed. Vehicle setup adapted from Bohemia Interactive's sample mod SampleMod_NewCar. Medical functions, crew movements, sounds and effects come from Arma Reforger.
 
 Fan project, not affiliated with or endorsed by the BWmod team, Bohemia Interactive, Mercedes-Benz, Daimler Truck, the Bundeswehr or the International Red Cross and Red Crescent Movement.

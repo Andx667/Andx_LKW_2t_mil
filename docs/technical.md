@@ -28,7 +28,7 @@ The truck (`Unimog_Base`) and its body, the medical box, the flatbed or the cabi
 | `Andx_UnimogStationComponent` | Base for what is set up while the truck stands: lamps, generator, packing up |
 | `Andx_UnimogCommandPostComponent` | Command post: supports, ladder, door, masts, spawn point |
 | `Andx_UnimogWorkshopComponent` | Workshop: tailgate, door, ladder |
-| `Andx_UnimogLampsComponent` | Blue lights or orange beacons, room light |
+| `Andx_UnimogLampsComponent` | Blue lights or orange beacons, siren, room light |
 | `Andx_UnimogMarkingsComponent` | Emblem, number plate, tape and tactical sign |
 | `Andx_UnimogWarningLampsComponent` | Warning lamps on the dashboard |
 | `Andx_UnimogMirrorsComponent` | Live pictures in the mirrors |
@@ -40,15 +40,17 @@ The game's own classes for patient seats, medic seat, loading and taking out are
 
 ## Who decides
 
-The server decides on doors, seating, canvas, flag, window covers, lamps, command post, workshop, emblem, tape and healing setting. Each machine shows the movement by itself. The blue lights turn by the clock of the world, so all players see them in the same position.
+The server decides on doors, seating, canvas, flag, window covers, lamps, siren, command post, workshop, emblem, tape and healing setting. Each machine shows the movement by itself. The blue lights turn by the clock of the world, so all players see them in the same position.
 
 ## Saved games
 
-Emblem, tape, healing setting, seating, lamps, canvas, flag, window covers, command post and workshop are stored with the vehicle.
+Emblem, tape, healing setting, seating, lamps, siren, canvas, flag, window covers, command post and workshop are stored with the vehicle.
 
 ## Differences from the real truck
 
 - The blue lights turn about 110 times a minute, real ones about 170. The slower pace looks better in the game.
+- The siren works without the blue lights. Real ones only sound together with them.
+- The siren is the recording of a police car. The horn of the real ambulance may sound a little different.
 - The upper stretcher disappears while the bench is up.
 - The winch has no function. No photo shows it without its cover, so what is below is a guess.
 - The gunner of the MG3 cocks the gun, opens the cover and swaps box and belt in 10 seconds, the time the game gives a reload.

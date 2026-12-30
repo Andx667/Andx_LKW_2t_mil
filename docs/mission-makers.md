@@ -30,6 +30,7 @@ For KrKw and BAT. Select it in the **World Editor** and open the component in it
 | | see below | Number plate and tactical sign |
 | **Andx_UnimogSeatingComponent** | **Seated** | Which sides carry a bench instead of stretchers |
 | **Andx_UnimogLampsComponent** | **Beacons** | Blue lights on |
+| | **Siren** | Siren on |
 | | **Room** | Room light: off, white or blackout |
 | **Andx_UnimogAmbulanceComponent** | **Healing** | Healing station: full, stabilise or off |
 

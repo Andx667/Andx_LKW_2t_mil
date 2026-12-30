@@ -179,6 +179,8 @@ class Andx_UnimogTool : NetApiHandler
 			return Setting(Andx_UnimogCamouflageEditorAttribute, arg);
 		if (cmd == "beacons")
 			return Setting(Andx_UnimogBeaconEditorAttribute, arg);
+		if (cmd == "siren")
+			return Setting(Andx_UnimogSirenEditorAttribute, arg) + ", sounds " + Andx_UnimogLampsComponent.Get(s_Vehicle).IsSirenSounding() + ", heard " + AudioSystem.IsAudible("{947A37AAA6612C8E}Sounds/Unimog_Siren.acp", "SOUND_UNIMOG_SIREN_LP", s_Vehicle.GetOrigin());
 		if (cmd == "room") // 0 off, 1 white, 2 blackout
 		{
 			Andx_UnimogLampsComponent.Get(s_Vehicle).SetRoom(arg.ToInt());

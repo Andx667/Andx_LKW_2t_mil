@@ -26,7 +26,11 @@ Both side mirrors show a **live picture** of what is behind the truck. Only peop
 
 ![Blue lights at dusk](images/blue-lights.jpg)
 
-KrKw and BAT have blue lights. Driver and co-driver can choose **Switch blue lights on** at the dashboard. The lights turn on the roof and light up the surroundings. There is no siren.
+KrKw and BAT have blue lights. Driver and co-driver can choose **Switch blue lights on** at the dashboard. The lights turn on the roof and light up the surroundings.
+
+## Siren
+
+KrKw and BAT have the German two-tone horn. Driver and co-driver can choose **Switch siren on** at the dashboard. It has its own switch, so it sounds with or without the blue lights, and keeps going until somebody switches it off or the truck is destroyed.
 
 ## Beacons
 
@@ -40,7 +44,7 @@ As driver, look at the light switch and choose **Switch blackout lights on**. Th
 
 !!! warning "Before you go dark"
 
-    Blue lights, beacons and room light have their own switches. Turn them off or set the room light to **blackout**.
+    Blue lights, siren, beacons and room light have their own switches. Turn them off or set the room light to **blackout**.
 
 ## Room light
 

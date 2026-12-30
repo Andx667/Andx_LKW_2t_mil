@@ -18,7 +18,6 @@ So far the trucks were tested in the Workbench and on a local server with one co
 - **AI soldiers:** they may end up inside the box when they get out of it. Open a door to let them out.
 - **Stretchers:** the upper stretcher disappears while the bench is set up.
 - **ACE Medical:** no CPR and no airway care inside the vehicle, see [With ACE](ambulance.md#with-ace).
-- **Siren:** there is none.
 - **Winch, trailer coupling and loads of the special vehicles:** they are only for show.
 - **Air pressure needles:** they stand still, because the game has no value for them.
 - **Engine sound:** it is that of a truck from the game.

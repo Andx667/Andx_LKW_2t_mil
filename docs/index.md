@@ -23,7 +23,7 @@ The LKW 2t mil carried the Bundeswehr's soldiers, supplies and wounded for decad
 - **Carry people who can sit:** swap stretchers for [benches](seating.md), up to six seated
 - **Treat with two:** the [BAT](ambulance.md#the-bat) has two seats for treating and twice the supplies
 - **Bring supplies:** [100 supplies and medical equipment](ambulance.md#supplies-and-equipment)
-- **Be seen, or not:** [blue lights](crew.md#blue-lights), [blackout lights](crew.md#blackout-lights), a [room light](crew.md#room-light) with blackout setting, tape for the [number plates](crew.md#tape-over-the-number-plates)
+- **Be seen, or not:** [blue lights](crew.md#blue-lights), [siren](crew.md#siren), [blackout lights](crew.md#blackout-lights), a [room light](crew.md#room-light) with blackout setting, tape for the [number plates](crew.md#tape-over-the-number-plates)
 
 ## What the flatbed can do
 

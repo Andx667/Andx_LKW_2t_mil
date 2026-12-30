@@ -145,7 +145,7 @@ def ambulance(bat):
    MaxCumulativeVolume 100000
    m_fMaxWeight 870
   }}
-{STORE}{LAMPS}  SlotManagerComponent "{{55BCE45E438E4CFF}}" {{
+{STORE}{LAMPS}{SIREN_SOUND}  SlotManagerComponent "{{55BCE45E438E4CFF}}" {{
    Slots {{
     RegisteringComponentSlotInfo Body {{
      Prefab {ref(BAT_BOX if bat else BOX)}
@@ -175,6 +175,7 @@ def ambulance(bat):
 {indent(nl.join(supply_actions("door_rear")), 4)}
 {indent(game_action("SCR_OpenVehicleStorageAction", "storage", f'"{{4758882BA3638A5D}}{CORE}Configs/Actions/OpenVehicleStorageAction.conf"', ["door_rear"], chr(10) + ' "Sort Priority" 16'), 4)}
 {indent(beacon_action(), 4)}
+{indent(siren_action(), 4)}
 {indent(nl.join(f"""Andx_UnimogSeatingAction {I("seating" + s)} [[
  ParentContextList [[
   "seating_{s}"

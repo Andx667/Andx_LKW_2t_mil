@@ -17,7 +17,7 @@ Bundeswehr LKW 2t mil in nine versions for Arma Reforger, by [Andx](https://gith
 
 **All:** Flecktarn paint, blackout lights, convoy flags, live mirrors, and changeable plates and signs.
 
-**KrKw and BAT:** a medical box with doors, stretchers and benches that work, a medic seat that reaches every patient, a healing station and blue lights.
+**KrKw and BAT:** a medical box with doors, stretchers and benches that work, a medic seat that reaches every patient, a healing station, blue lights and a siren.
 
 **Flatbed:** canvas with sides and flap to roll up, side boards and tailgate to fold down, and an MG3 on a turning ring.
 
@@ -48,6 +48,6 @@ The ambulance's emblem is the Red Crystal; red cross or none can be chosen.
 
 [Arma Public License](LICENSE): non-commercial use in Arma games only, with attribution.
 
-Exception: the MG3 is based on [Mg3 Machine Gun](https://sketchfab.com/3d-models/mg3-machine-gun-50075494a92b4400a18a5217dae822d2) by kingstonlee96 and stays under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), see [its license note](model/third_party/mg3_kingstonlee96/LICENSE.md).
+Exception: the MG3 is based on [Mg3 Machine Gun](https://sketchfab.com/3d-models/mg3-machine-gun-50075494a92b4400a18a5217dae822d2) by kingstonlee96 and stays under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), see [its license note](model/third_party/mg3_kingstonlee96/LICENSE.md). The siren is based on [WWS Policecarsiren](https://commons.wikimedia.org/wiki/File:WWS_Policecarsiren.ogg) by Work With Sounds / Konrad Gutkowski and stays under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), see [its license note](model/third_party/siren_workwithsounds/LICENSE.md).
 
 A fan project, not affiliated with or endorsed by Bohemia Interactive, Mercedes-Benz, Daimler Truck, the Bundeswehr or the International Red Cross and Red Crescent Movement.

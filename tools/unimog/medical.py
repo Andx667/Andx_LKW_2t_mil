@@ -1,4 +1,5 @@
 """Medical box of KrKw and BAT: healing, stretchers, benches, supplies, room light and beacons. Part of tools/build_addon.py"""
+from unimog.siren import *
 from unimog.truck import *      # with everything that the parts before it define
 
 # ---------------------------------------------------------------- medical box: healing and loading as on the game's M997
@@ -331,7 +332,26 @@ beacon_action = lambda: f'''Andx_UnimogBeaconAction {I("actbeacons")} {{
  }}
  Duration 0.2
 }}'''
-LAMPS = lamps(GLOWS["beacons"], more=f'''   m_sRoomWhite {ref(glow("Glow_Room", "Room"))}
+siren_action = lambda: f'''Andx_UnimogSirenAction {I("actsiren")} {{
+ ParentContextList {{
+  "light_switch" "passenger_r_idle"
+ }}
+ Duration 0.2
+}}'''
+SIREN, SIREN_EVENT = siren(), EVENT
+SIREN_SOUND = f'''  SCR_VehicleSoundComponent "{{55C2E66AD4EF2CA6}}" {{
+   Filenames + {{
+    {ref(SIREN)}
+   }}
+   SoundPoints + {{
+    SoundPointInfo {POINT} {{
+     Offset 0.775 1.15 2.56
+    }}
+   }}
+  }}
+'''      # at the two round horns on the bumper
+LAMPS = lamps(GLOWS["beacons"], more=f'''   m_sSirenSound "{SIREN_EVENT}"
+   m_sRoomWhite {ref(glow("Glow_Room", "Room"))}
    m_sRoomBlackout {ref(glow("Glow_Room_Blackout", "Room", {"Room_Glow": "Room_Blackout"}))}
    m_vLampFront {xyz_(GLOWS["room_lamps"][-1])}
    m_vLampRear {xyz_(GLOWS["room_lamps"][0])}

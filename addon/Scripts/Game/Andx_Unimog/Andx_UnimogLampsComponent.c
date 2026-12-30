@@ -24,7 +24,7 @@ class Andx_UnimogBeacon
 	LightEntity m_Light;
 }
 
-[ComponentEditorProps(category: "Andx/LKW 2t mil", description: "Rotating lights on the roof and the lamps in the medical box")]
+[ComponentEditorProps(category: "Andx/LKW 2t mil", description: "Rotating lights on the roof, siren and the lamps in the medical box")]
 class Andx_UnimogLampsComponentClass : ScriptComponentClass
 {
 }
@@ -53,6 +53,12 @@ class Andx_UnimogLampsComponent : ScriptComponent
 	[Attribute("", UIWidgets.ResourceNamePicker, "Mirror and bulb, always there", "et", category: "Beacons")]
 	protected ResourceName m_sReflector;
 
+	[Attribute("0", UIWidgets.CheckBox, "Siren on", category: "Siren"), RplProp(onRplName: "Show")]
+	protected bool m_bSiren;
+
+	[Attribute("", UIWidgets.EditBox, "Sound event of the siren in the vehicle's sound component, empty: the vehicle has none", category: "Siren")]
+	protected string m_sSirenSound;
+
 	[Attribute("0", UIWidgets.ComboBox, "Lamps in the box", enumType: Andx_EUnimogRoomLight, category: "Room"), RplProp(onRplName: "Show")]
 	protected Andx_EUnimogRoomLight m_eRoom;
 
@@ -79,6 +85,8 @@ class Andx_UnimogLampsComponent : ScriptComponent
 
 	protected bool m_bTurning;
 	protected bool m_bNoReflectors = true;
+	protected bool m_bSounding;
+	protected AudioHandle m_Siren;
 	protected Andx_EUnimogRoomLight m_eShown;
 	protected IEntity m_Room;
 	protected ref array<LightEntity> m_aRoomLights = {};
@@ -117,6 +125,37 @@ class Andx_UnimogLampsComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	bool HasSiren()
+	{
+		return !m_sSirenSound.IsEmpty();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	bool IsSirenOn()
+	{
+		return m_bSiren;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Whether this computer plays it right now
+	bool IsSirenSounding()
+	{
+		return m_bSounding && !AudioSystem.IsSoundPlayed(m_Siren);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server only. Does not ask for the blue lights, each has its own switch
+	void SetSiren(bool on)
+	{
+		if (on == m_bSiren || !HasSiren() || !Replication.IsServer())
+			return;
+
+		m_bSiren = on;
+		Replication.BumpMe();
+		Show();
+	}
+
+	//------------------------------------------------------------------------------------------------
 	Andx_EUnimogRoomLight GetRoom()
 	{
 		return m_eRoom;
@@ -150,11 +189,37 @@ class Andx_UnimogLampsComponent : ScriptComponent
 		else if (!turning && m_bTurning)
 			StopBeacons();
 
+		Sound(m_bSiren && HasSiren() && !wreck);
+
 		Andx_EUnimogRoomLight room = m_eRoom;
 		if (wreck)
 			room = Andx_EUnimogRoomLight.Off;
 		if (room != m_eShown)
 			ShowRoom(room);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Every computer plays it by itself. Asked regularly, so it also starts again if the game has dropped it, for example far away
+	protected void Sound(bool on)
+	{
+		if (!on)
+		{
+			if (m_bSounding)
+				AudioSystem.TerminateSound(m_Siren);
+
+			m_bSounding = false;
+			return;
+		}
+
+		if (m_bSounding && !AudioSystem.IsSoundPlayed(m_Siren)) // "played" means: is over
+			return;
+
+		SoundComponent sounds = SoundComponent.Cast(GetOwner().FindComponent(SoundComponent));
+		if (!sounds)
+			return;
+
+		m_Siren = sounds.SoundEvent(m_sSirenSound);
+		m_bSounding = true;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -320,7 +385,7 @@ class Andx_UnimogLampsComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Asks regularly: a wreck goes dark, a repaired one does not have to be switched on again
+	//! Asks regularly: a wreck goes dark and silent, a repaired one does not have to be switched on again
 	protected void Check(IEntity owner)
 	{
 		if (owner)
@@ -343,6 +408,7 @@ class Andx_UnimogLampsComponent : ScriptComponent
 
 		if (m_bTurning)
 			StopBeacons();
+		Sound(false);
 		if (!m_bNoReflectors)
 			ShowReflectors(false);
 		if (m_eShown != Andx_EUnimogRoomLight.Off)
@@ -389,6 +455,39 @@ class Andx_UnimogBeaconAction : ScriptedUserAction
 	}
 }
 
+//! Driver and co-driver switch the siren, with or without the blue lights
+class Andx_UnimogSirenAction : Andx_UnimogBeaconAction
+{
+	//------------------------------------------------------------------------------------------------
+	override bool CanBeShownScript(IEntity user)
+	{
+		Andx_UnimogLampsComponent lamps = Andx_UnimogLampsComponent.Get(GetOwner());
+		return lamps && lamps.HasSiren() && super.CanBeShownScript(user);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
+	{
+		Andx_UnimogLampsComponent lamps = Andx_UnimogLampsComponent.Get(pOwnerEntity);
+		if (lamps)
+			lamps.SetSiren(!lamps.IsSirenOn());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override bool GetActionNameScript(out string outName)
+	{
+		Andx_UnimogLampsComponent lamps = Andx_UnimogLampsComponent.Get(GetOwner());
+		if (!lamps)
+			return false;
+
+		outName = "Switch siren on";
+		if (lamps.IsSirenOn())
+			outName = "Switch siren off";
+
+		return true;
+	}
+}
+
 //! Lamps in the box: white, blackout, off, one after the other
 class Andx_UnimogRoomLightAction : ScriptedUserAction
 {
@@ -429,7 +528,7 @@ class Andx_UnimogRoomLightAction : ScriptedUserAction
 	}
 }
 
-//! Saved games: beacons and room light
+//! Saved games: beacons, room light and siren
 class Andx_UnimogLampsComponentSerializer : ScriptedComponentSerializer
 {
 	//------------------------------------------------------------------------------------------------
@@ -444,9 +543,11 @@ class Andx_UnimogLampsComponentSerializer : ScriptedComponentSerializer
 		Andx_UnimogLampsComponent lamps = Andx_UnimogLampsComponent.Cast(component);
 		bool beacons = lamps.AreBeaconsOn();
 		int room = lamps.GetRoom();
+		bool siren = lamps.IsSirenOn();
 		context.WriteValue("version", 1);
 		context.WriteValue("beacons", beacons);
 		context.WriteValue("room", room);
+		context.WriteValue("siren", siren);
 		return ESerializeResult.OK;
 	}
 
@@ -463,6 +564,10 @@ class Andx_UnimogLampsComponentSerializer : ScriptedComponentSerializer
 		int room;
 		if (context.ReadValue("room", room))
 			lamps.SetRoom(room);
+
+		bool siren; // not in saves from before 1.3.0
+		if (context.ReadValue("siren", siren))
+			lamps.SetSiren(siren);
 
 		return true;
 	}

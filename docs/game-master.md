@@ -22,6 +22,7 @@ Open the **properties** of a placed KrKw or BAT. Besides the usual settings of a
 | **Healing station** | **Full**, Stabilise, Off | How far the [healing station](ambulance.md#healing-station) heals |
 | **Seating** | **4 lying**, Bench left, Bench right, 6 seated | [Stretchers or benches](seating.md). A side with somebody on it does not change. The BAT offers **2 lying** or 3 seated |
 | **Blue lights** | on, **off** | Switches them from outside |
+| **Siren** | on, **off** | Switches the [siren](crew.md#siren), with or without the blue lights |
 | **Number plates taped** | on, **off** | Covers both number plates |
 | **Window covers** | on, **off** | [Covers](crew.md#window-covers) on windows and headlamps |
 
