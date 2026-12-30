@@ -14,6 +14,8 @@ The truck (`Unimog_Base`) and its body, the medical box, the flatbed or the cabi
 
 ## Components
 
+Whatever is called `Andx_Core...` comes from **Andx Core**, the shared base of our vehicle mods.
+
 | Component | Task |
 | --- | --- |
 | `Andx_UnimogAmbulanceComponent` | Healing setting, doors that open by themselves |
@@ -34,7 +36,8 @@ The truck (`Unimog_Base`) and its body, the medical box, the flatbed or the cabi
 | `Andx_CoreMirrorsComponent` | Live pictures in the mirrors |
 | `Andx_CoreSignalsComponent` | Position of doors, steps and other moving parts |
 | `Andx_CoreDoorComponent` | Cab doors |
-| `Andx_UnimogPartComponent` | Parts that disappear or burn out on a wreck |
+| `Andx_CoreHitchComponent` | Coupling at the rear: where it is, which trailers fit (`JAW`) and how heavy they may be (9,500 kg) |
+| `Andx_UnimogPartComponent` | Parts that disappear or burn out on a wreck, from `Andx_CorePartComponent`. Gives them the markings of their truck |
 
 The game's own classes for patient seats, medic seat, loading and taking out are used unchanged or extended, never replaced. Other mods that build on them keep working.
 

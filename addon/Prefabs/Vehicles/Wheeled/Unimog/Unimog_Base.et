@@ -285,6 +285,10 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
    m_sLeft "{FA74C660189E680F}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Window_Cover_L.et"
    m_sRight "{4E41F0B6EE7F6DC9}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Window_Cover_R.et"
   }
+  Andx_CoreHitchComponent "{2EB554451E9E1F06}" {
+   m_vPosition 0 0.865 -3.03
+   m_fMaxMass 9500
+  }
   Andx_UnimogWarningLampsComponent "{14D616F0BB068966}" {
    m_iBrightness 1
   }

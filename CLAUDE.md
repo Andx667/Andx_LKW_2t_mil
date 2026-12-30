@@ -4,6 +4,7 @@ Arma Reforger mod: the Bundeswehr's LKW 2t mil in six versions (KrKw, BAT, flatb
 
 - **Prefix** `Andx_Unimog`, also the seed for resource IDs. Never change either after the first release
 - **Hard dependency**: Bundeswehr Mod (`59673B087BFF710C`). Refer to its files, never copy them
+- **Andx Core** (`FF96AC6B3F21D326`, `../Andx_Core`): scripts shared with the other vehicle mods, called `Andx_Core...`. Change them there, and test the other mods as well. It has to be on the Workshop before a version of this mod that uses it is published
 - **Read first**: `model/PLAN.md` (decisions, data, estimates, open steps), `docs/technical.md` and the lessons in `../kat1_dev/CLAUDE.md`, above all Vehicle in the engine and Server
 
 ## Goals (Andx, for all of their mods)

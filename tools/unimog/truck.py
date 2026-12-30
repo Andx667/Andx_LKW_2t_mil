@@ -13,6 +13,7 @@ RADIUS = SIZE["radius"]
 MASS, BAT_MASS = 6130 + 370, 6260 + 370      # KrKw 6.13 t, BAT 6.26 t with driver's kit, fuel and crew
 SUPPLY_MAX, BAT_SUPPLY = 100, 200      # as the game's M997, starts empty like that; the BAT twice as much (Andx)
 ENGINEER_SUPPLY, SHOP_SUPPLY = 300, 200      # the game's engineers truck 550, its repair truck 350: both are bigger
+HITCH, MAX_TRAILER = (0, 0.865, -3.03), 9500      # pin of the jaw coupling in model/chassis_closeup.py; kg with continuous brake, see model/PLAN.md
 SPRING, DAMPER = 118, (5200, 7600)      # kN/m per wheel: load without the wheel / MaxTravelDown, as on the KAT1; dampers estimated the same way
 
 PREVIEWS = "UI/Textures/EditorPreviews/Unimog"
@@ -499,6 +500,10 @@ BASE = prefab("Unimog_Base", "", f'''Vehicle : "{{E03D5609EEA6E03D}}{CORE}Wheele
    m_sFront {ref(COVERS["Front"])}
    m_sLeft {ref(COVERS["L"])}
    m_sRight {ref(COVERS["R"])}
+  }}
+  Andx_CoreHitchComponent {I("hitch")} {{
+   m_vPosition {" ".join(f"{v:g}" for v in HITCH)}
+   m_fMaxMass {MAX_TRAILER}
   }}
   Andx_UnimogWarningLampsComponent {I("warninglamps")} {{
    m_iBrightness 1
