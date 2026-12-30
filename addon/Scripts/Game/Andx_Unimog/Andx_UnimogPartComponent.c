@@ -51,10 +51,27 @@ class Andx_UnimogPartComponent : ScriptComponent
 		m_bDestroyed = destroyed;
 		if (!m_sWreckModel.IsEmpty())
 			Swap(owner, destroyed);
-		else if (destroyed)
+		else
+			Hide(owner, destroyed);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! A hidden part must not stop anybody either: an open door would stay behind as an invisible wall
+	protected void Hide(IEntity owner, bool hidden)
+	{
+		if (hidden)
 			owner.ClearFlags(EntityFlags.VISIBLE | EntityFlags.TRACEABLE, true);
 		else
 			owner.SetFlags(EntityFlags.VISIBLE | EntityFlags.TRACEABLE, true);
+
+		Physics physics = owner.GetPhysics();
+		if (!physics)
+			return;
+
+		if (hidden)
+			physics.ChangeSimulationState(SimulationState.NONE);
+		else
+			physics.ChangeSimulationState(SimulationState.COLLISION);
 	}
 
 	//------------------------------------------------------------------------------------------------

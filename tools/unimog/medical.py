@@ -190,6 +190,14 @@ def part(n, wreck=None, more="", child=""):
 }}''')
 
 
+kinematic = lambda n: f'''  RigidBody {I(n + "body")} {{
+   SimState Collision
+   ModelGeometry 1
+   Kinematic 1
+  }}
+'''      # for parts that move and stop people
+
+
 def carrying(door, n):
     """a door of the KrKw with fittings of another version on it"""
     return prefab("Unimog_" + n, "VehParts", f'''GenericEntity : {ref(LEAVES[door])} {{
@@ -209,7 +217,7 @@ def carrying(door, n):
 }}''')
 
 
-LEAVES = {n: part(n) for n in (*MOVES, *CHANGING) if n.startswith("KrKw")}      # their burnt ones are part of the wreck
+LEAVES = {n: part(n, more=kinematic(n) if n.startswith("KrKw_Door") else "") for n in (*MOVES, *CHANGING) if n.startswith("KrKw")}      # their burnt ones are part of the wreck
 KIT = {"KrKw_Kit": part("KrKw_Kit")}      # right side and front wall
 BAT_LEAVES = {**{n: p for n, p in LEAVES.items() if not re.match(r"KrKw_(Carrier|Lying|Seats)_R", n)}, "KrKw_Door_R": carrying("KrKw_Door_R", "BAT_Door_R"), "KrKw_Door_Side": carrying("KrKw_Door_Side", "BAT_Door_Side")}
 BAT_KIT = {n: part(n) for n in ("BAT_Room", "BAT_Roof")}

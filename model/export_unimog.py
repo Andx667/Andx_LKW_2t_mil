@@ -246,6 +246,7 @@ fx, fy, fz = bb('Bed_Frame'); bed = round(P['flatbed_floor'].z, 3); ztop = bb('B
 (cx0, cx1), (cy0, cy1), (cz0, cz1) = bb('Fm1_Shell'); (dx0, dx1), _, (dz0, dz1) = bb('Fm1_Door_Lining'); t_ = .05; f_ = cz0 + .05      # cabin: walls with the opening of the door, sets and desks
 CABIN = {'Unimog_FM1': [((cx0, cx1), (cy0, cy1), (cz0, f_)), ((cx0, cx1), (cy0, cy1), (cz1 - t_, cz1)), ((cx0, cx0 + t_), (cy0, cy1), (f_, cz1 - t_)), ((cx1 - t_, cx1), (cy0, cy1), (f_, cz1 - t_)), ((cx0, cx1), (cy1 - t_, cy1), (f_, cz1 - t_)), ((cx0, dx0), (cy0, cy0 + t_), (f_, cz1 - t_)), ((dx1, cx1), (cy0, cy0 + t_), (f_, cz1 - t_))],
          'Unimog_FM1_Door': [((dx0, dx1), bb('Fm1_Door_Leaf')[1], (dz0, dz1))], 'Unimog_FM1_Room': [((bb('Room_Rack_R1_Frame')[0][0], cx1 - t_), (bb('Room_Rack_R1_Frame')[1][0], bb('Room_Rack_R3_Frame')[1][1]), (f_, bb('Room_Rack_R1_Frame')[2][1])), (*bb('Room_Desk_Front')[:2], (bb('Room_Desk_Front')[2][0], bb('Room_Set_2')[2][1])), (*bb('Room_Desk_Left')[:2], (bb('Room_Desk_Left')[2][0], bb('Room_Computer')[2][1])), (bb('Room_Case_0')[0], bb('Room_Case_0')[1], (f_, bb('Room_Case_1')[2][1]))]}
+BOX_DOORS = {n: [(q[0] + e, q[1] - e) for q, e in zip(bb('K' + n), m)] for n, m in (('Door_L', (.03, .002, .03)), ('Door_R', (.03, .002, .03)), ('Door_Side', (.002, .03, .03)))}      # clear of floor and walls, or the truck is thrown about
 CHEST = ((-1.05, .50), (-.17, .28), (floor, floor + .36)); LEAF = {'Unimog_KrKw_Kit': [*BEDS[2:], CHEST], 'Unimog_BAT_Room': [CHEST, ((bb('Room_Bat_Fronts')[0][0], 1.05), (bb('Room_Bat_Top')[1][0], bb('Room_Bat_Top')[1][1]), (floor, bb('Room_Bat_Top')[2][1])), (*bb('Room_Bat_Tower')[:2], (floor, bb('Room_Bat_Tower')[2][1]))], 'Unimog_BAT_Roof': [bb('Bat_AC')], 'Unimog_Generator': [((-.62, .48), (2.605, 3.10), (1.09, 1.60))], 'Unimog_Flatbed_Winch': [(bb('Winch_Cover')[0], (2.605, bb('Winch_Cover')[1][1]), bb('Winch_Cover')[2])], 'Unimog_Flatbed_Board_L': [bb('Board_L')], 'Unimog_Flatbed_Board_Bare_L': [bb('Fm1_Board_L')], 'Unimog_Flatbed_Board_Bare_R': [bb('Fm1_Board_R')], **CABIN, 'Unimog_Flatbed_Board_R': [bb('Board_R')], 'Unimog_Flatbed_Gate': [bb('Gate')], 'Unimog_Flatbed_Seats': [((-.56, .56), (min(P[f'flatbed_seat_l{i}'].y for i in j) - .24, max(P[f'flatbed_seat_l{i}'].y for i in j) + .24), (bed + .02, bed + .42)) for j in ((1, 2), (3, 4))] + [((-.13, .13), (min(P[f'flatbed_seat_l{i}'].y for i in j) - .24, max(P[f'flatbed_seat_l{i}'].y for i in j) + .24), (bed + .42, bed + 1.20)) for j in ((1, 2), (3, 4))]}
 
 
@@ -269,7 +270,7 @@ for k, name in LEAVES.items():      # origin = hinge
     for i, r in enumerate(LEAF.get(name, ())): r = [tuple(a - P[k][j] for a in q) for j, q in enumerate(r)]; cube(f'UCX_Leaf_{i}', *r, C, 'Vehicle'); cube(f'UCX_FG_Leaf_{i}', *r, C, 'FireGeo')
     if name.startswith('Unimog_Cab_'): collider('UTM_FG_Leaf', tri(raw([{'cab_rear': 'Cab_Rear', 'cab_rear_two': 'Cab_Rear_Two', 'cab_roof': 'Cab_Roof', 'cab_roof_mg3': 'Cab_Roof_Open'}[k]] + ['Hood_Front', 'Hood_Rear'] * (k == 'cab_roof_mg3'), inv)), C, 'FireGeo')
     elif name == 'Unimog_FM1': cube('BOXVOL_Cabin_FM1', *[tuple(a - P[k][j] for a in q) for j, q in enumerate(((cx0 + .02, cx1 - .02), (cy0 + .03, cy1 - .02), (cz0 + .03, cz1 - .02)))], C, 'none'); O['BOXVOL_Cabin_FM1'].data.materials.clear(); del O['BOXVOL_Cabin_FM1']['usage']
-    elif name.startswith('Unimog_KrKw_Door'): collider('UTM_FG_Leaf', tri(raw(['K' + name[12:]], inv)), C, 'FireGeo')
+    elif name.startswith('Unimog_KrKw_Door'): collider('UTM_FG_Leaf', tri(raw(['K' + name[12:]], inv)), C, 'FireGeo'); cube('UCX_Leaf', *[tuple(a - P[k][j] for a in q) for j, q in enumerate(BOX_DOORS[name[12:]])], C, 'Vehicle')      # bullets, people
     save(C, lift=P[k].z)
 # ---- ring and gun: the ring turns on its own bone, everything that swings and pitches belongs to the gun, as on the game's HMMWV
 at = lambda n, o: T(P[n] - P[o]); inv = T(-P['mount']); C = coll('Unimog_Mount'); A = armature('Unimog_Mount', C, [('v_root', None, Matrix()), ('v_turret_01', 'v_root', Matrix()), ('gunner_idle', 'v_root', at('gunner', 'mount'))])
@@ -321,7 +322,9 @@ for k in ('cab_rear', 'cab_rear_two', 'cab_roof', 'cab_roof_mg3', 'mount'):     
 for name, w in (('Unimog_Body_KrKw_Wreck', 'krkw'), ('Unimog_Body_BAT_Wreck', 'bat')):
     C = coll(name)
     for k in range(LEVELS): lod(name, burnt(w), k, C, inv=DN, only='Wreck_Burnt')
-    box_colliders(C, d); save(C)
+    box_colliders(C, d)
+    for n, (x, y, z) in BOX_DOORS.items(): cube('UCX_' + n, x, y, (z[0] + d, z[1] + d), C, 'Vehicle')      # closed on the wreck
+    save(C)
 C = coll('Unimog_Generator_Wreck')      # without its cover
 for k in range(LEVELS): lod('Unimog_Generator_Wreck', burnt('generator'), k, C, inv=T(-P['generator']) @ DN, only='Wreck_Burnt')
 cube('UCX_FG_Leaf_0', *[tuple(a - P['generator'][j] + (d if j == 2 else 0) for a in q) for j, q in enumerate(LEAF['Unimog_Generator'][0])], C, 'FireGeo'); save(C, lift=P['generator'].z)

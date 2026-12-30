@@ -8,5 +8,10 @@ GenericEntity {
   }
   Andx_UnimogPartComponent "{E443F2BFDB4A3324}" {
   }
+  RigidBody "{C62AC70E23C1CEFA}" {
+   SimState Collision
+   ModelGeometry 1
+   Kinematic 1
+  }
  }
 }
