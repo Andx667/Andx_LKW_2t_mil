@@ -23,8 +23,8 @@ Whatever is called `Andx_Core...` comes from **Andx Core**, the shared base of o
 | `Andx_UnimogSeatingComponent` | Stretchers or bench on each side |
 | `Andx_UnimogLoadStationComponent` | The game's station for loading casualties, uses only stretchers that are set up |
 | `Andx_UnimogCanvasComponent` | Canvas with sides and flap |
-| `Andx_UnimogFlagComponent` | Convoy flag |
-| `Andx_UnimogWindowCoversComponent` | Covers on windows and headlamps, keeps the headlamps off |
+| `Andx_CoreFlagComponent` | Convoy flag |
+| `Andx_CoreWindowCoversComponent` | Covers on windows and headlamps, keeps the headlamps off |
 | `Andx_UnimogGunComponent` | Moving parts, belt and reload of the MG3 with the gunner's hands |
 | `Andx_UnimogSuppliesComponent` | Burns the supplies on the bed with the truck |
 | `Andx_UnimogStationComponent` | Base for what is set up while the truck stands: lamps, generator, packing up |
@@ -32,7 +32,7 @@ Whatever is called `Andx_Core...` comes from **Andx Core**, the shared base of o
 | `Andx_UnimogWorkshopComponent` | Workshop: tailgate, door, ladder |
 | `Andx_UnimogLampsComponent` | Blue lights or orange beacons, siren, room light |
 | `Andx_UnimogMarkingsComponent` | Emblem, number plate, tape and tactical sign |
-| `Andx_UnimogWarningLampsComponent` | Warning lamps on the dashboard |
+| `Andx_CoreWarningLampsComponent` | Warning lamps on the dashboard |
 | `Andx_CoreMirrorsComponent` | Live pictures in the mirrors |
 | `Andx_CoreSignalsComponent` | Position of doors, steps and other moving parts |
 | `Andx_CoreDoorComponent` | Cab doors |

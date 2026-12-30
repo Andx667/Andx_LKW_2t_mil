@@ -352,7 +352,7 @@ class Andx_UnimogStationAction : ScriptedUserAction
 	//------------------------------------------------------------------------------------------------
 	override bool CanBePerformedScript(IEntity user)
 	{
-		if (Andx_UnimogMarkingsComponent.IsStanding(GetOwner()))
+		if (Andx_CoreVehicle.IsStanding(GetOwner()))
 			return true;
 
 		SetCannotPerformReason("The vehicle must stand still");

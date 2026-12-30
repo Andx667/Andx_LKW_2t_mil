@@ -72,15 +72,6 @@ class Andx_UnimogMarkingsComponent : ScriptComponent
 	[Attribute(defvalue: "0", uiwidget: UIWidgets.CheckBox, desc: "Black instead of white, for light paint", category: "Tactical sign")]
 	protected bool m_bDarkSign;
 
-	protected static const float MAX_SPEED = 0.5; // m/s
-
-	//------------------------------------------------------------------------------------------------
-	static bool IsStanding(notnull IEntity vehicle)
-	{
-		Physics physics = vehicle.GetPhysics();
-		return !physics || physics.GetVelocity().Length() < MAX_SPEED;
-	}
-
 	//------------------------------------------------------------------------------------------------
 	//! Digits of the plate are black, the sign is white or black
 	protected string Remap(notnull array<string> slots, string slot, string key)
@@ -313,7 +304,7 @@ class Andx_UnimogPlateTapeAction : ScriptedUserAction
 	//------------------------------------------------------------------------------------------------
 	override bool CanBePerformedScript(IEntity user)
 	{
-		if (Andx_UnimogMarkingsComponent.IsStanding(GetOwner()))
+		if (Andx_CoreVehicle.IsStanding(GetOwner()))
 			return true;
 
 		SetCannotPerformReason("The vehicle must stand still");

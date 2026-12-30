@@ -59,11 +59,11 @@ The engineers truck starts with the sides of its canvas rolled up, so that the l
 
 ## Convoy flag
 
-**Andx_UnimogFlagComponent**, setting **Flag**: none, blue or green. It is on every truck.
+**Andx_CoreFlagComponent**, setting **Flag**: none, blue or green. It is on every truck.
 
 ## Window covers
 
-**Andx_UnimogWindowCoversComponent**, setting **Fitted**: the truck starts with covers on windows and headlamps. It is on every truck.
+**Andx_CoreWindowCoversComponent**, setting **Fitted**: the truck starts with covers on windows and headlamps. It is on every truck.
 
 ## Number plate and tactical sign
 

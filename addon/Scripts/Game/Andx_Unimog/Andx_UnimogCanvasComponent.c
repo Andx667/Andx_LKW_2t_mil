@@ -303,7 +303,7 @@ class Andx_UnimogCanvasFitAction : ScriptedUserAction
 	//------------------------------------------------------------------------------------------------
 	override bool CanBePerformedScript(IEntity user)
 	{
-		if (Andx_UnimogMarkingsComponent.IsStanding(GetOwner().GetRootParent()))
+		if (Andx_CoreVehicle.IsStanding(GetOwner().GetRootParent()))
 			return true;
 
 		SetCannotPerformReason("The vehicle must stand still");

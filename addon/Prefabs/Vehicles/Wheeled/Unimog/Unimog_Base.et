@@ -248,17 +248,17 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
     }
    }
    LightAction {
-    Andx_UnimogLightsAction "{EA7798C4D9FCB7F4}" : "{543FB4FCD60B1B36}Prefabs/Vehicles/Core/Lights/UA_Lights.conf" {
+    Andx_CoreLightsAction "{EA7798C4D9FCB7F4}" : "{543FB4FCD60B1B36}Prefabs/Vehicles/Core/Lights/UA_Lights.conf" {
      ParentContextList {
       "light_switch"
      }
     }
-    Andx_UnimogHighBeamAction "{F737F4FC8025D716}" : "{0B4038621E89171C}Prefabs/Vehicles/Core/Lights/UA_HiBeam.conf" {
+    Andx_CoreHighBeamAction "{F737F4FC8025D716}" : "{0B4038621E89171C}Prefabs/Vehicles/Core/Lights/UA_HiBeam.conf" {
      ParentContextList {
       "light_switch"
      }
     }
-    Andx_UnimogHazardAction "{9860A1572199F65A}" : "{89078886B54A5AED}Prefabs/Vehicles/Core/Lights/UA_Hazard.conf" {
+    Andx_CoreHazardAction "{9860A1572199F65A}" : "{89078886B54A5AED}Prefabs/Vehicles/Core/Lights/UA_Hazard.conf" {
      ParentContextList {
       "light_hazard"
      }
@@ -272,7 +272,7 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
     }
    }
   }
-  Andx_UnimogFlagComponent "{99A9F0B4474A0099}" {
+  Andx_CoreFlagComponent "{99A9F0B4474A0099}" {
    m_sPole "{FD8AB5DBC6FDED25}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Flag_Pole.et"
    m_sBlue "{E7D302ABD9A96C7A}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Flag_Blue.et"
    m_sGreen "{4612B6A8E08FA80E}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Flag_Green.et"
@@ -280,7 +280,7 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
    m_vCloth -1.225 1.660 2.375
    m_fScale 0.28
   }
-  Andx_UnimogWindowCoversComponent "{76EFDEB8AF3DB512}" {
+  Andx_CoreWindowCoversComponent "{76EFDEB8AF3DB512}" {
    m_sFront "{E6B4F74BB4E9CEF0}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Window_Cover_Front.et"
    m_sLeft "{FA74C660189E680F}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Window_Cover_L.et"
    m_sRight "{4E41F0B6EE7F6DC9}Prefabs/Vehicles/Wheeled/Unimog/VehParts/Unimog_Window_Cover_R.et"
@@ -289,7 +289,7 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
    m_vPosition 0 0.865 -3.03
    m_fMaxMass 9500
   }
-  Andx_UnimogWarningLampsComponent "{14D616F0BB068966}" {
+  Andx_CoreWarningLampsComponent "{14D616F0BB068966}" {
    m_iBrightness 1
   }
   Andx_CoreSignalsComponent "{A933B2BBFA642BF0}" {
@@ -998,42 +998,42 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
      Duration 5
      m_bTape 0
     }
-    Andx_UnimogFlagAction "{8E6F00EF18EE4DC4}" {
+    Andx_CoreFlagAction "{8E6F00EF18EE4DC4}" {
      ParentContextList {
       "flag"
      }
      Duration 2
      m_eFlag Blue
     }
-    Andx_UnimogFlagAction "{93F192DF51AD28F7}" {
+    Andx_CoreFlagAction "{93F192DF51AD28F7}" {
      ParentContextList {
       "flag"
      }
      Duration 2
      m_eFlag Green
     }
-    Andx_UnimogFlagAction "{61F77679897FFB02}" {
+    Andx_CoreFlagAction "{61F77679897FFB02}" {
      ParentContextList {
       "flag"
      }
      Duration 2
      m_eFlag None
     }
-    Andx_UnimogWindowCoversAction "{13CF251398014A45}" {
+    Andx_CoreWindowCoversAction "{13CF251398014A45}" {
      ParentContextList {
       "covers_l" "covers_r"
      }
      Duration 6
      m_bFit 1
     }
-    Andx_UnimogWindowCoversAction "{9A6711E09CBA3CA6}" {
+    Andx_CoreWindowCoversAction "{9A6711E09CBA3CA6}" {
      ParentContextList {
       "covers_l" "covers_r" "covers_cab"
      }
      Duration 4
      m_bFit 0
     }
-    Andx_UnimogBlackoutAction "{828E17612376E514}" {
+    Andx_CoreBlackoutAction "{828E17612376E514}" {
      ParentContextList {
       "light_switch"
      }

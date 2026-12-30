@@ -1,6 +1,7 @@
-1.4.0
+2.0.0
 - The trucks can pull trailers up to 9.5 t, for example the mine laying trailer of Andx' KAT1. This mod has no trailer of its own
 - Needs the new small mod Andx Core, which the game downloads by itself
+- Many parts have new names: saved games of older versions do not fit, and missions that changed settings on a placed vehicle have to set them again
 
 1.3.0
 - New: KrKw and BAT have the German two-tone horn. Driver and co-driver switch it at the dashboard, with or without the blue lights

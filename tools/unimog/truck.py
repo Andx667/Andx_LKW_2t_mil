@@ -347,8 +347,8 @@ LIGHT_SLOTS += [f'''SCR_LightSlot {I("lightdash" + kind)} : "{{50D459CD2CEC9DAD}
 }}''' for kind in DASH]
 SURFACES += [f"SCR_EmissiveLightSurfaceSlot Light_{n} {{\n Prefab {ref(SURFACE[n])}\n LightType {kind}\n EmissiveOnMultiplier 1\n}}" for n, kind in (("Convoy", 1024), ("Dials", 1026), ("Warn_High", 512), ("Warn_Blink", 256))]      # 1024 search light = blackout; the dials are lit with it and with the normal lights
 LIGHT_ACTIONS = [      # own classes: the game offers them to the whole crew
-    game_action("Andx_UnimogLightsAction", "lights", f'"{{543FB4FCD60B1B36}}{CORE}Lights/UA_Lights.conf"', ["light_switch"]), game_action("Andx_UnimogHighBeamAction", "highbeam", f'"{{0B4038621E89171C}}{CORE}Lights/UA_HiBeam.conf"', ["light_switch"]),
-    game_action("Andx_UnimogHazardAction", "hazard", f'"{{89078886B54A5AED}}{CORE}Lights/UA_Hazard.conf"', ["light_hazard"], "\n m_eLightType Hazard"),
+    game_action("Andx_CoreLightsAction", "lights", f'"{{543FB4FCD60B1B36}}{CORE}Lights/UA_Lights.conf"', ["light_switch"]), game_action("Andx_CoreHighBeamAction", "highbeam", f'"{{0B4038621E89171C}}{CORE}Lights/UA_HiBeam.conf"', ["light_switch"]),
+    game_action("Andx_CoreHazardAction", "hazard", f'"{{89078886B54A5AED}}{CORE}Lights/UA_Hazard.conf"', ["light_hazard"], "\n m_eLightType Hazard"),
     game_action("SCR_LightsTurnLeftUserAction", "turnleft", f'"{{C451F5D275621FB9}}{CORE}Lights/UA_TurnLeft.conf"'), game_action("SCR_LightsTurnRightUserAction", "turnright", f'"{{875343A307E854B4}}{CORE}Lights/UA_TurnRight.conf"')]
 
 # engine and horn of the M923A1, the game's truck with an inline six diesel like the OM 352
@@ -412,7 +412,7 @@ FLAG_CLOTH = {c: prefab(f"Unimog_Flag_{c}", "VehParts", f'''GenericEntity : "{{{
  }}
 }}''') for c, g in (("Blue", "9A8AE4E1D90840AC"), ("Green", "0CA57DAC081DF11A"))}
 CONTEXTS.append(context("flag", "v_root", f"{FLAG_AT[0]} 1.3 {FLAG_AT[1]}", 0.4))
-FLAG_ACTIONS = [f'''Andx_UnimogFlagAction {I(f"actflag{i}")} {{
+FLAG_ACTIONS = [f'''Andx_CoreFlagAction {I(f"actflag{i}")} {{
  ParentContextList {{
   "flag"
  }}
@@ -430,7 +430,7 @@ COVERS = {c: prefab(f"Unimog_Window_Cover_{c}", "VehParts", f'''GenericEntity {{
   }}
  }}
 }}''') for c in ("Front", "L", "R")}
-COVER_ACTIONS = [f'''Andx_UnimogWindowCoversAction {I(f"actcovers{fit}")} {{
+COVER_ACTIONS = [f'''Andx_CoreWindowCoversAction {I(f"actcovers{fit}")} {{
  ParentContextList {{
   "covers_l" "covers_r"{'' if fit else ' "covers_cab"'}
  }}
@@ -488,7 +488,7 @@ BASE = prefab("Unimog_Base", "", f'''Vehicle : "{{E03D5609EEA6E03D}}{CORE}Wheele
 {indent(nl.join(LIGHT_ACTIONS), 4)}
    }}
   }}
-  Andx_UnimogFlagComponent {I("flag")} {{
+  Andx_CoreFlagComponent {I("flag")} {{
    m_sPole {ref(POLE)}
    m_sBlue {ref(FLAG_CLOTH["Blue"])}
    m_sGreen {ref(FLAG_CLOTH["Green"])}
@@ -496,7 +496,7 @@ BASE = prefab("Unimog_Base", "", f'''Vehicle : "{{E03D5609EEA6E03D}}{CORE}Wheele
    m_vCloth {FLAG_AT[0]} {FLAG["top"] - 0.14:.3f} {FLAG_AT[1]}
    m_fScale {FLAG_SIZE}
   }}
-  Andx_UnimogWindowCoversComponent {I("covers")} {{
+  Andx_CoreWindowCoversComponent {I("covers")} {{
    m_sFront {ref(COVERS["Front"])}
    m_sLeft {ref(COVERS["L"])}
    m_sRight {ref(COVERS["R"])}
@@ -505,7 +505,7 @@ BASE = prefab("Unimog_Base", "", f'''Vehicle : "{{E03D5609EEA6E03D}}{CORE}Wheele
    m_vPosition {" ".join(f"{v:g}" for v in HITCH)}
    m_fMaxMass {MAX_TRAILER}
   }}
-  Andx_UnimogWarningLampsComponent {I("warninglamps")} {{
+  Andx_CoreWarningLampsComponent {I("warninglamps")} {{
    m_iBrightness 1
   }}
   Andx_CoreSignalsComponent {I("signalvalues")} {{
@@ -677,7 +677,7 @@ BASE = prefab("Unimog_Base", "", f'''Vehicle : "{{E03D5609EEA6E03D}}{CORE}Wheele
    }}
    additionalActions {{
 {indent(nl.join(TAPE + FLAG_ACTIONS + COVER_ACTIONS), 4)}
-    Andx_UnimogBlackoutAction {I("actblackout")} {{
+    Andx_CoreBlackoutAction {I("actblackout")} {{
      ParentContextList {{
       "light_switch"
      }}
