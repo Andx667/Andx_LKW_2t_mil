@@ -93,9 +93,6 @@ for s in (-1, 1):
     for n, y, z, w, h in ((('Depot', 1.630, 1.795, .062, .043), ('Supply', 1.615, 1.755, .110, .017), ('Type', 1.630, 1.670, .075, .075)) if s > 0 else (('Supply2', 1.56, 1.70, .08, .013),)):
         M = Matrix.Translation((s * cx(z), 0, 0)) @ CM; dial('In_Plate_' + n, M, frame(s * y if s > 0 else -y - w, z, w, h), {'Supply2': 'supply'}.get(n, n.lower()), .0006)
 prism('In_Deck', [(1.638, 1.898), (1.700, 1.902), (1.700, 1.906), (1.638, 1.906)], 'x', -.88, .88, PAD, .001); boxes('In_Deck_Slots', [((x, x + .19), (1.664, 1.669), (1.9055, 1.9070)) for x in (-.80, -.56, .06, .30, .54)] + [((x, x + .19), (1.678, 1.683), (1.9055, 1.9070)) for x in (-.80, -.56, .06, .30, .54)], BLACK, .11)
-# search lamp on the deck [256]
-c = Vector((.20, 1.640, 1.965)); o = lathe('In_Search_Lamp', [(.004, -.045), (.030, -.042), (.046, -.020), (.050, .005), (.050, .018), (.044, .022)], (0, 0, 0), BLACK, 28, 'y'); o.matrix_world = Matrix.Translation(c) @ Matrix.Rotation(math.radians(-55), 4, 'Z'); o = lathe('In_Search_Lamp_Glass', [(.043, .019), (.030, .026), (.002, .029)], (0, 0, 0), LAMP, 28, 'y'); o.matrix_world = Matrix.Translation(c) @ Matrix.Rotation(math.radians(-55), 4, 'Z')
-box('In_Search_Lamp_Foot', (.16, .20), (1.625, 1.655), (1.900, 1.950), CHROME, .004); pts = [(.16 - .010 * i, 1.655 + .008 * math.cos(i * 1.5), 1.915 + .008 * math.sin(i * 1.5)) for i in range(26)]; tube('In_Search_Lamp_Cable', pts, .003, BLACK, res=0)
 # ---- steering column and wheel: rim through the hands, two wide spokes to the right [256, 258]
 TILT = math.radians(40.5); RIM = .243; RT = Matrix.Rotation(TILT, 4, 'X'); SW = Vector((SX + .003, SY + .391, SZ + .413)); down = RT.to_3x3() @ Vector((0, 0, -1)); at = lambda d: SW + down * d
 bpy.ops.mesh.primitive_torus_add(major_radius=RIM, minor_radius=.0145, major_segments=56, minor_segments=10); o = bpy.context.active_object; o.name = 'Steering_Rim'; o.data.materials.append(PAD)
