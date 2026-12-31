@@ -66,7 +66,7 @@ for o in sorted((o for o in O if o.name.startswith('Room_Lamp_Glass_')), key=lam
 save('Unimog_Glow_Room', v, f)
 # ---- tube in the workshop of the maintenance truck
 o = O['Shop_Lamp_Glass']; save('Unimog_Glow_Tube', [o.matrix_world @ (q.co + q.normal * .0015) for q in o.data.vertices], [(tuple(p.vertices), 'Room_Glow') for p in o.data.polygons]); b = box_of('Shop_Lamp_Glass'); MAN['tube'] = [round(sum(q) / 2, 3) for q in b[:2]] + [round(b[2][0] - .06, 3)]
-# ---- instruments, warning lamps and convoy cross: thin copies before the unlit parts, switched by the game's light manager or Andx_UnimogWarningLampsComponent
+# ---- instruments, warning lamps and convoy cross: thin copies before the unlit parts, switched by the game's light manager or Andx_CoreWarningLampsComponent
 def lit(name, corners, mat, uvs=None, lift=.0006):
     """corners: list of faces, each a list of points; lifted along the normal"""
     v, f = [], []

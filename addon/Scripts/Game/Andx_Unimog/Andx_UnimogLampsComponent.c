@@ -179,7 +179,7 @@ class Andx_UnimogLampsComponent : ScriptComponent
 		if (System.IsConsoleApp())
 			return;
 
-		bool wreck = Andx_UnimogPartComponent.IsWreck(GetOwner());
+		bool wreck = Andx_CoreVehicle.IsWreck(GetOwner());
 		bool turning = m_bBeacons && !wreck;
 		if (wreck != m_bNoReflectors)
 			ShowReflectors(!wreck);
@@ -425,7 +425,7 @@ class Andx_UnimogBeaconAction : ScriptedUserAction
 	override bool CanBeShownScript(IEntity user)
 	{
 		ChimeraCharacter character = ChimeraCharacter.Cast(user);
-		if (!character || !character.IsInVehicle() || Andx_UnimogPartComponent.IsWreck(GetOwner()))
+		if (!character || !character.IsInVehicle() || Andx_CoreVehicle.IsWreck(GetOwner()))
 			return false;
 
 		BaseCompartmentSlot seat = character.GetCompartmentAccessComponent().GetCompartment();
@@ -494,7 +494,7 @@ class Andx_UnimogRoomLightAction : ScriptedUserAction
 	//------------------------------------------------------------------------------------------------
 	override bool CanBeShownScript(IEntity user)
 	{
-		return !Andx_UnimogPartComponent.IsWreck(GetOwner());
+		return !Andx_CoreVehicle.IsWreck(GetOwner());
 	}
 
 	//------------------------------------------------------------------------------------------------

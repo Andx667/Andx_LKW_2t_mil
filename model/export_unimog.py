@@ -289,7 +289,7 @@ def spot(n, p, b): e = O.new(n, None); e.empty_display_size = .1; e.matrix_world
 for k in range(LEVELS): lod('Unimog_Mount', by['mount'], k, C, A, inv, of=mounted)
 spot('gun_slot', at('jaw', 'mount'), 'v_turret_01'); spot('hatch_top', Matrix(), 'v_root'); collider('UCX_FG_Ring', hull(raw(['Mount_Ring_Race'], inv)), C, 'FireGeo', arm=A, b='v_turret_01'); save(C, lift=P['mount'].z)
 inv = T(-P['jaw']); C = coll('Unimog_MG3'); GB = [n[4:] for n in P if n.startswith('gun_')]
-# box, lid and belt hang on the post, not on the gun: the script bends the belt between the two (Andx_UnimogGunComponent)
+# box, lid and belt hang on the post, not on the gun: the script bends the belt between the two (Andx_CoreMG3Component)
 A = armature('Unimog_MG3', C, [('w_root', None, Matrix()), ('w_turret_vertical', 'w_root', at('pitch', 'jaw')), ('w_gun', 'w_turret_vertical', at('pitch', 'jaw'))] + [('w_' + n, 'w_root' if n.startswith(('belt', 'box', 'lid')) else 'w_gun', at('gun_' + n, 'jaw')) for n in GB])
 for k in range(LEVELS): lod('Unimog_MG3', by['mg3'], k, C, A, inv, of=mounted)
 spot('mount_bore', at('port', 'jaw'), 'w_gun'); spot('mount_muzzle', at('muzzle', 'jaw'), 'w_gun'); collider('UCX_FG_MG3', hull(raw(['MG3_Receiver', 'MG3_Stock', 'MG3_Barrel'], inv)), C, 'FireGeo', arm=A, b='w_turret_vertical'); save(C, lift=P['jaw'].z)

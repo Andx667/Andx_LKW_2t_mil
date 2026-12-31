@@ -26,6 +26,10 @@ There are **nine vehicles**. All wear Flecktarn and belong to the Bundeswehr.
 | **LKW 2t mil (engineers)** | [Builds fortifications](engineers.md) | Driver, co-driver | 300 supplies | not offered |
 | **LKW 2t mil (maintenance)** | [Repairs and rearms](maintenance.md) | Driver, co-driver | 200 supplies | not offered |
 
+## Trailers
+
+Every truck can pull a trailer with a drawbar eye, up to 9,500 kg. This mod brings none of its own, but the mine laying trailer MiV 85 of **Andx' KAT1** fits. Back up to it and use **Couple trailer** at its drawbar. Its lamps follow those of the truck. It lays the mines that lie in the cargo of the truck, and ours start without any.
+
 <div class="shots" markdown>
 
 <figure markdown="span">

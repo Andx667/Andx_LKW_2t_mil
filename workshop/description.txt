@@ -67,7 +67,7 @@ SOURCE AND BUG REPORTS
 GitHub: https://github.com/Andx667/Andx_LKW_2t_mil
 
 REQUIRED MOD
-Bundeswehr Mod (about 4 GB).
+Bundeswehr Mod (about 4 GB) and Andx Core.
 
 MADE WITH AI
 Most of this mod was made by an AI, Claude by Anthropic: the 3D models, the textures, the scripts and the texts. It built the models from scratch, following reference photos of the real truck. The only existing 3D model in it is the MG3, see Credits. Andx directed the work, made the decisions and tested it in the game.

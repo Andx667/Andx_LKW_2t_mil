@@ -7,7 +7,7 @@ class Andx_UnimogEmblemEditorAttribute : SCR_BaseFloatValueHolderEditorAttribute
 	static IEntity GetVehicle(Managed item)
 	{
 		SCR_EditableEntityComponent editable = SCR_EditableEntityComponent.Cast(item);
-		if (!editable || !editable.GetOwner() || Andx_UnimogPartComponent.IsWreck(editable.GetOwner()))
+		if (!editable || !editable.GetOwner() || Andx_CoreVehicle.IsWreck(editable.GetOwner()))
 			return null;
 
 		return editable.GetOwner();
@@ -63,29 +63,6 @@ class Andx_UnimogHealingEditorAttribute : SCR_BaseFloatValueHolderEditorAttribut
 		Andx_UnimogAmbulanceComponent ambulance = Andx_UnimogAmbulanceComponent.Get(Andx_UnimogEmblemEditorAttribute.GetVehicle(item));
 		if (var && ambulance)
 			ambulance.SetHealing(var.GetInt());
-	}
-}
-
-//! Game Master, properties of a Unimog: tape over the number plates
-[BaseContainerProps(), SCR_BaseEditorAttributeCustomTitle()]
-class Andx_UnimogTapeEditorAttribute : SCR_BaseEditorAttribute
-{
-	//------------------------------------------------------------------------------------------------
-	override SCR_BaseEditorAttributeVar ReadVariable(Managed item, SCR_AttributesManagerEditorComponent manager)
-	{
-		Andx_UnimogMarkingsComponent markings = Andx_UnimogEmblemEditorAttribute.GetMarkings(item);
-		if (!markings)
-			return null;
-
-		return SCR_BaseEditorAttributeVar.CreateBool(markings.IsPlateTaped());
-	}
-
-	//------------------------------------------------------------------------------------------------
-	override void WriteVariable(Managed item, SCR_BaseEditorAttributeVar var, SCR_AttributesManagerEditorComponent manager, int playerID)
-	{
-		Andx_UnimogMarkingsComponent markings = Andx_UnimogEmblemEditorAttribute.GetMarkings(item);
-		if (var && markings)
-			markings.SetPlateTaped(var.GetBool());
 	}
 }
 

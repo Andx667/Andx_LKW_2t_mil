@@ -107,7 +107,7 @@ class Andx_UnimogCanvasComponent : ScriptComponent
 	//------------------------------------------------------------------------------------------------
 	bool IsBoardOpen(int side)
 	{
-		return Andx_UnimogSignalsComponent.IsOn(GetOwner(), BOARDS[side]);
+		return Andx_CoreSignalsComponent.IsOn(GetOwner(), BOARDS[side]);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -164,7 +164,7 @@ class Andx_UnimogCanvasComponent : ScriptComponent
 		foreach (int side, string board : BOARDS)
 		{
 			if (IsSideTied(side) && IsBoardOpen(side))
-				Andx_UnimogSignalsComponent.Set(GetOwner(), board, 0);
+				Andx_CoreSignalsComponent.Set(GetOwner(), board, 0);
 		}
 
 		Replication.BumpMe();
@@ -297,13 +297,13 @@ class Andx_UnimogCanvasFitAction : ScriptedUserAction
 	override bool CanBeShownScript(IEntity user)
 	{
 		ChimeraCharacter character = ChimeraCharacter.Cast(user);
-		return character && !character.IsInVehicle() && Andx_UnimogCanvasComponent.Get(GetOwner()) && !Andx_UnimogPartComponent.IsWreck(GetOwner());
+		return character && !character.IsInVehicle() && Andx_UnimogCanvasComponent.Get(GetOwner()) && !Andx_CoreVehicle.IsWreck(GetOwner());
 	}
 
 	//------------------------------------------------------------------------------------------------
 	override bool CanBePerformedScript(IEntity user)
 	{
-		if (Andx_UnimogMarkingsComponent.IsStanding(GetOwner().GetRootParent()))
+		if (Andx_CoreVehicle.IsStanding(GetOwner().GetRootParent()))
 			return true;
 
 		SetCannotPerformReason("The vehicle must stand still");
@@ -340,7 +340,7 @@ class Andx_UnimogCanvasFlapAction : ScriptedUserAction
 	override bool CanBeShownScript(IEntity user)
 	{
 		Andx_UnimogCanvasComponent canvas = Andx_UnimogCanvasComponent.Get(GetOwner());
-		return canvas && canvas.IsFitted() && ChimeraCharacter.Cast(user) && !Andx_UnimogPartComponent.IsWreck(GetOwner());
+		return canvas && canvas.IsFitted() && ChimeraCharacter.Cast(user) && !Andx_CoreVehicle.IsWreck(GetOwner());
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -375,7 +375,7 @@ class Andx_UnimogCanvasSideAction : ScriptedUserAction
 	override bool CanBeShownScript(IEntity user)
 	{
 		Andx_UnimogCanvasComponent canvas = Andx_UnimogCanvasComponent.Get(GetOwner());
-		return canvas && canvas.IsFitted() && ChimeraCharacter.Cast(user) && !Andx_UnimogPartComponent.IsWreck(GetOwner());
+		return canvas && canvas.IsFitted() && ChimeraCharacter.Cast(user) && !Andx_CoreVehicle.IsWreck(GetOwner());
 	}
 
 	//------------------------------------------------------------------------------------------------

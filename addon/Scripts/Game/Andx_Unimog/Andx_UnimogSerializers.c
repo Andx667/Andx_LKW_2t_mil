@@ -1,5 +1,5 @@
 //! Saved games: emblem and tape on the number plates
-class Andx_UnimogMarkingsComponentSerializer : ScriptedComponentSerializer
+class Andx_UnimogMarkingsComponentSerializer : Andx_CoreMarkingsComponentSerializer
 {
 	//------------------------------------------------------------------------------------------------
 	override static typename GetTargetType()
@@ -10,11 +10,8 @@ class Andx_UnimogMarkingsComponentSerializer : ScriptedComponentSerializer
 	//------------------------------------------------------------------------------------------------
 	override protected ESerializeResult Serialize(notnull IEntity owner, notnull GenericComponent component, notnull SaveContext context)
 	{
-		Andx_UnimogMarkingsComponent markings = Andx_UnimogMarkingsComponent.Cast(component);
-		bool taped = markings.IsPlateTaped();
-		int emblem = markings.GetEmblem();
-		context.WriteValue("version", 1);
-		context.WriteValue("plateTaped", taped);
+		super.Serialize(owner, component, context);
+		int emblem = Andx_UnimogMarkingsComponent.Cast(component).GetEmblem();
 		context.WriteValue("emblem", emblem);
 		return ESerializeResult.OK;
 	}
@@ -22,16 +19,10 @@ class Andx_UnimogMarkingsComponentSerializer : ScriptedComponentSerializer
 	//------------------------------------------------------------------------------------------------
 	override protected bool Deserialize(notnull IEntity owner, notnull GenericComponent component, notnull LoadContext context)
 	{
-		Andx_UnimogMarkingsComponent markings = Andx_UnimogMarkingsComponent.Cast(component);
-		int version;
-		context.ReadValue("version", version);
-		bool taped;
-		if (context.ReadValue("plateTaped", taped))
-			markings.SetPlateTaped(taped);
-
+		super.Deserialize(owner, component, context);
 		int emblem;
 		if (context.ReadValue("emblem", emblem))
-			markings.SetEmblem(emblem);
+			Andx_UnimogMarkingsComponent.Cast(component).SetEmblem(emblem);
 
 		return true;
 	}
@@ -148,37 +139,6 @@ class Andx_UnimogSeatingComponentSerializer : ScriptedComponentSerializer
 	}
 }
 
-//! Saved games: convoy flag
-class Andx_UnimogFlagComponentSerializer : ScriptedComponentSerializer
-{
-	//------------------------------------------------------------------------------------------------
-	override static typename GetTargetType()
-	{
-		return Andx_UnimogFlagComponent;
-	}
-
-	//------------------------------------------------------------------------------------------------
-	override protected ESerializeResult Serialize(notnull IEntity owner, notnull GenericComponent component, notnull SaveContext context)
-	{
-		int flag = Andx_UnimogFlagComponent.Cast(component).GetFlag();
-		context.WriteValue("version", 1);
-		context.WriteValue("flag", flag);
-		return ESerializeResult.OK;
-	}
-
-	//------------------------------------------------------------------------------------------------
-	override protected bool Deserialize(notnull IEntity owner, notnull GenericComponent component, notnull LoadContext context)
-	{
-		int version;
-		context.ReadValue("version", version);
-		int flag;
-		if (context.ReadValue("flag", flag))
-			Andx_UnimogFlagComponent.Cast(component).SetFlag(flag);
-
-		return true;
-	}
-}
-
 //! Saved games: command post set up, its door
 class Andx_UnimogCommandPostComponentSerializer : ScriptedComponentSerializer
 {
@@ -240,37 +200,6 @@ class Andx_UnimogWorkshopComponentSerializer : ScriptedComponentSerializer
 		bool setUp;
 		if (context.ReadValue("setUp", setUp))
 			Andx_UnimogWorkshopComponent.Cast(component).SetUp(setUp);
-
-		return true;
-	}
-}
-
-//! Saved games: covers on windows and headlamps
-class Andx_UnimogWindowCoversComponentSerializer : ScriptedComponentSerializer
-{
-	//------------------------------------------------------------------------------------------------
-	override static typename GetTargetType()
-	{
-		return Andx_UnimogWindowCoversComponent;
-	}
-
-	//------------------------------------------------------------------------------------------------
-	override protected ESerializeResult Serialize(notnull IEntity owner, notnull GenericComponent component, notnull SaveContext context)
-	{
-		bool fitted = Andx_UnimogWindowCoversComponent.Cast(component).IsFitted();
-		context.WriteValue("version", 1);
-		context.WriteValue("fitted", fitted);
-		return ESerializeResult.OK;
-	}
-
-	//------------------------------------------------------------------------------------------------
-	override protected bool Deserialize(notnull IEntity owner, notnull GenericComponent component, notnull LoadContext context)
-	{
-		int version;
-		context.ReadValue("version", version);
-		bool fitted;
-		if (context.ReadValue("fitted", fitted))
-			Andx_UnimogWindowCoversComponent.Cast(component).SetFitted(fitted);
 
 		return true;
 	}

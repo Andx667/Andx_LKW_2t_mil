@@ -174,7 +174,7 @@ class Andx_UnimogTool : NetApiHandler
 		if (cmd == "canvas") // 0 down, 1 up, 2 closed all round, 3 sides rolled up
 			return Setting(Andx_UnimogCanvasEditorAttribute, arg);
 		if (cmd == "covers")
-			return Setting(Andx_UnimogWindowCoversEditorAttribute, arg);
+			return Setting(Andx_CoreWindowCoversEditorAttribute, arg);
 		if (cmd == "camouflage")
 			return Setting(Andx_UnimogCamouflageEditorAttribute, arg);
 		if (cmd == "beacons")
@@ -187,7 +187,7 @@ class Andx_UnimogTool : NetApiHandler
 			return "room " + Andx_UnimogLampsComponent.Get(s_Vehicle).GetRoom();
 		}
 		if (cmd == "tape")
-			return Setting(Andx_UnimogTapeEditorAttribute, arg);
+			return Setting(Andx_CorePlateTapeEditorAttribute, arg);
 		if (cmd == "station") // 1 command post or workshop set up
 			return Setting(Andx_UnimogStationEditorAttribute, arg);
 		if (cmd == "mark")

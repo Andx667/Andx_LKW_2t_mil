@@ -7,7 +7,7 @@
     Version 1.0.0 is released on GitHub, the Workshop follows. These steps work once it is there.
 
 1. Open the **Workshop** in the main menu of Arma Reforger and search for **Andx LKW 2t mil**.
-2. Download the mod. It needs the **Bundeswehr Mod** (about 4 GB), which the game downloads together with it.
+2. Download the mod. It needs the **Bundeswehr Mod** (about 4 GB) and the small **Andx Core**. The game downloads both together with it.
 3. Enable the mod, or join a server that uses it.
 
 ## Get a truck

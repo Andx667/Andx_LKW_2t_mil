@@ -264,7 +264,7 @@ class Andx_UnimogStationComponent : ScriptComponent
 		if (!owner)
 			return;
 
-		bool wreck = Andx_UnimogPartComponent.IsWreck(owner);
+		bool wreck = Andx_CoreVehicle.IsWreck(owner);
 		if (wreck != m_bWreck) // Andx_UnimogPartComponent hides the parts and brings them all back after a repair, a moment later
 		{
 			m_bWreck = wreck;
@@ -346,13 +346,13 @@ class Andx_UnimogStationAction : ScriptedUserAction
 	//------------------------------------------------------------------------------------------------
 	override bool CanBeShownScript(IEntity user)
 	{
-		return m_Station && ChimeraCharacter.Cast(user) && !Andx_UnimogPartComponent.IsWreck(GetOwner());
+		return m_Station && ChimeraCharacter.Cast(user) && !Andx_CoreVehicle.IsWreck(GetOwner());
 	}
 
 	//------------------------------------------------------------------------------------------------
 	override bool CanBePerformedScript(IEntity user)
 	{
-		if (Andx_UnimogMarkingsComponent.IsStanding(GetOwner()))
+		if (Andx_CoreVehicle.IsStanding(GetOwner()))
 			return true;
 
 		SetCannotPerformReason("The vehicle must stand still");

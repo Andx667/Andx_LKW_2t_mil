@@ -25,14 +25,14 @@ Bundeswehr LKW 2t mil in nine versions for Arma Reforger, by [Andx](https://gith
 
 The ambulance's emblem is the Red Crystal; red cross or none can be chosen.
 
-**Requires** the [Bundeswehr Mod](https://reforger.armaplatform.com/workshop/59673B087BFF710C) (about 4 GB). ACE Medical is supported, but not needed.
+**Requires** the [Bundeswehr Mod](https://reforger.armaplatform.com/workshop/59673B087BFF710C) (about 4 GB) and Andx Core, the shared base of our vehicle mods. ACE Medical is supported, but not needed.
 
 **Status:** version 1.0.0, the Workshop follows. Works in Workbench and on a local dedicated server with one connected player. Not tested with several players. See the [known limits](docs/known-limits.md).
 
 ## Quick start
 
-1. Install Arma Reforger and Arma Reforger Tools. Subscribe to the Bundeswehr Mod in the game's Workshop.
-2. In the Workbench launcher, add the existing project `addon/addon.gproj` and open it.
+1. Install Arma Reforger and Arma Reforger Tools. Subscribe to the Bundeswehr Mod in the game's Workshop. Put the repository `Andx_Core` next to this one.
+2. In the Workbench launcher, add the existing projects `Andx_Core/addon/addon.gproj` and `addon/addon.gproj`, then open the second.
 3. Run `python tools/workbench.py import` to build the resources.
 4. Place a truck from `Prefabs/Vehicles/Wheeled/Unimog/`, for example `Unimog_KrKw.et`, in the World Editor.
 

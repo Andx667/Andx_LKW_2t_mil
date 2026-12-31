@@ -30,6 +30,8 @@ State 2026-12-28: all six versions are built: ambulance, flatbed, BAT, command p
 
 **Estimates:** gears (7, evenly spaced, top gear direct), axle ratio 6.5, springs and dampers, torque 363 Nm, rolling drag, seat height, roof of the cab inside (headlining, visors, lamp), left half of the combined gauge, unread labels, middle of the spare wheel, everything behind the wheels that no photo shows from the side. Engine sound is that of the game's M923A1, also an inline six diesel; nobody has listened to it yet.
 
+**Trailer load 9,500 kg** with continuous brake: from a [forum thread](https://multi-board.com/board/forum/index.php?thread%2F67589-u1300l-ex-bw-ahk-fahrtenschreiber%2F=) about a former Bundeswehr U1300L, not from a data sheet. Height of the coupling measured on the model, not on a truck.
+
 **Estimates of the surfaces:** camouflage of both roofs (no photo shows them), number Y-435 207 and the 2 on the sign are invented.
 
 **Estimates of the close-up parts** (`cab_closeup.py`): depth of the lamp bowls, bulb and its shade, depth of the bowl behind the door handle, height of the pressed lines (2 to 3 mm), number of slats in the vent. Shapes come from trucks that are no longer or never were in the Bundeswehr, colours from those that are. Wheels and chassis (`wheel_closeup.py`, `chassis_closeup.py`): ball joints, brake discs and calipers with their hoses, straps and end of the silencer, tensioners and cap of the tank, inside of the rear lamps, all weld seams, depth of the tyre profile.
@@ -97,7 +99,7 @@ Order, winch, BAT and command post decided by Andx on 2026-12-27, the rest is su
 - **Canvas:** put up and taken down at the rear in 10 s while the truck stands; each side and the flap roll up and down in 2 s, from outside or from the seats. Olive by default, Flecktarn in the Workbench or by the Game Master. Estimates: camouflage of the roof and of the front wall, seams, the folds
 - **Cab:** the flatbed has two large rear windows and a round hatch in the roof, the KrKw one small window and none: exchangeable parts
 - **Window covers:** windscreen, door windows and headlamps, on every truck. Estimates: places of straps and hooks, colours, the rectangular caps (only round ones are documented). No covers for windows of box and cabins
-- **Also here:** convoy flag, coupling at the rear (looks only: the trailer belongs to the KAT1 mod, and this mod must work without it)
+- **Also here:** convoy flag, coupling at the rear for trailers of other mods (`Andx_CoreHitchComponent`, jaw, pin 0.865 m high). Tested with the MiV 85 of the KAT1 mod (2.9 t): up to 27 km/h, bends and reverse, gap at most 2.6 mm, it leans 2.6° forward. Hitched to every body; not tried: the two MG3 flatbeds, a server, laying mines
 
 ### BAT
 

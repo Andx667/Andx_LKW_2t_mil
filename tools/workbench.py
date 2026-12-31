@@ -7,6 +7,7 @@
   python tools/workbench.py check            before publishing: is every model and texture built; check package: is it all in the package Workbench has made
   python tools/workbench.py reload           compile the scripts again after a change
   python tools/workbench.py tool <cmd> [arg] call a function of Andx_UnimogNetApi.c
+  python tools/workbench.py core <cmd> [arg] call a function of Andx_CoreNetApi.c in Andx Core
   python tools/workbench.py log              errors and warnings of the newest Workbench log
 """
 import json
@@ -26,6 +27,7 @@ TOOLS = Path(os.environ.get("REFORGER_TOOLS", r"C:\Program Files (x86)\Steam\ste
 EXE = TOOLS / "Workbench" / "ArmaReforgerWorkbenchSteamDiag.exe"
 GAME = Path(os.environ.get("REFORGER_GAME", TOOLS.parent / "Arma Reforger"))
 MODS = Path(os.environ.get("REFORGER_MODS", Path.home() / "Documents" / "My Games" / "ArmaReforger" / "addons"))      # where the game keeps Workshop mods: Bundeswehr Mod is a dependency
+CORE = Path(os.environ.get("ANDX_CORE", REPO.parent / "Andx_Core"))      # working copy of Andx Core, the shared base of the vehicle mods: a dependency
 PROFILE = Path(os.environ.get("REFORGER_PROFILE", Path.home() / "Documents" / "My Games" / "ArmaReforgerWorkbench_Unimog"))
 ADDRESS = ("127.0.0.1", 5794)
 
@@ -57,9 +59,9 @@ def call(func, timeout=600, **params):
     return code, json.loads(payload) if payload.strip() else {}
 
 
-def tool(cmd, arg="", timeout=600):
-    """Call a function of addon/Scripts/WorkbenchGame/Andx_Unimog/Andx_UnimogNetApi.c inside Workbench."""
-    code, r = call("Andx_UnimogTool", timeout, Cmd=cmd, Arg=arg)
+def tool(cmd, arg="", timeout=600, api="Andx_UnimogTool"):
+    """Call a function of addon/Scripts/WorkbenchGame/Andx_Unimog/Andx_UnimogNetApi.c inside Workbench. api="Andx_CoreTool": one of Andx_CoreNetApi.c in Andx Core"""
+    code, r = call(api, timeout, Cmd=cmd, Arg=arg)
     return r.get("Result", code) if code == "Ok" else f"{code}: {r}"
 
 
@@ -74,7 +76,7 @@ def start(wait=900):
     if status()[0] != "Ok":
         PROFILE.mkdir(parents=True, exist_ok=True)      # Workbench stores its window layout in the settings file: give it a copy
         settings = Path(shutil.copy(REPO / "tools" / "workbench.ini", PROFILE / "Andx_Unimog_workbench.ini"))
-        subprocess.Popen([str(EXE), "-gproj", str(ROOT / "addon.gproj"), "-addonsDir", f"{GAME / 'addons'},{MODS},{REPO}", "-noThrow",
+        subprocess.Popen([str(EXE), "-gproj", str(ROOT / "addon.gproj"), "-addonsDir", f"{GAME / 'addons'},{MODS},{CORE},{REPO}", "-noThrow",
                           "-forcesettings", str(settings), "-profile", str(PROFILE)],      # own settings file: only switches the NET API on
                          cwd=EXE.parent, creationflags=0x01000208, close_fds=True)      # detached, survives this script
     end = time.time() + wait
@@ -194,6 +196,8 @@ if __name__ == "__main__":
         print(*call("ReloadScripts"))
     elif cmd == "tool":
         print(tool(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else ""))
+    elif cmd == "core":
+        print(tool(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "", api="Andx_CoreTool"))
     elif cmd == "log":
         log = newest_log()
         print(log)
