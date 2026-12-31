@@ -1,5 +1,5 @@
 //! Saved games: emblem and tape on the number plates
-class Andx_UnimogMarkingsComponentSerializer : ScriptedComponentSerializer
+class Andx_UnimogMarkingsComponentSerializer : Andx_CoreMarkingsComponentSerializer
 {
 	//------------------------------------------------------------------------------------------------
 	override static typename GetTargetType()
@@ -10,11 +10,8 @@ class Andx_UnimogMarkingsComponentSerializer : ScriptedComponentSerializer
 	//------------------------------------------------------------------------------------------------
 	override protected ESerializeResult Serialize(notnull IEntity owner, notnull GenericComponent component, notnull SaveContext context)
 	{
-		Andx_UnimogMarkingsComponent markings = Andx_UnimogMarkingsComponent.Cast(component);
-		bool taped = markings.IsPlateTaped();
-		int emblem = markings.GetEmblem();
-		context.WriteValue("version", 1);
-		context.WriteValue("plateTaped", taped);
+		super.Serialize(owner, component, context);
+		int emblem = Andx_UnimogMarkingsComponent.Cast(component).GetEmblem();
 		context.WriteValue("emblem", emblem);
 		return ESerializeResult.OK;
 	}
@@ -22,16 +19,10 @@ class Andx_UnimogMarkingsComponentSerializer : ScriptedComponentSerializer
 	//------------------------------------------------------------------------------------------------
 	override protected bool Deserialize(notnull IEntity owner, notnull GenericComponent component, notnull LoadContext context)
 	{
-		Andx_UnimogMarkingsComponent markings = Andx_UnimogMarkingsComponent.Cast(component);
-		int version;
-		context.ReadValue("version", version);
-		bool taped;
-		if (context.ReadValue("plateTaped", taped))
-			markings.SetPlateTaped(taped);
-
+		super.Deserialize(owner, component, context);
 		int emblem;
 		if (context.ReadValue("emblem", emblem))
-			markings.SetEmblem(emblem);
+			Andx_UnimogMarkingsComponent.Cast(component).SetEmblem(emblem);
 
 		return true;
 	}

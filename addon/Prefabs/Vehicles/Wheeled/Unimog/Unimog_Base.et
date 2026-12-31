@@ -2,7 +2,9 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
  ID "65B35B99687F07D7"
  components {
   Andx_UnimogMarkingsComponent "{69E30B27FB281238}" {
+   m_sPlateNumber "435207"
    m_sTape "{AEA297B162AC5757}Assets/Vehicles/Wheeled/Unimog/Data/Number_Plate_Taped.emat"
+   m_sLeft "2"
   }
   SCR_VehicleSoundComponent "{55C2E66AD4EF2CA6}" {
    Filenames + {
@@ -984,14 +986,14 @@ Vehicle : "{E03D5609EEA6E03D}Prefabs/Vehicles/Core/Wheeled_Truck_Base.et" {
     }
    }
    additionalActions {
-    Andx_UnimogPlateTapeAction "{ADBC59047661F2C7}" {
+    Andx_CorePlateTapeAction "{ADBC59047661F2C7}" {
      ParentContextList {
       "plate_front" "plate_rear"
      }
      Duration 5
      m_bTape 1
     }
-    Andx_UnimogPlateTapeAction "{D225811AC13A735A}" {
+    Andx_CorePlateTapeAction "{D225811AC13A735A}" {
      ParentContextList {
       "plate_front" "plate_rear"
      }

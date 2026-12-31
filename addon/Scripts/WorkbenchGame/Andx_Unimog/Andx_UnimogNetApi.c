@@ -187,7 +187,7 @@ class Andx_UnimogTool : NetApiHandler
 			return "room " + Andx_UnimogLampsComponent.Get(s_Vehicle).GetRoom();
 		}
 		if (cmd == "tape")
-			return Setting(Andx_UnimogTapeEditorAttribute, arg);
+			return Setting(Andx_CorePlateTapeEditorAttribute, arg);
 		if (cmd == "station") // 1 command post or workshop set up
 			return Setting(Andx_UnimogStationEditorAttribute, arg);
 		if (cmd == "mark")

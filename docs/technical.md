@@ -31,7 +31,7 @@ Whatever is called `Andx_Core...` comes from **Andx Core**, the shared base of o
 | `Andx_UnimogCommandPostComponent` | Command post: supports, ladder, door, masts, spawn point |
 | `Andx_UnimogWorkshopComponent` | Workshop: tailgate, door, ladder |
 | `Andx_UnimogLampsComponent` | Blue lights or orange beacons, siren, room light |
-| `Andx_UnimogMarkingsComponent` | Emblem, number plate, tape and tactical sign |
+| `Andx_UnimogMarkingsComponent` | Emblem, number plate, tape and tactical sign. Plate, tape and sign come from `Andx_CoreMarkingsComponent`, symbols and emblem are its own |
 | `Andx_CoreWarningLampsComponent` | Warning lamps on the dashboard |
 | `Andx_CoreMirrorsComponent` | Live pictures in the mirrors |
 | `Andx_CoreSignalsComponent` | Position of doors, steps and other moving parts |

@@ -267,7 +267,7 @@ CONTEXTS = [context("door_l01", "v_door_l01", "-0.1 0 -0.6", 0.7, "0 -90 0"), co
 
 # at both number plates, from outside; places from model/markings.py
 CONTEXTS += [context("plate_front", "v_root", "0.5 1.57 2.35", 0.35), context("plate_rear", "v_root", "-0.68 0.84 -2.87", 0.35, "0 180 0")]
-TAPE = [f'''Andx_UnimogPlateTapeAction {I("acttape" + str(on))} {{
+TAPE = [f'''Andx_CorePlateTapeAction {I("acttape" + str(on))} {{
  ParentContextList {{
   "plate_front" "plate_rear"
  }}
@@ -456,7 +456,9 @@ BASE = prefab("Unimog_Base", "", f'''Vehicle : "{{E03D5609EEA6E03D}}{CORE}Wheele
  ID "@ID@"
  components {{
   Andx_UnimogMarkingsComponent {I("markings")} {{
+   m_sPlateNumber "435207"
    m_sTape {ref(TAPED)}
+   m_sLeft "2"
   }}
   SCR_VehicleSoundComponent "{{55C2E66AD4EF2CA6}}" {{
    Filenames + {{
