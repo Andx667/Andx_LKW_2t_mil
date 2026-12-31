@@ -6,6 +6,7 @@
 - The flatbed looks better up close: chains with round links, latches, rope hooks, rivets, weld seams
 - Medical box and command post cabin look better up close: rivets and bolts, hinges, hollow corner castings, ladder, chains
 - Fixed: people could walk through the closed doors of the box on the KrKw and the BAT
+- Removed: the hand lamp on the dashboard
 
 1.2.0
 - The cab looks better up close on all trucks: new headlamps, wipers, mirrors, door handles, hinges, window rubber and side vent, pressed lines in doors and sides
